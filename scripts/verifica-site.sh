@@ -985,7 +985,8 @@ fi
 # Limita: o cifra curenta pe acelasi rand cu un pas nu e verificata.
 # pas138: o sectiune e fie scrisa aici (titlu N), fie mutata in scripts/reguli/ (regula N)
 NSECT=$(grep -Ec '^(titlu|regula) [0-9]' "$SCRIPT_DIR/verifica-site.sh")
-NTEST=0; [ -f "$SCRIPT_DIR/teste-garda.sh" ] && NTEST=$(grep -c '^t T' "$SCRIPT_DIR/teste-garda.sh")
+# pas205: si testele uneltelor din afara garzii (u U..), nu doar ale garzii (t T..)
+NTEST=0; [ -f "$SCRIPT_DIR/teste-garda.sh" ] && NTEST=$(grep -c '^[tu] [TU][0-9]' "$SCRIPT_DIR/teste-garda.sh")
 # santinela: fara masuratoare, verificarea n-ar vedea nimic
 [ "$NSECT" -gt 0 ] && [ "$NTEST" -gt 0 ] || echo "PROBLEMA [8] nu pot masura secțiunile ($NSECT) sau testele ($NTEST) gărzii — cifrele despre gardă nu sunt verificate" >> "$W/nrerr"
 RE_GARDA='[0-9]+ (de )?(secțiuni|sectiuni|teste)([^[:alnum:]]|$)'

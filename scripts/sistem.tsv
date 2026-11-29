@@ -34,8 +34,8 @@ teste-garda.sh	suita de teste a garzii	documente.tsv,pagini:copiile clonelor	pag
 aplica.sh	aplica un patch, cu toate verificarile, fara commit	-	pagini:repo-ul tinta	Bogdan	nu
 subiect.sh	indexul de subiecte: tot ce spune site-ul despre un subiect	afirmatii-subiecte.tsv,afirmatii.tsv,capitole-subiecte.tsv,capitole-verificate.tsv,documente.tsv,subiecte.tsv	-	Bogdan,Claude	nu
 eveniment.sh	evenimentul si efectele lui	afirmatii.tsv,efecte.tsv,evenimente.tsv,subiecte.tsv,texte.tsv	-	subiect.sh,Bogdan,Claude	nu
-index.sh	indexul generat: capitolele si marcajele lor (pas203)	documente.tsv	-	Bogdan,Claude,capitol.sh	nu
-capitol.sh	lentila pe un capitol: titlu, afirmatii, verificare, subiecte, trimiteri (pas204)	afirmatii-subiecte.tsv,afirmatii.tsv,capitole-subiecte.tsv,capitole-verificate.tsv,documente.tsv,subiecte.tsv,surse.tsv	-	Bogdan,Claude	nu
+index.sh	indexul generat: capitolele si marcajele lor (pas203)	documente.tsv	-	Bogdan,Claude,capitol.sh	da
+capitol.sh	lentila pe un capitol: titlu, afirmatii, verificare, subiecte, trimiteri (pas204)	afirmatii-subiecte.tsv,afirmatii.tsv,capitole-subiecte.tsv,capitole-verificate.tsv,documente.tsv,subiecte.tsv,surse.tsv	-	Bogdan,Claude	da
 tablou.sh	tabloul de bord: ce traieste, cat e de proaspat, ce e de facut	afirmatii-subiecte.tsv,afirmatii.tsv,capitole-subiecte.tsv,capitole-verificate.tsv,evenimente.tsv,subiecte.tsv,surse.tsv	-	Bogdan,Claude	nu
 sistem.sh	harta sistemului, din acest manifest	sistem.tsv	-	Bogdan,Claude	nu
 citeste-sursa.py	cititorul de surse al lui Claude (text curat, text ascuns, fraze)	-	-	verifica-site.sh,Claude	da

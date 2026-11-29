@@ -124,6 +124,46 @@ t() {
   esac
 }
 
+# u <id> <PICA|TRECE|SEMNAL|ABSENT> <tipar> <descriere> <unealta si argumente>  (pas205)
+# Teste pentru uneltele din afara garzii (index.sh, capitol.sh, ...): aceeasi copie, aceeasi
+# mutatie (mut_<id>), dar pe copie ruleaza unealta, nu garda.  Verdictele:
+#   PICA    unealta se opreste (iesire diferita de 0) si spune tiparul
+#   TRECE   unealta merge (iesire 0) si spune tiparul — o unealta care tace nu trece
+#   SEMNAL  tiparul apare;  ABSENT  tiparul nu apare, dar unealta a scris ceva
+# Martorii (fara mutatie) sunt numiti in MARTORI_U; ceilalti trec prin santinela din pas63.
+MARTORI_U=" U00 U03 U04 "
+u() {
+  id=$1; astept=$2; tip=$3; descr=$4; cmd=$5
+  if [ -n "$ALES" ] && ! echo " $ALES " | grep -qF " $id "; then return; fi
+  pregateste || { echo "$id  NU POT COPIA CLONELE"; gresite=$((gresite + 1)); return; }
+  ( cd "$C" && find . -type f ! -path '*/.git/*' -exec cksum {} + | sort ) > "$T/inainte"
+  if ! echo "$MARTORI_U" | grep -qF " $id "; then
+    ( cd "$C" && "mut_$id" ) || { echo "$id  MUTATIA A ESUAT — testul nu mai corespunde site-ului"; gresite=$((gresite + 1)); return; }
+    ( cd "$C" && find . -type f ! -path '*/.git/*' -exec cksum {} + | sort ) > "$T/dupa"
+    if cmp -s "$T/inainte" "$T/dupa"; then
+      printf '  GRESIT   %-4s %-7s %s  (mutatia n-a schimbat nimic — testul nu mai corespunde site-ului)\n' "$id" "$astept" "$descr"
+      gresite=$((gresite + 1)); return
+    fi
+  fi
+  ( cd "$C" && ${VSH:-sh} norgedan.github.io/scripts/$cmd < /dev/null ) > "$T/out" 2>&1
+  ex=$?; rulate=$((rulate + 1))
+  grep -qF -- "$tip" "$T/out" && semnalat=1 || semnalat=0
+  if [ "$ex" -eq 126 ] || [ "$ex" -eq 127 ] || [ ! -s "$T/out" ]; then v=GRESIT
+  else case "$astept" in
+    PICA)   [ "$ex" -ne 0 ] && [ "$semnalat" -eq 1 ] && v=bun || v=GRESIT ;;
+    TRECE)  [ "$ex" -eq 0 ] && [ "$semnalat" -eq 1 ] && v=bun || v=GRESIT ;;
+    SEMNAL) [ "$semnalat" -eq 1 ] && v=bun || v=GRESIT ;;
+    ABSENT) [ "$semnalat" -eq 0 ] && v=bun || v=GRESIT ;;
+    *)      v=GRESIT ;;
+  esac; fi
+  if [ "$v" = bun ]; then printf '  ok       %-4s %-7s %s\n' "$id" "$astept" "$descr"
+  else
+    printf '  GRESIT   %-4s %-7s %s  (exit %s, semnalat %s)\n' "$id" "$astept" "$descr" "$ex" "$semnalat"
+    head -3 "$T/out" | sed 's/^/             /'
+    gresite=$((gresite + 1))
+  fi
+}
+
 # ── martorul: copia neatinsa trebuie sa treaca ─────────────────────────────
 mut_T00() { :; }
 
@@ -671,6 +711,14 @@ mut_T242() { F=corpus/04-lumea-in-care-traim-ro.html; awk '{ sub(/<span data-afi
 mut_T243() { F=corpus/04-lumea-in-care-traim-ro.html; awk '{ sub(/<span data-afirmatie="ipc-foamete-2025">/, "Cercetarea a demonstrat totul.\n&") } { print }' "$F" > "$F.t" && mv "$F.t" "$F"; }
 # pas201: [9] numara si inchiderile fara comentarii — un marcaj vechi intr-un comentariu nu mai dezechilibreaza
 mut_T244() { mut_T239; }
+# pas205: uneltele din afara garzii — index.sh si capitol.sh
+NO04=corpus/04-verden-vi-lever-i-no.html; RO04=corpus/04-lumea-in-care-traim-ro.html
+mut_U01() { awk '{ if (!d && sub(/<nav[^>]*>/, "&<span data-afirmatie=\"x-nav\">in nav</span>")) d = 1 } { print }' "$RO04" > "$RO04.t" && mv "$RO04.t" "$RO04"; }
+mut_U02() { rm -f norgedan.github.io/scripts/marcaje.awk; }
+mut_U05() { rep "$NO04" 's|<span data-afirmatie="hrw-7oct">|<span data-afirmatie="oct7-bilant">|'; }
+mut_U06() { CVF=norgedan.github.io/scripts/capitole-verificate.tsv; awk -F'\t' '!($1 == "corpus-04" && $2 == "israel")' "$CVF" > "$CVF.t" && mv "$CVF.t" "$CVF"; }
+mut_U07() { AFF=norgedan.github.io/scripts/afirmatii.tsv; awk -F'\t' '$1 != "gallant-2024"' "$AFF" > "$AFF.t" && mv "$AFF.t" "$AFF"; }
+mut_U08() { rep corpus2/ro/B-tabloul-lumii-2026-ro.html 's|corpus/04-lumea-in-care-traim-ro.html#israel|corpus/04-lumea-in-care-traim-ro.html#imperii|'; }
 # ── pas146: pagina-capcana „Client Challenge” (theguardian.com, press.un.org; 11 nov.) ──
 gu_k() { printf '%s' 'https://www.theguardian.com/world/ng-interactive/2025/aug/21/revealed-israeli-militarys-own-data-indicates-civilian-death-rate-of-83-in-gaza-war' | cksum | cut -d' ' -f1; }
 un_k() { printf '%s' 'https://press.un.org/en/2024/db240513.doc.htm' | cksum | cut -d' ' -f1; }
@@ -930,6 +978,16 @@ t T241 ABSENT  "textul afirmatiei s-a schimbat dupa verificare" "[13] amprentele
 t T242 ABSENT  "locuri cu cuvinte de certitudine in text nemarcat" "[13] detectorul: un marcaj rupt pe doua randuri ramane marcat (marcaje.awk, pas199)"
 t T243 ABSENT  "nd-dov"                           "[13] detectorul: fragmentul afisat fara tag taiat din randul urmator (pas200)"
 t T244 ABSENT  "dezechilibrat"                    "[9] un comentariu cu </span> nu mai dezechilibreaza tag-urile (pas201)"
+# ── pas205: uneltele din afara garzii (index.sh, capitol.sh) ─────────────
+u U00 TRECE   "$(printf 'corpus-04\tro\t4\tisrael\t8\t')" "index.sh: corpus-04#israel cu cele 8 marcaje ale lui"  "index.sh corpus-04"
+u U01 PICA    "nu vad aceleasi marcaje"          "index.sh: santinela — un marcaj intr-un <nav> il vede doar marcaje.awk"  "index.sh corpus-04"
+u U02 PICA    "lipseste"                         "index.sh: santinela — cititorul marcajelor lipseste"  "index.sh"
+u U03 TRECE   "Afirmatii marcate: 8"             "capitol.sh: corpus-04#israel, martor"  "capitol.sh corpus-04#israel"
+u U04 PICA    "nu are un capitol RO cu ancora"   "capitol.sh: ancora inexistenta, cu lista ancorelor"  "capitol.sh corpus-04#nuexista"
+u U05 SEMNAL  "perechea NO: ALTE marcaje"        "capitol.sh: perechea NO cu alt marcaj decat RO se vede"  "capitol.sh corpus-04#israel"
+u U06 SEMNAL  "Verificat la sursa: NU"           "capitol.sh: capitol scos din capitole-verificate.tsv = datorie"  "capitol.sh corpus-04#israel"
+u U07 SEMNAL  "NU E IN REGISTRU"                 "capitol.sh: afirmatie marcata, lipsa din afirmatii.tsv"  "capitol.sh corpus-04#israel"
+u U08 SEMNAL  "Primeste trimiteri de la (0)"     "capitol.sh: trimiterea din corpus2-B mutata — nu mai vine aici"  "capitol.sh corpus-04#israel"
 echo ""
 echo "  $rulate teste rulate · $gresite cu verdict gresit · $deschise vulnerabilitati inca deschise"
 echo ""
