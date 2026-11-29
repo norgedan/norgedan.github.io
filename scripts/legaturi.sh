@@ -29,10 +29,13 @@
 #   L9  randurile de tema <p class="nd-tema">: doar navigare spre casele din subiecte.tsv
 #       (pas123) — garda [18] nu le pune in amprenta, deci trebuie sa nu poata duce
 #       nimic altceva decat legaturi
+#   L10 afirmatiile pe capitol (pas206): fiecare afirmatie marcata sta in NO in capitolul
+#       pereche al capitolului RO in care sta (perechea din harta.awk); garda [13] vede
+#       perechea RO-NO doar pe document
 #       (teme.html sta in radacina hub-ului, publica si in sitemap-hub.xml; garda o
 #       cunoaste ca pagina de structura din pas119.)
 #
-# PROBLEMA = stricat (L1, L2, L5, L7, L9); ATENTIE = de lucru (L3, L4, L6, L8).
+# PROBLEMA = stricat (L1, L2, L5, L7, L9); ATENTIE = de lucru (L3, L4, L6, L8, L10).
 # Iesire 1 daca exista cel putin o PROBLEMA.
 #
 # POSIX: sh (ksh pe OpenBSD), awk (one-true-awk pe OpenBSD), sort, cmp, mktemp.
@@ -97,12 +100,12 @@ awk -F'\t' -v hub="$HUBNAME" '
 # ── extragerea: capitole, texte, trimiteri ─────────────────────────
 # Cititorul comun: scripts/capitole.awk (acelasi ca in garda, din pas120).
 
-: > "$W/cap"; : > "$W/lnk"; : > "$W/nt"
+: > "$W/cap"; : > "$W/lnk"; : > "$W/nt"; : > "$W/mk"
 while IFS="$(printf '\t')" read -r doc lang repo cale site; do
   fis="$RADACINA/$repo/$cale"
   [ -f "$fis" ] || { echo "lipseste $fis" >&2; exit 2; }
   awk -v doc="$doc" -v lang="$lang" -v site="$site" -v base="$BASE" \
-      -v tdir="$W/t" -v udir="$W/u" -v lnk="$W/lnk" -v capf="$W/cap" -v ntf="$W/nt" \
+      -v tdir="$W/t" -v udir="$W/u" -v lnk="$W/lnk" -v capf="$W/cap" -v ntf="$W/nt" -v mkf="$W/mk" \
       -f "$SCRIPT_DIR/capitole.awk" "$fis" || exit 2
 done < "$W/f"
 
@@ -565,6 +568,39 @@ set -- $(sed -n 's/^TOTAL //p' "$W/l9")
 if ! grep -q '^PROBLEMA' "$W/l9"; then
   if [ "$1" -eq 0 ]; then ok "niciun rand de tema inca"
   else ok "$1 randuri de tema, $2 legaturi — toate spre casele din subiecte.tsv, aceleasi teme in RO si NO"; fi
+fi
+
+# ════════════════════════════════════════════════════════════════════
+titlu L10 "Afirmatiile pe capitol: in NO, in capitolul pereche al celui din RO"
+# ════════════════════════════════════════════════════════════════════
+# pas206 (Bogdan, 29 nov.): garda [13] verifica perechea RO-NO a unei afirmatii pe document;
+# aici, pe capitol.  Marcajele cu capitolul lor vin din capitole.awk (mkf: forma exacta,
+# ca in marcaje.awk), perechea capitolelor din harta.awk.  ATENTIE acum (o nepotrivire
+# cunoscuta, de citit la (g)); PROBLEMA dupa (g).
+if [ ! -s "$W/mk" ]; then
+  problema "niciun marcaj de afirmatie citit in capitole (santinela) — verificarea pe capitol n-a rulat"
+else
+  awk -F'\t' '
+    FILENAME == ARGV[1] { n2r[$1 "\t" $3] = $2; r2n[$1 "\t" $2] = $3; nan[$1 "\t" $3] = $4; ran[$1 "\t" $2] = $5; next }
+    $3 == 0 { next }
+    $2 == "ro" { k = $1 "\t" $5; ro[k] = ro[k] " " $3; nmk++; next }
+    $2 == "no" { k = $1 "\t" $5; no[k] = no[k] " " $3; anc_no[$1 "\t" $3] = $4; next }
+    END {
+      for (k in ro) {
+        split(k, z, "\t"); n = split(ro[k], P, " "); m = split(no[k], Q, " "); bad = ""
+        for (i = 1; i <= n; i++) {
+          want = r2n[z[1] "\t" P[i]]; f = 0
+          for (j = 1; j <= m; j++) if (Q[j] == want) f = 1
+          if (!f) { got = ""; for (j = 1; j <= m; j++) got = got (got == "" ? "" : ", ") "#" (z[1] "\t" Q[j] in n2r ? nan[z[1] "\t" Q[j]] : anc_no[z[1] "\t" Q[j]])
+                    bad = bad (bad == "" ? "" : "; ") "RO #" ran[z[1] "\t" P[i]] " — NO " (got == "" ? "lipseste" : got) }
+        }
+        if (bad != "") print z[2] " (" z[1] "): " bad
+      }
+      for (k in no) if (!(k in ro)) { split(k, z, "\t"); print z[2] " (" z[1] "): doar in NO" }
+      print "TOTAL " nmk + 0 }' "$W/map" "$W/mk" > "$W/l10"
+  t10=$(sed -n 's/^TOTAL //p' "$W/l10"); grep -v '^TOTAL ' "$W/l10" | sort > "$W/l10b"; n10=$(wc -l < "$W/l10b" | tr -d ' ')
+  if [ "$n10" -eq 0 ]; then ok "$t10 marcaje RO, fiecare cu perechea lui NO in capitolul pereche"
+  else atentie "$n10 afirmatii stau in RO si in NO in capitole care nu sunt pereche (harta.awk) — de citit la (g):"; lista "$W/l10b"; fi
 fi
 
 if [ "$GARDA" != 1 ]; then

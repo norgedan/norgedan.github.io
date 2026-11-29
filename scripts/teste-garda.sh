@@ -719,6 +719,8 @@ mut_U05() { rep "$NO04" 's|<span data-afirmatie="hrw-7oct">|<span data-afirmatie
 mut_U06() { CVF=norgedan.github.io/scripts/capitole-verificate.tsv; awk -F'\t' '!($1 == "corpus-04" && $2 == "israel")' "$CVF" > "$CVF.t" && mv "$CVF.t" "$CVF"; }
 mut_U07() { AFF=norgedan.github.io/scripts/afirmatii.tsv; awk -F'\t' '$1 != "gallant-2024"' "$AFF" > "$AFF.t" && mv "$AFF.t" "$AFF"; }
 mut_U08() { rep corpus2/ro/B-tabloul-lumii-2026-ro.html 's|corpus/04-lumea-in-care-traim-ro.html#israel|corpus/04-lumea-in-care-traim-ro.html#imperii|'; }
+# pas206: [23] L10 — afirmatia pe capitol, in NO in capitolul pereche
+mut_T245() { rep "$NO04" 's|<span data-afirmatie="hrw-7oct">|<span data-afirmatie="oct7-bilant">|'; }
 # ── pas146: pagina-capcana „Client Challenge” (theguardian.com, press.un.org; 11 nov.) ──
 gu_k() { printf '%s' 'https://www.theguardian.com/world/ng-interactive/2025/aug/21/revealed-israeli-militarys-own-data-indicates-civilian-death-rate-of-83-in-gaza-war' | cksum | cut -d' ' -f1; }
 un_k() { printf '%s' 'https://press.un.org/en/2024/db240513.doc.htm' | cksum | cut -d' ' -f1; }
@@ -978,6 +980,7 @@ t T241 ABSENT  "textul afirmatiei s-a schimbat dupa verificare" "[13] amprentele
 t T242 ABSENT  "locuri cu cuvinte de certitudine in text nemarcat" "[13] detectorul: un marcaj rupt pe doua randuri ramane marcat (marcaje.awk, pas199)"
 t T243 ABSENT  "nd-dov"                           "[13] detectorul: fragmentul afisat fara tag taiat din randul urmator (pas200)"
 t T244 ABSENT  "dezechilibrat"                    "[9] un comentariu cu </span> nu mai dezechilibreaza tag-urile (pas201)"
+t T245 SEMNAL  "hrw-7oct (corpus-04): RO #israel — NO lipseste" "[23] L10: afirmatie care lipseste din capitolul NO pereche (pas206)"
 # ── pas205: uneltele din afara garzii (index.sh, capitol.sh) ─────────────
 u U00 TRECE   "$(printf 'corpus-04\tro\t4\tisrael\t8\t')" "index.sh: corpus-04#israel cu cele 8 marcaje ale lui"  "index.sh corpus-04"
 u U01 PICA    "nu vad aceleasi marcaje"          "index.sh: santinela — un marcaj intr-un <nav> il vede doar marcaje.awk"  "index.sh corpus-04"
