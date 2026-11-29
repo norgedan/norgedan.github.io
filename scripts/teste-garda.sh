@@ -50,6 +50,18 @@ trap 'exit 1' INT TERM
 gresite=0; deschise=0; rulate=0
 ALES="$*"
 
+# pas203: suita insasi — nicio mutatie (sed sau rep) cu „\t”, „\|”, „\+”, „\?”: sunt extensii
+# GNU; pe sed-ul din OpenBSD expresia nu se potriveste si testul nu testeaza nimic (pas122b, T233
+# in pas202).  Pentru tab se foloseste awk -F'\t' sau printf '\t'.
+grep -n -E '(^|[^a-zA-Z_])(sed|rep) ' "$0" | grep -v '^[0-9]*:[[:space:]]*#' \
+  | grep -e '\\t' -e '\\|' -e '\\+' -e '\\?' > "$T/sedgnu"
+if [ -s "$T/sedgnu" ]; then
+  while IFS= read -r l; do
+    printf '  GRESIT   %-4s %-7s %s\n' SED regula "randul ${l%%:*} din teste-garda.sh: extensie GNU in expresia lui sed — pe OpenBSD nu se potriveste"
+    gresite=$((gresite + 1))
+  done < "$T/sedgnu"
+fi
+
 # rep <fisier> <expresie sed> — inlocuire pe loc, portabil (fara sed -i)
 rep() { sed -e "$2" "$1" > "$1.t" && mv "$1.t" "$1"; }
 # toate fisierele-document (din manifest), cale relativa la radacina copiei

@@ -12,6 +12,8 @@
 #                  capf   fisierul unde se scriu capitolele; gol = iesirea standard
 #                  tdir, udir, lnk  — doar pentru legaturi.sh: textul fiecarui
 #                         capitol (tot / fara marcaje) si trimiterile; goale = nimic
+#                  mkf    — doar pentru index.sh (pas203): marcajele, unul pe rand:
+#                         doc lang pozitie ancora id (in afara capitolelor: 0 si -)
 #                  ntf    — doar pentru legaturi.sh (pas123): randurile de tema
 #                         <p class="nd-tema">, unul pe linie: doc limba poz defecte
 #                         rest-text, apoi perechi tinta|text-legatura
@@ -93,7 +95,14 @@ NR == 1 { next }
   if (nm == "span") {
     if (mark > 0) sdep++
     # pas201: marcajul, ca in marcaje.awk — forma exacta <span data-afirmatie="id">
-    else if (tag ~ /^span data-afirmatie="[^"]*"$/) { mark = 1; sdep = 1 }
+    else if (tag ~ /^span data-afirmatie="[^"]*"$/) {
+      mark = 1; sdep = 1
+      if (mkf != "") {
+        mid = tag; sub(/^span data-afirmatie="/, "", mid); sub(/"$/, "", mid)
+        if (pos > 0 && inch) print doc "\t" lang "\t" pos "\t" anc "\t" mid >> mkf
+        else print doc "\t" lang "\t0\t-\t" mid >> mkf
+      }
+    }
   } else if (nm == "/span" && mark > 0) {
     if (--sdep == 0) mark = 0
   }
