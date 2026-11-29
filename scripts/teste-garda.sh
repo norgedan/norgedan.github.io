@@ -630,7 +630,8 @@ mut_T231() { printf '#!/bin/sh\n# nou.sh - un script nedeclarat\n' > norgedan.gi
 # un registru nou pe care nu-l citeste nimeni
 mut_T232() { printf 'a\tb\n' > norgedan.github.io/scripts/orfan.tsv; }
 # un apelant care nu-l pomeneste pe cel chemat
-mut_T233() { rep "$SI" 's/^tablou\.sh\(.*\)\tBogdan,Claude\tnu$/tablou.sh\1\tdovezi.sh,Bogdan,Claude\tnu/'; }
+# pas202: cu awk, nu cu sed — „\t” in sed e extensie GNU; pe OpenBSD mutatia nu schimba nimic (suita intreaga atasata de Bogdan pe 29 nov.)
+mut_T233() { awk -F'\t' -v OFS='\t' '$1 == "tablou.sh" && $5 == "Bogdan,Claude" { $5 = "dovezi.sh,Bogdan,Claude" } { print }' "$SI" > "$SI.t" && mv "$SI.t" "$SI"; }
 # un script care nu se numeste in antet
 mut_T234() { rep norgedan.github.io/scripts/harta.awk '1s/^# harta\.awk/# perechea/'; }
 # santinela: manifestul lipseste
