@@ -131,7 +131,7 @@ t() {
 #   TRECE   unealta merge (iesire 0) si spune tiparul — o unealta care tace nu trece
 #   SEMNAL  tiparul apare;  ABSENT  tiparul nu apare, dar unealta a scris ceva
 # Martorii (fara mutatie) sunt numiti in MARTORI_U; ceilalti trec prin santinela din pas63.
-MARTORI_U=" U00 U03 U04 "
+MARTORI_U=" U00 U03 U04 U09 U10 U11 "
 u() {
   id=$1; astept=$2; tip=$3; descr=$4; cmd=$5
   if [ -n "$ALES" ] && ! echo " $ALES " | grep -qF " $id "; then return; fi
@@ -719,6 +719,14 @@ mut_U05() { rep "$NO04" 's|<span data-afirmatie="hrw-7oct">|<span data-afirmatie
 mut_U06() { CVF=norgedan.github.io/scripts/capitole-verificate.tsv; awk -F'\t' '!($1 == "corpus-04" && $2 == "israel")' "$CVF" > "$CVF.t" && mv "$CVF.t" "$CVF"; }
 mut_U07() { AFF=norgedan.github.io/scripts/afirmatii.tsv; awk -F'\t' '$1 != "gallant-2024"' "$AFF" > "$AFF.t" && mv "$AFF.t" "$AFF"; }
 mut_U08() { rep corpus2/ro/B-tabloul-lumii-2026-ro.html 's|corpus/04-lumea-in-care-traim-ro.html#israel|corpus/04-lumea-in-care-traim-ro.html#imperii|'; }
+# pas208: document.sh — lentila pe un document intreg
+mut_U12() { mut_U01; }
+mut_U13() { echo x > norgedan.github.io/scripts/teme.tsv; }
+mut_U14() { mut_U05; }
+mut_U15() { mut_U05; }
+mut_U16() { mut_U06; }
+mut_U17() { CSF=norgedan.github.io/scripts/capitole-subiecte.tsv; awk -F'\t' '!($1 == "corpus-04" && $2 == "imperii")' "$CSF" > "$CSF.t" && mv "$CSF.t" "$CSF"; }
+mut_U18() { rep norgedan.github.io/scripts/legaturi.sh 's/($3 != "-" || $4 != "-")) areS/($3 != "-")) areS/'; }
 # pas206: [23] L10 — afirmatia pe capitol, in NO in capitolul pereche
 mut_T245() { rep "$NO04" 's|<span data-afirmatie="hrw-7oct">|<span data-afirmatie="oct7-bilant">|'; }
 # ── pas146: pagina-capcana „Client Challenge” (theguardian.com, press.un.org; 11 nov.) ──
@@ -991,6 +999,17 @@ u U05 SEMNAL  "perechea NO: ALTE marcaje"        "capitol.sh: perechea NO cu alt
 u U06 SEMNAL  "Verificat la sursa: NU"           "capitol.sh: capitol scos din capitole-verificate.tsv = datorie"  "capitol.sh corpus-04#israel"
 u U07 SEMNAL  "NU E IN REGISTRU"                 "capitol.sh: afirmatie marcata, lipsa din afirmatii.tsv"  "capitol.sh corpus-04#israel"
 u U08 SEMNAL  "Primeste trimiteri de la (0)"     "capitol.sh: trimiterea din corpus2-B mutata — nu mai vine aici"  "capitol.sh corpus-04#israel"
+# ── pas208: document.sh, lentila pe un document intreg ───────────────────
+u U09 TRECE   "Verificate la sursa (capitole-verificate.tsv): 2 din 8; in datorie: 6" "document.sh: corpus-04, martor — verificarea pe document"  "document.sh corpus-04"
+u U10 TRECE   "L3 L4 L8 L10"                     "document.sh: corpus-04, martor — semnalele legaturi.sh pe randul capitolului #actori"  "document.sh corpus-04"
+u U11 PICA    "niciun document"                  "document.sh: document inexistent, cu lista documentelor"  "document.sh nuexista"
+u U12 PICA    "nu vad aceleasi marcaje"          "document.sh: santinela indexului — un marcaj intr-un <nav>"  "document.sh corpus-04"
+u U13 PICA    "n-a ajuns la stratul L3"          "document.sh: santinela — legaturi.sh oprit dupa L2 (teme.tsv dublu)"  "document.sh corpus-04"
+u U14 SEMNAL  "#israel: RO oct7-bilant hrw-7oct" "document.sh: perechea NO cu alt marcaj decat RO se vede (ALT)"  "document.sh corpus-04"
+u U15 SEMNAL  "hrw-7oct (corpus-04): RO #israel — NO lipseste" "document.sh: semnalul L10 al documentului apare intreg"  "document.sh corpus-04"
+u U16 SEMNAL  "1 din 8; in datorie: 7"           "document.sh: capitol scos din capitole-verificate.tsv = datorie"  "document.sh corpus-04"
+u U17 SEMNAL  "trimiteri primite din alte documente): 1" "document.sh: capitol fara subiect declarat si fara trimiteri = orfan, ca in L6"  "document.sh corpus-04"
+u U18 PICA    "santinela —"                      "document.sh: santinela — orfanii numarati altfel decat in L6 (definitia mutata in legaturi.sh)"  "document.sh corpus-04"
 echo ""
 echo "  $rulate teste rulate · $gresite cu verdict gresit · $deschise vulnerabilitati inca deschise"
 echo ""

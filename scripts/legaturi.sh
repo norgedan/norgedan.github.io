@@ -4,7 +4,7 @@
 # Un singur cod pentru legaturi: garda (verifica-site.sh, [23]) il ruleaza si ii
 # citeste iesirea; separat, scriptul da detaliile complete si rescrie teme.html.
 #
-#   sh ~/norgedan.github.io/scripts/legaturi.sh           verifica straturile L1-L7
+#   sh ~/norgedan.github.io/scripts/legaturi.sh           verifica straturile L1-L10
 #   sh ~/norgedan.github.io/scripts/legaturi.sh --scrie   rescrie teme.html din subiecte.tsv (temele)
 #
 # Din pas121 ruleaza si in garda, ca sectiunea [23] (LEGATURI_GARDA=1: fara bannerul
