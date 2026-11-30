@@ -6,7 +6,8 @@
 # Face, in ordine, exact pasii procedurii manuale si se opreste la primul care nu trece:
 #   1. amprenta sha256 a fisierului == cea din discutie (al treilea argument)
 #   2. arborele repo-ului e curat (git status --short gol)
-#   3. git apply --check, apoi git apply (o singura data)
+#   3. git apply --check, apoi git apply (o singura data); pas213: un patch care se aplica doar
+#      invers e DEJA APLICAT si se spune ca atare
 #   4. git add -A, apoi git diff --cached --raw comparat cu randurile „# raw: ” din antetul
 #      patch-ului (textul dinaintea primului „diff --git”, pe care git apply il ignora)
 # pas181: intre 1 si 2, liniile ADAUGATE de patch sunt citite cu tiparele garzii
@@ -69,7 +70,15 @@ if [ -n "$(git -C "$r" status --short)" ]; then
   echo "NU: $r are modificari necomise — te opresti si spui:"; git -C "$r" status --short; exit 1
 fi
 echo "ok   2. arbore curat"
-git -C "$r" apply --check "$p" || { echo "NU: patch-ul nu se aplica (git apply --check) — nimic nu s-a schimbat"; exit 1; }
+# pas213: un patch deja aplicat (comenzile unui pas rulate a doua oara) se spune ca atare
+if ! git -C "$r" apply --check "$p" 2> "$tm/check"; then
+  if git -C "$r" apply --reverse --check "$p" 2> /dev/null; then
+    echo "NU: patch-ul e DEJA APLICAT in $r (se aplica doar invers) — nimic nu s-a schimbat; vezi: git -C $r log -3 --oneline"
+  else
+    cat "$tm/check"; echo "NU: patch-ul nu se aplica (git apply --check) — nimic nu s-a schimbat"
+  fi
+  exit 1
+fi
 git -C "$r" apply "$p" || { echo "NU: git apply a esuat"; exit 1; }
 git -C "$r" add -A
 echo "ok   3. aplicat"

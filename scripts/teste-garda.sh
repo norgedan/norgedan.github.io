@@ -758,6 +758,9 @@ mut_U43() { mut_U40; }
 mut_U45() { rep "$RO04" 's|(Starea la 11 noiembrie 2026.)|(Starea la 11 noiembrie 2026, 4242.)|'; }
 mut_U46() { rep "$RO04" 's|(Starea la 11 noiembrie 2026.)|(Starea la 12 noiembrie 2026.)|' && comite corpus && mut_U06 && comite norgedan.github.io; }
 mut_U47() { EVF=norgedan.github.io/scripts/evenimente.tsv; awk -F'\t' -v OFS='\t' '$1 == "abu-dhabi-2026-11" { $6 = "2020-01-01" } { print }' "$EVF" > "$EVF.t" && mv "$EVF.t" "$EVF"; }
+# pas213: aplica.sh spune cand un patch e deja aplicat (comenzile unui pas rulate a doua oara)
+mut_U48() { printf 'ab\n' > corpus/zz.txt && git -C corpus add zz.txt && comite corpus && printf 'diff --git a/zz.txt b/zz.txt\nnew file mode 100644\n--- /dev/null\n+++ b/zz.txt\n@@ -0,0 +1 @@\n+ab\n' > zz.patch; }
+mut_U49() { printf 'diff --git a/x.txt b/x.txt\n--- a/x.txt\n+++ b/x.txt\n@@ -0,0 +1 @@\n+ab\n' > ok.patch; }
 # pas206: [23] L10 — afirmatia pe capitol, in NO in capitolul pereche
 mut_T245() { rep "$NO04" 's|<span data-afirmatie="hrw-7oct">|<span data-afirmatie="oct7-bilant">|'; }
 # ── pas146: pagina-capcana „Client Challenge” (theguardian.com, press.un.org; 11 nov.) ──
@@ -1079,6 +1082,8 @@ u U44 TRECE   "capitol verificat, [19] nu-l mai socoteste" "capitol.sh: riscul, 
 u U45 SEMNAL  "doar RO: 4242"                    "capitol.sh: un numar doar in RO apare la L8"  "capitol.sh corpus-04#israel"
 u U46 SEMNAL  "la sursa: datorie (la inceput: verificat pas185)" "schimbari.sh: capitol schimbat si scos din verificare — se vede cum era la inceput"  "schimbari.sh 2099-01-01"
 u U47 SEMNAL  "DEPASIT  2020-01-01  abu-dhabi-2026-11" "tablou.sh: termenul unui eveniment, depasit — apare la „De facut” (pas211)"  "tablou.sh"
+u U48 PICA    "e DEJA APLICAT"                   "aplica.sh: patch-ul unui pas aplicat a doua oara — spus ca atare (pas213)"  "aplica.sh corpus zz.patch 022aaf358a53e319f88dbfae8ee9d1b66afce4753ee484e566bc12c924761864"
+u U49 PICA    "patch-ul nu se aplica"            "aplica.sh: patch care nu se aplica nici direct, nici invers — refuzat, fara „deja aplicat” (pas213)"  "aplica.sh corpus ok.patch 81fbc63c69ab0a8e1095fcba53b397d05855f8d43b791a2a1c3af3d79e3cfa6d"
 echo ""
 echo "  $rulate teste rulate · $gresite cu verdict gresit · $deschise vulnerabilitati inca deschise"
 echo ""

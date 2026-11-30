@@ -283,7 +283,7 @@ footer a{color:var(--accent2);text-decoration:none;}
   </div>
 
   <h3>Aplicarea unui patch primit — cu dovadă, nu din ochi</h3>
-  <p>Din pas102 pașii de mai jos îi face un singur script, <code>scripts/aplica.sh REPO PATCH AMPRENTA</code> (cu căi absolute): amprenta sha256, arborele curat, <code>--check</code>, aplicarea, <code>git add -A</code> și <code>--raw</code> comparat cu antetul patch-ului. Commit-ul și push-ul rămân de mână. Exemplul de mai jos arată ce face scriptul, pas cu pas.</p>
+  <p>Din pas102 pașii de mai jos îi face un singur script, <code>scripts/aplica.sh REPO PATCH AMPRENTA</code> (cu căi absolute): amprenta sha256, arborele curat, <code>--check</code>, aplicarea, <code>git add -A</code> și <code>--raw</code> comparat cu antetul patch-ului; din pas213, un patch rulat a doua oară e spus „DEJA APLICAT” (recunoscut sigur pentru ultimul pas aplicat; un patch vechi, peste care au venit alte schimbări în același loc, apare doar ca „nu se aplică”). Commit-ul și push-ul rămân de mână. Exemplul de mai jos arată ce face scriptul, pas cu pas.</p>
   <p>Modelul folosit din 27 septembrie: fiecare fișier primit vine cu dimensiunea, hash-ul lui și hash-urile git așteptate. Comparația cifrelor înlocuiește încrederea.</p>
   <pre><span class="comment"># 1. fișierul descărcat e cel corect?</span>
 <span class="cmd">ls -la ~/Downloads/pas3-corpus.patch</span>
