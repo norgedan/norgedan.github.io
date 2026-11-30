@@ -15,6 +15,11 @@
 #   - verificarea la sursa a capitolului (capitole-verificate.tsv) sau datoria
 #   - subiectele declarate (capitole-subiecte.tsv) si temele care locuiesc aici (subiecte.tsv)
 #   - trimiterile din text: spre ce capitole trimite, ce capitole trimit aici
+#   - pentru auditul de continut (pas211, golurile din auditul din 24 nov.): riscul (cifre si
+#     superlative, cu definitia din [19]: textcap.awk + risc.awk), numerele doar intr-o limba
+#     (L8, din legaturi.sh), erorile gasite aici (erori.tsv), ultima schimbare a capitolului
+#     (din git, dupa textul capitolului, nu a fisierului), afirmatiile cu termenul trecut
+#     (azi = date, sau NORGEDAN_AZI=AAAA-LL-ZZ)
 # POSIX: sh (ksh pe OpenBSD), awk (one-true-awk), sort.  LC_ALL=C.
 
 LC_ALL=C; export LC_ALL
@@ -67,10 +72,54 @@ while IFS="$TAB" read -r d lang repo cale site; do
       -v tdir="$W/t" -v udir="$W/u" -v lnk="$W/lnk" -f "$SCRIPT_DIR/capitole.awk" "$fis" || exit 2
 done < "$W/f"
 
+# ── fisa pentru auditul de continut (pas211; golurile din auditul din 24 nov., §3) ──
+for f in "$SCRIPT_DIR/textcap.awk" "$SCRIPT_DIR/risc.awk" "$SCRIPT_DIR/erori.tsv" "$SCRIPT_DIR/legaturi.sh"; do
+  [ -s "$f" ] || { echo "capitol.sh: lipseste $f" >&2; exit 2; }
+done
+AZI=${NORGEDAN_AZI:-$(date +%Y-%m-%d)}
+set -- $(awk -F'\t' -v d="$DOC" '!/^#/ && $1 == d { print $3, $4, $5 }' "$MAN")
+REPO=$1; CRO=$2; CNO=$3
+NANC=$(cut -f4 "$W/no" 2>/dev/null)
+# riscul, cu definitia din garda [19]: textcap.awk + risc.awk, pe textul RO
+LC_ALL=C awk -f "$SCRIPT_DIR/textcap.awk" "$RADACINA/$REPO/$CRO" \
+  | awk -F'\t' -v d="$DOC" -v p="$RPOS" 'BEGIN { OFS = "\t" } $1 == p { print d, "ro", $1, $2, $3 }' \
+  | LC_ALL=C awk -f "$SCRIPT_DIR/risc.awk" > "$W/risc" || exit 2
+# numerele doar intr-o limba: randul capitolului din L8 (legaturi.sh)
+sh "$SCRIPT_DIR/legaturi.sh" > "$W/leg" 2>&1
+[ $? -le 1 ] && grep -q '^\[L8\] ' "$W/leg" || { echo "capitol.sh: legaturi.sh n-a ajuns la L8 — oprit" >&2; exit 2; }
+awk -v k="$DOC#$ANC — " '/^\[L[0-9]+\] /{ L = $1; next } L == "[L8]" { r = $0; sub(/^ +/, "", r); if (index(r, k) == 1) print substr(r, length(k) + 1) }' "$W/leg" > "$W/l8"
+# ultima schimbare a capitolului (nu a fisierului): commiturile fisierului, de la cel mai nou;
+# primul al carui parinte are alt text al capitolului (dupa ancora) decat HEAD
+ultima() {  # ultima <repo> <cale> <ancora> <eticheta>
+  R="$RADACINA/$1"; U="$W/ult-$4"
+  case "$U" in /tmp/capitol.*/ult-?*) ;; *) echo "capitol.sh: director de lucru gresit „$U” — oprit" >&2; exit 2 ;; esac
+  mkdir -p "$U" || exit 2
+  txt() {  # txt <rev> -> $U/txt (gol daca ancora lipseste); intoarce 1 daca fisierul lipseste
+    git -C "$R" cat-file -e "$1:$2" 2> /dev/null || return 1
+    git -C "$R" show "$1:$2" > "$U/f"; rm -rf "$U/t" "$U/x"; mkdir -p "$U/t" "$U/x"; : > "$U/c"; : > "$U/l"
+    awk -v doc=d -v lang=l -v site=x -v base="$BASE" -v capf="$U/c" -v tdir="$U/t" -v udir="$U/x" -v lnk="$U/l" -f "$SCRIPT_DIR/capitole.awk" "$U/f" || return 2
+    p=$(awk -F'\t' -v a="$3" '$4 == a { print $3; exit }' "$U/c")
+    if [ -n "$p" ]; then cp "$U/t/d.l.$p" "$U/txt"; else : > "$U/txt"; fi
+  }
+  txt HEAD "$2" "$3" || { echo "fara istorie git"; return; }
+  cp "$U/txt" "$U/acum"
+  git -C "$R" log --format='%H' HEAD -- "$2" > "$U/log"
+  while IFS= read -r c; do
+    if txt "$c^" "$2" "$3"; then cmp -s "$U/txt" "$U/acum" && continue; fi
+    git -C "$R" log -1 --format='%cs %h %s' "$c"; return
+  done < "$U/log"
+  echo "neschimbat in istoria git a fisierului"
+}
+{ printf 'RO\t%s\n' "$(ultima "$REPO" "$CRO" "$ANC" ro)"
+  [ -n "$NANC" ] && printf 'NO\t%s\n' "$(ultima "$REPO" "$CNO" "$NANC" no)"
+  [ -n "$(git -C "$RADACINA/$REPO" status --porcelain -- "$CRO" "$CNO")" ] && printf 'NECOMIS\t-\n'
+} > "$W/ultima"
+
 awk -F'\t' -v doc="$DOC" -v anc="$ANC" -v rpos="$RPOS" -v npos="$NPOS" \
     -v AF="$SCRIPT_DIR/afirmatii.tsv" -v SR="$SCRIPT_DIR/surse.tsv" -v AS="$SCRIPT_DIR/afirmatii-subiecte.tsv" \
     -v CV="$SCRIPT_DIR/capitole-verificate.tsv" -v CS="$SCRIPT_DIR/capitole-subiecte.tsv" \
-    -v SB="$SCRIPT_DIR/subiecte.tsv" -v FF="$W/f" -v CA="$W/capall" -v LK="$W/lnk" -v NO="$W/no" '
+    -v SB="$SCRIPT_DIR/subiecte.tsv" -v FF="$W/f" -v CA="$W/capall" -v LK="$W/lnk" -v NO="$W/no" \
+    -v RK="$W/risc" -v L8="$W/l8" -v ER="$SCRIPT_DIR/erori.tsv" -v UL="$W/ultima" -v azi="$AZI" '
 BEGIN {
   while ((getline l < AF) > 0) { if (l ~ /^#/) continue; split(l, c, "\t"); et[c[1]] = c[2]; st[c[1]] = c[3]; rv[c[1]] = c[8] }
   while ((getline l < SR) > 0) { if (l ~ /^#/) continue; split(l, c, "\t"); ns[c[1] "\t" c[2]]++; if (!index(" " cine[c[1]] " ", " " c[5] " ")) cine[c[1]] = cine[c[1]] (cine[c[1]] == "" ? "" : " ") c[5] }
@@ -139,5 +188,21 @@ END {
   for (i = 1; i <= no; i++) printf "    %s\n", out[i]
   printf "  Primeste trimiteri de la (%d):\n", ni
   for (i = 1; i <= ni; i++) printf "    %s\n", inn[i]
-  printf "  Semne de dovada ↗ spre dovezi.html: %d\n\n", nd
+  printf "  Semne de dovada ↗ spre dovezi.html: %d\n", nd
+
+  # fisa pentru auditul de continut (pas211)
+  printf "\n  Pentru auditul de continut:\n"
+  if ((getline l < RK) > 0) { split(l, c, "\t"); printf "    riscul (cifre si superlative, ca in [19]): %d cifre, %d superlative%s\n", c[4], c[5], (vpas != "" ? " — capitol verificat, [19] nu-l mai socoteste" : "") }
+  n8 = 0; while ((getline l < L8) > 0) { n8++; printf "    numere doar intr-o limba (L8): %s\n", l }
+  if (n8 == 0) printf "    numere doar intr-o limba (L8): niciunul\n"
+  ne = 0
+  while ((getline l < ER) > 0) { if (l ~ /^#/) continue; split(l, c, "\t"); if (c[2] == doc && c[3] == anc) { if (!ne) printf "    erori gasite si corectate aici (erori.tsv):\n"; ne++; printf "      %-7s %-12s %s\n", c[1], c[4], c[5] } }
+  if (ne == 0) printf "    erori gasite si corectate aici (erori.tsv): niciuna\n"
+  while ((getline l < UL) > 0) { split(l, c, "\t")
+    if (c[1] == "NECOMIS") printf "    ATENTIE: fisierul are modificari necomise — ultima schimbare e cea din HEAD\n"
+    else printf "    ultima schimbare a capitolului, %s: %s\n", c[1], c[2] }
+  nt = 0
+  if (nr > 0) for (i = 1; i <= n; i++) { id = I[i]; if ((id in rv) && rv[id] != "-" && rv[id] < azi) { if (!nt) printf "    candidati de scos sau de adus la zi — termen trecut:\n"; nt++; printf "      %s (termen %s)\n", id, rv[id] } }
+  if (nt == 0) printf "    candidati de scos sau de adus la zi — termen trecut: niciunul (azi %s)\n", azi
+  printf "\n"
 }' "$W/ro"

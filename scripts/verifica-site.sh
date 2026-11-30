@@ -39,6 +39,9 @@ LIB_AWK=$(cat "$SCRIPT_DIR/lib.awk" 2>/dev/null)
 [ -n "$LIB_AWK" ] || { echo "PROBLEMA scripts/lib.awk lipseste sau e gol — garda nu poate rula fara functiile comune" >&2; exit 1; }
 # pas197: cititorul comun al marcajelor de afirmatie ([13]); fara el, garda nu porneste
 [ -s "$SCRIPT_DIR/marcaje.awk" ] || { echo "PROBLEMA lipseste scripts/marcaje.awk (cititorul marcajelor) — garda nu poate rula fara el" >&2; exit 1; }
+# pas211: textul capitolelor ([18], [19]) si definitia riscului ([19]) — comune cu lentilele
+[ -s "$SCRIPT_DIR/textcap.awk" ] || { echo "PROBLEMA lipseste scripts/textcap.awk (textul capitolelor) — garda nu poate rula fara el" >&2; exit 1; }
+[ -s "$SCRIPT_DIR/risc.awk" ] || { echo "PROBLEMA lipseste scripts/risc.awk (riscul capitolelor) — garda nu poate rula fara el" >&2; exit 1; }
 # pas181: tiparele pentru text ascuns si fraze adresate masinilor ([22], --surse) — comune cu aplica.sh
 [ -s "$SCRIPT_DIR/injectii.sh" ] || { echo "PROBLEMA scripts/injectii.sh lipseste sau e gol — garda nu poate cauta textul ascuns" >&2; exit 1; }
 . "$SCRIPT_DIR/injectii.sh"
@@ -2258,54 +2261,14 @@ titlu 18 "Capitolele verificate la sursa: textul de dupa verificare"
 #   apoi  git diff scripts/capitole-verificate.tsv  citit inainte de commit.
 # Un capitol nou verificat: rand nou cu "-" la titlu si amprente, apoi --capitole.
 CAPV="$SCRIPT_DIR/capitole-verificate.tsv"
-cat > "$W/cap.awk" <<'AWK'
-function curata(t) {
-  gsub(/<[^>]*>/, " ", t); gsub(/&nbsp;/, " ", t); gsub(/\302\240/, " ", t)
-  gsub(/[ \t\r\n]+/, " ", t); sub(/^ /, "", t); sub(/ $/, "", t)
-  return t
-}
-function scoate(s, a, b,   out, i, j) {
-  out = ""
-  while ((i = index(s, a)) > 0) {
-    out = out substr(s, 1, i - 1); s = substr(s, i)
-    j = index(s, b); if (j == 0) { s = ""; break }
-    s = substr(s, j + length(b))
-  }
-  return out s
-}
-BEGIN { RS = "\001" }
-{
-  s = scoate($0, "<!--", "-->"); s = scoate(s, "<script", "</script>"); s = scoate(s, "<style", "</style>")
-  # pas123: randul de tema e navigare, nu afirmatie — nu intra in amprenta.  Doar forma
-  # exacta <p class="nd-tema">; ce contine il verifica [23] L9 (doar legaturi spre case)
-  s = scoate(s, "<p class=\"nd-tema\"", "</p>")
-  # pas130: semnul de dovada (<a class="nd-dov">↗</a>) e navigare spre dovezi.html, nu
-  # text; nu intra in amprenta.  Perechea marcaj–semn o verifica [13].
-  s = scoate(s, "<a class=\"nd-dov\"", "</a>")
-  n = 0
-  while ((i = index(s, "<h2")) > 0) {
-    s = substr(s, i + 3); n++
-    j = index(s, "<h2"); if (j == 0) j = length(s) + 1
-    c = substr(s, 1, j - 1)
-    if (index(s, "<h2") == 0) {
-      e = length(c) + 1
-      split("<footer </main> </body>", z, " ")
-      for (k = 1; k <= 3; k++) { p = index(c, z[k]); if (p > 0 && p < e) e = p }
-      c = substr(c, 1, e - 1)
-    }
-    g = index(c, ">"); h = index(c, "</h2>")
-    tit = (g > 0 && h > g) ? curata(substr(c, g + 1, h - g - 1)) : "?"
-    print n "\t" tit "\t" curata("<h2" c)
-  }
-}
-AWK
+# pas211: cititorul textului pe capitole sta in scripts/textcap.awk (il folosesc si lentilele)
 # capitolele masurate:  id TAB limba TAB poz TAB titlu TAB amprenta
 : > "$W/capm"
 while IFS="$TAB" read -r id col repo cro cno tro tno; do
   for p in "ro$TAB$repo/$cro" "no$TAB$repo/$cno"; do
     l=${p%%"$TAB"*}; f="$RADACINA/${p#*"$TAB"}"
     [ -f "$f" ] || continue
-    LC_ALL=C awk -f "$W/cap.awk" "$f" | while IFS="$TAB" read -r n tit txt; do
+    LC_ALL=C awk -f "$SCRIPT_DIR/textcap.awk" "$f" | while IFS="$TAB" read -r n tit txt; do
       printf '%s\t%s\t%s\t%s\t%s\n' "$id" "$l" "$n" "$tit" "$(printf '%s' "$txt" | cksum | awk '{print $1 "-" $2}')"
     done >> "$W/capm"
   done
@@ -2440,33 +2403,17 @@ titlu 19 "Unde e riscul: cifre si superlative in capitolele neverificate"
 # lista: capitolele RO neverificate, ordonate dupa cifre + 2 x superlative —
 # unde se sapa intai.  Doar semnalare, nu blocaj.
 #   cifra      = grup de cifre, fara anii singuri (1000-2099) si fara cap:vers
-#   superlativ = tiparele din SUPERL (RO si NO), cautate in textul trecut la litere mici
-SUPERL="cel mai |cea mai |cei mai |cele mai |fără precedent|singurul |singura |unicul |unica |record |den største|det største|de største|høyeste|laveste|eneste |uten sidestykke|rekord"
-cat > "$W/risc.awk" <<'AWK'
-BEGIN { FS = "\t"; nr = split(SP, sp, "|") }
-{
-  t = $5; c = 0; s = t
-  while (match(s, /[0-9]+([.,][0-9]+)*/)) {
-    tok = substr(s, RSTART, RLENGTH); pre = (RSTART > 1) ? substr(s, RSTART - 1, 1) : " "
-    post = substr(s, RSTART + RLENGTH, 1); s = substr(s, RSTART + RLENGTH)
-    if (pre == ":" || post == ":") continue
-    if (tok ~ /^(1[0-9]|20)[0-9][0-9]$/) continue
-    c++
-  }
-  sup = 0; low = tolower(t)
-  for (i = 1; i <= nr; i++) { u = low; while ((k = index(u, sp[i])) > 0) { sup++; u = substr(u, k + length(sp[i])) } }
-  print $1 "\t" $2 "\t" $3 "\t" c "\t" sup "\t" $4
-}
-AWK
+#   superlativ = tiparele din scripts/risc.awk (RO si NO), cautate in textul trecut la litere mici
+# pas211: definitia riscului sta in scripts/risc.awk (o folosesc si lentilele)
 : > "$W/riscin"
 while IFS="$TAB" read -r id col repo cro cno tro tno; do
   for p in "ro$TAB$repo/$cro" "no$TAB$repo/$cno"; do
     l=${p%%"$TAB"*}; f="$RADACINA/${p#*"$TAB"}"
     [ -f "$f" ] || continue
-    LC_ALL=C awk -f "$W/cap.awk" "$f" | awk -F'\t' -v id="$id" -v l="$l" 'BEGIN { OFS = "\t" } { print id, l, $1, $2, $3 }' >> "$W/riscin"
+    LC_ALL=C awk -f "$SCRIPT_DIR/textcap.awk" "$f" | awk -F'\t' -v id="$id" -v l="$l" 'BEGIN { OFS = "\t" } { print id, l, $1, $2, $3 }' >> "$W/riscin"
   done
 done < "$W/m"
-LC_ALL=C awk -v SP="$SUPERL" -f "$W/risc.awk" "$W/riscin" > "$W/risc"
+LC_ALL=C awk -f "$SCRIPT_DIR/risc.awk" "$W/riscin" > "$W/risc"
 if [ ! -s "$W/risc" ]; then
   problema "niciun capitol citit pentru masurarea riscului — extragerea s-a stricat"
 else

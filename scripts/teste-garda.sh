@@ -131,7 +131,7 @@ t() {
 #   TRECE   unealta merge (iesire 0) si spune tiparul — o unealta care tace nu trece
 #   SEMNAL  tiparul apare;  ABSENT  tiparul nu apare, dar unealta a scris ceva
 # Martorii (fara mutatie) sunt numiti in MARTORI_U; ceilalti trec prin santinela din pas63.
-MARTORI_U=" U00 U03 U04 U09 U10 U11 U19 U20 U27 U31 U32 U34 U35 U37 U39 "
+MARTORI_U=" U00 U03 U04 U09 U10 U11 U19 U20 U27 U31 U32 U34 U35 U37 U39 U41 U44 "
 u() {
   id=$1; astept=$2; tip=$3; descr=$4; cmd=$5
   if [ -n "$ALES" ] && ! echo " $ALES " | grep -qF " $id "; then return; fi
@@ -253,7 +253,7 @@ mut_T44() { rep corpus2/ro/C-razboiul-invizibil-ro.html 's/Algoritmul nu citeșt
 # rand nou fara amprente (inainte de --capitole)
 mut_T46() { printf 'corpus2-C\tce-faci\t-\tpas63\t2026-10-22\t-\t-\tnou\n' >> "$CV"; }
 # extragerea capitolelor stricata (in copia verificarii): zero capitole (santinela)
-mut_T47() { rep norgedan.github.io/scripts/verifica-site.sh 's/while ((i = index(s, "<h2")) > 0) {/while (0) {/'; }
+mut_T47() { rep norgedan.github.io/scripts/textcap.awk 's/while ((i = index(s, "<h2")) > 0) {/while (0) {/'; }
 # datoria: capitolele lui C scoase toate din registru apar toate ca datorie
 # (independent de cate sunt inregistrate — un numar fix s-ar strica la primul rand nou)
 mut_T45() { grep -v '^corpus2-C	' "$CV" > x && mv x "$CV"; }
@@ -749,6 +749,15 @@ mut_U33() { CSF=norgedan.github.io/scripts/capitole-subiecte.tsv; awk -F'\t' '!(
 mut_U36() { EVF=norgedan.github.io/scripts/evenimente.tsv; awk -F'\t' -v OFS='\t' '$1 == "gaza-armistitiu-un-an" { $3 = "nuexista" } { print }' "$EVF" > "$EVF.t" && mv "$EVF.t" "$EVF"; }
 mut_U38() { SF=norgedan.github.io/scripts/sistem.tsv; awk -F'\t' '$1 != "capitol.sh"' "$SF" > "$SF.t" && mv "$SF.t" "$SF"; }
 mut_U40() { AFF=norgedan.github.io/scripts/afirmatii.tsv; awk -F'\t' -v OFS='\t' '$1 == "gallant-2024" { $8 = "2020-01-01" } { print }' "$AFF" > "$AFF.t" && mv "$AFF.t" "$AFF"; }
+# pas211: fisa capitolului (riscul ca [19], L8, erorile, ultima schimbare, termenul trecut),
+# verificarea de la inceputul intervalului in schimbari.sh, termenele evenimentelor in tablou.sh
+mut_T250() { rm norgedan.github.io/scripts/textcap.awk; }
+mut_T251() { rm norgedan.github.io/scripts/risc.awk; }
+mut_U42() { mut_U21; }
+mut_U43() { mut_U40; }
+mut_U45() { rep "$RO04" 's|(Starea la 11 noiembrie 2026.)|(Starea la 11 noiembrie 2026, 4242.)|'; }
+mut_U46() { rep "$RO04" 's|(Starea la 11 noiembrie 2026.)|(Starea la 12 noiembrie 2026.)|' && comite corpus && mut_U06 && comite norgedan.github.io; }
+mut_U47() { EVF=norgedan.github.io/scripts/evenimente.tsv; awk -F'\t' -v OFS='\t' '$1 == "abu-dhabi-2026-11" { $6 = "2020-01-01" } { print }' "$EVF" > "$EVF.t" && mv "$EVF.t" "$EVF"; }
 # pas206: [23] L10 — afirmatia pe capitol, in NO in capitolul pereche
 mut_T245() { rep "$NO04" 's|<span data-afirmatie="hrw-7oct">|<span data-afirmatie="oct7-bilant">|'; }
 # ── pas146: pagina-capcana „Client Challenge” (theguardian.com, press.un.org; 11 nov.) ──
@@ -1015,6 +1024,8 @@ t T246 PICA    "„schimbari.sh”: teste = da, dar niciun test" "[25] script de
 t T247 PICA    "lipseste scripts/teste-garda.sh — „teste = da”" "[25] santinela: fara teste-garda.sh, „teste = da” nu se poate verifica (pas210)"
 t T248 PICA    "corpus: hook-ul difera de cel din hub" "[10] hook-ul pre-push schimbat intr-un repo: o garda, nu sase (pas210)"
 t T249 PICA    "„reguli/24-sigiliu.sh”: teste = da, dar" "[25] regula mutata fara niciun test cu numarul ei (pas210)"
+t T250 PICA    "lipseste scripts/textcap.awk"     "santinela: textul capitolelor ([18], [19]), comun cu lentilele, lipseste (pas211)"
+t T251 PICA    "lipseste scripts/risc.awk"        "santinela: definitia riscului ([19]), comuna cu lentilele, lipseste (pas211)"
 # ── pas205: uneltele din afara garzii (index.sh, capitol.sh) ─────────────
 u U00 TRECE   "$(printf 'corpus-04\tro\t4\tisrael\t8\t')" "index.sh: corpus-04#israel cu cele 8 marcaje ale lui"  "index.sh corpus-04"
 u U01 PICA    "nu vad aceleasi marcaje"          "index.sh: santinela — un marcaj intr-un <nav> il vede doar marcaje.awk"  "index.sh corpus-04"
@@ -1060,6 +1071,14 @@ u U37 TRECE   "citit de:"                        "sistem.sh: cine citeste un reg
 u U38 ABSENT  "    capitol.sh"                   "sistem.sh: script scos din sistem.tsv — nu mai apare printre cititori"  "sistem.sh surse.tsv"
 u U39 TRECE   "PROBA: toate verificarile au trecut" "tablou.sh: proba proprie, pe registre mici facute de el"  "tablou.sh --proba"
 u U40 SEMNAL  "gallant-2024"                     "tablou.sh: termen de reverificare depasit — apare la „De facut”"  "tablou.sh"
+# ── pas211: golurile din auditul din 24 nov. ────────────────────────────────
+u U41 TRECE   "erori gasite si corectate aici (erori.tsv):" "capitol.sh: erorile din istoria capitolului, martor (corpus-04#israel)"  "capitol.sh corpus-04#israel"
+u U42 SEMNAL  "ultima schimbare a capitolului, RO: 2099-06-01" "capitol.sh: ultima schimbare a capitolului, din git (mutatie comisa in 2099)"  "capitol.sh corpus-04#israel"
+u U43 SEMNAL  "gallant-2024 (termen 2020-01-01)" "capitol.sh: afirmatie cu termenul trecut = candidat de scos sau de adus la zi"  "capitol.sh corpus-04#israel"
+u U44 TRECE   "capitol verificat, [19] nu-l mai socoteste" "capitol.sh: riscul, cu definitia din [19], martor"  "capitol.sh corpus-04#israel"
+u U45 SEMNAL  "doar RO: 4242"                    "capitol.sh: un numar doar in RO apare la L8"  "capitol.sh corpus-04#israel"
+u U46 SEMNAL  "la sursa: datorie (la inceput: verificat pas185)" "schimbari.sh: capitol schimbat si scos din verificare — se vede cum era la inceput"  "schimbari.sh 2099-01-01"
+u U47 SEMNAL  "DEPASIT  2020-01-01  abu-dhabi-2026-11" "tablou.sh: termenul unui eveniment, depasit — apare la „De facut” (pas211)"  "tablou.sh"
 echo ""
 echo "  $rulate teste rulate · $gresite cu verdict gresit · $deschise vulnerabilitati inca deschise"
 echo ""

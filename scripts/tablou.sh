@@ -8,7 +8,8 @@
 #   sh ~/norgedan.github.io/scripts/tablou.sh --proba    verifica scriptul pe registre mici, facute de el
 #
 # Ce arata, in ordine:
-#   1. De facut: termenele de reverificare depasite si cele din urmatoarele 30 de zile.
+#   1. De facut: termenele de reverificare depasite si cele din urmatoarele 30 de zile — ale
+#      afirmatiilor si, din pas211, ale evenimentelor (evenimente.tsv).
 #   2. Actul insusi: afirmatiile care pomenesc o lege, o hotarare, o declaratie, o rezolutie,
 #      un tratat... si nu au la sursa nicio dovada primara (P) — regula din pas163: la
 #      sursa sta actul insusi (Monitorul Oficial, portalul legislativ, textul oficial),
@@ -102,6 +103,7 @@ awk -F'\t' -v azi="$AZI" -v dir="$D" "$LIB_AWK"'
                                              next }
   FILENAME == dir "/evenimente.tsv"        { if (/^#/ || NF < 3) next
                                              if ($2 > ev[$3]) ev[$3] = $2; nev[$3]++
+                                             if (NF >= 7) { evid[++nevid] = $1; evrv[$1] = $6; evs[$1] = $3; evr[$1] = $7 }
                                              if ($4 != "-") { k = split($4, b, " "); for (i = 1; i <= k; i++) { if ($2 > ev[b[i]]) ev[b[i]] = $2; nev[b[i]]++ } }
                                              next }
   FILENAME == dir "/capitole-subiecte.tsv" { if (/^#/ || NF < 5) next
@@ -120,6 +122,10 @@ awk -F'\t' -v azi="$AZI" -v dir="$D" "$LIB_AWK"'
     for (i = 1; i <= na; i++) { a = ord[i]; z = zi(rv[a]); if (z < 0) continue
       dz = z - A; if (dz > 30) continue
       lin[++n1] = sprintf("%s\t  %s  %s  %-26s (%s)  %s", rv[a], (dz < 0 ? "DEPASIT" : sprintf("in %2d z", dz)), rv[a], a, (a in pr ? pr[a] : "?"), scurteaza(af[a], 60)) }
+    # pas211: si termenele evenimentelor (evenimente.tsv, coloana reverificare)
+    for (i = 1; i <= nevid; i++) { a = evid[i]; z = zi(evrv[a]); if (z < 0) continue
+      dz = z - A; if (dz > 30) continue
+      lin[++n1] = sprintf("%s\t  %s  %s  %-26s (%s)  eveniment: %s", evrv[a], (dz < 0 ? "DEPASIT" : sprintf("in %2d z", dz)), evrv[a], a, evs[a], scurteaza(evr[a], 50)) }
     if (n1 == 0) print "  nimic in urmatoarele 30 de zile"
     else { for (i = 2; i <= n1; i++) { x = lin[i]; j = i - 1; while (j >= 1 && lin[j] > x) { lin[j + 1] = lin[j]; j-- } lin[j + 1] = x }
            for (i = 1; i <= n1; i++) { x = lin[i]; sub(/^[^\t]*\t/, "", x); print x } }

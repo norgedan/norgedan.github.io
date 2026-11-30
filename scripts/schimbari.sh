@@ -14,8 +14,8 @@
 #   - commiturile din interval, pe repo (cate; subiectele lor pentru repo-urile de continut)
 #   - documentele schimbate: capitolele RO si NO noi, schimbate (textul), „marcaje” (textul la
 #     fel, doar marcajele altfel) sau scoase (dupa ancora), cu
-#     marcajele adaugate (+) si scoase (-) si verificarea la sursa de acum
-#     (capitole-verificate.tsv); un fisier schimbat fara niciun capitol schimbat se spune:
+#     marcajele adaugate (+) si scoase (-) si verificarea la sursa de acum si de la
+#     inceputul intervalului (capitole-verificate.tsv, pas211: „s-a schimbat dupa verificare”); un fisier schimbat fara niciun capitol schimbat se spune:
 #     „doar in afara capitolelor” (antet, navigare, subsol)
 #   - registrele: afirmatii.tsv (adaugate, scoase, starea schimbata), capitole-verificate.tsv
 #     (adaugate, scoase, alt pas), capitole-subiecte.tsv (adaugate, scoase, schimbate)
@@ -143,6 +143,7 @@ function coada(s) { return s (nl > 20 ? " … (+" (nl - 20) ")" : "") }
 function linie(eticheta, n, s) { printf "    %s: %d%s\n", eticheta, n, (n ? " —" coada(s) : "") }
 BEGIN {
   ncvn = rd(W "/capitole-verificate.tsv.n", 2, 4, cvn, Ocvn)
+  ncvv = rd(W "/capitole-verificate.tsv.v", 2, 4, cvv, Ocvv)
   while ((getline l < (W "/schimbate")) > 0) if (!(l in sch)) { sch[l] = 1; ns++ }
   while ((getline l < (W "/rez")) > 0) { split(l, c, "\t"); nr++; R[nr] = l; if (!(c[1] in vd)) { vd[c[1]] = 1; od[++nd] = c[1] } }
   while ((getline l < (W "/doar")) > 0) { split(l, c, "\t"); doarf[c[1]] = doarf[c[1]] " " toupper(c[2]); if (!(c[1] in vd)) { vd[c[1]] = 1; od[++nd] = c[1] } }
@@ -151,7 +152,10 @@ BEGIN {
   for (q = 1; q <= nd; q++) { d = od[q]; printf "    %s\n", d
     for (i = 1; i <= nr; i++) { split(R[i], c, "\t"); if (c[1] != d) continue
       a = c[3]; v = ""
-      if (c[2] == "ro") v = ((d "#" a) in cvn) ? "verificat " cvn[d "#" a] : "datorie"
+      if (c[2] == "ro") {
+        v = ((d "#" a) in cvn) ? "verificat " cvn[d "#" a] : "datorie"
+        v0 = ((d "#" a) in cvv) ? "verificat " cvv[d "#" a] : "datorie"
+        v = v " (la inceput: " v0 ")" }
       m = ""; if (c[5] != "-") m = m "  marcaje adaugate: " c[5]; if (c[6] != "-") m = m "  marcaje scoase: " c[6]
       printf "      %s #%-20s %-9s%s%s\n", toupper(c[2]), a, c[4], (v != "" ? "  la sursa: " v : ""), m }
     if (d in doarf) printf "      doar in afara capitolelor:%s (antet, navigare, subsol)\n", doarf[d] }
@@ -166,7 +170,6 @@ BEGIN {
     n = 0; s = ""; nl = 0; for (i = 1; i <= nan; i++) { k = Oan[i]; if ((k in av) && av[k] != an[k]) { s = adaug(s, k " (" av[k] " -> " an[k] ")"); n++ } }
     linie("afirmatii.tsv, cu starea schimbata", n, s)
   } else printf "    afirmatii.tsv: fara coloana de document — vezi marcajele de mai sus\n"
-  ncvv = rd(W "/capitole-verificate.tsv.v", 2, 4, cvv, Ocvv)
   n = 0; s = ""; nl = 0; for (i = 1; i <= ncvn; i++) { k = Ocvn[i]; if (!(k in cvv)) { s = adaug(s, k " (" cvn[k] ")"); n++ } }
   linie("capitole-verificate.tsv, adaugate", n, s)
   n = 0; s = ""; nl = 0; for (i = 1; i <= ncvv; i++) { k = Ocvv[i]; if (!(k in cvn)) { s = adaug(s, k); n++ } }
