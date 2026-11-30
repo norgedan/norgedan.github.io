@@ -11,6 +11,10 @@
 #   PROBLEMA  un apelant care nu e in lista si nu e Bogdan, Claude sau CI; un apelant care
 #             nu-l pomeneste deloc pe cel chemat (regulile din reguli.tsv le cheama garda
 #             prin registru, nu prin nume)
+#   PROBLEMA  un script declarat „teste = da” pe care niciun test din teste-garda.sh nu-l
+#             pomeneste (pas210): numele lui intr-un rand t T../u U.. sau intr-o mutatie
+#             mut_T../mut_U..; o regula mutata (reguli/NN-*.sh) e pomenita si prin [NN]
+#             intr-un rand t.  Fara teste-garda.sh sau fara niciun test citit: PROBLEMA.
 #   ATENTIE   scripturile fara niciun test (coloana teste = nu)
 # Limita, spusa: ce citeste si ce scrie un script e declarat, nu masurat; regula vede doar
 # daca numele sunt reale, nu daca lista e completa.
@@ -32,9 +36,9 @@ grep -v '^#' "$M" | grep -v '^[[:space:]]*$' > "$W/r25.m"
 ( cd "$SCRIPT_DIR" && for f in *.sh *.awk *.py reguli/*.sh hooks/*; do [ -f "$f" ] && echo "$f"; done ) | sort > "$W/r25.disc"
 ( cd "$SCRIPT_DIR" && for f in *.tsv *.txt reguli/reguli.tsv; do [ -f "$f" ] && echo "$f"; done ) | sort > "$W/r25.reg"
 grep -v '^#' "$SCRIPT_DIR/reguli/reguli.tsv" 2>/dev/null | cut -f2 > "$W/r25.rg"
-: > "$W/r25.p"; : > "$W/r25.nu"
+: > "$W/r25.p"; : > "$W/r25.nu"; : > "$W/r25.da"
 
-awk -F'\t' -v DF="$W/r25.disc" -v RF="$W/r25.reg" -v GF="$W/r25.rg" -v P="$W/r25.p" -v NU="$W/r25.nu" '
+awk -F'\t' -v DF="$W/r25.disc" -v RF="$W/r25.reg" -v GF="$W/r25.rg" -v P="$W/r25.p" -v NU="$W/r25.nu" -v DA="$W/r25.da" '
   BEGIN { while ((getline l < DF) > 0) disc[l] = 1
           while ((getline l < RF) > 0) reg[l] = 1
           while ((getline l < GF) > 0) rg[l] = 1 }
@@ -51,6 +55,7 @@ awk -F'\t' -v DF="$W/r25.disc" -v RF="$W/r25.reg" -v GF="$W/r25.rg" -v P="$W/r25
     for (j = 1; j <= n; j++) { a = x[j]
       if (a == "Bogdan" || a == "Claude" || a == "CI") continue
       apel[$1 "\t" a] = 1 }
+    if ($6 == "da") print $1 > DA
     if ($6 == "nu") print $1 > NU
     else if ($6 != "da" && $6 != "garda") print "sistem.tsv, „" $1 "”: teste = „" $6 "” (da, garda sau nu)" > P }
   END { for (d in disc) if (!(d in are)) print "scripts/" d " nu e in sistem.tsv — orice script spune cine e, ce citeste, ce scrie si cine il cheama" > P
@@ -73,6 +78,27 @@ while IFS= read -r f; do
   head -n 3 "$SCRIPT_DIR/$f" | grep -q -F "$(basename "$f")" || echo "scripts/$f nu se numeste in primele 3 randuri — antetul spune cine e" >> "$W/r25.p"
 done < "$W/r25.disc"
 
+# pas210: „teste = da” trebuie sa fie adevarat — scriptul e pomenit intr-un test t sau u
+TG="$SCRIPT_DIR/teste-garda.sh"
+nda=$(wc -l < "$W/r25.da" | tr -d ' ')
+if [ "$nda" -gt 0 ]; then
+  if [ ! -s "$TG" ]; then echo "lipseste scripts/teste-garda.sh — „teste = da” nu se poate verifica" >> "$W/r25.p"
+  else
+    grep -E '^(t|u) [TU][0-9]|^mut_[TU][0-9]' "$TG" > "$W/r25.tl"
+    if [ ! -s "$W/r25.tl" ]; then echo "scripts/teste-garda.sh nu are niciun test t sau u citit — „teste = da” nu se poate verifica" >> "$W/r25.p"
+    else
+      while IFS= read -r s; do
+        b=$(basename "$s")
+        grep -q -F "$b" "$W/r25.tl" && continue
+        case "$s" in
+          reguli/[0-9][0-9]-*) n=$(echo "$b" | cut -c1-2)
+            grep '^t ' "$W/r25.tl" | grep -q -F "[$n]" && continue ;;
+        esac
+        echo "sistem.tsv, „$s”: teste = da, dar niciun test t sau u din teste-garda.sh nu-l pomeneste (numele lui; pentru o regula mutata si [NN])" >> "$W/r25.p"
+      done < "$W/r25.da"
+    fi
+  fi
+fi
 if [ -s "$W/r25.p" ]; then sort -u "$W/r25.p" | while IFS= read -r l; do problema "$l"; done
-else ok "$(wc -l < "$W/r25.m" | tr -d ' ') scripturi in sistem.tsv, toate pe disc si toate numite in antet; $(wc -l < "$W/r25.reg" | tr -d ' ') registre, fiecare cu cel putin un cititor; apelantii il pomenesc pe cel chemat"; fi
+else ok "$(wc -l < "$W/r25.m" | tr -d ' ') scripturi in sistem.tsv, toate pe disc si toate numite in antet; $(wc -l < "$W/r25.reg" | tr -d ' ') registre, fiecare cu cel putin un cititor; apelantii il pomenesc pe cel chemat; $nda cu „teste = da”, fiecare pomenit intr-un test"; fi
 if [ -s "$W/r25.nu" ]; then atentie "$(wc -l < "$W/r25.nu" | tr -d ' ') scripturi fara niciun test: $(sort "$W/r25.nu" | tr '\n' ' ' | sed 's/ $//')"; fi

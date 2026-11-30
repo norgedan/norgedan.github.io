@@ -131,7 +131,7 @@ t() {
 #   TRECE   unealta merge (iesire 0) si spune tiparul — o unealta care tace nu trece
 #   SEMNAL  tiparul apare;  ABSENT  tiparul nu apare, dar unealta a scris ceva
 # Martorii (fara mutatie) sunt numiti in MARTORI_U; ceilalti trec prin santinela din pas63.
-MARTORI_U=" U00 U03 U04 U09 U10 U11 U19 U20 "
+MARTORI_U=" U00 U03 U04 U09 U10 U11 U19 U20 U27 U31 U32 U34 U35 U37 U39 "
 u() {
   id=$1; astept=$2; tip=$3; descr=$4; cmd=$5
   if [ -n "$ALES" ] && ! echo " $ALES " | grep -qF " $id "; then return; fi
@@ -736,6 +736,19 @@ mut_U23() { rep "$RO04" 's|<header class="hero">|<header class="hero"><p>x</p>|'
 mut_U24() { mut_U06 && comite norgedan.github.io; }
 mut_U25() { rep "$RO04" 's|(Starea la 11 noiembrie 2026.)|(Starea la 12 noiembrie 2026.)|'; }
 mut_U26() { rm -rf limba/.git && echo x > limba/.git; }
+# pas210: [25] cere ca „teste = da” sa fie adevarat; hook-ul pre-push primeste testul lui
+mut_T246() { TG=norgedan.github.io/scripts/teste-garda.sh; awk '!/schimbari\.sh/' "$TG" > "$TG.t" && mv "$TG.t" "$TG"; }
+mut_T247() { rm norgedan.github.io/scripts/teste-garda.sh; }
+mut_T248() { echo '# schimbat' >> corpus/scripts/hooks/pre-push; }
+mut_T249() { TG=norgedan.github.io/scripts/teste-garda.sh; awk '!/^t T[0-9]+ .*\[24\]/ && !/24-sigiliu\.sh/' "$TG" > "$TG.t" && mv "$TG.t" "$TG"; }
+# pas210: cele cinci scripturi fara teste primesc teste u (aplica.sh: patch-uri mici, cu amprenta fixa)
+mut_U28() { printf 'x\n' > p.patch; }
+mut_U29() { printf 'diff --git a/x.txt b/x.txt\n--- a/x.txt\n+++ b/x.txt\n@@ -0,0 +1 @@\n+a\342\200\213b\n' > zw.patch; }
+mut_U30() { printf 'diff --git a/x.txt b/x.txt\n--- a/x.txt\n+++ b/x.txt\n@@ -0,0 +1 @@\n+ab\n' > ok.patch && rep "$RO04" 's|(Starea la 11 noiembrie 2026.)|(Starea la 12 noiembrie 2026.)|'; }
+mut_U33() { CSF=norgedan.github.io/scripts/capitole-subiecte.tsv; awk -F'\t' '!($1 == "corpus2-B" && $2 == "orient")' "$CSF" > "$CSF.t" && mv "$CSF.t" "$CSF"; }
+mut_U36() { EVF=norgedan.github.io/scripts/evenimente.tsv; awk -F'\t' -v OFS='\t' '$1 == "gaza-armistitiu-un-an" { $3 = "nuexista" } { print }' "$EVF" > "$EVF.t" && mv "$EVF.t" "$EVF"; }
+mut_U38() { SF=norgedan.github.io/scripts/sistem.tsv; awk -F'\t' '$1 != "capitol.sh"' "$SF" > "$SF.t" && mv "$SF.t" "$SF"; }
+mut_U40() { AFF=norgedan.github.io/scripts/afirmatii.tsv; awk -F'\t' -v OFS='\t' '$1 == "gallant-2024" { $8 = "2020-01-01" } { print }' "$AFF" > "$AFF.t" && mv "$AFF.t" "$AFF"; }
 # pas206: [23] L10 — afirmatia pe capitol, in NO in capitolul pereche
 mut_T245() { rep "$NO04" 's|<span data-afirmatie="hrw-7oct">|<span data-afirmatie="oct7-bilant">|'; }
 # ── pas146: pagina-capcana „Client Challenge” (theguardian.com, press.un.org; 11 nov.) ──
@@ -998,6 +1011,10 @@ t T242 ABSENT  "locuri cu cuvinte de certitudine in text nemarcat" "[13] detecto
 t T243 ABSENT  "nd-dov"                           "[13] detectorul: fragmentul afisat fara tag taiat din randul urmator (pas200)"
 t T244 ABSENT  "dezechilibrat"                    "[9] un comentariu cu </span> nu mai dezechilibreaza tag-urile (pas201)"
 t T245 SEMNAL  "hrw-7oct (corpus-04): RO #israel — NO lipseste" "[23] L10: afirmatie care lipseste din capitolul NO pereche (pas206)"
+t T246 PICA    "„schimbari.sh”: teste = da, dar niciun test" "[25] script declarat „teste = da” pe care niciun test nu-l pomeneste (pas210)"
+t T247 PICA    "lipseste scripts/teste-garda.sh — „teste = da”" "[25] santinela: fara teste-garda.sh, „teste = da” nu se poate verifica (pas210)"
+t T248 PICA    "corpus: hook-ul difera de cel din hub" "[10] hook-ul pre-push schimbat intr-un repo: o garda, nu sase (pas210)"
+t T249 PICA    "„reguli/24-sigiliu.sh”: teste = da, dar" "[25] regula mutata fara niciun test cu numarul ei (pas210)"
 # ── pas205: uneltele din afara garzii (index.sh, capitol.sh) ─────────────
 u U00 TRECE   "$(printf 'corpus-04\tro\t4\tisrael\t8\t')" "index.sh: corpus-04#israel cu cele 8 marcaje ale lui"  "index.sh corpus-04"
 u U01 PICA    "nu vad aceleasi marcaje"          "index.sh: santinela — un marcaj intr-un <nav> il vede doar marcaje.awk"  "index.sh corpus-04"
@@ -1028,6 +1045,21 @@ u U23 SEMNAL  "doar in afara capitolelor: RO"    "schimbari.sh: fisier schimbat 
 u U24 SEMNAL  "capitole-verificate.tsv, scoase: 1 — corpus-04#israel" "schimbari.sh: capitol scos din capitole-verificate.tsv"  "schimbari.sh 2099-01-01"
 u U25 SEMNAL  "ATENTIE modificari necomise"      "schimbari.sh: modificare necomisa — spusa, nesocotita"  "schimbari.sh 2099-01-01"
 u U26 PICA    "nu e o clona git"                 "schimbari.sh: santinela — un repo fara istorie git"  "schimbari.sh 2099-01-01"
+# ── pas210: cele cinci scripturi fara teste (hotarare: toate primesc teste u) ──
+u U27 PICA    "nu e un repo git"                 "aplica.sh: primul argument nu e un repo — refuzat"  "aplica.sh nuexista p.patch 00"
+u U28 PICA    "amprenta difera"                  "aplica.sh: amprenta patch-ului alta decat cea din discutie — refuzat"  "aplica.sh corpus p.patch 00"
+u U29 PICA    "caractere invizibile"             "aplica.sh: patch cu un caracter zero-width — refuzat inainte de orice schimbare"  "aplica.sh corpus zw.patch 39932cb7893be304744f93d1d0d6cc2c34cae08706d7b68d1df27b41bdd7811a"
+u U30 PICA    "are modificari necomise"          "aplica.sh: repo cu modificari necomise — refuzat"  "aplica.sh corpus ok.patch 81fbc63c69ab0a8e1095fcba53b397d05855f8d43b791a2a1c3af3d79e3cfa6d"
+u U31 TRECE   "Subiect principal in: 2 capitole" "subiect.sh: gaza-israel, martor"  "subiect.sh gaza-israel"
+u U32 PICA    "subiect necunoscut: nuexista"     "subiect.sh: subiect necunoscut, cu lista subiectelor"  "subiect.sh nuexista"
+u U33 PICA    "lipseste capitolul corpus2-B#orient" "subiect.sh: capitol scos din capitole-subiecte.tsv — registrul incomplet opreste scriptul"  "subiect.sh gaza-israel"
+u U34 TRECE   "subiect: gaza-israel"             "eveniment.sh: fisa unui eveniment, martor"  "eveniment.sh gaza-armistitiu-un-an"
+u U35 PICA    "Niciun eveniment"                 "eveniment.sh: eveniment necunoscut"  "eveniment.sh nuexista"
+u U36 PICA    "subiect necunoscut „nuexista”"    "eveniment.sh: registru gresit (subiect necunoscut) — scriptul se opreste"  "eveniment.sh"
+u U37 TRECE   "citit de:"                        "sistem.sh: cine citeste un registru, martor"  "sistem.sh surse.tsv"
+u U38 ABSENT  "    capitol.sh"                   "sistem.sh: script scos din sistem.tsv — nu mai apare printre cititori"  "sistem.sh surse.tsv"
+u U39 TRECE   "PROBA: toate verificarile au trecut" "tablou.sh: proba proprie, pe registre mici facute de el"  "tablou.sh --proba"
+u U40 SEMNAL  "gallant-2024"                     "tablou.sh: termen de reverificare depasit — apare la „De facut”"  "tablou.sh"
 echo ""
 echo "  $rulate teste rulate · $gresite cu verdict gresit · $deschise vulnerabilitati inca deschise"
 echo ""
