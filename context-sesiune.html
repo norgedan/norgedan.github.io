@@ -349,6 +349,25 @@ III. LECȚIILE — lista de verificare a unui capitol (fiecare vine dintr-o gre�
     scria; aplica.sh a prins o variantă, alta a trecut; după punctul (i), garda le-ar prinde
     chiar în jurnal și în status). Exemplele literale stau doar în probele scripturilor
     (inj_proba din injectii.sh, proba din citeste-sursa.py). Aprobată de Bogdan pe 25 nov.
+26. Timpul se măsoară pe awk-ul lui Bogdan (one-true-awk, ca pe OpenBSD), nu pe mawk
+    (pas195: „nicio viteză câștigată”, măsurat pe mawk; pe one-true-awk, [13] de la 16,9 s la 9,6 s).
+27. Ordinea în care awk-urile evaluează o expresie diferă: un test „(k in a)” în aceeași
+    expresie cu atribuirea lui a[k] dă alt rezultat pe mawk și busybox; se folosește un
+    contor separat (pas203, index.sh).
+28. Nicio ieșire scrisă direct dintr-un „for (k in …)”: fiecare awk are altă ordine; ce se
+    afișează iese în ordinea rândurilor sau a paginilor (pas209: schimbari.sh, patru ordini pe
+    patru awk-uri; aceeași slăbiciune găsită apoi în index.sh).
+29. Un test se verifică pe el însuși: tiparul lui nu are voie să apară în ieșirea martorului,
+    iar mutația nu are voie să lase în fișier chiar rândul care pomenește ce caută testul
+    (pas208; pas210: T249 se satisfăcea singur, prin propriul tipar).
+30. Într-o funcție interioară de shell, $1…$9 sunt argumentele ei, nu ale celei din afară;
+    o cale de lucru nu se construiește dintr-o variabilă neverificată (pas211: directorul de
+    lucru a devenit „/”, iar la Claude, root, scriptul a scris fișiere în rădăcină).
+31. Un rând nou se citește în locul unde intră: pus între „if” și „else”, schimbă ce face
+    „else” (pas210, 25-sistem.sh: rândul nou a rupt legătura, prinsă la prima rulare).
+32. sed în teste doar POSIX: fără „\t”, „\|”, „\+”, „\?” (pas202: T233 pica pe OpenBSD);
+    păzită de suita însăși din pas203. Lecțiile 26–32 au fost scrise în pas212, la cererea lui
+    Bogdan („ține cont de propriile lecții, întotdeauna”); până atunci stăteau doar în status.
 
 CINE APLICĂ REGULA (pas192, punctul (a) din regula 38): G = garda la push, cu secțiunea;
 U = o unealtă care se rulează la cerere; om = doar noi, la citire. O regulă fără G nu e
@@ -385,7 +404,8 @@ om.  31–35 — om.  36 — om.  37 — G [1] (documente.tsv), [10] (reguli.tsv
 III. Lecțiile: 3 — U citeste-sursa.py, G [20] (citatul exact); 5 — G [19] (superlativele,
 arătate); 7 — G [3]; 8 — U --cifre, G [23] L8; 9 — G [14]; 13 — G [17], parțial;
 18 — G [13], parțial (același id); 25 — G [22], parțial (până la punctul (i));
-celelalte (1, 2, 6, 11, 12, 14–17, 19–24) — om; 4, 10 și 15 trimit la regula lor.
+32 — U teste-garda.sh (verificarea proprie a suitei, pas203); 28 — parțial, U testele pe patru awk-uri;
+celelalte (1, 2, 6, 11, 12, 14–17, 19–24, 26, 27, 29–31) — om; 4, 10 și 15 trimit la regula lor.
 
 UNDE STAU CELELALTE (o singură casă pentru fiecare):
 - Cifrele, pașii făcuți și ce urmează: status-proiect.html.
