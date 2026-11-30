@@ -11,7 +11,8 @@
 # Iesire, TAB intre coloane:  doc  limba  pozitie  ancora  nr-marcaje  id-uri  titlu
 #   id-uri: separate prin spatiu, in ordinea din pagina; „-” cand capitolul n-are marcaje.
 #   Marcajele din afara capitolelor (inainte de primul <h2>, dupa </main>) primesc
-#   pozitia 0, ancora „-” si titlul „(in afara capitolelor)”.
+#   pozitia 0, ancora „-” si titlul „(in afara capitolelor)”, in ordinea paginilor (pas209:
+#   nu in ordinea tabelei awk, care difera de la un awk la altul).
 # Santinela: marcajele vazute de capitole.awk trebuie sa fie exact cele gasite de
 # marcaje.awk, pagina cu pagina, in aceeasi ordine; altfel scriptul se opreste (iesire 2).
 # POSIX: sh (ksh pe OpenBSD), awk (one-true-awk), sort, cmp.  LC_ALL=C.
@@ -65,10 +66,10 @@ fi
 
 # un rand pe capitol; apoi marcajele din afara capitolelor, daca sunt
 awk -F'\t' '
-  FILENAME == ARGV[1] { k = $1 "\t" $2 "\t" $3; if (++n[k] == 1) ids[k] = $5; else ids[k] = ids[k] " " $5; next }
+  FILENAME == ARGV[1] { k = $1 "\t" $2 "\t" $3; if (++n[k] == 1) { ids[k] = $5; ord[++no] = k } else ids[k] = ids[k] " " $5; next }
   { k = $1 "\t" $2 "\t" $3
     print $1 "\t" $2 "\t" $3 "\t" $4 "\t" (n[k] + 0) "\t" ((k in ids) ? ids[k] : "-") "\t" $5
     vazut[k] = 1 }
-  END { for (k in n) if (!(k in vazut)) print k "\t-\t" n[k] "\t" ids[k] "\t(in afara capitolelor)" }' \
+  END { for (i = 1; i <= no; i++) { k = ord[i]; if (!(k in vazut)) print k "\t-\t" n[k] "\t" ids[k] "\t(in afara capitolelor)" } }' \
   "$W/mkc" "$W/cap" > "$W/idx"
 cat "$W/idx"

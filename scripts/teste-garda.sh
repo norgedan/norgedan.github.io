@@ -131,7 +131,7 @@ t() {
 #   TRECE   unealta merge (iesire 0) si spune tiparul — o unealta care tace nu trece
 #   SEMNAL  tiparul apare;  ABSENT  tiparul nu apare, dar unealta a scris ceva
 # Martorii (fara mutatie) sunt numiti in MARTORI_U; ceilalti trec prin santinela din pas63.
-MARTORI_U=" U00 U03 U04 U09 U10 U11 "
+MARTORI_U=" U00 U03 U04 U09 U10 U11 U19 U20 "
 u() {
   id=$1; astept=$2; tip=$3; descr=$4; cmd=$5
   if [ -n "$ALES" ] && ! echo " $ALES " | grep -qF " $id "; then return; fi
@@ -727,6 +727,15 @@ mut_U15() { mut_U05; }
 mut_U16() { mut_U06; }
 mut_U17() { CSF=norgedan.github.io/scripts/capitole-subiecte.tsv; awk -F'\t' '!($1 == "corpus-04" && $2 == "imperii")' "$CSF" > "$CSF.t" && mv "$CSF.t" "$CSF"; }
 mut_U18() { rep norgedan.github.io/scripts/legaturi.sh 's/($3 != "-" || $4 != "-")) areS/($3 != "-")) areS/'; }
+# pas209: schimbari.sh — lentila pe schimbare.  Mutatia se comite in copie cu data 2099-06-01;
+# lentila e intrebata „de la 2099-01-01”: in interval intra doar mutatia, oricate commituri reale vin.
+comite() { GIT_AUTHOR_DATE=2099-06-01T12:00:00 GIT_COMMITTER_DATE=2099-06-01T12:00:00 git -C "$1" -c user.name=test -c user.email=test@test -c core.hooksPath=/dev/null commit -q -a -m mutatie; }
+mut_U21() { rep "$RO04" 's|(Starea la 11 noiembrie 2026.)|(Starea la 12 noiembrie 2026.)|' && comite corpus; }
+mut_U22() { rep "$RO04" 's|După ONU (UNOSAT, 16 iunie 2026)|<span data-afirmatie="x-nou">După ONU (UNOSAT, 16 iunie 2026)</span>|' && comite corpus; }
+mut_U23() { rep "$RO04" 's|<header class="hero">|<header class="hero"><p>x</p>|' && comite corpus; }
+mut_U24() { mut_U06 && comite norgedan.github.io; }
+mut_U25() { rep "$RO04" 's|(Starea la 11 noiembrie 2026.)|(Starea la 12 noiembrie 2026.)|'; }
+mut_U26() { rm -rf limba/.git && echo x > limba/.git; }
 # pas206: [23] L10 — afirmatia pe capitol, in NO in capitolul pereche
 mut_T245() { rep "$NO04" 's|<span data-afirmatie="hrw-7oct">|<span data-afirmatie="oct7-bilant">|'; }
 # ── pas146: pagina-capcana „Client Challenge” (theguardian.com, press.un.org; 11 nov.) ──
@@ -1010,6 +1019,15 @@ u U15 SEMNAL  "hrw-7oct (corpus-04): RO #israel — NO lipseste" "document.sh: s
 u U16 SEMNAL  "1 din 8; in datorie: 7"           "document.sh: capitol scos din capitole-verificate.tsv = datorie"  "document.sh corpus-04"
 u U17 SEMNAL  "trimiteri primite din alte documente): 1" "document.sh: capitol fara subiect declarat si fara trimiteri = orfan, ca in L6"  "document.sh corpus-04"
 u U18 PICA    "santinela —"                      "document.sh: santinela — orfanii numarati altfel decat in L6 (definitia mutata in legaturi.sh)"  "document.sh corpus-04"
+# ── pas209: schimbari.sh, lentila pe schimbare ─────────────────────────────
+u U19 TRECE   "Documente schimbate: 0 din 19"    "schimbari.sh: martor — nimic dupa 2099-01-01"  "schimbari.sh 2099-01-01"
+u U20 PICA    "nu e o zi din calendar"           "schimbari.sh: data imposibila (luna 13)"  "schimbari.sh 2026-13-01"
+u U21 SEMNAL  "schimbat   la sursa: verificat pas185" "schimbari.sh: text schimbat intr-un capitol verificat, cu verificarea de acum"  "schimbari.sh 2099-01-01"
+u U22 SEMNAL  "marcaje adaugate: x-nou"          "schimbari.sh: marcaj nou in capitol"  "schimbari.sh 2099-01-01"
+u U23 SEMNAL  "doar in afara capitolelor: RO"    "schimbari.sh: fisier schimbat doar in antet — spus, nu tacut"  "schimbari.sh 2099-01-01"
+u U24 SEMNAL  "capitole-verificate.tsv, scoase: 1 — corpus-04#israel" "schimbari.sh: capitol scos din capitole-verificate.tsv"  "schimbari.sh 2099-01-01"
+u U25 SEMNAL  "ATENTIE modificari necomise"      "schimbari.sh: modificare necomisa — spusa, nesocotita"  "schimbari.sh 2099-01-01"
+u U26 PICA    "nu e o clona git"                 "schimbari.sh: santinela — un repo fara istorie git"  "schimbari.sh 2099-01-01"
 echo ""
 echo "  $rulate teste rulate · $gresite cu verdict gresit · $deschise vulnerabilitati inca deschise"
 echo ""
