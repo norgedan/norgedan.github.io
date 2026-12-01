@@ -753,6 +753,24 @@ mut_U40() { AFF=norgedan.github.io/scripts/afirmatii.tsv; awk -F'\t' -v OFS='\t'
 # verificarea de la inceputul intervalului in schimbari.sh, termenele evenimentelor in tablou.sh
 mut_T250() { rm norgedan.github.io/scripts/textcap.awk; }
 mut_T251() { rm norgedan.github.io/scripts/risc.awk; }
+# ── pas215: registrul regulilor si lectiilor ([25]) si contorul alternantei ([11]) ─────
+RPT=norgedan.github.io/scripts/reguli-proiect.tsv; CXT=norgedan.github.io/context-sesiune.html
+rp_col() { awk -F'\t' -v OFS='\t' -v id="$1" -v c="$2" -v v="$3" '$1 == id { $c = v } { print }' "$RPT" > "$RPT.t" && mv "$RPT.t" "$RPT"; }
+mut_T252() { rp_col R37 4 'G[99]'; }
+mut_T253() { awk -F'\t' '$1 != "R42"' "$RPT" > "$RPT.t" && mv "$RPT.t" "$RPT"; }
+mut_T254() { printf 'R43\tregula\tregula de proba\tom\t-\tvie\n' >> "$RPT"; }
+mut_T255() { rp_col R41 5 T9999; }
+mut_T256() { rp_col L09 4 'G[16]'; }
+mut_T257() { rm "$RPT"; }
+mut_T258() { awk '{ print } /^I\. PRINCIPII/ { print "- Principiu de proba." }' "$CXT" > "$CXT.t" && mv "$CXT.t" "$CXT"; }
+mut_T259() { awk '!/^III\. LEC/' "$CXT" > "$CXT.t" && mv "$CXT.t" "$CXT"; }
+mut_T260() { rp_col R28 4 U:nimic.sh; }
+# jurnalul de proba: doi pasi de structura la rand (al doilea = ultimul pas din hub, ca [11] sa nu
+# spuna si „in urma”), apoi structura + continut
+jr_doi() { hs=$(git -C norgedan.github.io log -1 --grep='^pas[0-9]' --format='%s' | cut -d: -f1)
+           mkdir -p norgedan-jurnal && printf '| 2026-01-01 | pas1 [structură] — x |\n| 2026-01-02 | %s [%s] — x, pomenit pas9 [conținut] |\n' "$hs" "$1" > norgedan-jurnal/DOCUMENTARE.md && jr_martor; }
+mut_T261() { jr_doi structură; }
+mut_T262() { jr_doi conținut; }
 mut_U42() { mut_U21; }
 mut_U43() { mut_U40; }
 mut_U45() { rep "$RO04" 's|(Starea la 11 noiembrie 2026.)|(Starea la 11 noiembrie 2026, 4242.)|'; }
@@ -1029,6 +1047,17 @@ t T248 PICA    "corpus: hook-ul difera de cel din hub" "[10] hook-ul pre-push sc
 t T249 PICA    "„reguli/24-sigiliu.sh”: teste = da, dar" "[25] regula mutata fara niciun test cu numarul ei (pas210)"
 t T250 PICA    "lipseste scripts/textcap.awk"     "santinela: textul capitolelor ([18], [19]), comun cu lentilele, lipseste (pas211)"
 t T251 PICA    "lipseste scripts/risc.awk"        "santinela: definitia riscului ([19]), comuna cu lentilele, lipseste (pas211)"
+t T252 PICA    "G[99] — sectiunea [99] nu exista" "[25] reguli-proiect.tsv: o regula numeste o sectiune care nu exista (pas215)"
+t T253 PICA    "regula 42 din context-sesiune.html nu are rand" "[25] reguli-proiect.tsv: o regula din context fara rand in registru (pas215)"
+t T254 PICA    "„R43” nu e in context-sesiune.html" "[25] reguli-proiect.tsv: un rand fara regula in context (pas215)"
+t T255 PICA    "testul T9999 nu exista"           "[25] reguli-proiect.tsv: un test numit care nu exista in suita (pas215)"
+t T256 SEMNAL  "[16] (numita la: L09)"            "[25] reguli-proiect.tsv: sectiune numita fara niciun test t — ATENTIE pana la punctul 5 (pas215)"
+t T257 PICA    "lipseste scripts/reguli-proiect.tsv" "[25] santinela: registrul regulilor si lectiilor lipseste (pas215)"
+t T258 PICA    "I. Principii: 13 in context-sesiune.html, 12 in" "[25] un principiu nou in context, fara rand in registru (pas215)"
+t T259 PICA    "nu gasesc cele trei straturi"     "[25] santinela: contextul fara stratul lectiilor nu trece in tacere (pas215)"
+t T260 PICA    "U:nimic.sh — nimic.sh nu e un script din sistem.tsv" "[25] reguli-proiect.tsv: o unealta care nu exista (pas215)"
+t T261 SEMNAL  "regula 42 (alternanta): ultimii doi pasi" "[11] contorul: doi pasi de structura la rand — urmeaza un capitol (pas215)" manual
+t T262 ABSENT  "regula 42 (alternanta)"           "[11] contorul: dupa un pas de continut tace, chiar daca in text e pomenit alt pas (pas215)" manual
 # ── pas205: uneltele din afara garzii (index.sh, capitol.sh) ─────────────
 u U00 TRECE   "$(printf 'corpus-04\tro\t4\tisrael\t8\t')" "index.sh: corpus-04#israel cu cele 8 marcaje ale lui"  "index.sh corpus-04"
 u U01 PICA    "nu vad aceleasi marcaje"          "index.sh: santinela — un marcaj intr-un <nav> il vede doar marcaje.awk"  "index.sh corpus-04"

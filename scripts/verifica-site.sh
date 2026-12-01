@@ -1268,6 +1268,15 @@ if [ "$MOD" != ci ] && [ "$MOD" != tablou ]; then
     elif [ -n "$hs" ] && ! grep -q -w -- "$hs" "$JURNAL/DOCUMENTARE.md"; then
       atentie "DOCUMENTARE.md a ramas in urma: ultimul pas din hub ($hs) nu apare in jurnal (ultima intrare: $jd) — de adus la zi in norgedan-jurnal"
     fi
+    # pas215 (regula 42, alternanta): contorul pazit de masina.  Eticheta fiecarui pas din
+    # jurnal („pasNNN [structura]”, „pasNNN [continut]”, „[dovezi + continut]”...); un pas e
+    # de continut daca eticheta lui contine „con”.  Ultimii doi pasi, amandoi de structura:
+    # urmeaza un capitol.  Sub doua randuri cu eticheta, tace (nu are ce numara).
+    # doar eticheta de la inceputul randului (in text pot fi pomeniti si alti pasi)
+    al=$(grep -E '^\| 20[0-9][0-9]-[01][0-9]-[0-3][0-9]' "$JURNAL/DOCUMENTARE.md" | sed -n 's/^| [^|]*| \(pas[0-9][0-9]*[a-z]* \[[^]]*\]\).*/\1/p' | tail -n 2)
+    if [ "$(printf '%s\n' "$al" | grep -c '\[')" -eq 2 ] && ! printf '%s\n' "$al" | grep -q '\[[^]]*con'; then
+      atentie "regula 42 (alternanta): ultimii doi pasi din jurnal sunt de structura ($(printf '%s\n' "$al" | cut -d' ' -f1 | tr '\n' ' ' | sed 's/ $//')) — urmeaza un capitol"
+    fi
     if [ -d "$JURNAL/.git" ]; then
       [ -n "$(git -C "$JURNAL" status --porcelain)" ] && atentie "norgedan-jurnal: modificari necomise"
       if git -C "$JURNAL" rev-parse -q --verify origin/main >/dev/null; then

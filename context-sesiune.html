@@ -219,7 +219,10 @@ II. MECANICA — cum lucrăm (procedurile și formatele; se schimbă cu motiv sc
 35. Pornirea unei discuții noi (pas186): Claude citește întâi „Puncte slabe deschise”
     (status 3a), „Pașii următori” (3b), ultima secțiune de sesiune din acest document și
     ultimele rânduri din jurnal; spune ce a găsit și, separat, ce nu a găsit; abia apoi
-    lucrul.
+    lucrul. Atașamentele se iau dintr-un singur folder, /home/bogdan/atasamente, golit întâi
+    (rm -f), apoi umplut din repo-uri (DOCUMENTARE.md, stare.txt), cu sumele verificate (sha256).
+    O sumă diferită de rândul lui Bogdan oprește pornirea până vine atașamentul bun — un
+    atașament poate fi vechi chiar dacă fișierul de pe disc e bun (pas214; aprobat pas215).
 36. Regulile remodelării (scrise până în pas185 în status 3b; mutate aici în pas186 la
     curățenia din 3b, cuvintele neschimbate): Alternanta „un pas de structura, un capitol” e
     suspendata pe durata ei; nicio regula noua de garda in afara celor cerute de constructia
@@ -413,7 +416,7 @@ commit).  22 — om.  23 — G [13] (semnul ↗, dovezi.html la zi).  24 — om 
 25 — om; aplica.sh cere calea completă.  26 — G [24], [10] (reguli.tsv, martorul).
 27 — G [18], [19] arată; om.  28 — U tablou.sh [2] arată ce lipsește; om.  29 — garda
 oprește corpusul publicat înaintea hub-ului (pas167); om.  30 — G [20] (nivelul sursei);
-om.  31–35 — om.  36 — om.  37 — G [1] (documente.tsv), [10] (reguli.tsv).  38 — om.  39 — om.  40 — om.  41 — G [25] pentru scripturi și „teste = da” (pas210); pentru reguli și lecții, în lucru (registrul, pas215).  42 — om; contorul păzit de mașină, în lucru (pas215).
+om.  31–35 — om.  36 — om.  37 — G [1] (documente.tsv), [10] (reguli.tsv).  38 — om.  39 — om.  40 — om.  41 — G [25] pentru scripturi și „teste = da” (pas210) și, din pas215, pentru reguli și lecții (scripts/reguli-proiect.tsv).  42 — G [11] (contorul, pas215); om.
 III. Lecțiile: 3 — U citeste-sursa.py, G [20] (citatul exact); 5 — G [19] (superlativele,
 arătate); 7 — G [3]; 8 — U --cifre, G [23] L8; 9 — G [14]; 13 — G [17], parțial;
 18 — G [13], parțial (același id); 25 — G [22], parțial (până la punctul (i));
@@ -421,6 +424,8 @@ arătate); 7 — G [3]; 8 — U --cifre, G [23] L8; 9 — G [14]; 13 — G [17],
 celelalte (1, 2, 6, 11, 12, 14–17, 19–24, 26, 27, 29–31) — om; 4, 10 și 15 trimit la regula lor.
 
 UNDE STAU CELELALTE (o singură casă pentru fiecare):
+- Cine aplică fiecare regulă, ca date verificate de gardă ([25]): scripts/reguli-proiect.tsv
+  (pas215); tabelul de mai sus îl spune în cuvinte și se schimbă odată cu el.
 - Cifrele, pașii făcuți și ce urmează: status-proiect.html.
 - Ce verifică garda, secțiune cu secțiune: ghid-github-norgedan.html, „Trei piese, o singură
   sursă”. Repo-urile: norgedan.github.io (hub) · corpus · corpus2 · opera · limba ·

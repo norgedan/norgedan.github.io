@@ -16,6 +16,10 @@
 #             mut_T../mut_U..; o regula mutata (reguli/NN-*.sh) e pomenita si prin [NN]
 #             intr-un rand t.  Fara teste-garda.sh sau fara niciun test citit: PROBLEMA.
 #   ATENTIE   scripturile fara niciun test (coloana teste = nu)
+# pas215 (regula 41, punctul 2): si registrul regulilor si lectiilor, scripts/reguli-proiect.tsv
+# (vezi antetul lui) — fiecare G[NN] e o sectiune a garzii, fiecare U: un script sau un mod,
+# fiecare test numit exista, aceleasi reguli si lectii ca in context-sesiune.html; o sectiune
+# numita fara niciun test t: ATENTIE (PROBLEMA dupa punctul 5 din ordinea aprobata).
 # Limita, spusa: ce citeste si ce scrie un script e declarat, nu masurat; regula vede doar
 # daca numele sunt reale, nu daca lista e completa.
 #
@@ -102,3 +106,84 @@ fi
 if [ -s "$W/r25.p" ]; then sort -u "$W/r25.p" | while IFS= read -r l; do problema "$l"; done
 else ok "$(wc -l < "$W/r25.m" | tr -d ' ') scripturi in sistem.tsv, toate pe disc si toate numite in antet; $(wc -l < "$W/r25.reg" | tr -d ' ') registre, fiecare cu cel putin un cititor; apelantii il pomenesc pe cel chemat; $nda cu „teste = da”, fiecare pomenit intr-un test"; fi
 if [ -s "$W/r25.nu" ]; then atentie "$(wc -l < "$W/r25.nu" | tr -d ' ') scripturi fara niciun test: $(sort "$W/r25.nu" | tr '\n' ' ' | sed 's/ $//')"; fi
+
+# ── pas215: registrul regulilor si lectiilor (regula 41) ─────────────────────────────
+RP="$SCRIPT_DIR/reguli-proiect.tsv"; CTX="$SCRIPT_DIR/../context-sesiune.html"; VS="$SCRIPT_DIR/verifica-site.sh"
+: > "$W/r25.rp"; : > "$W/r25.ra"
+if [ ! -s "$RP" ]; then echo "lipseste scripts/reguli-proiect.tsv (registrul regulilor si lectiilor) sau e gol" >> "$W/r25.rp"
+elif [ ! -s "$CTX" ]; then echo "lipseste context-sesiune.html — regulile din registru nu au cu ce se confrunta" >> "$W/r25.rp"
+else
+  # sectiunile garzii: randurile „titlu N” din verifica-site.sh si regulile mutate din reguli.tsv
+  { grep -E '^titlu [0-9]+ ' "$VS" 2>/dev/null | awk '{ print $2 }'
+    grep -v '^#' "$SCRIPT_DIR/reguli/reguli.tsv" 2>/dev/null | cut -f1 | grep -E '^[0-9]+$'; } | sort -u > "$W/r25.sect"
+  # testele: id-urile t/u si sectiunile [NN] din descrierea fiecarui rand t
+  grep -E '^(t|u) [TU][0-9]+ ' "$TG" 2>/dev/null | awk '{ print $2 }' | sort -u > "$W/r25.tid"
+  # doar din descriere (al doilea text intre ghilimele), nu din tipar: un tipar care contine [NN]
+  # ar face secțiunea „testata” de chiar testul care o cauta (lectia 29; prins de T256)
+  grep -E '^t T[0-9]+ ' "$TG" 2>/dev/null | awk -F'"' '{ print $4 }' | grep -oE '\[[0-9]+\]' | tr -d '[]' | sort -u > "$W/r25.tsect"
+  # modurile garzii (--x) din linia de utilizare
+  grep -oE -- '--[a-z]+' "$VS" 2>/dev/null | sort -u > "$W/r25.mod"
+  cut -f1 "$W/r25.m" > "$W/r25.scr"
+  # contextul: cate principii si puncte de mecanica, ce numere au regulile si lectiile
+  awk -v O="$W/r25.ctx" '/^I\. PRINCIPII/ { s = 1; h1 = 1; next } /^II\. MECANICA/ { s = 2; h2 = 1; next }
+       /^III\. LEC/ { s = 3; h3 = 1; next } /^CINE APLIC/ { exit }
+       s == 1 && /^- / { np++ }  s == 2 && /^- / { nm++ }
+       s == 2 && /^[0-9]+\. / { printf "R%02d\n", $1 + 0 > O }
+       s == 3 && /^ ?[0-9]+\. / { printf "L%02d\n", $1 + 0 > O }
+       END { printf "%d %d %d\n", np, nm, h1 + h2 + h3 }' "$CTX" > "$W/r25.cnt"
+  read -r cnp cnm chd < "$W/r25.cnt"
+  # santinela: toate cele trei anteturi, si ceva sub fiecare
+  if [ "${chd:-0}" -ne 3 ] || [ ! -s "$W/r25.ctx" ] || [ "${cnp:-0}" -eq 0 ] || [ "${cnm:-0}" -eq 0 ]; then
+    echo "context-sesiune.html: nu gasesc cele trei straturi (I. PRINCIPII, II. MECANICA, III. LECTIILE) — registrul nu se poate confrunta" >> "$W/r25.rp"
+  else
+    grep -v '^#' "$RP" | grep -v '^[[:space:]]*$' > "$W/r25.rr"
+    awk -F'\t' -v SF="$W/r25.sect" -v TF="$W/r25.tid" -v XF="$W/r25.tsect" -v MF="$W/r25.mod" \
+        -v CF="$W/r25.scr" -v KF="$W/r25.ctx" -v cnp="$cnp" -v cnm="$cnm" -v P="$W/r25.rp" -v A="$W/r25.ra" '
+      BEGIN { while ((getline l < SF) > 0) sect[l] = 1
+              while ((getline l < TF) > 0) tid[l] = 1
+              while ((getline l < XF) > 0) tsect[l] = 1
+              while ((getline l < MF) > 0) mod[l] = 1
+              while ((getline l < CF) > 0) scr[l] = 1
+              while ((getline l < KF) > 0) ctx[l] = 1
+              st["P"] = "principiu"; st["M"] = "mecanica"; st["R"] = "regula"; st["L"] = "lectie" }
+      { n++; ord[n] = $1
+        if (NF != 6) { print "reguli-proiect.tsv, randul „" $1 "”: " NF " coloane in loc de 6" > P; next }
+        for (i = 1; i <= 6; i++) if ($i == "") { print "reguli-proiect.tsv, randul „" $1 "”: coloana " i " goala (pune -)" > P; next }
+        if ($1 in are) print "reguli-proiect.tsv: „" $1 "” de doua ori" > P
+        are[$1] = 1; stare[$1] = $6
+        if ($1 !~ /^[PMRL][0-9][0-9]$/) { print "reguli-proiect.tsv: id-ul „" $1 "” nu are forma P01, M01, R16, L01" > P; next }
+        k = substr($1, 1, 1); cate[k]++
+        if ($2 != st[k]) print "reguli-proiect.tsv, „" $1 "”: strat „" $2 "” in loc de „" st[k] "”" > P
+        if ((k == "R" || k == "L") && !($1 in ctx)) print "reguli-proiect.tsv: „" $1 "” nu e in context-sesiune.html (regula sau lectia cu acest numar nu exista acolo)" > P
+        m = split($4, x, " ")
+        for (j = 1; j <= m; j++) { a = x[j]
+          if (a == "om") continue
+          if (a ~ /^G\[[0-9]+\]$/) { s = a; gsub(/[^0-9]/, "", s); s = s + 0
+            if (!(s in sect)) print "reguli-proiect.tsv, „" $1 "”: " a " — sectiunea [" s "] nu exista in garda" > P
+            else if (!(s in tsect)) fara[s] = fara[s] " " $1
+            continue }
+          if (a ~ /^U:/) { u = substr(a, 3)
+            if (u ~ /^--/) { if (!(u in mod)) print "reguli-proiect.tsv, „" $1 "”: " a " — garda nu are modul " u > P }
+            else if (!(u in scr)) print "reguli-proiect.tsv, „" $1 "”: " a " — " u " nu e un script din sistem.tsv" > P
+            continue }
+          print "reguli-proiect.tsv, „" $1 "”: aplica = „" a "” (G[NN], U:x sau om)" > P }
+        if ($5 != "-") { m = split($5, x, " ")
+          for (j = 1; j <= m; j++) if (!(x[j] in tid)) print "reguli-proiect.tsv, „" $1 "”: testul " x[j] " nu exista in teste-garda.sh" > P }
+        if ($6 != "vie" && $6 != "istorie" && $6 !~ /^trimite:[PMRL][0-9][0-9]$/) print "reguli-proiect.tsv, „" $1 "”: stare = „" $6 "” (vie, istorie sau trimite:ID)" > P }
+      END { if (n == 0) { print "reguli-proiect.tsv nu are niciun rand — regulile nu se pot verifica" > P; exit }
+            for (i = 1; i <= n; i++) { id = ord[i]
+              if (stare[id] ~ /^trimite:/) { t = substr(stare[id], 9); if (!(t in are)) print "reguli-proiect.tsv, „" id "”: trimite spre „" t "”, care nu exista" > P } }
+            for (c in ctx) if (!(c in are)) print (substr(c, 1, 1) == "R" ? "regula " : "lectia ") (substr(c, 2) + 0) " din context-sesiune.html nu are rand in reguli-proiect.tsv" > P
+            if (cate["P"] + 0 != cnp + 0) print "I. Principii: " cnp " in context-sesiune.html, " cate["P"] + 0 " in reguli-proiect.tsv" > P
+            if (cate["M"] + 0 != cnm + 0) print "II. Mecanica: " cnm " puncte in context-sesiune.html, " cate["M"] + 0 " in reguli-proiect.tsv" > P
+            printf "%d %d %d %d %d\n", n, cate["P"], cate["M"], cate["R"], cate["L"] > (P ".n")
+            for (i = 1; i <= 99; i++) if (i in fara) { lst = lst sep "[" i "] (numita la:" fara[i] ")"; sep = ", " }
+            if (lst != "") print lst > A }' "$W/r25.rr" \
+      || echo "[25] citirea lui reguli-proiect.tsv s-a oprit cu eroare (awk) — registrul nu e verificat" >> "$W/r25.rp"
+  fi
+fi
+if [ -s "$W/r25.rp" ]; then sort -u "$W/r25.rp" | while IFS= read -r l; do problema "$l"; done
+else read -r rn rp rm rr rl < "$W/r25.rp.n"
+  ok "reguli-proiect.tsv: $rn reguli si lectii (principii $rp, mecanica $rm, reguli $rr, lectii $rl), aceleasi ca in context-sesiune.html; fiecare G[NN] e o sectiune a garzii, fiecare U: un script sau un mod, fiecare test numit exista"
+  if [ -s "$W/r25.ra" ]; then atentie "sectiuni ale garzii numite in reguli-proiect.tsv fara niciun test t in suita (regula 41, punctul 4; PROBLEMA dupa punctul 5 din ordinea aprobata): $(cat "$W/r25.ra")"; fi
+fi
