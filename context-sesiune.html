@@ -164,7 +164,10 @@ II. MECANICA — cum lucrăm (procedurile și formatele; se schimbă cu motiv sc
     ls -l; ssh-add înainte de primul commit (commiturile se semnează); aplica.sh primește
     calea completă a repo-ului; jurnalul întâi. O comandă care așteaptă tastatura (less,
     --sigileaza, --confirma) stă SINGURĂ în blocul ei. Ce e doar de comparat cu ochii (o
-    listă așteptată pe ecran) se scrie în text, niciodată într-un bloc de comenzi.
+    listă așteptată pe ecran) se scrie în text, niciodată într-un bloc de comenzi. Ultimul pas
+    numerotat, după push-ul hub-ului: ștergerea patch-urilor livrate, cu numele lor exacte,
+    niciodată cu un tipar (pas215: rm pas*.patch a șters și patch-urile noi, înainte de
+    aplicare). Aprobat de Bogdan pe 1 dec.
 26. Sigiliul lui Bogdan (pas141): un patch care atinge scripturile gărzii se predă cu lista
     exactă a fișierelor schimbate și noi; Bogdan aplică, apoi rulează
     sh /home/bogdan/.norgedan/pazitor.sh --sigileaza, compară lista de pe ecran cu cea din
@@ -303,6 +306,12 @@ II. MECANICA — cum lucrăm (procedurile și formatele; se schimbă cu motiv sc
 42. Alternanța (hotărâtă de Bogdan pe 30 nov., pas213, la propunerea din audit, A1): un pas de
     structură, apoi un capitol. Ia locul suspendării din regula 36. Motivul: din pas186 până în
     pas211, 31 de pași de structură și niciunul de conținut. Ordinea aprobată stă în status 3b.
+    Suspendată de regula 43 (1 dec.) până la încheierea structurii.
+43. Întâi structura (hotărâtă de Bogdan pe 1 dec., pas216): structura se întărește întâi, până o
+    terminăm; de conținut ne ocupăm după. Scopul: scripturile bine închegate, ca să poată verifica
+    și aduce la zi conținutul din corpusuri. Ce înseamnă „terminată” (lista închisă de pași) și
+    excepțiile: de hotărât de Bogdan, după propunerile din auditul din 1 dec.
+    (jurnal: audit-structura-2026-12-01.md, §6).
 
 III. LECȚIILE — lista de verificare a unui capitol (fiecare vine dintr-o greșeală reală):
  1. --cauta pe fiecare fapt corectat: toate locurile unde apare, în toate documentele,
@@ -416,7 +425,7 @@ commit).  22 — om.  23 — G [13] (semnul ↗, dovezi.html la zi).  24 — om 
 25 — om; aplica.sh cere calea completă.  26 — G [24], [10] (reguli.tsv, martorul).
 27 — G [18], [19] arată; om.  28 — U tablou.sh [2] arată ce lipsește; om.  29 — garda
 oprește corpusul publicat înaintea hub-ului (pas167); om.  30 — G [20] (nivelul sursei);
-om.  31–35 — om.  36 — om.  37 — G [1] (documente.tsv), [10] (reguli.tsv).  38 — om.  39 — om.  40 — om.  41 — G [25] pentru scripturi și „teste = da” (pas210) și, din pas215, pentru reguli și lecții (scripts/reguli-proiect.tsv).  42 — G [11] (contorul, pas215); om.
+om.  31–35 — om.  36 — om.  37 — G [1] (documente.tsv), [10] (reguli.tsv).  38 — om.  39 — om.  40 — om.  41 — G [25] pentru scripturi și „teste = da” (pas210) și, din pas215, pentru reguli și lecții (scripts/reguli-proiect.tsv).  42 — G [11] (contorul, pas215); om; suspendată de 43.  43 — om; până la pasul care îl învață pe [11] starea regulilor, contorul numără încă după 42 (atenționare știută).
 III. Lecțiile: 3 — U citeste-sursa.py, G [20] (citatul exact); 5 — G [19] (superlativele,
 arătate); 7 — G [3]; 8 — U --cifre, G [23] L8; 9 — G [14]; 13 — G [17], parțial;
 18 — G [13], parțial (același id); 25 — G [22], parțial (până la punctul (i));

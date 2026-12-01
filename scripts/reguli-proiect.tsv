@@ -49,7 +49,7 @@ R21	regula	Securitate si viteza pe dovada, nu pe gust	om U:teste-garda.sh G[10]	
 R22	regula	Copiile lui Claude, cat mai aproape de ale lui Bogdan	om	-	vie
 R23	regula	Cititorul vede dovezile (semnul spre dovezi.html)	G[13]	-	vie
 R24	regula	Punctele slabe nu se pierd si au intaietate	om	-	vie
-R25	regula	Forma unei livrari: pasi numerotati, cai complete	om U:aplica.sh	-	vie
+R25	regula	Forma unei livrari: pasi numerotati, cai complete; la final stergerea patch-urilor, cu numele lor	om U:aplica.sh	-	vie
 R26	regula	Sigiliul lui Bogdan	G[24] G[10]	-	vie
 R27	regula	Capitolul atins iese din lista de risc sau e spus	G[18] G[19] om	-	vie
 R28	regula	La sursa sta actul insusi, nu presa	U:tablou.sh om	-	vie
@@ -66,7 +66,8 @@ R38	regula	Ordinea auditului, pana la capat	om	-	vie
 R39	regula	Ordinea fiecarui pas: intai slabele, apoi ordinea	om	-	vie
 R40	regula	Inceputul si sfarsitul fiecarei discutii	om	-	vie
 R41	regula	Modelul: tot ce spunem despre sistem e verificat de sistem	G[25]	-	vie
-R42	regula	Alternanta: un pas de structura, apoi un capitol	G[11] om	-	vie
+R42	regula	Alternanta: un pas de structura, apoi un capitol (suspendata de R43 pana la incheierea structurii)	G[11] om	-	vie
+R43	regula	Intai structura, pana o terminam; continutul dupa	om	-	vie
 L01	lectie	--cauta pe fiecare fapt corectat, in toate documentele	om	-	vie
 L02	lectie	Casetele de cifre si cuprinsul, citite odata cu capitolul	om	-	vie
 L03	lectie	Citatul exact, din textul brut	U:citeste-sursa.py G[20]	-	vie
