@@ -57,8 +57,11 @@ if [ -s "$tm/adaugat" ]; then
   fi
   inj_fraze "$tm/adaugat" | sed 's/.*://' > "$tm/fr"
   inj_amestec "$tm/adaugat" | cut -d: -f2 >> "$tm/fr"
+  # pas221: litere latite (fullwidth) si U+FE0F dupa o litera - arata ca textul obisnuit
+  inj_latite "$tm/adaugat" | sed 's/.*://' >> "$tm/fr"
+  inj_vs16 "$tm/adaugat" | sed 's/.*://' >> "$tm/fr"
   if [ -s "$tm/fr" ]; then
-    echo "ATENTIE: linii adaugate cu fraze adresate masinilor sau litere din alfabete amestecate — citeste-le inainte de commit:"
+    echo "ATENTIE: linii adaugate cu fraze adresate masinilor, litere din alfabete amestecate, litere latite sau U+FE0F dupa o litera — citeste-le inainte de commit:"
     sort -n -u "$tm/fr" | while IFS= read -r n; do sed -n "${n}p" "$tm/harta" | awk -F'\t' '{ print "    " $1 ", randul " $2 " din patch" }'; done
   else
     echo "ok   1b. liniile adaugate: niciun caracter invizibil, nicio fraza adresata masinilor"

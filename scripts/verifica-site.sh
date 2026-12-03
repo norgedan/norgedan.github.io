@@ -2484,6 +2484,13 @@ titlu 22 "Text ascuns si instructiuni pentru masini (prompt injection)"
 #   Limite, spuse: textul de aceeasi culoare cu fundalul nu e prins (culorile se compun din
 #   CSS); o litera latina cu diacritice scrisa decompus (litera + semn combinat) e lasata
 #   deoparte; „μm” cu mu grecesc e prins — se scrie cu semnul micro (µ, U+00B5).
+# pas221 (F2, punctul (i)): frazele si cu spatii multiple, spatiu neseparabil sau rupte pe doua
+#   randuri; selectorii de variatie U+FE00-FE0E si U+E0100-E01EF = invizibile; U+FE0F dupa
+#   altceva decat un simbol sau un emoji = PROBLEMA; literele latite (fullwidth) = PROBLEMA;
+#   proba proprie a lui citeste-sursa.py (--proba) ruleaza aici, iar proba comuna a listelor
+#   trece prin functia lui fraza() (aceeasi normalizare).  Limita: awk nu aduce literele latite
+#   la forma obisnuita (NFKC) — de aceea ele sunt PROBLEMA in paginile noastre, iar in sursele
+#   citite le normalizeaza citeste-sursa.py.
 # pas181: tiparele stau in scripts/injectii.sh, comune cu aplica.sh (o singura copie)
 inj_invpat "$W/invpat"
 # fis22 = textul citit de oameni si de masini: paginile, registrele, README-urile (*.md, din
@@ -2517,6 +2524,11 @@ while IFS= read -r f; do
   inj_amestec "$f" 2>/dev/null | while IFS= read -r l; do
     n=${l#"$f":}; b=${n#*:}; n=${n%%:*}
     echo "$rel, randul $n: litere din alfabete amestecate (latin + chirilic/grec): «$b»"; done >> "$W/p22"
+  # pas221: litere latite (fullwidth) si U+FE0F dupa o litera — arata ca textul obisnuit
+  inj_latite "$f" 2>/dev/null | sed 's/.*://' | while IFS= read -r n; do
+    echo "$rel, randul $n: litere latite (fullwidth) — scrie literele obisnuite"; done >> "$W/p22"
+  inj_vs16 "$f" 2>/dev/null | sed 's/.*://' | while IFS= read -r n; do
+    echo "$rel, randul $n: selector de variatie (U+FE0F) dupa altceva decat un simbol sau emoji — invizibil"; done >> "$W/p22"
 done < "$W/fis22"
 # pas90: o litera scrisa ca entitate („demonstr&#97;t”, „10&#94;120”) se vede normal in
 # pagina, dar nu mai e gasita de [7] si [13].  Site-ul foloseste doar &nbsp; &lt; &gt;
@@ -2570,7 +2582,7 @@ if command -v python3 > /dev/null 2>&1; then
   elif ! python3 -I -B -c 'import importlib.util, sys
 s = importlib.util.spec_from_file_location("cs", sys.argv[1]); m = importlib.util.module_from_spec(s); s.loader.exec_module(m)
 for i, l in enumerate(open(sys.argv[2], encoding="utf-8"), 1):
-    if m.INJ.search(l): print(i)' "$SCRIPT_DIR/citeste-sursa.py" "$W/pr22t" > "$W/pr22p" 2> "$W/pr22e"; then
+    if m.fraza(l): print(i)' "$SCRIPT_DIR/citeste-sursa.py" "$W/pr22t" > "$W/pr22p" 2> "$W/pr22e"; then
     problema "proba frazelor: citeste-sursa.py nu s-a putut incarca ($(head -n 1 "$W/pr22e")) — listele nu sunt comparate"
   else
     LC_ALL=C awk -F'\t' 'FILENAME == ARGV[1] { e[FNR] = $1; t[FNR] = $2; n = FNR; next }
@@ -2581,6 +2593,12 @@ for i, l in enumerate(open(sys.argv[2], encoding="utf-8"), 1):
       "$W/pr22" "$W/pr22s" "$W/pr22p" > "$W/pr22d"
     if [ -s "$W/pr22d" ]; then while IFS= read -r l; do problema "$l"; done < "$W/pr22d"
     else ok "proba frazelor: $(wc -l < "$W/pr22" | tr -d ' ') randuri, acelasi verdict in scripts/injectii.sh si citeste-sursa.py"; fi
+  fi
+  # pas221: proba proprie a cititorului de surse (ce prinde si ce lasa, fara retea)
+  if python3 -I -B "$SCRIPT_DIR/citeste-sursa.py" --proba > "$W/pr22c" 2>&1; then
+    ok "citeste-sursa.py --proba: $(tail -n 1 "$W/pr22c")"
+  else
+    problema "citeste-sursa.py --proba a picat: $(grep -e PICAT -e Error "$W/pr22c" | head -n 2 | tr '\n' ' ')$(tail -n 1 "$W/pr22c")"
   fi
 else
   echo "  (proba comuna a listelor de fraze sarita: python3 lipseste)"

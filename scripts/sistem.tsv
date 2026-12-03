@@ -24,7 +24,7 @@ textcap.awk	textul fiecarui capitol, cum il amprenteaza garda ([18], [19]); muta
 risc.awk	riscul unui capitol: cifre si superlative ([19]); mutat din verifica-site.sh (pas211)	-	-	verifica-site.sh,capitol.sh	da
 marcaje.awk	cititorul comun al marcajelor de afirmatie (pas196; garda [13] din pas197)	pagini:documentele	-	verifica-site.sh,dovezi.sh,texte.sh,subiect.sh,eveniment.sh,index.sh	da
 harta.awk	perechea RO-NO a capitolelor	-	-	verifica-site.sh,legaturi.sh,capitol.sh,document.sh	garda
-injectii.sh	tiparele: caractere invizibile, fraze adresate masinilor, alfabete amestecate	-	-	verifica-site.sh,aplica.sh	da
+injectii.sh	tiparele: caractere invizibile, fraze adresate masinilor, alfabete amestecate; din pas221 litere latite si U+FE0F	-	-	verifica-site.sh,aplica.sh	da
 legaturi.sh	legaturile dintre documente, capitole si teme (L1-L10); rescrie teme.html	capitole-subiecte.tsv,documente.tsv,subiecte.tsv,pagini:documentele	pagini:teme.html	verifica-site.sh,document.sh,capitol.sh,Bogdan,Claude	da
 dovezi.sh	pagina dovezilor, generata din registre	afirmatii.tsv,surse.tsv,surse-datorie.txt,documente.tsv,pagini:documentele	pagini:dovezi.html	verifica-site.sh,mostra.sh,Claude	da
 texte.sh	faptul scris o singura data: paginile comparate cu registrul	texte.tsv,pagini:documentele	pagini:documentele	verifica-site.sh,Claude	da

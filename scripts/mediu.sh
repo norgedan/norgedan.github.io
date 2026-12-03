@@ -38,7 +38,7 @@ fel_awk() {
     *mawk*)      echo "mawk|$v"; return ;;
     *"awk version 20"*) echo "one-true-awk|$v"; return ;;
   esac
-  # pagina de manual a awk-ului din OpenBSD descrie -V; --version poate lipsi acolo
+  # a doua incercare: -V (pe OpenBSD 8.0, awk 20250116 raspunde si la --version — vazut pe 3 dec.)
   v1=$($1 -V 2>&1 < /dev/null | head -1)
   case "$v1" in *"awk version 20"*) echo "one-true-awk|$v1"; return ;; esac
   v2=$($1 -W version 2>&1 < /dev/null | head -1)
@@ -104,9 +104,10 @@ if [ "$1" = "--proba" ]; then
   caz "ksh93 nu e din familia pdksh: oprit"                  "$P/ota"           "$P/ksh93" 1 "familia ksh93"
   caz "mksh e din familia pdksh: se poate verifica"          "$P/ota"           "$P/mksh"  0 "MEDIU OK"
   caz "caile de comparat sunt alese explicit"                "$P/nawk $P/ota"   "$P/ksh"   0 "AWK_OTA=$P/ota"
-  caz "one-true-awk care raspunde doar la -V (ca pe OpenBSD)" "$P/otav"          "$P/ksh"   0 "familia one-true-awk"
+  caz "one-true-awk care raspunde doar la -V" "$P/otav"          "$P/ksh"   0 "familia one-true-awk"
   caz "„awk” implicit care nu e one-true-awk: spus, nu ascuns"   "$P/awk $P/ota"    "$P/ksh"   0 "ATENTIE „awk” de aici e familia mawk"
   caz "nicio unealta gasita: oprit, cu amandoua lipsurile"   "$P/nuexista"      "$P/nuexista" 1 "lipseste one-true-awk si un shell din familia pdksh"
+  caz "oprit: spune si cum se repara"                        "$P/nawk"          "$P/ksh"   1 "Cum se repara in mediul lui Claude"
   if [ "$rau" -eq 0 ]; then echo "PROBA: toate verificarile au trecut ($nr)"; exit 0; fi
   echo "PROBA: $rau din $nr verificari au picat"; exit 1
 fi
@@ -192,6 +193,9 @@ fi
 if [ -n "$LIPSA" ]; then
   echo "MEDIU OPRIT — lipseste $LIPSA."
   echo "Nimic nu se raporteaza drept verificat (identic, trece, pe patru awk-uri) pana nu se instaleaza (regula 45)."
+  echo "Cum se repara in mediul lui Claude (Linux, apt): apt-get install -y original-awk gawk busybox mksh, apoi"
+  echo "  update-alternatives --install /usr/bin/awk awk /usr/bin/original-awk 1 --slave /usr/bin/nawk nawk /usr/bin/original-awk"
+  echo "  update-alternatives --set awk /usr/bin/original-awk   (pe OpenBSD, awk si ksh sunt in sistemul de baza)"
   exit 1
 fi
 echo "de comparat: AWK_OTA=$OTA   KSH=$PDK"
