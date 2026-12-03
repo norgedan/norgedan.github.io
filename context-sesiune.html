@@ -37,7 +37,7 @@ footer{margin-top:3.5rem;padding-top:1.4rem;border-top:1px solid var(--border);c
 <div class="wrap">
 
 <h1>Context de sesiune</h1>
-<p class="sub">De lipit la începutul fiecărei discuții noi · proiectul Norgedan · regulile la zi după pas207, 29 noiembrie 2026 (starea curentă: status-proiect.html)</p>
+<p class="sub">De lipit la începutul fiecărei discuții noi · proiectul Norgedan · regulile la zi după pas220, 3 decembrie 2026 (starea curentă: status-proiect.html)</p>
 
 <h2>Textul de copiat</h2>
 
@@ -222,8 +222,12 @@ II. MECANICA — cum lucrăm (procedurile și formatele; se schimbă cu motiv sc
 35. Pornirea unei discuții noi (pas186): Claude citește întâi „Puncte slabe deschise”
     (status 3a), „Pașii următori” (3b), ultima secțiune de sesiune din acest document și
     ultimele rânduri din jurnal; spune ce a găsit și, separat, ce nu a găsit; abia apoi
-    lucrul. Atașamentele se iau dintr-un singur folder, /home/bogdan/atasamente, golit întâi
-    (rm -f), apoi umplut din repo-uri (DOCUMENTARE.md, stare.txt), cu sumele verificate (sha256).
+    lucrul. Atașamentele se iau dintr-un singur folder, /home/bogdan/Downloads/atasamente, golit
+    întâi (rm -f), apoi umplut din repo-uri (DOCUMENTARE.md, stare.txt), cu sumele verificate
+    (sha256). Folderul stă în Downloads din 3 dec. (aprobat de Bogdan, scris în pas220): browserul
+    de pe OpenBSD, închis cu unveil, vede doar Downloads, iar din /home/bogdan/atasamente
+    atașamentele nu apăreau — lucru scris încă din septembrie în DOCUMENTARE §0, pe care pas215
+    nu l-a citit. Tot la pornire, Claude rulează scripts/mediu.sh și lipește ieșirea (regula 45).
     O sumă diferită de rândul lui Bogdan oprește pornirea până vine atașamentul bun — un
     atașament poate fi vechi chiar dacă fișierul de pe disc e bun (pas214; aprobat pas215).
 36. Regulile remodelării (scrise până în pas185 în status 3b; mutate aici în pas186 la
@@ -323,7 +327,16 @@ II. MECANICA — cum lucrăm (procedurile și formatele; se schimbă cu motiv sc
 44. Dovadă, nu afirmație (Bogdan, 1 dec., pas217): orice verificare raportată de Claude vine cu
     ieșirea comenzii lipită (sume, verdicte, versiuni), nu cu o propoziție despre ea. Motivul:
     în pas215, „aceeași ieșire pe mawk și pe one-true-awk” fusese scris într-un mediu fără
-    one-true-awk (corectat în pas216). Nivelul 1, lângă regula pentru mediu (S1).
+    one-true-awk (corectat în pas216). Nivelul 1, lângă regula pentru mediu (regula 45).
+45. Mediul cu care lucrăm (Bogdan, 1 dec., pas217 — „Ordinea funcțională”, nivelul 1; scrisă în
+    pas220, F1): la pornirea fiecărei discuții, Claude rulează scripts/mediu.sh și lipește
+    ieșirea (regula 44). Fără one-true-awk și fără un shell din familia pdksh (ksh-ul din
+    OpenBSD; mksh e ruda lui), nimic nu se raportează drept verificat — nici „identic”, nici
+    „trece”, nici „pe patru awk-uri” — până nu se instalează. Familia unui awk se citește din
+    versiunea lui, nu din nume (pe 1 dec., „nawk” era mawk); ce instalează sau schimbă Claude în
+    mediul lui se spune. Motivul: în pas215, o afirmație de verificare scrisă într-un mediu care
+    n-o putea face; în pas220, prima rulare pe mksh a prins în mediu.sh însuși tiparul care pe
+    ksh nu taie la „|” (aceeași capcană ca în pas64).
 
 III. LECȚIILE — lista de verificare a unui capitol (fiecare vine dintr-o greșeală reală):
  1. --cauta pe fiecare fapt corectat: toate locurile unde apare, în toate documentele,
@@ -373,9 +386,11 @@ III. LECȚIILE — lista de verificare a unui capitol (fiecare vine dintr-o gre�
     (pas177, Keefe și Szostak: cifra 1 la 10^11 era corectă, dar textul păstra doar
     remarca de mai târziu „se obține greu”, nu și concluzia articolului, că proteinele
     funcționale sunt destul de frecvente încât să fie găsite prin procese întâmplătoare).
-22. În mediul lui Claude, grep e ugrep: nu potrivește octeți izolați într-o expresie
-    (pas181). Tiparele pe octeți (alfabete, diacritice) se scriu în awk, ca în restul
-    gărzii; pe OpenBSD, awk citește octeții la fel (T223, rulat de Bogdan pe 23 nov.).
+22. În mediul lui Claude, în scripturi grep e GNU grep; ugrep e doar funcția grep din shell-ul
+    interactiv al lui Claude, care nu potrivește octeți izolați într-o expresie (pas181;
+    corectat în pas220, după `type grep` și mediu.sh). Tiparele pe octeți (alfabete,
+    diacritice) se scriu în awk, ca în restul gărzii; pe OpenBSD, awk citește octeții la fel
+    (T223, rulat de Bogdan pe 23 nov.).
 23. Orice regulă nouă a gărzii se încearcă întâi pe o copie stricată, înainte de livrare:
     o regulă care n-a prins nimic nu poate spune „OK” (pas182: în awk, „rand” e funcție
     internă; primul 25-sistem.sh nu rula, dar spunea OK). Regula de lucru a lui Claude,
@@ -438,7 +453,7 @@ commit).  22 — om.  23 — G [13] (semnul ↗, dovezi.html la zi).  24 — om 
 25 — om; aplica.sh cere calea completă.  26 — G [24], [10] (reguli.tsv, martorul).
 27 — G [18], [19] arată; om.  28 — U tablou.sh [2] arată ce lipsește; om.  29 — garda
 oprește corpusul publicat înaintea hub-ului (pas167); om.  30 — G [20] (nivelul sursei);
-om.  31–35 — om.  36 — om.  37 — G [1] (documente.tsv), [10] (reguli.tsv).  38 — om.  39 — om.  40 — om.  41 — G [25] pentru scripturi și „teste = da” (pas210) și, din pas215, pentru reguli și lecții (scripts/reguli-proiect.tsv).  42 — G [11] (contorul, pas215); om; suspendată de 43.  43 — om; până la pasul care îl învață pe [11] starea regulilor, contorul numără încă după 42 (atenționare știută).  44 — om; ieșirea lui mediu.sh, lipită la pornire, din S1.
+om.  31–35 — om.  36 — om.  37 — G [1] (documente.tsv), [10] (reguli.tsv).  38 — om.  39 — om.  40 — om.  41 — G [25] pentru scripturi și „teste = da” (pas210) și, din pas215, pentru reguli și lecții (scripts/reguli-proiect.tsv).  42 — G [11] (contorul, pas215); om; suspendată de 43.  43 — om; până la pasul care îl învață pe [11] starea regulilor, contorul numără încă după 42 (atenționare știută).  44 — om (ieșirea lipită).  45 — U mediu.sh (--proba: U50, U51); om (rularea la pornire, ieșirea lipită).
 III. Lecțiile: 3 — U citeste-sursa.py, G [20] (citatul exact); 5 — G [19] (superlativele,
 arătate); 7 — G [3]; 8 — U --cifre, G [23] L8; 9 — G [14]; 13 — G [17], parțial;
 18 — G [13], parțial (același id); 25 — G [22], parțial (până la punctul (i));
@@ -470,17 +485,18 @@ UNDE STAU CELELALTE (o singură casă pentru fiecare):
 
 <div class="nota">
   <p class="eticheta">Cum se atașează pe OpenBSD</p>
-  <p>Firefox e închis cu <code>unveil</code>: din directorul tău vede doar <code>~/Downloads</code> și <code>/tmp</code>. Deci: o copie proaspătă în Downloads, amprenta comparată cu fișierul din repo, atașarea, apoi copia ștearsă.</p>
-<pre class="cmd">cp /home/bogdan/norgedan-jurnal/DOCUMENTARE.md /home/bogdan/Downloads/DOCUMENTARE.md
-cp /home/bogdan/norgedan-jurnal/amprenta-reguli.txt /home/bogdan/Downloads/amprenta-reguli.txt
-sha256 /home/bogdan/norgedan-jurnal/DOCUMENTARE.md /home/bogdan/Downloads/DOCUMENTARE.md
-sha256 /home/bogdan/norgedan-jurnal/amprenta-reguli.txt /home/bogdan/Downloads/amprenta-reguli.txt</pre>
-  <p>Fiecare <code>sha256</code> trebuie să dea aceeași amprentă pe ambele rânduri. Apoi starea, de lipit în discuție așa cum iese (pas144):</p>
-<pre class="cmd">for r in norgedan.github.io corpus corpus2 opera limba limba-ro-final norgedan-jurnal; do git -C /home/bogdan/$r fetch -q origin; echo "$r $(git -C /home/bogdan/$r rev-parse --short=12 'HEAD^{tree}') $(git -C /home/bogdan/$r status -sb | head -1)"; done
-sh /home/bogdan/.norgedan/pazitor.sh --verifica; echo "sigiliu: $?"</pre>
-  <p>Fiecare rând trebuie să se termine cu <code>## main...origin/main</code>, fără nimic după; „sigiliu: 0” înseamnă gardă neschimbată de la sigilare. După atașare:</p>
-<pre class="cmd">rm /home/bogdan/Downloads/DOCUMENTARE.md
-rm /home/bogdan/Downloads/amprenta-reguli.txt</pre>
+  <p>Firefox e închis cu <code>unveil</code>: din directorul tău vede doar <code>~/Downloads</code> și <code>/tmp</code>. De aceea atașamentele stau într-un singur folder din Downloads, golit întâi (regula 35; din 3 dec., pas220 — înainte, <code>/home/bogdan/atasamente</code>, pe care browserul nu-l vedea). Comenzile, una câte una:</p>
+<pre class="cmd">mkdir -p /home/bogdan/Downloads/atasamente
+rm -f /home/bogdan/Downloads/atasamente/*
+: > /home/bogdan/stare.txt
+for r in norgedan.github.io norgedan-jurnal corpus corpus2 opera limba limba-ro-final; do git -C /home/bogdan/$r fetch -q origin; echo "== $r $(git -C /home/bogdan/$r rev-parse --short HEAD) $(git -C /home/bogdan/$r rev-parse --short 'HEAD^{tree}') $(git -C /home/bogdan/$r log -1 --format=%s)" >> /home/bogdan/stare.txt; git -C /home/bogdan/$r status -sb >> /home/bogdan/stare.txt; done
+sha256 /home/bogdan/norgedan-jurnal/DOCUMENTARE.md /home/bogdan/norgedan-jurnal/amprenta-reguli.txt >> /home/bogdan/stare.txt
+sh /home/bogdan/.norgedan/pazitor.sh --verifica >> /home/bogdan/stare.txt 2>&1; echo "pazitor: $?" >> /home/bogdan/stare.txt
+cp /home/bogdan/norgedan-jurnal/DOCUMENTARE.md /home/bogdan/norgedan-jurnal/amprenta-reguli.txt /home/bogdan/stare.txt /home/bogdan/Downloads/atasamente/
+sha256 /home/bogdan/Downloads/atasamente/*
+cat /home/bogdan/stare.txt</pre>
+  <p>Se atașează fișierele din <code>Downloads/atasamente</code> și se lipesc ieșirile ultimelor două comenzi. Fiecare rând de repo trebuie urmat de <code>## main...origin/main</code>, fără nimic după; „pazitor: 0” înseamnă gardă neschimbată de la sigilare; sumele din folder trebuie să fie cele din <code>stare.txt</code>. Alte fișiere din jurnal (o fișă, un audit) se copiază în același folder, cu suma lor. După atașare:</p>
+<pre class="cmd">rm -f /home/bogdan/Downloads/atasamente/*</pre>
   <p>Status și ghidul se pot da și ca link (sunt publice, cu noindex).</p>
 </div>
 
@@ -767,7 +783,7 @@ sh ~/norgedan.github.io/scripts/verifica-site.sh --confirma &lt;id&gt; '&lt;url&
 <h3>Lecțiile acestor zile</h3>
 <ul>
   <li>O cifră dintr-un articol se citește împreună cu concluzia autorilor despre ea (lecția 21).</li>
-  <li>În mediul lui Claude, grep e ugrep: tiparele pe octeți se scriu în awk (lecția 22).</li>
+  <li>În shell-ul interactiv al lui Claude, grep e ugrep (în scripturi, GNU grep): tiparele pe octeți se scriu în awk (lecția 22).</li>
   <li>Orice regulă nouă se încearcă întâi pe o copie stricată (lecția 23, aprobată de Bogdan).</li>
   <li>Un audit care numără nume, fără să citească înțelesul, propune reparații greșite (pas183: patru din șase „duplicate” nu erau).</li>
 </ul>
@@ -786,6 +802,7 @@ sh ~/norgedan.github.io/scripts/verifica-site.sh --confirma &lt;id&gt; '&lt;url&
 <ol>
   <li>Bogdan lipește „Textul de copiat” de la începutul acestei pagini și dă adresele: status-proiect.html, ghid-github-norgedan.html și această pagină, cu ancora <code>#sesiunea-23-noiembrie</code>.</li>
   <li>Bogdan atașează <code>DOCUMENTARE.md</code> și <code>amprenta-reguli.txt</code> și lipește rândurile cu arborii și sigiliul — comenzile sunt mai sus, la „Cum se atașează pe OpenBSD”.</li>
+  <li>Claude rulează <code>scripts/mediu.sh</code> și lipește ieșirea (regula 45); fără one-true-awk și un shell pdksh, nu raportează nimic drept verificat.</li>
   <li>Claude clonează cele 6 repo-uri publice, compară amprenta fiecărui atașament cu rândul sha256 al lui Bogdan (regula 34), își reface copia jurnalului, compară arborii cu rândurile lui Bogdan, citește 3a, 3b, această secțiune și ultimele rânduri din jurnal (regula 35), rulează garda și spune ce a găsit și ce nu — abia apoi începe lucrul, cu prima prioritate din status 3b.</li>
 </ol>
 <p>Arborii repo-urilor neatinse de pas184, la închidere (primele 12 caractere din <code>HEAD^{tree}</code>): corpus <code>ccabc4f3c380</code> · corpus2 <code>49e09c286e03</code> · opera <code>68919ceece8e</code> · limba <code>b0ebc4d0610b</code> · limba-ro-final <code>ec6b5827cb8a</code>. Hub-ul și jurnalul: cei de după pas184, din rândurile lui Bogdan.</p>

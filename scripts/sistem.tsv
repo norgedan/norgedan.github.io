@@ -34,6 +34,7 @@ pazitor.sh	sigiliul lui Bogdan, din afara repo-urilor	-	afara:.norgedan/sigiliu.
 hooks/pre-push	poarta: garda la fiecare push	documente.tsv	-	Bogdan	da
 teste-garda.sh	suita de teste a garzii	documente.tsv,pagini:copiile clonelor	pagini:copiile clonelor	Bogdan,Claude	garda
 aplica.sh	aplica un patch, cu toate verificarile, fara commit	-	pagini:repo-ul tinta	Bogdan	da
+mediu.sh	mediul cu care lucram: uneltele si familia lor, proba diferentelor stiute; oprit fara one-true-awk si un shell pdksh (pas220, F1; regula 45)	-	-	Claude,Bogdan	da
 subiect.sh	indexul de subiecte: tot ce spune site-ul despre un subiect	afirmatii-subiecte.tsv,afirmatii.tsv,capitole-subiecte.tsv,capitole-verificate.tsv,documente.tsv,subiecte.tsv	-	Bogdan,Claude	da
 eveniment.sh	evenimentul si efectele lui	afirmatii.tsv,efecte.tsv,evenimente.tsv,subiecte.tsv,texte.tsv	-	subiect.sh,Bogdan,Claude	da
 index.sh	indexul generat: capitolele si marcajele lor (pas203)	documente.tsv	-	Bogdan,Claude,capitol.sh,document.sh	da

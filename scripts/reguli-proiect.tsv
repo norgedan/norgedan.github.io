@@ -59,7 +59,7 @@ R31	regula	Propunerile, separat, la fiecare predare	om	-	vie
 R32	regula	Ce e slab sau neverificat se trateaza prioritar	om	-	vie
 R33	regula	Ce nu e scris in repo nu exista	om	-	vie
 R34	regula	Atasamentul se verifica, nu se crede	om	-	vie
-R35	regula	Pornirea unei discutii noi; folderul de atasamente	om	-	vie
+R35	regula	Pornirea unei discutii noi; folderul de atasamente (Downloads/atasamente, din pas220)	om	-	vie
 R36	regula	Regulile remodelarii; numirea; regula surselor	om	-	vie
 R37	regula	Doua hotarari de structura: numele fisierelor, fiecare regula un script	G[1] G[10]	-	vie
 R38	regula	Ordinea auditului, pana la capat	om	-	vie
@@ -69,6 +69,7 @@ R41	regula	Modelul: tot ce spunem despre sistem e verificat de sistem	G[25]	-	vi
 R42	regula	Alternanta: un pas de structura, apoi un capitol (suspendata de R43 pana la incheierea structurii)	G[11] om	-	vie
 R43	regula	Intai structura, pana la capatul ORDINII FINALE (status 3b); exceptii: termenele la scadenta si un fapt gasit fals; tintele structurii; nivelurile regulilor	om	-	vie
 R44	regula	Dovada, nu afirmatie: verificarea raportata vine cu iesirea lipita	om	-	vie
+R45	regula	Mediul cu care lucram: mediu.sh la pornire, iesirea lipita; fara one-true-awk si un shell pdksh nu se verifica nimic	U:mediu.sh om	U50 U51	vie
 L01	lectie	--cauta pe fiecare fapt corectat, in toate documentele	om	-	vie
 L02	lectie	Casetele de cifre si cuprinsul, citite odata cu capitolul	om	-	vie
 L03	lectie	Citatul exact, din textul brut	U:citeste-sursa.py G[20]	-	vie
@@ -90,7 +91,7 @@ L18	lectie	Un fapt adus la zi, in toate documentele cu acelasi id	G[13]	-	vie
 L19	lectie	La reluare, intai starea copiilor	om	-	vie
 L20	lectie	Discutie noua dupa o zi de lucru	om	-	vie
 L21	lectie	Cifra unui articol, cu concluzia autorilor	om	-	vie
-L22	lectie	In mediul lui Claude, grep e ugrep	om	-	vie
+L22	lectie	In scripturile lui Claude grep e GNU grep; ugrep doar in shell-ul lui interactiv (corectat pas220)	U:mediu.sh om	-	vie
 L23	lectie	Regula noua, intai pe o copie stricata	om	-	vie
 L24	lectie	Un audit citeste intelesul, nu numara nume	om	-	vie
 L25	lectie	Exemplele de atac se descriu, nu se scriu literal	G[22]	-	vie

@@ -131,7 +131,7 @@ t() {
 #   TRECE   unealta merge (iesire 0) si spune tiparul — o unealta care tace nu trece
 #   SEMNAL  tiparul apare;  ABSENT  tiparul nu apare, dar unealta a scris ceva
 # Martorii (fara mutatie) sunt numiti in MARTORI_U; ceilalti trec prin santinela din pas63.
-MARTORI_U=" U00 U03 U04 U09 U10 U11 U19 U20 U27 U31 U32 U34 U35 U37 U39 U41 U44 "
+MARTORI_U=" U00 U03 U04 U09 U10 U11 U19 U20 U27 U31 U32 U34 U35 U37 U39 U41 U44 U50 "
 u() {
   id=$1; astept=$2; tip=$3; descr=$4; cmd=$5
   if [ -n "$ALES" ] && ! echo " $ALES " | grep -qF " $id "; then return; fi
@@ -748,6 +748,8 @@ mut_U30() { printf 'diff --git a/x.txt b/x.txt\n--- a/x.txt\n+++ b/x.txt\n@@ -0,
 mut_U33() { CSF=norgedan.github.io/scripts/capitole-subiecte.tsv; awk -F'\t' '!($1 == "corpus2-B" && $2 == "orient")' "$CSF" > "$CSF.t" && mv "$CSF.t" "$CSF"; }
 mut_U36() { EVF=norgedan.github.io/scripts/evenimente.tsv; awk -F'\t' -v OFS='\t' '$1 == "gaza-armistitiu-un-an" { $3 = "nuexista" } { print }' "$EVF" > "$EVF.t" && mv "$EVF.t" "$EVF"; }
 mut_U38() { SF=norgedan.github.io/scripts/sistem.tsv; awk -F'\t' '$1 != "capitol.sh"' "$SF" > "$SF.t" && mv "$SF.t" "$SF"; }
+# pas220 (F1): mediu.sh — recunoasterea unui awk stricata: mawk luat drept one-true-awk
+mut_U51() { rep norgedan.github.io/scripts/mediu.sh 's/echo "mawk|$v"; return/echo "one-true-awk|$v"; return/'; }
 mut_U40() { AFF=norgedan.github.io/scripts/afirmatii.tsv; awk -F'\t' -v OFS='\t' '$1 == "gallant-2024" { $8 = "2020-01-01" } { print }' "$AFF" > "$AFF.t" && mv "$AFF.t" "$AFF"; }
 # pas211: fisa capitolului (riscul ca [19], L8, erorile, ultima schimbare, termenul trecut),
 # verificarea de la inceputul intervalului in schimbari.sh, termenele evenimentelor in tablou.sh
@@ -1113,6 +1115,9 @@ u U46 SEMNAL  "la sursa: datorie (la inceput: verificat pas185)" "schimbari.sh: 
 u U47 SEMNAL  "DEPASIT  2020-01-01  abu-dhabi-2026-11" "tablou.sh: termenul unui eveniment, depasit — apare la „De facut” (pas211)"  "tablou.sh"
 u U48 PICA    "e DEJA APLICAT"                   "aplica.sh: patch-ul unui pas aplicat a doua oara — spus ca atare (pas213)"  "aplica.sh corpus zz.patch 022aaf358a53e319f88dbfae8ee9d1b66afce4753ee484e566bc12c924761864"
 u U49 PICA    "patch-ul nu se aplica"            "aplica.sh: patch care nu se aplica nici direct, nici invers — refuzat, fara „deja aplicat” (pas213)"  "aplica.sh corpus ok.patch 81fbc63c69ab0a8e1095fcba53b397d05855f8d43b791a2a1c3af3d79e3cfa6d"
+# ── pas220 (F1): mediul lui Claude — mediu.sh, regula 45 ────────────────────
+u U50 TRECE   "PROBA: toate verificarile au trecut" "mediu.sh: proba proprie, pe unelte false facute de el (one-true-awk, „nawk” care e mawk, pdksh, mksh, ksh93), martor"  "mediu.sh --proba"
+u U51 PICA    "verificari au picat"              "mediu.sh: mawk recunoscut drept one-true-awk — proba proprie il prinde"  "mediu.sh --proba"
 echo ""
 echo "  $rulate teste rulate · $gresite cu verdict gresit · $deschise vulnerabilitati inca deschise"
 echo ""
