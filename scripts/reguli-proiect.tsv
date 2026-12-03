@@ -94,7 +94,7 @@ L21	lectie	Cifra unui articol, cu concluzia autorilor	om	-	vie
 L22	lectie	In scripturile lui Claude grep e GNU grep; ugrep doar in shell-ul lui interactiv (corectat pas220)	U:mediu.sh om	-	vie
 L23	lectie	Regula noua, intai pe o copie stricata	om	-	vie
 L24	lectie	Un audit citeste intelesul, nu numara nume	om	-	vie
-L25	lectie	Exemplele de atac se descriu, nu se scriu literal	G[22]	-	vie
+L25	lectie	Exemplele de atac se descriu, nu se scriu literal	G[22]	T225 T263 T264 T268	vie
 L26	lectie	Timpul, pe one-true-awk	om	-	vie
 L27	lectie	Ordinea de evaluare diferita intre awk-uri	om	-	vie
 L28	lectie	Nicio iesire direct dintr-un for (k in ...)	U:teste-garda.sh	-	vie
@@ -102,3 +102,4 @@ L29	lectie	Un test se verifica pe el insusi	om	-	vie
 L30	lectie	Intr-o functie interioara, $1..$9 sunt ale ei	om	-	vie
 L31	lectie	Un rand nou se citeste in locul unde intra	om	-	vie
 L32	lectie	sed in teste doar POSIX	U:teste-garda.sh	-	vie
+L33	lectie	In comenzile lui Claude un backslash-u cu patru cifre devine caracterul insusi; tiparele invizibile se scriu ocolit	G[22] om	T226 T266	vie
