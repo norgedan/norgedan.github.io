@@ -1274,6 +1274,12 @@ if [ "$MOD" != ci ] && [ "$MOD" != tablou ]; then
     # urmeaza un capitol.  Sub doua randuri cu eticheta, tace (nu are ce numara).
     # doar eticheta de la inceputul randului (in text pot fi pomeniti si alti pasi)
     al=$(grep -E '^\| 20[0-9][0-9]-[01][0-9]-[0-3][0-9]' "$JURNAL/DOCUMENTARE.md" | sed -n 's/^| [^|]*| \(pas[0-9][0-9]*[a-z]* \[[^]]*\]\).*/\1/p' | tail -n 2)
+    # pas225 (F4, punctul A9): regula ca data — starea regulii 42 se citeste din registru; cat
+    # timp e „suspendata:R43” (intai structura), contorul nu cere un capitol.
+    r42=$(awk -F'\t' '$1 == "R42" { print $6 }' "$HUB/scripts/reguli-proiect.tsv" 2>/dev/null)
+    case "$r42" in
+      suspendata:*) ok "regula 42 (alternanta) e suspendata de ${r42#suspendata:} (reguli-proiect.tsv): contorul nu cere un capitol"; al="" ;;
+    esac
     if [ "$(printf '%s\n' "$al" | grep -c '\[')" -eq 2 ] && ! printf '%s\n' "$al" | grep -q '\[[^]]*con'; then
       atentie "regula 42 (alternanta): ultimii doi pasi din jurnal sunt de structura ($(printf '%s\n' "$al" | cut -d' ' -f1 | tr '\n' ' ' | sed 's/ $//')) — urmeaza un capitol"
     fi

@@ -37,7 +37,7 @@ footer{margin-top:3.5rem;padding-top:1.4rem;border-top:1px solid var(--border);c
 <div class="wrap">
 
 <h1>Context de sesiune</h1>
-<p class="sub">De lipit la începutul fiecărei discuții noi · proiectul Norgedan · regulile la zi după pas223, 3 decembrie 2026 (starea curentă: status-proiect.html)</p>
+<p class="sub">De lipit la începutul fiecărei discuții noi · proiectul Norgedan · regulile la zi după pas225, 5 decembrie 2026 (starea curentă: status-proiect.html)</p>
 
 <h2>Textul de copiat</h2>
 
@@ -324,6 +324,12 @@ II. MECANICA — cum lucrăm (procedurile și formatele; se schimbă cu motiv sc
     mici — statusul: starea, 3a, 3b; istoria doar în jurnal. Regulile se așază pe niveluri
     (0 arbitrul: P01, P02; 1 securitatea, lanțul de încredere; 2 adevărul conținutului;
     3 coerența; 4 procesul și memoria; 5 lista capitolului); la ciocnire câștigă nivelul de sus.
+    Din pas225 (F4), nivelul fiecărei reguli și lecții stă în coloana „nivel” din
+    scripts/reguli-proiect.tsv, verificată de [25]: o regulă de sus nu trimite spre una de jos și
+    nu poate fi suspendată de una de jos. Numerele regulilor rămân nume stabile — ordinea o dă
+    nivelul, nu numărul. Lista de control a structurii stă în scripts/tinta.tsv, verificată tot
+    de [25]: fiecare punct deschis are pasul lui, iar când auditul de închidere (F11) e bifat,
+    niciun punct nu mai poate rămâne deschis.
 44. Dovadă, nu afirmație (Bogdan, 1 dec., pas217): orice verificare raportată de Claude vine cu
     ieșirea comenzii lipită (sume, verdicte, versiuni), nu cu o propoziție despre ea. Motivul:
     în pas215, „aceeași ieșire pe mawk și pe one-true-awk” fusese scris într-un mediu fără
@@ -459,7 +465,7 @@ commit).  22 — om.  23 — G [13] (semnul ↗, dovezi.html la zi).  24 — om 
 25 — om; aplica.sh cere calea completă.  26 — G [24], [10] (reguli.tsv, martorul).
 27 — G [18], [19] arată; om.  28 — U tablou.sh [2] arată ce lipsește; om.  29 — garda
 oprește corpusul publicat înaintea hub-ului (pas167); om.  30 — G [20] (nivelul sursei);
-om.  31–35 — om.  36 — om.  37 — G [1] (documente.tsv), [10] (reguli.tsv).  38 — om.  39 — om.  40 — om.  41 — G [25] pentru scripturi și „teste = da” (pas210) și, din pas215, pentru reguli și lecții (scripts/reguli-proiect.tsv).  42 — G [11] (contorul, pas215); om; suspendată de 43.  43 — om; până la pasul care îl învață pe [11] starea regulilor, contorul numără încă după 42 (atenționare știută).  44 — om (ieșirea lipită).  45 — U mediu.sh (--proba: U50, U51); om (rularea la pornire, ieșirea lipită).
+om.  31–35 — om.  36 — om.  37 — G [1] (documente.tsv), [10] (reguli.tsv).  38 — om.  39 — om.  40 — om.  41 — G [25] pentru scripturi și „teste = da” (pas210) și, din pas215, pentru reguli și lecții (scripts/reguli-proiect.tsv).  42 — G [11] (contorul, pas215); om; suspendată de 43 — în registru „suspendata:R43”, pe care [11] o citește din pas225 (contorul tace; T274).  43 — G [25] (nivelurile din reguli-proiect.tsv și lista de control scripts/tinta.tsv, din pas225; T271–T273, T275–T278); om.  44 — om (ieșirea lipită).  45 — U mediu.sh (--proba: U50, U51); om (rularea la pornire, ieșirea lipită).
 III. Lecțiile: 3 — U citeste-sursa.py, G [20] (citatul exact); 5 — G [19] (superlativele,
 arătate); 7 — G [3]; 8 — U --cifre, G [23] L8; 9 — G [14]; 13 — G [17], parțial;
 18 — G [13], parțial (același id); 25 — G [22] (din pas221, după punctul (i)); 33 — G [22] (un caracter invizibil ajuns într-un fișier, și în cod), om (tiparul scris ocolit);

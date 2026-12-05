@@ -147,10 +147,13 @@ else
               while ((getline l < KF) > 0) ctx[l] = 1
               st["P"] = "principiu"; st["M"] = "mecanica"; st["R"] = "regula"; st["L"] = "lectie" }
       { n++; ord[n] = $1
-        if (NF != 6) { print "reguli-proiect.tsv, randul „" $1 "”: " NF " coloane in loc de 6" > P; next }
-        for (i = 1; i <= 6; i++) if ($i == "") { print "reguli-proiect.tsv, randul „" $1 "”: coloana " i " goala (pune -)" > P; next }
+        if (NF != 7) { print "reguli-proiect.tsv, randul „" $1 "”: " NF " coloane in loc de 7" > P; next }
+        for (i = 1; i <= 7; i++) if ($i == "") { print "reguli-proiect.tsv, randul „" $1 "”: coloana " i " goala (pune -)" > P; next }
         if ($1 in are) print "reguli-proiect.tsv: „" $1 "” de doua ori" > P
         are[$1] = 1; stare[$1] = $6
+        # pas225 (F4, A2-A3): nivelul 0-5 din ordinea functionala
+        if ($7 !~ /^[0-5]$/) print "reguli-proiect.tsv, „" $1 "”: nivel = „" $7 "” (0-5: arbitrul, securitatea, adevarul, coerenta, procesul, lista capitolului)" > P
+        else nv[$1] = $7 + 0
         if ($1 !~ /^[PMRL][0-9][0-9]$/) { print "reguli-proiect.tsv: id-ul „" $1 "” nu are forma P01, M01, R16, L01" > P; next }
         k = substr($1, 1, 1); cate[k]++
         if ($2 != st[k]) print "reguli-proiect.tsv, „" $1 "”: strat „" $2 "” in loc de „" st[k] "”" > P
@@ -169,10 +172,13 @@ else
           print "reguli-proiect.tsv, „" $1 "”: aplica = „" a "” (G[NN], U:x sau om)" > P }
         if ($5 != "-") { m = split($5, x, " ")
           for (j = 1; j <= m; j++) if (!(x[j] in tid)) print "reguli-proiect.tsv, „" $1 "”: testul " x[j] " nu exista in teste-garda.sh" > P }
-        if ($6 != "vie" && $6 != "istorie" && $6 !~ /^trimite:[PMRL][0-9][0-9]$/) print "reguli-proiect.tsv, „" $1 "”: stare = „" $6 "” (vie, istorie sau trimite:ID)" > P }
+        if ($6 != "vie" && $6 != "istorie" && $6 !~ /^(trimite|suspendata):[PMRL][0-9][0-9]$/) print "reguli-proiect.tsv, „" $1 "”: stare = „" $6 "” (vie, istorie, trimite:ID sau suspendata:ID)" > P }
       END { if (n == 0) { print "reguli-proiect.tsv nu are niciun rand — regulile nu se pot verifica" > P; exit }
             for (i = 1; i <= n; i++) { id = ord[i]
-              if (stare[id] ~ /^trimite:/) { t = substr(stare[id], 9); if (!(t in are)) print "reguli-proiect.tsv, „" id "”: trimite spre „" t "”, care nu exista" > P } }
+              if (stare[id] ~ /^trimite:/) { t = substr(stare[id], 9); if (!(t in are)) print "reguli-proiect.tsv, „" id "”: trimite spre „" t "”, care nu exista" > P
+                else if ((id in nv) && (t in nv) && nv[id] < nv[t]) print "reguli-proiect.tsv, „" id "” (nivelul " nv[id] ") trimite spre „" t "” (nivelul " nv[t] "): o regula de sus nu se sprijina pe una de jos (la ciocnire castiga nivelul de sus)" > P }
+              if (stare[id] ~ /^suspendata:/) { t = substr(stare[id], 12); if (!(t in are)) print "reguli-proiect.tsv, „" id "”: suspendata de „" t "”, care nu exista" > P
+                else if ((id in nv) && (t in nv) && nv[t] > nv[id]) print "reguli-proiect.tsv, „" id "” (nivelul " nv[id] ") e suspendata de „" t "” (nivelul " nv[t] "): o regula de jos nu o poate opri pe una de sus" > P } }
             for (c in ctx) if (!(c in are)) print (substr(c, 1, 1) == "R" ? "regula " : "lectia ") (substr(c, 2) + 0) " din context-sesiune.html nu are rand in reguli-proiect.tsv" > P
             if (cate["P"] + 0 != cnp + 0) print "I. Principii: " cnp " in context-sesiune.html, " cate["P"] + 0 " in reguli-proiect.tsv" > P
             if (cate["M"] + 0 != cnm + 0) print "II. Mecanica: " cnm " puncte in context-sesiune.html, " cate["M"] + 0 " in reguli-proiect.tsv" > P
@@ -184,6 +190,37 @@ else
 fi
 if [ -s "$W/r25.rp" ]; then sort -u "$W/r25.rp" | while IFS= read -r l; do problema "$l"; done
 else read -r rn rp rm rr rl < "$W/r25.rp.n"
-  ok "reguli-proiect.tsv: $rn reguli si lectii (principii $rp, mecanica $rm, reguli $rr, lectii $rl), aceleasi ca in context-sesiune.html; fiecare G[NN] e o sectiune a garzii, fiecare U: un script sau un mod, fiecare test numit exista"
+  ok "reguli-proiect.tsv: $rn reguli si lectii (principii $rp, mecanica $rm, reguli $rr, lectii $rl), aceleasi ca in context-sesiune.html; fiecare G[NN] e o sectiune a garzii, fiecare U: un script sau un mod, fiecare test numit exista; fiecare cu nivelul 0-5, fara trimiteri de sus in jos"
   if [ -s "$W/r25.ra" ]; then atentie "sectiuni ale garzii numite in reguli-proiect.tsv fara niciun test t in suita (regula 41, punctul 4; PROBLEMA dupa punctul 5 din ordinea aprobata): $(cat "$W/r25.ra")"; fi
+fi
+
+# ── pas225 (F4, punctul B16): lista de control a structurii, ca registru ─────────────
+# scripts/tinta.tsv: fiecare punct cu pasul si starea lui; FACUT cu pasul numit; cand F11
+# (auditul de inchidere) e FACUT, niciun punct nu mai poate ramane DE_FACUT sau DESCHIS.
+TT="$SCRIPT_DIR/tinta.tsv"; : > "$W/r25.tt"
+if [ ! -s "$TT" ]; then echo "lipseste scripts/tinta.tsv (lista de control a structurii) sau e gol" >> "$W/r25.tt"
+else
+  grep -v '^#' "$TT" | grep -v '^[[:space:]]*$' | awk -F'\t' -v P="$W/r25.tt" '
+    { n++
+      if (NF != 5) { print "tinta.tsv, randul „" $1 "”: " NF " coloane in loc de 5" > P; next }
+      for (i = 1; i <= 5; i++) if ($i == "") { print "tinta.tsv, randul „" $1 "”: coloana " i " goala (pune -)" > P; next }
+      if ($1 in are) print "tinta.tsv: „" $1 "” de doua ori" > P
+      are[$1] = 1
+      if ($1 !~ /^(A[0-9]+|B[0-9]+|F11)$/) print "tinta.tsv: id-ul „" $1 "” nu are forma A1, B1 sau F11" > P
+      if ($3 !~ /^(F[1-9]|F1[01]|propriu|-)$/) print "tinta.tsv, „" $1 "”: pas = „" $3 "” (F1-F11, propriu sau -)" > P
+      if ($4 !~ /^(SCRIS|DE_FACUT|FACUT|SE_APLICA|DESCHIS)$/) { print "tinta.tsv, „" $1 "”: stare = „" $4 "” (SCRIS, DE_FACUT, FACUT, SE_APLICA, DESCHIS)" > P; next }
+      st[$4]++
+      if ($4 == "DE_FACUT" && $3 == "-") print "tinta.tsv, „" $1 "”: DE_FACUT fara pas — fiecare punct deschis are pasul lui" > P
+      if ($4 == "FACUT" && $5 !~ /pas[0-9]+/) print "tinta.tsv, „" $1 "”: FACUT fara pasul numit in nota (pasNNN) — facut inseamna dovedit" > P
+      if ($1 == "F11") f11 = $4
+      if ($4 == "DE_FACUT" || $4 == "DESCHIS") desc = desc " " $1 }
+    END { if (n == 0) { print "tinta.tsv nu are niciun punct" > P; exit }
+          if (!("F11" in are)) print "tinta.tsv: lipseste randul F11 (auditul de inchidere)" > P
+          if (f11 == "FACUT" && desc != "") print "tinta.tsv: F11 e FACUT, dar raman deschise:" desc > P
+          printf "%d %d %d %d %d %d\n", n, st["FACUT"], st["DE_FACUT"], st["SCRIS"], st["SE_APLICA"], st["DESCHIS"] > (P ".n") }' \
+    || echo "[25] citirea lui tinta.tsv s-a oprit cu eroare (awk) — lista de control nu e verificata" >> "$W/r25.tt"
+fi
+if [ -s "$W/r25.tt" ]; then sort -u "$W/r25.tt" | while IFS= read -r l; do problema "$l"; done
+else read -r tn tf td ts ta tq < "$W/r25.tt.n"
+  ok "tinta.tsv: $tn puncte in lista de control — FACUT $tf, DE_FACUT $td, SCRIS $ts, SE_APLICA $ta, DESCHIS $tq; fiecare punct deschis are pasul lui"
 fi

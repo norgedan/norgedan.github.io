@@ -1,0 +1,47 @@
+# tinta.tsv (pas225, F4, punctul B16) - lista de control a structurii, ca registru.
+# Pana in pas224, tabelul statea in norgedan-jurnal/tinta-structura-2026-12-01.md (care pastreaza
+# intrarea si cele doua texte-anexa, cum le-a atasat Bogdan); de acum sta aici, verificat de [25].
+# Regula listei (pas218): fiecare pas F inchide punctele lui si le bifeaza aici, in acelasi patch.
+# Coloane (TAB):  id  punct  pas  stare  nota
+#   id     A1..A15 (ordinea functionala), B1..B19 (ce as face diferit), F11 (auditul de inchidere)
+#   pas    F1..F11 = pasul din ORDINEA FINALA (status 3b); propriu = un pas al lui; - = fara pas F
+#   stare  SCRIS (hotarat si scris), DE_FACUT, FACUT (facut si dovedit: nota numeste pasul),
+#          SE_APLICA (regula de lucru, la fiecare pas), DESCHIS (o hotarare a lui Bogdan)
+#   nota   unde e facut sau scris; - daca nu e nimic de spus
+# [25] cere: 5 coloane, nimic gol; id unic, in forma; pas si stare din liste; DE_FACUT cu pas;
+#   FACUT cu pasul numit in nota (pasNNN); cand F11 e FACUT, niciun punct DE_FACUT sau DESCHIS.
+A1	Nivelurile 0-5 si regula de precedenta (la ciocnire castiga nivelul de sus; P01 arbitrul)	-	SCRIS	context, regula 43
+A2	Incadrarea fiecarei reguli intr-un nivel (lista din anexa A)	F4	FACUT	pas225: coloana nivel in reguli-proiect.tsv, 85 de randuri; P08, P10, R44, L04, L15, L33 incadrate de Claude
+A3	[25] verifica nivelul si precedenta (o regula de jos nu trimite peste una de sus)	F4	FACUT	pas225: [25] - nivelul 0-5, nicio trimitere sau suspendare de jos in sus (T271-T273)
+A4	Numerele regulilor raman (nu se renumeroteaza; ordinea o da nivelul)	F4	FACUT	pas225: scris in antetul lui reguli-proiect.tsv si in regula 43: numerele raman, ordinea o da nivelul
+A5	Mediul: mediu.sh la pornire; fara one-true-awk si ksh nu se verifica nimic	F1	FACUT	pas220: scripts/mediu.sh, regula 45, U50-U51
+A6	P12 cu iesirea lipita	-	SCRIS	regula 44
+A7	L22 corectata: in scripturile lui Claude grep e GNU grep, ugrep doar in shell-ul interactiv	F1	FACUT	pas220: lectia 22 in context, L22 in reguli-proiect.tsv
+A8	P11 si proba textului ascuns (punctul (i)), L25	F2	FACUT	pas221: injectii.sh, citeste-sursa.py, [22], T263-T270
+A9	[11] citeste starea regulilor (alternanta suspendata nu mai da "urmeaza un capitol")	F4	FACUT	pas225: [11] citeste starea lui R42 (suspendata:R43) si tace (T274)
+A10	Contradictia P01 / R43: exceptiile (termene la scadenta, fapt gasit fals)	-	SCRIS	context, regula 43
+A11	R42 suspendata de R43	-	SCRIS	context, regula 42
+A12	R36 si R37 trec la istorie (R37 inlocuita de F9: doar sectiunile lente)	F4	DE_FACUT	-
+A13	L20: "discutie noua dupa o zi de lucru"	-	SCRIS	context, lectia 20
+A14	R24, R32, R38 trimit la R39	F4	DE_FACUT	-
+A15	Termenul pentru afirmatiile despre proceduri in curs	F10	DE_FACUT	-
+B1	"Fiecare regula un script" doar pentru sectiunile lente sau schimbatoare ([13], [22], [14], [4]); cele mici raman in dirijor	F9	DE_FACUT	-
+B2	Modul --doar NN al garzii (testele tintite fara mutari)	F6	DE_FACUT	-
+B3	Tinta: un singur cititor pentru fiecare lucru citit din pagini	F8	DE_FACUT	tinta SCRISA in context (regula 43, tinta 2); se face la F8, F9
+B4	Mai putine reguli: 10-15 reguli de sus, scurte	F4	DE_FACUT	-
+B5	Lectiile de capitol intr-o lista tiparita de capitol.sh, de bifat	F5	DE_FACUT	-
+B6	Documentele de lucru mici: statusul = starea, 3a, 3b (fara sectiunile vechi din septembrie-octombrie, subtitlul la zi); istoria in jurnal	F3	FACUT	pas223: status 245 KB -> 49 KB; arhiva/status-pana-la-pas222.html
+B7	(f) arhiva DOCUMENTARE, devreme	F3	FACUT	pas223: 358 KB -> 28 KB; arhiva/DOCUMENTARE-pana-la-pas211.md
+B8	Dovada, nu afirmatie	-	SCRIS	regula 44
+B9	Modelul amenintarilor pe o pagina (jurnal)	F3	FACUT	pas222: amenintari.md
+B10	Mostra citirii de catre om, aleasa dupa risc: din afirmatiile citite doar de Claude, intai FAPT, actualitate, cifre mari (precizat si aprobat de Bogdan, 3 dec., pas224)	F10	DE_FACUT	-
+B11	Revizuirea norvegienei de un vorbitor nativ	-	SCRIS	status 3a (Grav); cere un om - Bogdan; punct slab
+B12	Cifra progresului (capitole verificate pe saptamana) in tablou.sh	F10	DE_FACUT	-
+B13	Martorul din jurnal: pastrat sau scos, dupa ce acopera sigiliul	F4	DE_FACUT	-
+B14	Intrebarea deschisa: dupa F11, alternanta sau tot "intai structura"?	-	DESCHIS	status 3b; Bogdan
+B15	Lectia despre Claude: plasele (sumele, aplica.sh, sigiliul, testele, citirea lui Bogdan) nu se slabesc niciodata	F4	DE_FACUT	-
+B16	Lista de control devine registru (scripts/tinta.tsv); [25] cere pas si stare pentru fiecare punct, iar la F11 niciun punct DE FACUT (aprobat de Bogdan, 1 dec., pas219)	F4	FACUT	pas225: scripts/tinta.tsv, verificat de [25] (T275-T278)
+B17	La inceputul fiecarui pas F, raspunsul lui Claude arata ce puncte din lista inchide pasul (aprobat de Bogdan, 1 dec., pas219)	F1	SE_APLICA	de la F1: pas220 a aratat A5, A7
+B18	Formulele de "jailbreak" in romana si norvegiana intra doar dupa ce le masuram pe site, intr-un pas al lor (aprobat de Bogdan, 3 dec., pas222)	propriu	DE_FACUT	-
+B19	Garda arata separat afirmatiile cu citatul exact gasit de masina in sursa si pe cele doar declarate; intai se masoara ce face azi `--surse` (aprobat de Bogdan, 3 dec., pas224; remediu pentru A2 din amenintari.md)	F10	DE_FACUT	-
+F11	Auditul de inchidere a structurii: cand e FACUT, niciun punct nu mai poate fi DE_FACUT sau DESCHIS	F11	DE_FACUT	-
