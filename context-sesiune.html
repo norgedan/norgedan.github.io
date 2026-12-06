@@ -37,7 +37,7 @@ footer{margin-top:3.5rem;padding-top:1.4rem;border-top:1px solid var(--border);c
 <div class="wrap">
 
 <h1>Context de sesiune</h1>
-<p class="sub">De lipit la începutul fiecărei discuții noi · proiectul Norgedan · regulile la zi după pas225, 5 decembrie 2026 (starea curentă: status-proiect.html)</p>
+<p class="sub">De lipit la începutul fiecărei discuții noi · proiectul Norgedan · regulile la zi după pas227, 6 decembrie 2026 (starea curentă: status-proiect.html)</p>
 
 <h2>Textul de copiat</h2>
 
@@ -153,13 +153,9 @@ II. MECANICA — cum lucrăm (procedurile și formatele; se schimbă cu motiv sc
 23. Cititorul vede dovezile: fiecare afirmație marcată are după ea semnul ↗ spre
     dovezi.html, generată din registre (sh scripts/dovezi.sh --scrie, după orice schimbare
     în afirmatii.tsv, surse.tsv sau într-un marcaj). Citatele rămân în registru (pas130).
-24. Punctele slabe nu se pierd și au întâietate. Fiecare „Slab” și „Neverificat” de la o
-    predare intră, în același pas, în lista „Puncte slabe deschise” din status, cu gravitatea
-    lui. Pasul următor se ocupă întâi de ele, după gravitate, înaintea lucrărilor noi. Un
-    punct iese din listă doar cu motiv scris în jurnal: rezolvat, sau acceptat cu motiv.
-    (Ordinea față de lucrarea din status 3b: regula 39, pas197.)
-    Curățenia (site, repo-uri, OpenBSD) se face la rularea săptămânală: o comandă care
-    doar listează; șterge doar Bogdan (pas131, aprobată de Bogdan).
+24. Punctele slabe nu se pierd și au întâietate — regula stă în 39 (din pas227, A14: aceeași
+    ordine era spusă în patru locuri; cuvintele ei au fost mutate acolo neschimbate, iar
+    numărul rămâne, A4).
 25. Forma unei livrări (10–11 nov): descărcarea patch-urilor e pas numerotat, urmat de un
     ls -l; ssh-add înainte de primul commit (commiturile se semnează); aplica.sh primește
     calea completă a repo-ului; jurnalul întâi. O comandă care așteaptă tastatura (less,
@@ -173,7 +169,7 @@ II. MECANICA — cum lucrăm (procedurile și formatele; se schimbă cu motiv sc
     sh /home/bogdan/.norgedan/pazitor.sh --sigileaza, compară lista de pe ecran cu cea din
     discuție și scrie „da” doar dacă sunt identice. Altfel push-ul e oprit de paznic.
     După o schimbare în scripts/reguli/ sau lib.awk, Claude rulează --reguli; amprentele
-    și martorul din jurnal vin în patch-uri.
+    vin în patch (martorul din jurnal, scos în pas227: sigiliul păzește și registrul).
 27. Un capitol atins de un pas de conținut ori iese din lista de risc (verificat întreg și
     înregistrat cu --capitole), ori rămâne în „Puncte slabe deschise” cu ce anume i-a
     rămas necitit (pas142–pas143: corpus2-B#orient corectat, dar tot primul la risc).
@@ -204,11 +200,8 @@ II. MECANICA — cum lucrăm (procedurile și formatele; se schimbă cu motiv sc
     fiecare predare, lângă „cu bune și cu rele”, Claude pune o secțiune separată,
     „Propunerile mele”, cu ce propune, fiecare pe rândul ei, ca Bogdan să le vadă și să
     le aprobe una câte una. Nimic din propuneri nu intră în text fără aprobarea lui.
-32. Ce e slab, slab verificat sau neverificat se tratează PRIORITAR — REGULĂ A RUTINEI
-    (hotărâtă de Bogdan pe 21 nov., pas177): la începutul fiecărui pas, întâi punctele
-    slabe deschise și ce a rămas NEVERIFICAT, apoi lucrul nou. Unde Claude nu poate citi
-    sursa, îi dă lui Bogdan adresa exactă și ce să caute acolo. (Ordinea față de lucrarea
-    din status 3b: regula 39, pas197.)
+32. Ce e slab, slab verificat sau neverificat se tratează PRIORITAR — regula stă în 39 (din
+    pas227, A14; cuvintele ei, mutate acolo neschimbate).
 33. Ce nu e scris în repo nu există — REGULĂ A RUTINEI (hotărâtă de Bogdan pe 23 nov.,
     pas186): orice hotărâre, promisiune, punct slab sau propunere aprobată intră în fișier
     în același pas (status 3a sau 3b, context, jurnal), nu „data viitoare”; publicarea
@@ -230,51 +223,54 @@ II. MECANICA — cum lucrăm (procedurile și formatele; se schimbă cu motiv sc
     nu l-a citit. Tot la pornire, Claude rulează scripts/mediu.sh și lipește ieșirea (regula 45).
     O sumă diferită de rândul lui Bogdan oprește pornirea până vine atașamentul bun — un
     atașament poate fi vechi chiar dacă fișierul de pe disc e bun (pas214; aprobat pas215).
-36. Regulile remodelării (scrise până în pas185 în status 3b; mutate aici în pas186 la
-    curățenia din 3b, cuvintele neschimbate): Alternanta „un pas de structura, un capitol” e
-    suspendata pe durata ei; nicio regula noua de garda in afara celor cerute de constructia
-    noua; securitatea ramane cum e. (Precizat în pas190: regulile de securitate din pas152, pas181
-    și pas182 au fost adăugate cu aprobarea lui Bogdan, ca abateri spuse; o regulă nouă de gardă
-    cere tot aprobarea lui.) Regula tare a lui Bogdan: la unirea capitolelor sensul
-    nu se schimba — intai fisa de unire (fiecare idee, cu locul unde traieste dupa), nimic
-    nu dispare fara aprobarea lui. Regula numirii, a lui Bogdan (15 nov.): binele se numeste
-    bine si raul rau; a numi raul bine sau binele rau e o greseala, care se recunoaste si se
-    corecteaza cand apare. Nu se eticheteaza capitole intregi; la fiecare eveniment, fisa
-    spune ce s-a schimbat in bine, ce in rau si urmarile, cu subiectele legate — raul numit
-    se sprijina pe fapta documentata si pe criteriul spus (Scriptura, dreptul
-    international), urmarile sunt afirmatii cu sursa. Precizat pe 15 nov. (seara): greseala
-    (fara voie sau din slabiciune) se deosebeste de raul facut cu buna stiinta; „cu buna
-    stiinta” se scrie doar cand intentia e documentata (ordin, hotarare de instanta,
-    declaratia faptasului, fapta repetata dupa avertisment) — altfel se numesc fapta si
-    roadele si se spune ca intentia nu e stabilita. Regula surselor (15 nov.), in locul
-    dublei confirmari: Claude citeste o data sursele cele mai de incredere si prezinta fisa
-    cu bune si cu rele, Bogdan spune ce nu i se pare in regula; sursa primara unde exista,
-    doua surse independente la faptele disputate, si se spune cine sustine ce. Confirmarea
-    omului nu blocheaza niciun pas; mostra ramane la rularea de sambata. Fiecare fisa are
-    randul „semnale la citire”. Proba de drum: dupa pasul (3), Gaza trebuie sa se poata
-    aduce la zi dintr-o singura fisa; altfel ne oprim si regandim. Rularea de sambata si
-    termenele raman.
+36. Unirea capitolelor, numirea, regula surselor, proba de drum (scrise până în pas185 în
+    status 3b; mutate aici în pas186 la curățenia din 3b, cuvintele neschimbate; titlul la zi
+    în pas227, A12). Regula tare a lui Bogdan: la unirea capitolelor sensul nu se schimba —
+    intai fisa de unire (fiecare idee, cu locul unde traieste dupa), nimic nu dispare fara
+    aprobarea lui. Regula numirii, a lui Bogdan (15 nov.): binele se numeste bine si raul rau;
+    a numi raul bine sau binele rau e o greseala, care se recunoaste si se corecteaza cand
+    apare. Nu se eticheteaza capitole intregi; la fiecare eveniment, fisa spune ce s-a schimbat
+    in bine, ce in rau si urmarile, cu subiectele legate — raul numit se sprijina pe fapta
+    documentata si pe criteriul spus (Scriptura, dreptul international), urmarile sunt
+    afirmatii cu sursa. Precizat pe 15 nov. (seara): greseala (fara voie sau din slabiciune) se
+    deosebeste de raul facut cu buna stiinta; „cu buna stiinta” se scrie doar cand intentia e
+    documentata (ordin, hotarare de instanta, declaratia faptasului, fapta repetata dupa
+    avertisment) — altfel se numesc fapta si roadele si se spune ca intentia nu e stabilita.
+    Regula surselor (15 nov.), in locul dublei confirmari: Claude citeste o data sursele cele
+    mai de incredere si prezinta fisa cu bune si cu rele, Bogdan spune ce nu i se pare in
+    regula; sursa primara unde exista, doua surse independente la faptele disputate, si se
+    spune cine sustine ce. Confirmarea omului nu blocheaza niciun pas; mostra ramane la rularea
+    de sambata. Fiecare fisa are randul „semnale la citire”. Proba de drum: dupa pasul (3),
+    Gaza trebuie sa se poata aduce la zi dintr-o singura fisa; altfel ne oprim si regandim.
+    Rularea de sambata si termenele raman.
+    Istorie (pas227, A12, aprobat de Bogdan pe 6 dec.): clauzele remodelării, depășite —
+    alternanța e regula 42 (suspendată de 43), iar o regulă nouă de gardă cere aprobarea lui
+    Bogdan și o amenințare scrisă în amenintari.md. Cuvintele lor, păstrate: „Alternanta „un
+    pas de structura, un capitol” e suspendata pe durata ei; nicio regula noua de garda in
+    afara celor cerute de constructia noua; securitatea ramane cum e. (Precizat în pas190:
+    regulile de securitate din pas152, pas181 și pas182 au fost adăugate cu aprobarea lui
+    Bogdan, ca abateri spuse; o regulă nouă de gardă cere tot aprobarea lui.)”
 37. Două hotărâri de structură (scrise până în pas185 în status 3b; mutate aici în pas186,
-    cuvintele neschimbate). Din auditul structural din 10 nov.: Hotarat: fisierele NU se
-    redenumesc (adresele publice raman); documente.tsv e singurul loc care cunoaste calea,
-    niciun script nu ghiceste din nume. Fiecare regula un script (propunerea lui Bogdan,
-    aprobata pe 9 nov., forma punctului 6): verifica-site.sh ramane intrarea (hook, CI si
-    comenzile nu se schimba) si devine dirijorul; regulile in scripts/reguli/NN-nume.sh, cu
-    o pregatire comuna si o singura biblioteca de functii; un registru al regulilor cu
-    amprenta fiecarui script — unul lipsa sau schimbat = PROBLEMA, iar [10] cere acelasi set
-    in toate repo-urile; mutarea cate o sectiune, cu dovada: iesirea garzii identica octet
-    cu octet inainte si dupa pe site neschimbat si aceleasi verdicte ale suitei; pilotul
-    [21] sau [20], masurat (atunci, 9 nov., in mediul lui Claude, garda: 39,5 s; la pas180, 24,8 s; din care [13] 30%,
-    [14] 14%, [4] 14%); daca castigul nu se vede, ne oprim. La sfarsit, testele tintite
-    (doar regula lor); martorul T00 si rularea de sambata raman pe garda intreaga.
-38. Ordinea auditului — PRIORITATE PÂNĂ LA CAPĂT (hotărâtă de Bogdan pe 24 nov., pas190):
-    propunerile din auditul limbajului comun (jurnal: audit-limbaj-2026-11-24.md), plus auditul
-    de conținut și legăturile dintre corpusuri, subiecte și teme, se fac toate, până la capăt,
-    în ordinea din status 3b, punctul (00), înaintea oricărei alte lucrări. Scopul: structura
-    și conținutul să se înțeleagă reciproc, ca un tot unitar. La fiecare pas, Claude citește
-    lista din status 3b (din repo, nu din memorie), spune la ce punct suntem și ce urmează; un
-    punct se bifează doar cu dovada scrisă în jurnal. Punctele slabe găsite pe drum (regula 32)
-    se tratează în pasul lor. Regula se încheie când lista e gata, cu rând în jurnal.
+    cuvintele neschimbate; a doua adusă la zi în pas227). Din auditul structural din 10 nov.:
+    Hotarat: fisierele NU se redenumesc (adresele publice raman); documente.tsv e singurul loc
+    care cunoaste calea, niciun script nu ghiceste din nume. Fiecare regulă un script, forma de
+    la 1 dec. (B1, „Ce aș face diferit”, aprobată de Bogdan „întocmai”, pas217; punctul F9 din
+    ORDINEA FINALĂ): se mută în scripts/reguli/ doar secțiunile lente sau care se schimbă des
+    ([13], [22], [14], [4]); cele mici și stabile rămân în dirijor; testele țintite vin
+    dintr-un mod --doar NN al gărzii (B2, F6).
+    Forma din 9 nov. (mecanismul rămâne pentru secțiunile care se mută; ținta „toate” a fost
+    înlocuită pe 1 dec.): „Fiecare regula un script (propunerea lui
+    Bogdan, aprobata pe 9 nov., forma punctului 6): verifica-site.sh ramane intrarea (hook, CI
+    si comenzile nu se schimba) si devine dirijorul; regulile in scripts/reguli/NN-nume.sh, cu
+    o pregatire comuna si o singura biblioteca de functii; un registru al regulilor cu amprenta
+    fiecarui script — unul lipsa sau schimbat = PROBLEMA, iar [10] cere acelasi set in toate
+    repo-urile; mutarea cate o sectiune, cu dovada: iesirea garzii identica octet cu octet
+    inainte si dupa pe site neschimbat si aceleasi verdicte ale suitei; pilotul [21] sau [20],
+    masurat (atunci, 9 nov., in mediul lui Claude, garda: 39,5 s; la pas180, 24,8 s; din care
+    [13] 30%, [14] 14%, [4] 14%); daca castigul nu se vede, ne oprim. La sfarsit, testele
+    tintite (doar regula lor); martorul T00 si rularea de sambata raman pe garda intreaga.”
+38. Ordinea auditului — regula stă în 39 (din pas227, A14; cuvintele ei, mutate acolo
+    neschimbate).
 39. Ordinea fiecărui pas — REGULĂ TARE (hotărâtă de Bogdan pe 27 nov., pas197):
     1. Întâi punctele rele și slabe (status 3a) și ce a rămas NEVERIFICAT, după gravitate —
        grav, mediu, ușor —, ca să nu strice ce construim (regulile 24 și 32).
@@ -285,12 +281,30 @@ II. MECANICA — cum lucrăm (procedurile și formatele; se schimbă cu motiv sc
        aceeași limbă cu conținutul.
     Fiecare răspuns al lui Claude începe cu „Unde suntem”: punctul din (00), slabele tratate,
     tabloul mare. Fiecare rând din jurnal începe la fel: „Punctul: (x). Slabe tratate: ….
-    Tabloul mare: …”. Regulile 24, 32 și 38 rămân; regula 39 le pune în ordine.
+    Tabloul mare: …”. Regulile 24, 32 și 38 trimit aici (pas227).
     Ce înseamnă „întâi” (precizare aprobată de Bogdan pe 27 nov., pas198): punctele care
     strică lucrul de acum — greșeli, ce a rămas NEVERIFICAT din pasul trecut, ce atinge
     partea la care lucrăm — și toate cele grave. Un punct care are deja locul lui în ordinea
     (00) se face acolo, la locul lui (de pildă, lentilele sunt punctul (d), iar cele 148 de
     capitole neverificate intră la (g)).
+    Din pas227 (A14), regula 39 e casa regulilor 24, 32 și 38, care trimit aici; cuvintele lor
+    stau mai jos, neschimbate. Din 24: Fiecare „Slab” și „Neverificat” de la o predare intră,
+    în același pas, în lista „Puncte slabe deschise” din status, cu gravitatea lui. Pasul
+    următor se ocupă întâi de ele, după gravitate, înaintea lucrărilor noi. Un punct iese din
+    listă doar cu motiv scris în jurnal: rezolvat, sau acceptat cu motiv. Curățenia (site,
+    repo-uri, OpenBSD) se face la rularea săptămânală: o comandă care doar listează; șterge
+    doar Bogdan (pas131, aprobată de Bogdan). Din 32 (REGULĂ A RUTINEI, hotărâtă de Bogdan pe
+    21 nov., pas177): la începutul fiecărui pas, întâi punctele slabe deschise și ce a rămas
+    NEVERIFICAT, apoi lucrul nou. Unde Claude nu poate citi sursa, îi dă lui Bogdan adresa
+    exactă și ce să caute acolo. Din 38 (PRIORITATE PÂNĂ LA CAPĂT, hotărâtă de Bogdan pe 24
+    nov., pas190): propunerile din auditul limbajului comun (jurnal:
+    audit-limbaj-2026-11-24.md), plus auditul de conținut și legăturile dintre corpusuri,
+    subiecte și teme, se fac toate, până la capăt, în ordinea din status 3b, punctul (00),
+    înaintea oricărei alte lucrări. Scopul: structura și conținutul să se înțeleagă reciproc,
+    ca un tot unitar. La fiecare pas, Claude citește lista din status 3b (din repo, nu din
+    memorie), spune la ce punct suntem și ce urmează; un punct se bifează doar cu dovada scrisă
+    în jurnal. Punctele slabe găsite pe drum (regula 32) se tratează în pasul lor. Regula se
+    încheie când lista e gata, cu rând în jurnal.
 40. Începutul și sfârșitul fiecărei discuții (hotărâtă de Bogdan pe 29 nov., pas207): la
     pornire, după regula 35, și la încheiere, Claude spune pe scurt, în aceeași formă:
     unde suntem (punctul din ordinea (00) și ce s-a publicat), tabloul mare (cum se leagă
@@ -433,6 +447,12 @@ III. LECȚIILE — lista de verificare a unui capitol (fiecare vine dintr-o gre�
     pentru caractere invizibile se scriu ocolit (un înlocuitor pus în locul backslash-ului,
     sau octeți în octal), iar după editare fișierul se caută după caractere invizibile reale.
     Aprobată de Bogdan pe 3 dec.
+34. Plasele nu se slăbesc niciodată: sumele, aplica.sh, sigiliul, testele, citirea lui Bogdan
+    (B15, „Ce aș face diferit”, aprobat de Bogdan „întocmai” pe 1 dec.). Ele răspund limitelor
+    lui Claude: citește prin unelte, greșește la detalii, nu rulează pe mașina lui Bogdan. O
+    plasă iese doar când alta, mai puternică, prinde tot ce prindea ea — cu motivul scris în
+    amenintari.md și cu aprobarea lui Bogdan (pas227: martorul din jurnal, acoperit întreg de
+    sigiliu; sigiliul îl scrie doar Bogdan, martorul îl scria patch-ul lui Claude).
 
 CINE APLICĂ REGULA (pas192, punctul (a) din regula 38): G = garda la push, cu secțiunea;
 U = o unealtă care se rulează la cerere; om = doar noi, la citire. O regulă fără G nu e
@@ -461,14 +481,14 @@ II. Mecanica:
 16 — G [23] L2 (o singură casă pe temă), L4 (semnal); om.  17 — G [23] L1–L10, [13]
 (afirmatii-subiecte.tsv).  18 — capitole.awk, harta.awk; G [18], [19], [21], [23] L1.
 19 — G [11].  20 — G [23] L9, [18].  21 — om, U teste-garda.sh; G [10] (acțiunile fixate pe
-commit).  22 — om.  23 — G [13] (semnul ↗, dovezi.html la zi).  24 — om (status 3a).
-25 — om; aplica.sh cere calea completă.  26 — G [24], [10] (reguli.tsv, martorul).
+commit).  22 — om.  23 — G [13] (semnul ↗, dovezi.html la zi).  24 — trimite la 39.
+25 — om; aplica.sh cere calea completă.  26 — G [24], [10] (reguli.tsv).
 27 — G [18], [19] arată; om.  28 — U tablou.sh [2] arată ce lipsește; om.  29 — garda
 oprește corpusul publicat înaintea hub-ului (pas167); om.  30 — G [20] (nivelul sursei);
-om.  31–35 — om.  36 — om.  37 — G [1] (documente.tsv), [10] (reguli.tsv).  38 — om.  39 — om.  40 — om.  41 — G [25] pentru scripturi și „teste = da” (pas210) și, din pas215, pentru reguli și lecții (scripts/reguli-proiect.tsv).  42 — G [11] (contorul, pas215); om; suspendată de 43 — în registru „suspendata:R43”, pe care [11] o citește din pas225 (contorul tace; T274).  43 — G [25] (nivelurile din reguli-proiect.tsv și lista de control scripts/tinta.tsv, din pas225; T271–T273, T275–T278); om.  44 — om (ieșirea lipită).  45 — U mediu.sh (--proba: U50, U51); om (rularea la pornire, ieșirea lipită).
+om.  31, 33–35 — om.  32 — trimite la 39.  36 — om.  37 — G [1] (documente.tsv), [10] (reguli.tsv).  38 — trimite la 39.  39 — om (casa lui 24, 32, 38, din pas227).  40 — om.  41 — G [25] pentru scripturi și „teste = da” (pas210) și, din pas215, pentru reguli și lecții (scripts/reguli-proiect.tsv).  42 — G [11] (contorul, pas215); om; suspendată de 43 — în registru „suspendata:R43”, pe care [11] o citește din pas225 (contorul tace; T274).  43 — G [25] (nivelurile din reguli-proiect.tsv și lista de control scripts/tinta.tsv, din pas225; T271–T273, T275–T278); om.  44 — om (ieșirea lipită).  45 — U mediu.sh (--proba: U50, U51); om (rularea la pornire, ieșirea lipită).
 III. Lecțiile: 3 — U citeste-sursa.py, G [20] (citatul exact); 5 — G [19] (superlativele,
 arătate); 7 — G [3]; 8 — U --cifre, G [23] L8; 9 — G [14]; 13 — G [17], parțial;
-18 — G [13], parțial (același id); 25 — G [22] (din pas221, după punctul (i)); 33 — G [22] (un caracter invizibil ajuns într-un fișier, și în cod), om (tiparul scris ocolit);
+18 — G [13], parțial (același id); 25 — G [22] (din pas221, după punctul (i)); 33 — G [22] (un caracter invizibil ajuns într-un fișier, și în cod), om (tiparul scris ocolit); 34 — om (o plasă scoasă: motivul în amenintari.md);
 32 — U teste-garda.sh (verificarea proprie a suitei, pas203); 28 — parțial, U testele pe patru awk-uri;
 celelalte (1, 2, 6, 11, 12, 14–17, 19–24, 26, 27, 29–31) — om; 4, 10 și 15 trimit la regula lor.
 
@@ -490,7 +510,7 @@ UNDE STAU CELELALTE (o singură casă pentru fiecare):
 <ul>
   <li><code>status-proiect.html</code> — ce ESTE acum: repo-uri, tablou, punctele slabe (3a), pașii următori (3b), comenzile (https://norgedan.github.io/status-proiect.html); istoricul pașilor stă în jurnal (DOCUMENTARE §9, cu arhiva lui), din pas223</li>
   <li><code>ghid-github-norgedan.html</code> — CUM și DE CE: proceduri, secțiunile gărzii (singura lor descriere), lecțiile BSD/POSIX (https://norgedan.github.io/ghid-github-norgedan.html)</li>
-  <li><code>DOCUMENTARE.md</code> și <code>amprenta-reguli.txt</code> — din repo-ul privat <code>norgedan-jurnal</code>; nu se publică nicăieri. Garda semnalează, doar local, când jurnalul rămâne în urma pașilor din hub. Din ele își reface Claude copia jurnalului într-o discuție nouă (martorul regulilor e al doilea fișier, din pas139).</li>
+  <li><code>DOCUMENTARE.md</code> — din repo-ul privat <code>norgedan-jurnal</code>; nu se publică nicăieri. Garda semnalează, doar local, când jurnalul rămâne în urma pașilor din hub. Din el (și din fișele atașate) își reface Claude copia jurnalului într-o discuție nouă. Până în pas227 se atașa și <code>amprenta-reguli.txt</code>, martorul regulilor; scos (B13): sigiliul acoperă tot ce acoperea el.</li>
   <li>Rândurile cu arborii celor 7 repo-uri și starea sigiliului (comenzile de mai jos, lipite în discuție): Claude clonează singur cele 6 repo-uri publice de pe GitHub și compară arborele fiecăruia cu rândul tău — același arbore înseamnă exact aceleași fișiere (regula 22).</li>
   <li>Textele Bibliei (<code>~/biblii/b1688.txt</code>, <code>~/biblii/Norsk-1930.json</code>) — numai dacă se lucrează pe citate. Biblia 1688 nu există în mediul lui Claude: o regulă nouă din [14] se confirmă pe mașina lui Bogdan, înainte de commit.</li>
 </ul>
@@ -502,9 +522,9 @@ UNDE STAU CELELALTE (o singură casă pentru fiecare):
 rm -f /home/bogdan/Downloads/atasamente/*
 : > /home/bogdan/stare.txt
 for r in norgedan.github.io norgedan-jurnal corpus corpus2 opera limba limba-ro-final; do git -C /home/bogdan/$r fetch -q origin; echo "== $r $(git -C /home/bogdan/$r rev-parse --short HEAD) $(git -C /home/bogdan/$r rev-parse --short 'HEAD^{tree}') $(git -C /home/bogdan/$r log -1 --format=%s)" >> /home/bogdan/stare.txt; git -C /home/bogdan/$r status -sb >> /home/bogdan/stare.txt; done
-sha256 /home/bogdan/norgedan-jurnal/DOCUMENTARE.md /home/bogdan/norgedan-jurnal/amprenta-reguli.txt >> /home/bogdan/stare.txt
+sha256 /home/bogdan/norgedan-jurnal/DOCUMENTARE.md >> /home/bogdan/stare.txt
 sh /home/bogdan/.norgedan/pazitor.sh --verifica >> /home/bogdan/stare.txt 2>&1; echo "pazitor: $?" >> /home/bogdan/stare.txt
-cp /home/bogdan/norgedan-jurnal/DOCUMENTARE.md /home/bogdan/norgedan-jurnal/amprenta-reguli.txt /home/bogdan/stare.txt /home/bogdan/Downloads/atasamente/
+cp /home/bogdan/norgedan-jurnal/DOCUMENTARE.md /home/bogdan/stare.txt /home/bogdan/Downloads/atasamente/
 sha256 /home/bogdan/Downloads/atasamente/*
 cat /home/bogdan/stare.txt</pre>
   <p>Se atașează fișierele din <code>Downloads/atasamente</code> și se lipesc ieșirile ultimelor două comenzi. Fiecare rând de repo trebuie urmat de <code>## main...origin/main</code>, fără nimic după; „pazitor: 0” înseamnă gardă neschimbată de la sigilare; sumele din folder trebuie să fie cele din <code>stare.txt</code>. Alte fișiere din jurnal (o fișă, un audit) se copiază în același folder, cu suma lor. După atașare:</p>
@@ -588,7 +608,7 @@ sh ~/norgedan.github.io/scripts/dovezi.sh --scrie            # rescrie dovezi.ht
 sh ~/norgedan.github.io/scripts/tablou.sh                    # tabloul: de făcut, actul însuși, subiectele vii/adormite, datoria (pas163)
 sh ~/norgedan.github.io/scripts/tablou.sh --proba            # verifică tabloul pe registre mici, cu rezultat știut
 sh ~/norgedan.github.io/scripts/verifica-site.sh --curatenie # sâmbăta: ce e de curățat — doar listează (pas132)
-sh ~/norgedan.github.io/scripts/verifica-site.sh --reguli    # după o schimbare VOITĂ în scripts/reguli/ sau lib.awk: amprentele din reguli.tsv + martorul din jurnal (pas139)
+sh ~/norgedan.github.io/scripts/verifica-site.sh --reguli    # după o schimbare VOITĂ în scripts/reguli/ sau lib.awk: amprentele din reguli.tsv (pas139; martorul din jurnal scos în pas227)
 sh ~/norgedan.github.io/scripts/pazitor.sh --instaleaza      # DOAR Bogdan, după ce a citit cu less paznicul schimbat de un patch (pas143); apoi --sigileaza
 sh ~/.norgedan/pazitor.sh --sigileaza                        # DOAR Bogdan, după un patch care atinge scripturile gărzii: arată ce s-a schimbat, cere „da”, rescrie sigiliul (pas141); fără el, push-ul e oprit
 sh ~/norgedan.github.io/scripts/verifica-site.sh --mostra    # sâmbăta: 4 dovezi citite doar de Claude, fără citat — le citește Bogdan (pas134)

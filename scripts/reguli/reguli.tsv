@@ -2,7 +2,8 @@
 #
 # Un rand = un fisier (TAB):  numar (sau „lib”)  fisier (fata de scripts/)  titlu  amprenta sha256
 # Amprenta se rescrie doar prin  sh scripts/verifica-site.sh --reguli  (dupa o schimbare voita);
-# amprenta acestui registru sta, ca martor, in jurnalul privat: norgedan-jurnal/amprenta-reguli.txt.
+# registrul insusi il pazeste sigiliul lui Bogdan (pazitor.sh, [24]); martorul din jurnalul privat
+# (amprenta-reguli.txt) a fost scos in pas227 (B13): sigiliul acopera tot ce acoperea el.
 # verifica-site.sh ramane intrarea si dirijorul: tipareste titlul, ruleaza fisierul,
 # numara rezultatele.  Garda se opreste cu PROBLEMA daca un fisier din registru lipseste,
 # e gol sau nu ruleaza pana la capat, si daca in scripts/reguli/ sta un .sh care nu e aici.

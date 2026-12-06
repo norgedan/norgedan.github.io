@@ -8,12 +8,12 @@
 #             trimite:ID spre un id care nu exista;
 #   PROBLEMA  (pas225, F4) nivelul lipseste sau nu e 0-5; o regula de sus trimite spre una de jos
 #             sau e suspendata de una de jos (la ciocnire castiga nivelul de sus; P01 arbitrul);
-#   PROBLEMA  registrul si contextul nu au aceleasi reguli si lectii (R16..R45 si L01..L33, pe numar;
+#   PROBLEMA  registrul si contextul nu au aceleasi reguli si lectii (R16..R45 si L01..L34, pe numar;
 #             principiile si mecanica, pe cate sunt) — santinela: context fara cele trei straturi = PROBLEMA;
 #   ATENTIE   o sectiune numita aici (G[NN]) fara niciun test t in suita (devine PROBLEMA dupa
 #             punctul 5 din ordinea aprobata: testele pentru [1], [5], [12], [16], [17]).
 # Coloane (TAB):  id  strat  rezumat  aplica  teste  stare  nivel
-#   id       P01.. principiile (in ordinea din context), M01.. mecanica, R16..R42 regulile, L01..L32 lectiile
+#   id       P01.. principiile (in ordinea din context), M01.. mecanica, R16..R45 regulile, L01..L34 lectiile
 #   strat    principiu, mecanica, regula, lectie
 #   aplica   G[NN] = garda la push, sectiunea NN;  U:x = o unealta (script din sistem.tsv, sau --mod al garzii);
 #            om = doar citirea noastra; mai multe, despartite prin spatiu
@@ -24,7 +24,8 @@
 #            1 securitatea (lantul de incredere), 2 adevarul continutului, 3 coerenta, 4 procesul
 #            si memoria, 5 lista capitolului.  Numerele regulilor raman nume stabile: ordinea o
 #            da nivelul, nu numarul (punctul A4).  Din anexa A a listei de control; P08, P10,
-#            R44, L04, L15 si L33 nu erau acolo - incadrate de Claude (pas225), de citit de Bogdan.
+#            R44, L04, L15 si L33 nu erau acolo - incadrate de Claude (pas225), aprobate de Bogdan
+#            pe 5 dec. (pas226).  L34 (pas227): nivelul 1, ca plasele pe care le apara.
 # Se schimba odata cu contextul, in acelasi patch: o regula noua = un rand nou.
 P01	principiu	Regula de sus: standardul se poate imbunatati oricand, cu motiv scris	om	-	vie	0
 P02	principiu	Adevarul complet, nu cel convenabil	om	-	vie	0
@@ -56,22 +57,22 @@ R20	regula	Legatura spre casa temei, in rand propriu	G[23] G[18]	-	vie	3
 R21	regula	Securitate si viteza pe dovada, nu pe gust	om U:teste-garda.sh G[10]	-	vie	1
 R22	regula	Copiile lui Claude, cat mai aproape de ale lui Bogdan	om	-	vie	1
 R23	regula	Cititorul vede dovezile (semnul spre dovezi.html)	G[13]	-	vie	3
-R24	regula	Punctele slabe nu se pierd si au intaietate	om	-	vie	4
+R24	regula	Punctele slabe nu se pierd si au intaietate	om	-	trimite:R39	4
 R25	regula	Forma unei livrari: pasi numerotati, cai complete; la final stergerea patch-urilor, cu numele lor	om U:aplica.sh	-	vie	1
-R26	regula	Sigiliul lui Bogdan	G[24] G[10]	-	vie	1
+R26	regula	Sigiliul lui Bogdan (pazeste si registrul regulilor; martorul din jurnal scos in pas227)	G[24] G[10]	-	vie	1
 R27	regula	Capitolul atins iese din lista de risc sau e spus	G[18] G[19] om	-	vie	3
 R28	regula	La sursa sta actul insusi, nu presa	U:tablou.sh om	-	vie	2
 R29	regula	Ordinea la aplicare: toate commit-urile, apoi push-urile, hub-ul ultimul	om	-	vie	4
 R30	regula	Regula in trei trepte pentru orice fapt	G[20] om	-	vie	2
 R31	regula	Propunerile, separat, la fiecare predare	om	-	vie	4
-R32	regula	Ce e slab sau neverificat se trateaza prioritar	om	-	vie	4
+R32	regula	Ce e slab sau neverificat se trateaza prioritar	om	-	trimite:R39	4
 R33	regula	Ce nu e scris in repo nu exista	om	-	vie	4
 R34	regula	Atasamentul se verifica, nu se crede	om	-	vie	1
 R35	regula	Pornirea unei discutii noi; folderul de atasamente (Downloads/atasamente, din pas220)	om	-	vie	1
-R36	regula	Regulile remodelarii; numirea; regula surselor	om	-	vie	4
-R37	regula	Doua hotarari de structura: numele fisierelor, fiecare regula un script	G[1] G[10]	-	vie	3
-R38	regula	Ordinea auditului, pana la capat	om	-	vie	4
-R39	regula	Ordinea fiecarui pas: intai slabele, apoi ordinea	om	-	vie	4
+R36	regula	Unirea capitolelor, numirea, regula surselor, proba de drum (clauzele remodelarii la istorie, pas227)	om	-	vie	4
+R37	regula	Fisierele nu se redenumesc; in scripturi proprii doar sectiunile lente sau schimbatoare (B1, F9), --doar NN (B2)	G[1] G[10]	-	vie	3
+R38	regula	Ordinea auditului, pana la capat	om	-	trimite:R39	4
+R39	regula	Ordinea fiecarui pas: intai slabele, apoi ordinea (casa lui R24, R32, R38, din pas227)	om	-	vie	4
 R40	regula	Inceputul si sfarsitul fiecarei discutii	om	-	vie	4
 R41	regula	Modelul: tot ce spunem despre sistem e verificat de sistem	G[25]	-	vie	3
 R42	regula	Alternanta: un pas de structura, apoi un capitol (suspendata de R43 pana la incheierea structurii)	G[11] om	T261 T262 T274	suspendata:R43	4
@@ -111,3 +112,4 @@ L30	lectie	Intr-o functie interioara, $1..$9 sunt ale ei	om	-	vie	5
 L31	lectie	Un rand nou se citeste in locul unde intra	om	-	vie	5
 L32	lectie	sed in teste doar POSIX	U:teste-garda.sh	-	vie	1
 L33	lectie	In comenzile lui Claude un backslash-u cu patru cifre devine caracterul insusi; tiparele invizibile se scriu ocolit	G[22] om	T226 T266	vie	1
+L34	lectie	Plasele nu se slabesc; una iese doar acoperita intreg de una mai puternica, cu motivul in amenintari.md	om	-	vie	1

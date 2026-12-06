@@ -76,9 +76,10 @@ case "${1:-}" in
   *)         echo "utilizare: sh $0 [--tablou | --github | --ci | --push <repo> | --amprente | --capitole | --surse | --cauta <text> | --cifre <document> | --curatenie | --mostra [N] [--citat] | --confirma <id> <url> | --reguli]" >&2; exit 2 ;;
 esac
 # pas139: --reguli — dupa o schimbare VOITA a unei reguli sau a bibliotecii: rescrie amprentele
-# din scripts/reguli/reguli.tsv si martorul din jurnalul privat (amprenta registrului insusi).
+# din scripts/reguli/reguli.tsv.  (Martorul din jurnal, amprenta registrului insusi, scos in
+# pas227, B13: il acopera intreg sigiliul lui Bogdan, care pazeste si scripts/reguli/.)
 if [ "$MOD" = reguli ]; then
-  R="$SCRIPT_DIR/reguli/reguli.tsv"; J="${NORGEDAN_JURNAL:-$(dirname "$(dirname "$SCRIPT_DIR")")/norgedan-jurnal}"
+  R="$SCRIPT_DIR/reguli/reguli.tsv"
   [ -f "$R" ] || { echo "PROBLEMA scripts/reguli/reguli.tsv lipseste" >&2; exit 1; }
   sha1f() { if command -v sha256 >/dev/null 2>&1; then sha256 -q "$1"; else sha256sum "$1" | cut -d' ' -f1; fi; }
   T=$(mktemp /tmp/verifica-site.XXXXXX) || exit 1
@@ -90,10 +91,7 @@ if [ "$MOD" = reguli ]; then
   done < "$R" > "$T"
   if cmp -s "$T" "$R"; then echo "  reguli.tsv: amprentele erau deja la zi"; rm -f "$T"
   else diff "$R" "$T" | grep '^>' | cut -f2,4 | sed 's/^/  amprenta noua: /'; cp "$T" "$R" && rm -f "$T"; fi
-  a=$(sha1f "$R")
-  if [ -d "$J" ]; then printf '%s\n' "$a" > "$J/amprenta-reguli.txt" && echo "  martorul din jurnal scris: $J/amprenta-reguli.txt"
-  else echo "  jurnalul privat nu e langa hub ($J) — martorul NU a fost scris"; fi
-  echo "  Urmeaza: garda, apoi commit in hub (scripts/reguli/reguli.tsv) si in jurnal (amprenta-reguli.txt)."
+  echo "  Urmeaza: garda, commit in hub (scripts/reguli/reguli.tsv), apoi sigiliul (pazitor.sh --sigileaza)."
   exit 0
 fi
 # pas134: ochi de om pe dovezi (gravitatea 2) — mostra.sh alege, arata si scrie confirmarea
@@ -1171,10 +1169,9 @@ if [ "$MOD" != ci ]; then
   [ -n "$ch" ] && atentie "credential.helper=\"$ch\" — parolele/tokenurile s-ar salva din nou pe disc; push-ul merge prin SSH"
 fi
 # pas139: regulile mutate si biblioteca — fiecare fisier din registru, cu amprenta lui; niciun
-# .sh nedeclarat; iar registrul insusi, confruntat cu martorul din jurnalul privat (alt repo:
-# cine schimba o regula si amprenta ei in hub nu poate schimba si martorul).
+# .sh nedeclarat.  Registrul insusi il pazeste sigiliul lui Bogdan ([24]); martorul din jurnal,
+# care facea acelasi lucru mai slab (il scria patch-ul), a fost scos in pas227 (B13).
 rg_n=0; rg_g=0
-JURNAL="${NORGEDAN_JURNAL:-$RADACINA/norgedan-jurnal}"
 if [ ! -s "$REGULI" ]; then problema "scripts/reguli/reguli.tsv lipseste sau e gol"; rg_g=1
 else
   grep -v '^#' "$REGULI" | grep -v '^[[:space:]]*$' > "$W/rg.lst"
@@ -1188,11 +1185,7 @@ else
     cut -f2 "$W/rg.lst" | grep -qx "reguli/${rg_x##*/}" || { problema "scripts/reguli/${rg_x##*/} nu e in reguli.tsv — o regula nedeclarata nu ruleaza"; rg_g=1; }
   done
   cut -f2 "$W/rg.lst" | grep -qx "lib.awk" || { problema "reguli.tsv: lipseste randul bibliotecii lib.awk"; rg_g=1; }
-  if [ -d "$JURNAL" ]; then
-    if [ ! -s "$JURNAL/amprenta-reguli.txt" ]; then problema "martorul din jurnal lipseste: $JURNAL/amprenta-reguli.txt (se scrie cu: sh scripts/verifica-site.sh --reguli)"; rg_g=1
-    elif [ "$(sha_fis "$REGULI")" != "$(head -n 1 "$JURNAL/amprenta-reguli.txt")" ]; then problema "martorul din jurnal nu se potriveste cu scripts/reguli/reguli.tsv — registrul regulilor s-a schimbat fara jurnal"; rg_g=1
-    else rg_m="registrul confirmat de martorul din jurnal"; fi
-  else rg_m="martorul din jurnal: sarit, jurnalul privat nu e aici"; fi
+  rg_m="registrul insusi, pazit de sigiliu ([24])"
 fi
 [ "$rg_g" -eq 0 ] && ok "regulile mutate si biblioteca: $rg_n fisiere, fiecare cu amprenta din reguli.tsv; $rg_m"
 [ "$greseli" -eq 0 ] && ok "toate repo-urile au fisierele de baza si aceeasi garda activa; $(awk -F'\t' '$1 == "N" { print $2 }' "$W/uses10" 2>/dev/null) actiuni in workflow, toate fixate pe commit"
