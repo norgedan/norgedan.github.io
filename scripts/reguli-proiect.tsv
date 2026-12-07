@@ -78,7 +78,7 @@ R41	regula	Modelul: tot ce spunem despre sistem e verificat de sistem	G[25]	-	vi
 R42	regula	Alternanta: un pas de structura, apoi un capitol (suspendata de R43 pana la incheierea structurii)	G[11] om	T261 T262 T274	suspendata:R43	4
 R43	regula	Intai structura, pana la capatul ORDINII FINALE (status 3b); exceptii: termenele la scadenta si un fapt gasit fals; tintele structurii; nivelurile regulilor	G[25] om	T271 T272 T273 T275 T276 T277 T278	vie	4
 R44	regula	Dovada, nu afirmatie: verificarea raportata vine cu iesirea lipita	om	-	vie	1
-R45	regula	Mediul cu care lucram: mediu.sh la pornire, iesirea lipita; fara one-true-awk si un shell pdksh nu se verifica nimic	U:mediu.sh om	U50 U51	vie	1
+R45	regula	Mediul cu care lucram: mediu.sh la pornire, iesirea lipita; fara one-true-awk si un shell pdksh nu se verifica nimic	U:mediu.sh om	U50 U51 U52 U53 U54 U55 U56 U57 U58 U59	vie	1
 L01	lectie	--cauta pe fiecare fapt corectat, in toate documentele	om	-	vie	5
 L02	lectie	Casetele de cifre si cuprinsul, citite odata cu capitolul	om	-	vie	5
 L03	lectie	Citatul exact, din textul brut	U:citeste-sursa.py G[20]	-	vie	2

@@ -757,6 +757,15 @@ mut_U36() { EVF=norgedan.github.io/scripts/evenimente.tsv; awk -F'\t' -v OFS='\t
 mut_U38() { SF=norgedan.github.io/scripts/sistem.tsv; awk -F'\t' '$1 != "capitol.sh"' "$SF" > "$SF.t" && mv "$SF.t" "$SF"; }
 # pas220 (F1): mediu.sh — recunoasterea unui awk stricata: mawk luat drept one-true-awk
 mut_U51() { rep norgedan.github.io/scripts/mediu.sh 's/echo "mawk|$v"; return/echo "one-true-awk|$v"; return/'; }
+# pas230 (V7): --repara, semnarea git, --retea, --compara — fiecare stricat, proba proprie il prinde
+mut_U52() { rep norgedan.github.io/scripts/mediu.sh 's/  $S apt-get update -qq ||/  true ||/'; }
+mut_U53() { rep norgedan.github.io/scripts/mediu.sh 's/!= Linux \]/= nimic ]/'; }
+mut_U54() { rep norgedan.github.io/scripts/mediu.sh 's/\[ "$gs" = true \]/[ "$gs" = nimic ]/'; }
+mut_U55() { rep norgedan.github.io/scripts/mediu.sh 's/\[ "$1" = "--retea" \] && \[ $# -eq 1 \]/[ "$1" = "--retea" ] || [ $# -eq 0 ]/'; }
+mut_U56() { rep norgedan.github.io/scripts/mediu.sh 's/(a != b ? "DIFERA"/(0 ? "DIFERA"/'; }
+mut_U57() { rep norgedan.github.io/scripts/mediu.sh 's/sau randul awk)"; exit 2/sau randul awk)"/'; }
+mut_U58() { rep norgedan.github.io/scripts/mediu.sh 's/  if \[ -s "$NO" \]; then/  if true; then/'; }
+mut_U59() { rep norgedan.github.io/scripts/mediu.sh 's/  if \[ -s "$NO" \]; then/  if false; then/'; }
 mut_U40() { AFF=norgedan.github.io/scripts/afirmatii.tsv; awk -F'\t' -v OFS='\t' '$1 == "gallant-2024" { $8 = "2020-01-01" } { print }' "$AFF" > "$AFF.t" && mv "$AFF.t" "$AFF"; }
 # pas211: fisa capitolului (riscul ca [19], L8, erorile, ultima schimbare, termenul trecut),
 # verificarea de la inceputul intervalului in schimbari.sh, termenele evenimentelor in tablou.sh
@@ -1159,6 +1168,14 @@ u U49 PICA    "patch-ul nu se aplica"            "aplica.sh: patch care nu se ap
 # ── pas220 (F1): mediul lui Claude — mediu.sh, regula 45 ────────────────────
 u U50 TRECE   "PROBA: toate verificarile au trecut" "mediu.sh: proba proprie, pe unelte false facute de el (one-true-awk, „nawk” care e mawk, pdksh, mksh, ksh93), martor"  "mediu.sh --proba"
 u U51 PICA    "verificari au picat"              "mediu.sh: mawk recunoscut drept one-true-awk — proba proprie il prinde"  "mediu.sh --proba"
+u U52 PICA    "verificari au picat"              "mediu.sh: --repara fara apt-get update — proba proprie il prinde (pas230, V7)"  "mediu.sh --proba"
+u U53 PICA    "verificari au picat"              "mediu.sh: --repara care nu refuza pe OpenBSD — proba proprie il prinde (pas230)"  "mediu.sh --proba"
+u U54 PICA    "verificari au picat"              "mediu.sh: semnarea git nespusa — proba proprie il prinde (pas230)"  "mediu.sh --proba"
+u U55 PICA    "verificari au picat"              "mediu.sh: iese in retea fara --retea — proba proprie il prinde (pas230)"  "mediu.sh --proba"
+u U56 PICA    "verificari au picat"              "mediu.sh: --compara care nu vede diferentele — proba proprie il prinde (pas230)"  "mediu.sh --proba"
+u U57 PICA    "verificari au picat"              "mediu.sh: --compara fara santinela (fisier strain primit) — proba proprie il prinde (pas230)"  "mediu.sh --proba"
+u U58 PICA    "verificari au picat"              "mediu.sh: --repara care nu aduce Biblia NO lipsa — proba proprie il prinde (pas230)"  "mediu.sh --proba"
+u U59 PICA    "verificari au picat"              "mediu.sh: --repara care aduce Biblia NO si cand exista — proba proprie il prinde (pas230)"  "mediu.sh --proba"
 echo ""
 echo "  $rulate teste rulate · $gresite cu verdict gresit · $deschise vulnerabilitati inca deschise"
 echo ""

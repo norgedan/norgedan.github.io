@@ -4,9 +4,19 @@
 # Regula 45 (nivelul 1, lantul de incredere): Claude ruleaza scriptul la pornirea fiecarei
 # discutii si lipeste iesirea (regula 44).  Fara one-true-awk (awk-ul din OpenBSD) si fara un
 # shell din familia pdksh (ksh-ul din OpenBSD; mksh e ruda lui) nu se raporteaza nimic drept
-# verificat.  Scriptul doar CITESTE: nu schimba nimic, nu e in garda.
+# verificat.  Scriptul doar CITESTE, cu o exceptie: --repara schimba mediul lui Claude (doar Linux
+# cu apt-get; pe OpenBSD refuza si nu atinge nimic).  Nu e in garda.
 #
 #   sh /home/bogdan/norgedan.github.io/scripts/mediu.sh          mediul de acum
+#   sh /home/bogdan/norgedan.github.io/scripts/mediu.sh --repara (pas230, V7) mediul lui Claude refacut:
+#                                         apt-get update, instalarea, „awk” pus pe one-true-awk, Biblia NO
+#                                         (Norsk-1930.json, de la adresa din verifica.yml, ca in CI); apoi
+#                                         verificarea din nou — verdictul il da ea, nu repararea
+#   sh /home/bogdan/norgedan.github.io/scripts/mediu.sh --retea  (pas230) ce adrese raspund; fara verdict,
+#                                         doar la cerere (pe OpenBSD nu iese singur in retea)
+#   sh /home/bogdan/norgedan.github.io/scripts/mediu.sh --compara FISIER  (pas230) versiunile de aici
+#                                         langa cele din iesirea lipita de Bogdan (date de azi, nu
+#                                         o cifra scrisa in cod); fara verdict
 #   sh /home/bogdan/norgedan.github.io/scripts/mediu.sh --proba  recunoasterea, pe unelte false facute de el
 #                                         (fiecare caz ruleaza pe sh si pe primul shell pdksh gasit, ksh
 #                                         sau mksh: capcanele familiei ksh se vad si unde sh e dash;
@@ -18,6 +28,8 @@
 #      python3, pdftotext, sha256, curl/ftp — ce e si unde;
 #   2. proba diferentelor stiute, pe fiecare awk: ordinea for-in, octetii sub LC_ALL=C, {n} in
 #      tipare; pe sed si grep: \t si \| (extensii GNU, pe OpenBSD nu merg — pas122b, pas202);
+#   2b. semnarea git (pas230, V7): commit.gpgsign si gpg.format; ATENTIE cand git semneaza singur
+#      (pas227: prima proba la U46 a trecut fiindca mediul lui Claude semna cu un program propriu);
 #   3. verdictul: MEDIU OK (iese cu 0) sau MEDIU OPRIT (iese cu 1), cu ce lipseste, si caile de
 #      comparat, alese explicit (nu „awk”).
 # Grep: scriptul vede grep-ul din scripturi; un shell interactiv poate avea alta functie grep
@@ -27,6 +39,9 @@
 # MEDIU_FARA_PROBE=1 sare proba diferentelor (uneltele false nu ruleaza programe).
 
 MEDIU_AWKS=${MEDIU_AWKS:-"awk nawk original-awk mawk gawk busybox"}
+MEDIU_PACHETE="original-awk gawk busybox mksh"
+MEDIU_HUB=$(cd "$(dirname "$0")/.." 2>/dev/null && pwd)
+MEDIU_RAD=${MEDIU_RADACINA:-$(dirname "$MEDIU_HUB")}   # MEDIU_RADACINA: doar pentru --proba
 MEDIU_SHS=${MEDIU_SHS:-"ksh oksh mksh sh dash bash"}
 
 # familia unui awk, din ce spune el despre sine
@@ -81,6 +96,25 @@ if [ "$1" = "--proba" ]; then
   fals mksh     'echo "@(#)MIRBSD KSH R59 2024/02/01|"'
   fals ksh93    'echo "Version AJM 93u+m/1.0.8|"'
   fals posix    'echo "|"'
+  # pas230: comenzi false puse in fata PATH-ului; fiecare isi scrie apelul in $P/jurnal
+  dir() { mkdir -p "$P/$1"; }
+  falsd() { printf '#!/bin/sh\n%s\n' "$3" > "$P/$1/$2"; chmod +x "$P/$1/$2"; }
+  dir lin; falsd lin uname 'echo Linux'; falsd lin id 'echo 0'
+  falsd lin apt-get "echo \"apt-get \$*\" >> $P/jurnal"
+  falsd lin update-alternatives "echo \"update-alternatives \$*\" >> $P/jurnal"
+  falsd lin curl "echo \"curl \$*\" >> $P/jurnal; while [ \$# -gt 0 ]; do [ \"\$1\" = -o ] && echo '{}' > \"\$2\"; shift; done; exit 0"
+  dir rau; falsd rau uname 'echo Linux'; falsd rau id 'echo 0'
+  falsd rau apt-get "echo \"apt-get \$*\" >> $P/jurnal; exit 100"
+  falsd rau update-alternatives "echo \"update-alternatives \$*\" >> $P/jurnal"
+  dir obsd; falsd obsd uname 'echo OpenBSD'; falsd obsd id 'echo 0'
+  falsd obsd apt-get "echo \"apt-get \$*\" >> $P/jurnal"
+  dir git; falsd git git 'case "$*" in *commit.gpgsign*) echo true ;; *gpg.format*) echo ssh ;; *) echo "git version 2.43.0" ;; esac'
+  dir ret; falsd ret curl "case \"\$*\" in *http*) echo \"curl \$*\" >> $P/jurnal; printf 200 ;; *) echo 'curl 8.5.0' ;; esac"
+  dir c; fals c/awk 'echo "awk version 20240728"'; dir vid
+  printf '%s\n' '== mediu.sh: mediul cu care lucram (regula 45)' \
+    '  awk            /usr/bin/awk -> familia one-true-awk   (awk version 20250116 )' \
+    '  ksh            /bin/ksh -> familia pdksh   (@(#)PD KSH v5.2.14 99/07/13.2)' > "$P/bogdan.txt"
+  echo 'altceva' > "$P/strain.txt"
   rau=0; nr=0
   PSH=${MEDIU_SH:-sh}
   for k in ksh mksh; do command -v "$k" > /dev/null 2>&1 && { PSH="$PSH $k"; break; }; done
@@ -108,11 +142,120 @@ if [ "$1" = "--proba" ]; then
   caz "„awk” implicit care nu e one-true-awk: spus, nu ascuns"   "$P/awk $P/ota"    "$P/ksh"   0 "ATENTIE „awk” de aici e familia mawk"
   caz "nicio unealta gasita: oprit, cu amandoua lipsurile"   "$P/nuexista"      "$P/nuexista" 1 "lipseste one-true-awk si un shell din familia pdksh"
   caz "oprit: spune si cum se repara"                        "$P/nawk"          "$P/ksh"   1 "Cum se repara in mediul lui Claude"
+  # caz_r <descriere> <dir fals in PATH> <argumente> <iesire asteptata> <tipar in iesire> <jurnal asteptat, glob; „-” = gol>
+  #       [awk-urile cautate; implicit $P/ota] [„biblie” = Norsk-1930.json exista deja]
+  caz_r() {
+    for ps in $PSH; do
+      nr=$((nr + 1)); : > "$P/jurnal"; rm -rf "$P/rad"; mkdir -p "$P/rad/biblii"
+      [ "$8" = biblie ] && echo '{}' > "$P/rad/biblii/Norsk-1930.json"
+      o=$(PATH="$P/$2:$PATH" MEDIU_RADACINA="$P/rad" MEDIU_AWKS="${7:-$P/ota}" MEDIU_SHS="$P/ksh" MEDIU_FARA_PROBE=1 $ps "$0" $3 2>&1); e=$?
+      j=$(tr '\n' ';' < "$P/jurnal")
+      bun=1
+      [ "$e" -eq "$4" ] || bun=0
+      printf '%s\n' "$o" | grep -qF -- "$5" || bun=0
+      if [ "$6" = - ]; then [ -z "$j" ] || bun=0; else case "$j" in $6) ;; *) bun=0 ;; esac; fi
+      if [ "$bun" -eq 1 ]; then
+        printf '  ok      %-5s %s\n' "$ps" "$1"
+      else
+        printf '  GRESIT  %-5s %s  (iesire %s, asteptat %s; tiparul: %s; jurnal: %s)\n' "$ps" "$1" "$e" "$4" "$5" "$j"
+        rau=$((rau + 1))
+      fi
+    done
+  }
+  caz_r "--repara: apt-get update inaintea instalarii, apoi „awk” pe one-true-awk" lin --repara 0 "MEDIU OK" \
+    "apt-get update*;apt-get install -y -qq $MEDIU_PACHETE;update-alternatives --install*;update-alternatives --set awk /usr/bin/original-awk;curl *"
+  caz_r "--repara: Biblia NO lipsa, adusa de la adresa din verifica.yml" lin --repara 0 "Biblia NO: adusa" \
+    "*;curl -fsSL --retry 3 -o $P/rad/biblii/Norsk-1930.json https://raw.githubusercontent.com/scrollmapper/bible_databases/*/Norsk.json;"
+  caz_r "--repara: Biblia NO exista, nu se aduce din nou"     lin  --repara 0 "Biblia NO: exista" \
+    "*;update-alternatives --set awk /usr/bin/original-awk;" "" biblie
+  caz_r "--repara: verdictul il da verificarea de dupa"       lin  --repara 0 "verificarea, din nou" "apt-get update*"
+  caz_r "--repara: update picat = oprit, fara instalare"      rau  --repara 1 "REPARARE ESUATA: apt-get update" "apt-get update*;"
+  caz_r "--repara pe OpenBSD: refuza, nu atinge nimic"        obsd --repara 2 "aici nu se schimba nimic" -
+  caz_r "semnarea git: commit.gpgsign=true spus ca ATENTIE"   git  ""       0 "ATENTIE git semneaza singur" -
+  caz_r "--retea: adresele de care depinde lucrul"            ret  --retea  0 "https://github.com" "curl *https://github.com;curl *https://raw.githubusercontent.com;"
+  caz_r "fara --retea: nicio iesire in retea"                 ret  ""       0 "MEDIU OK" -
+  caz_r "--compara: versiunea awk de aici langa a lui Bogdan" vid  "--compara $P/bogdan.txt" 0 \
+    "awk        awk version 20240728                     awk version 20250116                     DIFERA" - "$P/c/awk"
+  caz_r "--compara: un fisier care nu e iesirea mediu.sh"     vid   "--compara $P/strain.txt" 2 "nu e o iesire mediu.sh" -
   if [ "$rau" -eq 0 ]; then echo "PROBA: toate verificarile au trecut ($nr)"; exit 0; fi
   echo "PROBA: $rau din $nr verificari au picat"; exit 1
 fi
 
-[ $# -eq 0 ] || { echo "folosire: sh mediu.sh [--proba]" >&2; exit 2; }
+if [ "$1" = "--repara" ] && [ $# -eq 1 ]; then
+  if [ "$(uname -s 2>/dev/null)" != Linux ] || ! command -v apt-get > /dev/null 2>&1; then
+    echo "mediu.sh --repara: doar in mediul lui Claude (Linux, cu apt-get); aici nu se schimba nimic."
+    exit 2
+  fi
+  S=""; [ "$(id -u 2>/dev/null)" = 0 ] || S=sudo
+  echo "== mediu.sh --repara (regula 45): apt-get update, instalarea, „awk” pus pe one-true-awk"
+  $S apt-get update -qq || { echo "REPARARE ESUATA: apt-get update (fara el, instalarea pica — 6 dec., exit 100)"; exit 1; }
+  # shellcheck disable=SC2086
+  $S env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq $MEDIU_PACHETE || { echo "REPARARE ESUATA: apt-get install"; exit 1; }
+  $S update-alternatives --install /usr/bin/awk awk /usr/bin/original-awk 1 --slave /usr/bin/nawk nawk /usr/bin/original-awk > /dev/null 2>&1
+  $S update-alternatives --set awk /usr/bin/original-awk || { echo "REPARARE ESUATA: update-alternatives --set awk"; exit 1; }
+  # Biblia NO: fara ea garda nu ruleaza ([14]); adresa se citeste din verifica.yml (o singura sursa, ca CI)
+  NO="$MEDIU_RAD/biblii/Norsk-1930.json"
+  if [ -s "$NO" ]; then
+    echo "  Biblia NO: exista ($NO)"
+  else
+    U=$(sed -n 's|.*\(https://raw.githubusercontent.com/scrollmapper/[^ ]*/Norsk\.json\).*|\1|p' "$MEDIU_HUB/.github/workflows/verifica.yml" 2>/dev/null | head -1)
+    [ -n "$U" ] || { echo "REPARARE ESUATA: nu gasesc adresa Bibliei NO in .github/workflows/verifica.yml"; exit 1; }
+    mkdir -p "$MEDIU_RAD/biblii" && curl -fsSL --retry 3 -o "$NO" "$U" || { echo "REPARARE ESUATA: Biblia NO ($U)"; exit 1; }
+    echo "  Biblia NO: adusa de la $U (aceeasi adresa ca CI)"
+  fi
+  echo "-- verificarea, din nou (verdictul il da ea, nu repararea):"
+  sh "$0"; exit $?
+fi
+
+if [ "$1" = "--retea" ] && [ $# -eq 1 ]; then
+  echo "== mediu.sh --retea: ce adrese raspund (fara verdict: reteaua nu opreste verificarea)"
+  for u in https://github.com https://raw.githubusercontent.com; do
+    if command -v curl > /dev/null 2>&1; then
+      c=$(curl -sS -o /dev/null -m 10 -w '%{http_code}' "$u" 2>&1)
+    else
+      c="curl lipseste"
+    fi
+    printf '  %-34s %s\n' "$u" "$c"
+  done
+  exit 0
+fi
+
+if [ "$1" = "--compara" ] && [ $# -eq 2 ]; then
+  [ -r "$2" ] || { echo "mediu.sh --compara: nu pot citi $2"; exit 2; }
+  # santinela: fara antetul mediu.sh si fara un rand awk, nu se compara nimic (lipsa de date = oprit)
+  if ! grep -q '^== mediu.sh' "$2" || ! grep -q '^  [^ ]*awk ' "$2"; then
+    echo "mediu.sh --compara: $2 nu e o iesire mediu.sh (lipseste antetul sau randul awk)"; exit 2
+  fi
+  A=$(mktemp "${TMPDIR:-/tmp}/mediu-aici.XXXXXX") || exit 2
+  trap 'rm -f "$A"' EXIT HUP INT TERM
+  sh "$0" > "$A" 2>&1
+  echo "== mediu.sh --compara: aici fata de iesirea lipita ($2); fara verdict — plasa e rularea testelor pe OpenBSD"
+  awk '
+    function ver(  s, i) {
+      s = $0; sub(/\r$/, "", s)
+      if ($2 == "lipseste") return "lipseste"
+      sub(/^  [^ ]+ +/, "", s); i = index(s, "   ")
+      if (i == 0) return "-"
+      s = substr(s, i + 3); sub(/ +$/, "", s)
+      if (s ~ /^\(.*\)$/) { s = substr(s, 2, length(s) - 2); sub(/ +$/, "", s) }
+      if (s == "") s = "-"
+      return substr(s, 1, 38)
+    }
+    function nume(  n) { n = $1; sub(/.*\//, "", n); return n }
+    FNR == NR { if (/^  /) { n = nume(); if (!(n in A)) A[n] = ver() } next }
+    /^  / { n = nume(); if (!(n in B)) B[n] = ver() }
+    END {
+      k = split("awk ksh sh git python3 pdftotext curl grep sed", L, " ")
+      printf "  %-10s %-40s %-40s %s\n", "unealta", "aici", "la Bogdan", ""
+      for (i = 1; i <= k; i++) {
+        a = (L[i] in A) ? A[L[i]] : "lipseste"; b = (L[i] in B) ? B[L[i]] : "lipseste"
+        printf "  %-10s %-40s %-40s %s\n", L[i], a, b, (a != b ? "DIFERA" : (a == "lipseste" ? "" : "la fel"))
+      }
+    }' "$A" "$2"
+  exit 0
+fi
+
+[ $# -eq 0 ] || { echo "folosire: sh mediu.sh [--proba | --repara | --retea | --compara FISIER]" >&2; exit 2; }
 
 echo "== mediu.sh: mediul cu care lucram (regula 45)"
 echo "sistem: $(uname -sr 2>/dev/null)   data: $(date '+%Y-%m-%d %H:%M')"
@@ -142,6 +285,14 @@ for n in $MEDIU_SHS; do
   printf '  %-14s %s -> familia %s   (%s)\n' "$n" "$c" "$fam" "$ver"
   case "$fam" in pdksh|mksh) [ -z "$PDK" ] && PDK=$p ;; esac
 done
+
+GIT=$(cale git) && {
+  echo ""
+  echo "-- semnarea git (pas230, V7)"
+  gs=$(git config --global --get commit.gpgsign 2>/dev/null); gf=$(git config --global --get gpg.format 2>/dev/null)
+  echo "  commit.gpgsign=${gs:-nesetat}   gpg.format=${gf:-nesetat}"
+  [ "$gs" = true ] && echo "  ATENTIE git semneaza singur fiecare commit: un test care face commituri le face cu -c commit.gpgsign=false (pas227, U46)"
+}
 
 if [ -z "$MEDIU_FARA_PROBE" ]; then
   echo ""
@@ -193,9 +344,9 @@ fi
 if [ -n "$LIPSA" ]; then
   echo "MEDIU OPRIT — lipseste $LIPSA."
   echo "Nimic nu se raporteaza drept verificat (identic, trece, pe patru awk-uri) pana nu se instaleaza (regula 45)."
-  echo "Cum se repara in mediul lui Claude (Linux, apt): apt-get install -y original-awk gawk busybox mksh, apoi"
-  echo "  update-alternatives --install /usr/bin/awk awk /usr/bin/original-awk 1 --slave /usr/bin/nawk nawk /usr/bin/original-awk"
-  echo "  update-alternatives --set awk /usr/bin/original-awk   (pe OpenBSD, awk si ksh sunt in sistemul de baza)"
+  echo "Cum se repara in mediul lui Claude (Linux, apt): sh $0 --repara"
+  echo "  (apt-get update, apt-get install -y $MEDIU_PACHETE, „awk” pus pe one-true-awk, apoi verificarea din nou;"
+  echo "  pe OpenBSD, awk si ksh sunt in sistemul de baza)"
   exit 1
 fi
 echo "de comparat: AWK_OTA=$OTA   KSH=$PDK"

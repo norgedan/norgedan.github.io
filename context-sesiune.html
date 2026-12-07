@@ -220,7 +220,12 @@ II. MECANICA — cum lucrăm (procedurile și formatele; se schimbă cu motiv sc
     (sha256). Folderul stă în Downloads din 3 dec. (aprobat de Bogdan, scris în pas220): browserul
     de pe OpenBSD, închis cu unveil, vede doar Downloads, iar din /home/bogdan/atasamente
     atașamentele nu apăreau — lucru scris încă din septembrie în DOCUMENTARE §0, pe care pas215
-    nu l-a citit. Tot la pornire, Claude rulează scripts/mediu.sh și lipește ieșirea (regula 45).
+    nu l-a citit. Se atașează doar din Downloads/atasamente, niciodată din rădăcina Downloads (de
+    acolo a venit pe 6 dec. un context vechi; aprobat de Bogdan pe 6 dec.); lista: DOCUMENTARE.md,
+    stare.txt și fișierele de lucru cerute (azi audit-coerenta-2026-12-07.md). Tot la pornire,
+    Claude rulează scripts/mediu.sh; dacă iese OPRIT, rulează mediu.sh --repara (pas230) și
+    lipește ieșirea rulării de după reparare (regula 45); Bogdan lipește ieșirea lui mediu.sh, iar
+    Claude o pune lângă a lui cu mediu.sh --compara.
     O sumă diferită de rândul lui Bogdan oprește pornirea până vine atașamentul bun — un
     atașament poate fi vechi chiar dacă fișierul de pe disc e bun (pas214; aprobat pas215).
 36. Unirea capitolelor, numirea, regula surselor, proba de drum (scrise până în pas185 în
@@ -356,7 +361,14 @@ II. MECANICA — cum lucrăm (procedurile și formatele; se schimbă cu motiv sc
     versiunea lui, nu din nume (pe 1 dec., „nawk” era mawk); ce instalează sau schimbă Claude în
     mediul lui se spune. Motivul: în pas215, o afirmație de verificare scrisă într-un mediu care
     n-o putea face; în pas220, prima rulare pe mksh a prins în mediu.sh însuși tiparul care pe
-    ksh nu taie la „|” (aceeași capcană ca în pas64).
+    ksh nu taie la „|” (aceeași capcană ca în pas64). Din pas230 (V7, aprobat de Bogdan pe 7 dec.):
+    containerul lui Claude se pierde între discuții, deci refacerea lui e o comandă din repo, nu o
+    promisiune — mediu.sh --repara (apt-get update, instalarea, „awk” pe one-true-awk, Biblia NO de la
+    adresa din verifica.yml, ca în CI, apoi verificarea din nou; pe OpenBSD refuză); mediu.sh arată semnarea git (ATENTIE când git
+    semnează singur — pas227, U46); --retea, doar la cerere, arată ce adrese răspund; --compara
+    pune versiunile lui Claude lângă cele din ieșirea lipită de Bogdan, pe date de azi. Regulă
+    știută a mediului, nemăsurabilă din shell: aplicația care îl rulează pe Claude oprește o
+    ștergere cu o variabilă care ar putea fi goală (amenintari.md, A1).
 
 III. LECȚIILE — lista de verificare a unui capitol (fiecare vine dintr-o greșeală reală):
  1. --cauta pe fiecare fapt corectat: toate locurile unde apare, în toate documentele,
@@ -485,7 +497,7 @@ commit).  22 — om.  23 — G [13] (semnul ↗, dovezi.html la zi).  24 — tri
 25 — om; aplica.sh cere calea completă.  26 — G [24], [10] (reguli.tsv).
 27 — G [18], [19] arată; om.  28 — U tablou.sh [2] arată ce lipsește; om.  29 — garda
 oprește corpusul publicat înaintea hub-ului (pas167); om.  30 — G [20] (nivelul sursei);
-om.  31, 33–35 — om.  32 — trimite la 39.  36 — om.  37 — G [1] (documente.tsv), [10] (reguli.tsv).  38 — trimite la 39.  39 — om (casa lui 24, 32, 38, din pas227).  40 — om.  41 — G [25] pentru scripturi și „teste = da” (pas210) și, din pas215, pentru reguli și lecții (scripts/reguli-proiect.tsv).  42 — G [11] (contorul, pas215); om; suspendată de 43 — în registru „suspendata:R43”, pe care [11] o citește din pas225 (contorul tace; T274).  43 — G [25] (nivelurile din reguli-proiect.tsv și lista de control scripts/tinta.tsv, din pas225; T271–T273, T275–T278); om.  44 — om (ieșirea lipită).  45 — U mediu.sh (--proba: U50, U51); om (rularea la pornire, ieșirea lipită).
+om.  31, 33–35 — om.  32 — trimite la 39.  36 — om.  37 — G [1] (documente.tsv), [10] (reguli.tsv).  38 — trimite la 39.  39 — om (casa lui 24, 32, 38, din pas227).  40 — om.  41 — G [25] pentru scripturi și „teste = da” (pas210) și, din pas215, pentru reguli și lecții (scripts/reguli-proiect.tsv).  42 — G [11] (contorul, pas215); om; suspendată de 43 — în registru „suspendata:R43”, pe care [11] o citește din pas225 (contorul tace; T274).  43 — G [25] (nivelurile din reguli-proiect.tsv și lista de control scripts/tinta.tsv, din pas225; T271–T273, T275–T278); om.  44 — om (ieșirea lipită).  45 — U mediu.sh (--proba: U50–U59; --repara, --compara din pas230); om (rularea la pornire, ieșirea lipită).
 III. Lecțiile: 3 — U citeste-sursa.py, G [20] (citatul exact); 5 — G [19] (superlativele,
 arătate); 7 — G [3]; 8 — U --cifre, G [23] L8; 9 — G [14]; 13 — G [17], parțial;
 18 — G [13], parțial (același id); 25 — G [22] (din pas221, după punctul (i)); 33 — G [22] (un caracter invizibil ajuns într-un fișier, și în cod), om (tiparul scris ocolit); 34 — om (o plasă scoasă: motivul în amenintari.md);
