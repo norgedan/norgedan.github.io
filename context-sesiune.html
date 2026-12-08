@@ -226,6 +226,15 @@ II. MECANICA — cum lucrăm (procedurile și formatele; se schimbă cu motiv sc
     Claude rulează scripts/mediu.sh; dacă iese OPRIT, rulează mediu.sh --repara (pas230) și
     lipește ieșirea rulării de după reparare (regula 45); Bogdan lipește ieșirea lui mediu.sh, iar
     Claude o pune lângă a lui cu mediu.sh --compara.
+    Din pas231 (aprobat de Bogdan pe 7 dec.; ora, pe 8 dec.), toate acestea le face o singură
+    comandă, scripts/pornire.sh, cu numele fișierelor de lucru cerute: verifică întâi tot ce poate
+    opri, golește folderul, șterge din rădăcina Downloads doar copiile fișierelor proiectului,
+    scrie stare.txt (ora rulării, repo-urile după fetch, ora ultimului commit, suma fiecărui
+    fișier copiat, pazitorul), copiază și compară fiecare copie cu repo-ul. La pornire, Claude
+    verifică: ora din stare.txt e de azi și de după ultimul push; fiecare atașament are rândul lui
+    în stare.txt — unul fără rând nu se folosește; blob-ul fiecărui fișier din jurnal e cel din
+    rândurile „raw” ale ultimului patch livrat (8 dec.: un folder întreg rămas de ieri, cu sume
+    egale între ele, prins așa).
     O sumă diferită de rândul lui Bogdan oprește pornirea până vine atașamentul bun — un
     atașament poate fi vechi chiar dacă fișierul de pe disc e bun (pas214; aprobat pas215).
 36. Unirea capitolelor, numirea, regula surselor, proba de drum (scrise până în pas185 în
@@ -497,7 +506,7 @@ commit).  22 — om.  23 — G [13] (semnul ↗, dovezi.html la zi).  24 — tri
 25 — om; aplica.sh cere calea completă.  26 — G [24], [10] (reguli.tsv).
 27 — G [18], [19] arată; om.  28 — U tablou.sh [2] arată ce lipsește; om.  29 — garda
 oprește corpusul publicat înaintea hub-ului (pas167); om.  30 — G [20] (nivelul sursei);
-om.  31, 33–35 — om.  32 — trimite la 39.  36 — om.  37 — G [1] (documente.tsv), [10] (reguli.tsv).  38 — trimite la 39.  39 — om (casa lui 24, 32, 38, din pas227).  40 — om.  41 — G [25] pentru scripturi și „teste = da” (pas210) și, din pas215, pentru reguli și lecții (scripts/reguli-proiect.tsv).  42 — G [11] (contorul, pas215); om; suspendată de 43 — în registru „suspendata:R43”, pe care [11] o citește din pas225 (contorul tace; T274).  43 — G [25] (nivelurile din reguli-proiect.tsv și lista de control scripts/tinta.tsv, din pas225; T271–T273, T275–T278); om.  44 — om (ieșirea lipită).  45 — U mediu.sh (--proba: U50–U59; --repara, --compara din pas230); om (rularea la pornire, ieșirea lipită).
+om.  31, 33, 34 — om.  35 — U pornire.sh (--proba: U60–U67; pas231); om (atașarea, verificarea la pornire).  32 — trimite la 39.  36 — om.  37 — G [1] (documente.tsv), [10] (reguli.tsv).  38 — trimite la 39.  39 — om (casa lui 24, 32, 38, din pas227).  40 — om.  41 — G [25] pentru scripturi și „teste = da” (pas210) și, din pas215, pentru reguli și lecții (scripts/reguli-proiect.tsv).  42 — G [11] (contorul, pas215); om; suspendată de 43 — în registru „suspendata:R43”, pe care [11] o citește din pas225 (contorul tace; T274).  43 — G [25] (nivelurile din reguli-proiect.tsv și lista de control scripts/tinta.tsv, din pas225; T271–T273, T275–T278); om.  44 — om (ieșirea lipită).  45 — U mediu.sh (--proba: U50–U59; --repara, --compara din pas230); om (rularea la pornire, ieșirea lipită).
 III. Lecțiile: 3 — U citeste-sursa.py, G [20] (citatul exact); 5 — G [19] (superlativele,
 arătate); 7 — G [3]; 8 — U --cifre, G [23] L8; 9 — G [14]; 13 — G [17], parțial;
 18 — G [13], parțial (același id); 25 — G [22] (din pas221, după punctul (i)); 33 — G [22] (un caracter invizibil ajuns într-un fișier, și în cod), om (tiparul scris ocolit); 34 — om (o plasă scoasă: motivul în amenintari.md);
@@ -530,7 +539,11 @@ UNDE STAU CELELALTE (o singură casă pentru fiecare):
 <div class="nota">
   <p class="eticheta">Cum se atașează pe OpenBSD</p>
   <p>Firefox e închis cu <code>unveil</code>: din directorul tău vede doar <code>~/Downloads</code> și <code>/tmp</code>. De aceea atașamentele stau într-un singur folder din Downloads, golit întâi (regula 35; din 3 dec., pas220 — înainte, <code>/home/bogdan/atasamente</code>, pe care browserul nu-l vedea). Comenzile, una câte una:</p>
-<pre class="cmd">mkdir -p /home/bogdan/Downloads/atasamente
+<pre class="cmd">sh /home/bogdan/norgedan.github.io/scripts/pornire.sh amenintari.md audit-coerenta-2026-12-07.md</pre>
+  <p>Din pas231, o singură comandă (regula 35): după <code>pornire.sh</code> vin numele fișierelor de lucru cerute (DOCUMENTARE.md vine mereu). Scriptul verifică întâi tot ce poate opri și abia apoi golește folderul, șterge copiile vechi ale proiectului din rădăcina Downloads, scrie <code>stare.txt</code> cu ora rulării și suma fiecărui fișier, copiază și compară. Se atașează fișierele din <code>Downloads/atasamente</code> și se lipește toată ieșirea; „PORNIRE OK” înseamnă: fetch reușit, pazitor 0, fiecare copie egală cu repo-ul. După atașare:</p>
+<pre class="cmd">rm -f /home/bogdan/Downloads/atasamente/*</pre>
+  <p>Istorie — comenzile de mână, până la pas230 (înlocuite de pornire.sh în pas231):</p>
+<pre class="cmd istorie">mkdir -p /home/bogdan/Downloads/atasamente
 rm -f /home/bogdan/Downloads/atasamente/*
 : > /home/bogdan/stare.txt
 for r in norgedan.github.io norgedan-jurnal corpus corpus2 opera limba limba-ro-final; do git -C /home/bogdan/$r fetch -q origin; echo "== $r $(git -C /home/bogdan/$r rev-parse --short HEAD) $(git -C /home/bogdan/$r rev-parse --short 'HEAD^{tree}') $(git -C /home/bogdan/$r log -1 --format=%s)" >> /home/bogdan/stare.txt; git -C /home/bogdan/$r status -sb >> /home/bogdan/stare.txt; done
@@ -539,8 +552,7 @@ sh /home/bogdan/.norgedan/pazitor.sh --verifica >> /home/bogdan/stare.txt 2>&1; 
 cp /home/bogdan/norgedan-jurnal/DOCUMENTARE.md /home/bogdan/stare.txt /home/bogdan/Downloads/atasamente/
 sha256 /home/bogdan/Downloads/atasamente/*
 cat /home/bogdan/stare.txt</pre>
-  <p>Se atașează fișierele din <code>Downloads/atasamente</code> și se lipesc ieșirile ultimelor două comenzi. Fiecare rând de repo trebuie urmat de <code>## main...origin/main</code>, fără nimic după; „pazitor: 0” înseamnă gardă neschimbată de la sigilare; sumele din folder trebuie să fie cele din <code>stare.txt</code>. Alte fișiere din jurnal (o fișă, un audit) se copiază în același folder, cu suma lor. După atașare:</p>
-<pre class="cmd">rm -f /home/bogdan/Downloads/atasamente/*</pre>
+  
   <p>Status și ghidul se pot da și ca link (sunt publice, cu noindex).</p>
 </div>
 

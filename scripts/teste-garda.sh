@@ -142,7 +142,7 @@ t() {
 #   TRECE   unealta merge (iesire 0) si spune tiparul — o unealta care tace nu trece
 #   SEMNAL  tiparul apare;  ABSENT  tiparul nu apare, dar unealta a scris ceva
 # Martorii (fara mutatie) sunt numiti in MARTORI_U; ceilalti trec prin santinela din pas63.
-MARTORI_U=" U00 U03 U04 U09 U10 U11 U19 U20 U27 U31 U32 U34 U35 U37 U39 U41 U44 U50 "
+MARTORI_U=" U00 U03 U04 U09 U10 U11 U19 U20 U27 U31 U32 U34 U35 U37 U39 U41 U44 U50 U60 "
 u() {
   id=$1; astept=$2; tip=$3; descr=$4; cmd=$5
   if [ -n "$ALES" ] && ! echo " $ALES " | grep -qF " $id "; then return; fi
@@ -766,6 +766,14 @@ mut_U56() { rep norgedan.github.io/scripts/mediu.sh 's/(a != b ? "DIFERA"/(0 ? "
 mut_U57() { rep norgedan.github.io/scripts/mediu.sh 's/sau randul awk)"; exit 2/sau randul awk)"/'; }
 mut_U58() { rep norgedan.github.io/scripts/mediu.sh 's/  if \[ -s "$NO" \]; then/  if true; then/'; }
 mut_U59() { rep norgedan.github.io/scripts/mediu.sh 's/  if \[ -s "$NO" \]; then/  if false; then/'; }
+# pas231 (A5): pornire.sh — fiecare pas stricat, proba proprie il prinde
+mut_U61() { rep norgedan.github.io/scripts/pornire.sh 's/^rm -f "$AT"\/\*$/: rm -f "$AT"\/*/'; }
+mut_U62() { rep norgedan.github.io/scripts/pornire.sh 's/then rm -f "$DOWN\/$n" &&/then : \&\&/'; }
+mut_U63() { rep norgedan.github.io/scripts/pornire.sh 's/echo "ora: /echo "orx: /'; }
+mut_U64() { rep norgedan.github.io/scripts/pornire.sh 's/\[ "$a" = "$b" \] ||/true ||/'; }
+mut_U65() { rep norgedan.github.io/scripts/pornire.sh 's/\[ -n "$src" \] || oprit "nu exista/true || oprit "nu exista/'; }
+mut_U66() { rep norgedan.github.io/scripts/pornire.sh 's/README\*|LICENSE\*) continue/NIMIC) continue/'; }
+mut_U67() { rep norgedan.github.io/scripts/pornire.sh 's/2>\/dev\/null || { echo "FETCH ESUAT: $r"; }/2>\/dev\/null || true/'; }
 mut_U40() { AFF=norgedan.github.io/scripts/afirmatii.tsv; awk -F'\t' -v OFS='\t' '$1 == "gallant-2024" { $8 = "2020-01-01" } { print }' "$AFF" > "$AFF.t" && mv "$AFF.t" "$AFF"; }
 # pas211: fisa capitolului (riscul ca [19], L8, erorile, ultima schimbare, termenul trecut),
 # verificarea de la inceputul intervalului in schimbari.sh, termenele evenimentelor in tablou.sh
@@ -1176,6 +1184,14 @@ u U56 PICA    "verificari au picat"              "mediu.sh: --compara care nu ve
 u U57 PICA    "verificari au picat"              "mediu.sh: --compara fara santinela (fisier strain primit) — proba proprie il prinde (pas230)"  "mediu.sh --proba"
 u U58 PICA    "verificari au picat"              "mediu.sh: --repara care nu aduce Biblia NO lipsa — proba proprie il prinde (pas230)"  "mediu.sh --proba"
 u U59 PICA    "verificari au picat"              "mediu.sh: --repara care aduce Biblia NO si cand exista — proba proprie il prinde (pas230)"  "mediu.sh --proba"
+u U60 TRECE   "PROBA: toate verificarile au trecut" "pornire.sh: proba proprie, pe foldere false (repo-uri cu origine, Downloads fals, pazitor fals), martor (pas231, A5)"  "pornire.sh --proba"
+u U61 PICA    "verificari au picat"              "pornire.sh: folderul de atasamente negolit — proba proprie il prinde (pas231)"  "pornire.sh --proba"
+u U62 PICA    "verificari au picat"              "pornire.sh: copiile vechi din radacina Downloads lasate — proba proprie il prinde (pas231)"  "pornire.sh --proba"
+u U63 PICA    "verificari au picat"              "pornire.sh: stare.txt fara ora rularii — proba proprie il prinde (pas231)"  "pornire.sh --proba"
+u U64 PICA    "verificari au picat"              "pornire.sh: sumele copiilor necomparate cu repo-ul — proba proprie il prinde (pas231)"  "pornire.sh --proba"
+u U65 PICA    "verificari au picat"              "pornire.sh: numele inexistent nu opreste inainte de stergere — proba proprie il prinde (pas231)"  "pornire.sh --proba"
+u U66 PICA    "verificari au picat"              "pornire.sh: sterge si fisierele lui Bogdan (README.md) — proba proprie il prinde (pas231)"  "pornire.sh --proba"
+u U67 PICA    "verificari au picat"              "pornire.sh: fetch picat trecut sub tacere — proba proprie il prinde (pas231)"  "pornire.sh --proba"
 echo ""
 echo "  $rulate teste rulate · $gresite cu verdict gresit · $deschise vulnerabilitati inca deschise"
 echo ""
