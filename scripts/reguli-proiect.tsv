@@ -67,9 +67,9 @@ R30	regula	Regula in trei trepte pentru orice fapt	G[20] om	-	vie	2
 R31	regula	Propunerile, separat, la fiecare predare	om	-	vie	4
 R32	regula	Ce e slab sau neverificat se trateaza prioritar	om	-	trimite:R39	4
 R33	regula	Ce nu e scris in repo nu exista	om	-	vie	4
-R34	regula	Atasamentul se verifica, nu se crede	om	-	vie	1
+R34	regula	Atasamentul se verifica, nu se crede	U:pornire.sh om	-	vie	1
 R35	regula	Pornirea unei discutii noi; folderul de atasamente (Downloads/atasamente, din pas220); pornire.sh (din pas231)	U:pornire.sh om	U60 U61 U62 U63 U64 U65 U66 U67	vie	1
-R36	regula	Unirea capitolelor, numirea, regula surselor, proba de drum (clauzele remodelarii la istorie, pas227)	om	-	vie	4
+R36	regula	Unirea capitolelor, numirea, regula surselor (proba de drum si clauzele remodelarii la istorie, pas227, pas233)	om	-	vie	2
 R37	regula	Fisierele nu se redenumesc; in scripturi proprii doar sectiunile lente sau schimbatoare (B1, F9), --doar NN (B2)	G[1] G[10]	-	vie	3
 R38	regula	Ordinea auditului, pana la capat	om	-	trimite:R39	4
 R39	regula	Ordinea fiecarui pas: intai slabele, apoi ordinea (casa lui R24, R32, R38, din pas227)	om	-	vie	4

@@ -88,11 +88,13 @@ II. MECANICA — cum lucrăm (procedurile și formatele; se schimbă cu motiv sc
   oricând e motiv — o greșeală care a trecut sau o îmbunătățire a structurii — cu patru
   condiții: (1) într-un pas separat, nu amestecată cu text; (2) fiecare verificare nouă
   are în scripts/teste-garda.sh un test care o face să pice; (3) contra-proba pe garda
-  veche și testele secțiunii atinse, pe dash la Claude și pe ksh la Bogdan (mksh nu e
-  instalat la niciunul — 7 nov., pas146; precizat în pas190); (4) nicio verificare nu se
+  veche și testele secțiunii atinse, pe dash și mksh la Claude, pe ksh la Bogdan (din pas220
+  mksh, ruda pdksh, e cerut la Claude de regula 45; până atunci nu era la niciunul — pas146, pas190;
+  adus la zi în pas233); (4) nicio verificare nu se
   slăbește fără motiv scris în jurnal. Suita completă rulează o dată pe săptămână, sâmbăta.
 - Contorul din pas102 rămâne ca semnal, nu ca piedică: în jurnal fiecare pas poartă
-  [structură] sau [conținut]; dacă structura începe să domine, discutăm.
+  [structură] sau [conținut]; dacă structura începe să domine, discutăm. Din pas233 raportul
+  îl dă regula 43: până la F11, trei pași de structură, apoi un capitol (B23).
 - Conținut nou, verificat la scriere (pas102): întâi fișa de surse (5–15 fapte, fiecare
   cu sursă vie și citat exact; 2–3 citite de Bogdan), apoi textul scris DOAR din fișă,
   3–5 afirmații marcate, RO și NO deodată; capitolul intră verificat din prima zi.
@@ -146,7 +148,10 @@ II. MECANICA — cum lucrăm (procedurile și formatele; se schimbă cu motiv sc
     GNU. Acțiunile din workflow rămân fixate pe commit și le verificăm o dată pe lună, la
     rularea săptămânală (pas127a, aprobată de Bogdan).
 22. Copiile lui Claude stau cât mai aproape de ale lui Bogdan: aceeași formă de identitate,
-    jurnalul la aceeași cale relativă, garda rulată fără argumente, nu doar --ci. Ce rămâne
+    cele 6 repo-uri publice la aceeași cale relativă. Jurnalul privat nu ajunge la Claude (doar
+    atașamentele, regula 35), deci Claude rulează garda cu --ci; garda fără argumente, cu jurnalul,
+    rulează la Bogdan, la push (adus la zi în pas233, M1; până atunci scria „jurnalul la aceeași
+    cale relativă, garda rulată fără argumente, nu doar --ci”). Ce rămâne
     diferit din cauza mediului lui Claude se spune la predare, cu numele verificării
     (azi: adresa de push, rescrisă de mediul lui Claude spre HTTPS). Scriptul nu primește
     excepții pentru mediul lui Claude (pas127, aprobată de Bogdan).
@@ -237,7 +242,7 @@ II. MECANICA — cum lucrăm (procedurile și formatele; se schimbă cu motiv sc
     egale între ele, prins așa).
     O sumă diferită de rândul lui Bogdan oprește pornirea până vine atașamentul bun — un
     atașament poate fi vechi chiar dacă fișierul de pe disc e bun (pas214; aprobat pas215).
-36. Unirea capitolelor, numirea, regula surselor, proba de drum (scrise până în pas185 în
+36. Unirea capitolelor, numirea, regula surselor (scrise până în pas185 în
     status 3b; mutate aici în pas186 la curățenia din 3b, cuvintele neschimbate; titlul la zi
     în pas227, A12). Regula tare a lui Bogdan: la unirea capitolelor sensul nu se schimba —
     intai fisa de unire (fiecare idee, cu locul unde traieste dupa), nimic nu dispare fara
@@ -254,9 +259,13 @@ II. MECANICA — cum lucrăm (procedurile și formatele; se schimbă cu motiv sc
     mai de incredere si prezinta fisa cu bune si cu rele, Bogdan spune ce nu i se pare in
     regula; sursa primara unde exista, doua surse independente la faptele disputate, si se
     spune cine sustine ce. Confirmarea omului nu blocheaza niciun pas; mostra ramane la rularea
-    de sambata. Fiecare fisa are randul „semnale la citire”. Proba de drum: dupa pasul (3),
-    Gaza trebuie sa se poata aduce la zi dintr-o singura fisa; altfel ne oprim si regandim.
-    Rularea de sambata si termenele raman.
+    de sambata. Fiecare fisa are randul „semnale la citire”.
+    Rularea de sambata si termenele raman. Nivelul 2, adevărul (din pas233, B25, aprobat de Bogdan
+    pe 8 dec.).
+    Istorie (pas233, B28, aprobat de Bogdan pe 8 dec.): proba de drum e o verificare de făcut o
+    dată, nu o regulă — stă în scripts/tinta.tsv (B28, la F11). Cuvintele ei, păstrate: „Proba de
+    drum: dupa pasul (3), Gaza trebuie sa se poata aduce la zi dintr-o singura fisa; altfel ne
+    oprim si regandim.”
     Istorie (pas227, A12, aprobat de Bogdan pe 6 dec.): clauzele remodelării, depășite —
     alternanța e regula 42 (suspendată de 43), iar o regulă nouă de gardă cere aprobarea lui
     Bogdan și o amenințare scrisă în amenintari.md. Cuvintele lor, păstrate: „Alternanta „un
@@ -288,18 +297,19 @@ II. MECANICA — cum lucrăm (procedurile și formatele; se schimbă cu motiv sc
 39. Ordinea fiecărui pas — REGULĂ TARE (hotărâtă de Bogdan pe 27 nov., pas197):
     1. Întâi punctele rele și slabe (status 3a) și ce a rămas NEVERIFICAT, după gravitate —
        grav, mediu, ușor —, ca să nu strice ce construim (regulile 24 și 32).
-    2. Apoi ordinea noastră: status 3b, punctul (00) (regula 38), până la capăt. Ordinea nu
+    2. Apoi ordinea noastră: scripts/tinta.tsv, singurul registru al ordinii (din pas233, B20),
+       până la capăt. Ordinea nu
        se uită și nu ne abatem de la ea: fiecare pas spune la ce punct suntem și ce urmează,
        iar ce nu se termină rămâne prioritate pentru pasul următor (regula 33).
     3. La fiecare pas, tabloul mare: cum face pasul ca structura și regulile ei să vorbească
        aceeași limbă cu conținutul.
-    Fiecare răspuns al lui Claude începe cu „Unde suntem”: punctul din (00), slabele tratate,
+    Fiecare răspuns al lui Claude începe cu „Unde suntem”: punctul din tinta.tsv, slabele tratate,
     tabloul mare. Fiecare rând din jurnal începe la fel: „Punctul: (x). Slabe tratate: ….
     Tabloul mare: …”. Regulile 24, 32 și 38 trimit aici (pas227).
     Ce înseamnă „întâi” (precizare aprobată de Bogdan pe 27 nov., pas198): punctele care
     strică lucrul de acum — greșeli, ce a rămas NEVERIFICAT din pasul trecut, ce atinge
-    partea la care lucrăm — și toate cele grave. Un punct care are deja locul lui în ordinea
-    (00) se face acolo, la locul lui (de pildă, lentilele sunt punctul (d), iar cele 148 de
+    partea la care lucrăm — și toate cele grave. Un punct care are deja locul lui în ordine
+    (tinta.tsv) se face acolo, la locul lui (de pildă, lentilele sunt punctul (d), iar cele 148 de
     capitole neverificate intră la (g)).
     Din pas227 (A14), regula 39 e casa regulilor 24, 32 și 38, care trimit aici; cuvintele lor
     stau mai jos, neschimbate. Din 24: Fiecare „Slab” și „Neverificat” de la o predare intră,
@@ -310,8 +320,11 @@ II. MECANICA — cum lucrăm (procedurile și formatele; se schimbă cu motiv sc
     doar Bogdan (pas131, aprobată de Bogdan). Din 32 (REGULĂ A RUTINEI, hotărâtă de Bogdan pe
     21 nov., pas177): la începutul fiecărui pas, întâi punctele slabe deschise și ce a rămas
     NEVERIFICAT, apoi lucrul nou. Unde Claude nu poate citi sursa, îi dă lui Bogdan adresa
-    exactă și ce să caute acolo. Din 38 (PRIORITATE PÂNĂ LA CAPĂT, hotărâtă de Bogdan pe 24
-    nov., pas190): propunerile din auditul limbajului comun (jurnal:
+    exactă și ce să caute acolo. Istorie (pas233, G2 din auditul arhitecturii, aprobat de Bogdan pe 8 dec.): o singură
+    prioritate — ordinea din tinta.tsv (regula 43); lista (00) a fost cuprinsă în ea (F2 = (i),
+    F3 = (f), F7 = (e)), iar punctele ei încă deschise trec acolo în pas234, cu aceleași cuvinte;
+    până atunci stau în status 3b. Cuvintele vechii reguli 38, păstrate: Din 38 (PRIORITATE PÂNĂ LA
+    CAPĂT, hotărâtă de Bogdan pe 24 nov., pas190): propunerile din auditul limbajului comun (jurnal:
     audit-limbaj-2026-11-24.md), plus auditul de conținut și legăturile dintre corpusuri,
     subiecte și teme, se fac toate, până la capăt, în ordinea din status 3b, punctul (00),
     înaintea oricărei alte lucrări. Scopul: structura și conținutul să se înțeleagă reciproc,
@@ -321,7 +334,7 @@ II. MECANICA — cum lucrăm (procedurile și formatele; se schimbă cu motiv sc
     încheie când lista e gata, cu rând în jurnal.
 40. Începutul și sfârșitul fiecărei discuții (hotărâtă de Bogdan pe 29 nov., pas207): la
     pornire, după regula 35, și la încheiere, Claude spune pe scurt, în aceeași formă:
-    unde suntem (punctul din ordinea (00) și ce s-a publicat), tabloul mare (cum se leagă
+    unde suntem (punctul din tinta.tsv și ce s-a publicat), tabloul mare (cum se leagă
     pasul de structura care vorbește aceeași limbă cu conținutul) și ce mai avem de făcut
     (ordinea rămasă, punctele slabe deschise după gravitate, datele fixe). Încheierea se
     scrie și în jurnal, ca discuția următoare să pornească de acolo (regula 33).
@@ -338,11 +351,15 @@ II. MECANICA — cum lucrăm (procedurile și formatele; se schimbă cu motiv sc
 42. Alternanța (hotărâtă de Bogdan pe 30 nov., pas213, la propunerea din audit, A1): un pas de
     structură, apoi un capitol. Ia locul suspendării din regula 36. Motivul: din pas186 până în
     pas211, 31 de pași de structură și niciunul de conținut. Ordinea aprobată stă în status 3b.
-    Suspendată de regula 43 (1 dec.) până la încheierea structurii.
+    Suspendată de regula 43 (1 dec.) până la încheierea structurii; între timp, din pas233, raportul
+    e 3:1 (regula 43, B23) — contorul din [11] îl va număra după ce i se schimbă codul (B23);
+    până atunci îl spune rândul din jurnal.
 43. Întâi structura (hotărâtă de Bogdan pe 1 dec., pas216): structura se întărește întâi, până o
     terminăm; de conținut ne ocupăm după. Scopul: scripturile bine închegate, ca să poată verifica
-    și aduce la zi conținutul din corpusuri. „Terminată” = ORDINEA FINALĂ din status 3b (pas217,
-    aprobată de Bogdan pe 1 dec.): o listă închisă, pas cu pas; nimic nu se adaugă fără Bogdan.
+    și aduce la zi conținutul din corpusuri. „Terminată” (din pas233, B23, aprobat de Bogdan pe 8 dec.):
+    V1–V6 la 0 sau acceptate cu motiv scris, iar F11 bifat în scripts/tinta.tsv, singurul registru
+    al ordinii (B20); nimic nu se adaugă fără Bogdan. Până atunci, după fiecare 3 pași de structură
+    vine un capitol, numărat din pas232. (Până în pas232: ORDINEA FINALĂ din status 3b, pas217.)
     Excepții, cerute de regula de sus (nicio regulă nu împiedică verificarea conținutului):
     termenele de reverificare ajunse la scadență și un fapt găsit fals sau depășit pe site.
     Țintele structurii, aprobate tot atunci: (1) lanțul de încredere — întâi uneltele, apoi ce
@@ -506,7 +523,7 @@ commit).  22 — om.  23 — G [13] (semnul ↗, dovezi.html la zi).  24 — tri
 25 — om; aplica.sh cere calea completă.  26 — G [24], [10] (reguli.tsv).
 27 — G [18], [19] arată; om.  28 — U tablou.sh [2] arată ce lipsește; om.  29 — garda
 oprește corpusul publicat înaintea hub-ului (pas167); om.  30 — G [20] (nivelul sursei);
-om.  31, 33, 34 — om.  35 — U pornire.sh (--proba: U60–U67; pas231); om (atașarea, verificarea la pornire).  32 — trimite la 39.  36 — om.  37 — G [1] (documente.tsv), [10] (reguli.tsv).  38 — trimite la 39.  39 — om (casa lui 24, 32, 38, din pas227).  40 — om.  41 — G [25] pentru scripturi și „teste = da” (pas210) și, din pas215, pentru reguli și lecții (scripts/reguli-proiect.tsv).  42 — G [11] (contorul, pas215); om; suspendată de 43 — în registru „suspendata:R43”, pe care [11] o citește din pas225 (contorul tace; T274).  43 — G [25] (nivelurile din reguli-proiect.tsv și lista de control scripts/tinta.tsv, din pas225; T271–T273, T275–T278); om.  44 — om (ieșirea lipită).  45 — U mediu.sh (--proba: U50–U59; --repara, --compara din pas230); om (rularea la pornire, ieșirea lipită).
+om.  31, 33 — om.  34 — U pornire.sh (sumele copiilor față de repo; U64); om (atașamentul față de rândul lui Bogdan).  35 — U pornire.sh (--proba: U60–U67; pas231); om (atașarea, verificarea la pornire).  32 — trimite la 39.  36 — om.  37 — G [1] (documente.tsv), [10] (reguli.tsv).  38 — trimite la 39.  39 — om (casa lui 24, 32, 38, din pas227).  40 — om.  41 — G [25] pentru scripturi și „teste = da” (pas210) și, din pas215, pentru reguli și lecții (scripts/reguli-proiect.tsv).  42 — G [11] (contorul, pas215); om; suspendată de 43 — în registru „suspendata:R43”, pe care [11] o citește din pas225 (contorul tace; T274).  43 — G [25] (nivelurile din reguli-proiect.tsv și lista de control scripts/tinta.tsv, din pas225; T271–T273, T275–T278); om.  44 — om (ieșirea lipită).  45 — U mediu.sh (--proba: U50–U59; --repara, --compara din pas230); om (rularea la pornire, ieșirea lipită).
 III. Lecțiile: 3 — U citeste-sursa.py, G [20] (citatul exact); 5 — G [19] (superlativele,
 arătate); 7 — G [3]; 8 — U --cifre, G [23] L8; 9 — G [14]; 13 — G [17], parțial;
 18 — G [13], parțial (același id); 25 — G [22] (din pas221, după punctul (i)); 33 — G [22] (un caracter invizibil ajuns într-un fișier, și în cod), om (tiparul scris ocolit); 34 — om (o plasă scoasă: motivul în amenintari.md);
@@ -552,7 +569,7 @@ sh /home/bogdan/.norgedan/pazitor.sh --verifica >> /home/bogdan/stare.txt 2>&1; 
 cp /home/bogdan/norgedan-jurnal/DOCUMENTARE.md /home/bogdan/stare.txt /home/bogdan/Downloads/atasamente/
 sha256 /home/bogdan/Downloads/atasamente/*
 cat /home/bogdan/stare.txt</pre>
-  
+
   <p>Status și ghidul se pot da și ca link (sunt publice, cu noindex).</p>
 </div>
 
