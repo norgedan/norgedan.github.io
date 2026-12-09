@@ -21,6 +21,8 @@
 #   SCRIPT=/cale/alt-verifica-site.sh sh ...teste-garda.sh      contra-proba:
 #        aceleasi teste pe alta versiune a verificarii (de ex. cea veche,
 #        care trebuie sa pice testele noi)
+#        Atentie (pas234a, C69): SCRIPT= inlocuieste doar verifica-site.sh; o regula din
+#        scripts/reguli/ se contra-probeaza pe o copie a hub-ului care are regula veche.
 #   VSH=mksh sh ...teste-garda.sh   verificarea rulata cu alt shell (pas64): pe
 #        Linux, mksh e din aceeasi familie (pdksh) cu ksh-ul OpenBSD
 # Cand (pas102): suita completa o data pe saptamana, sambata, pe dash si pe mksh.  La o
@@ -784,7 +786,7 @@ RPT=norgedan.github.io/scripts/reguli-proiect.tsv; CXT=norgedan.github.io/contex
 rp_col() { awk -F'\t' -v OFS='\t' -v id="$1" -v c="$2" -v v="$3" '$1 == id { $c = v } { print }' "$RPT" > "$RPT.t" && mv "$RPT.t" "$RPT"; }
 mut_T252() { rp_col R37 4 'G[99]'; }
 mut_T253() { awk -F'\t' '$1 != "R42"' "$RPT" > "$RPT.t" && mv "$RPT.t" "$RPT"; }
-mut_T254() { printf 'R99\tregula\tregula de proba\tom\t-\tvie\t4\n' >> "$RPT"; }   # pas225: R43 a devenit reala in pas217 (testul era stricat de atunci); 7 coloane
+mut_T254() { printf 'R99\tregula\tregula de proba\tom\t-\tvie\t4\t1-1\n' >> "$RPT"; }   # pas225: R43 a devenit reala in pas217 (testul era stricat de atunci); pas234a: 8 coloane
 mut_T255() { rp_col R41 5 T9999; }
 mut_T256() { rp_col L09 4 'G[16]'; }
 mut_T257() { rm "$RPT"; }
@@ -817,6 +819,13 @@ mut_T275() { tt_col A1 4 DE_FACUT; tt_col A1 3 -; }   # isi pune singur ambele c
 mut_T276() { tt_col F11 4 FACUT; }
 mut_T277() { rm "$TTS"; }
 mut_T278() { tt_col A1 4 FACUT; tt_col A1 5 -; }
+# ── pas234a (G1 si auditul regulilor, 9 dec.): gravitatea, cifrele V, ACCEPTAT, amprenta regulilor ──
+mut_T280() { tt_col B4 9 -; }
+mut_T281() { tt_col V1 7 multe; }
+mut_T282() { tt_col F11 4 FACUT; tt_col F11 5 pas999; tt_col V1 4 SCRIS; }   # V1 nu mai e deschis: ramane doar cifra peste tinta
+mut_T283() { tt_col C40 5 -; }
+mut_T284() { rep "$CXT" 's/^43\. Întâi structura (hotărâtă/43. Mai întâi structura (hotărâtă/'; }
+mut_T285() { rp_col R16 8 abc; }
 mut_U42() { mut_U21; }
 mut_U43() { mut_U40; }
 mut_U45() { rep "$RO04" 's|(Starea la 11 noiembrie 2026.)|(Starea la 11 noiembrie 2026, 4242.)|'; }
@@ -1117,6 +1126,12 @@ t T275 PICA    "tinta.tsv, „A1”: DE_FACUT fara pas" "[25] lista de control: 
 t T276 PICA    "tinta.tsv: F11 e FACUT, dar raman deschise" "[25] lista de control: auditul de inchidere bifat cu puncte inca deschise (pas225)"
 t T277 PICA    "lipseste scripts/tinta.tsv"        "[25] lista de control lipsa — santinela (pas225)"
 t T278 PICA    "tinta.tsv, „A1”: FACUT fara pasul numit" "[25] lista de control: FACUT fara dovada pasului (pas225)"
+t T280 PICA    "„B4”: deschis fara gravitate"     "[25] lista de control: un punct deschis fara gravitate (pas234a, regula 39)"
+t T281 PICA    "„V1”: acum = „multe”"              "[25] lista de control: o cifra a coerentei care nu e cifra (pas234a)"
+t T282 PICA    "F11 e FACUT, dar cifrele coerentei nu sunt la tinta: V1" "[25] lista de control: F11 bifat cu V1 peste tinta (pas234a, regula 43)"
+t T283 PICA    "„C40”: ACCEPTAT fara motiv"        "[25] lista de control: ACCEPTAT fara motiv scris (pas234a)"
+t T284 PICA    "„R43”: textul din context-sesiune.html s-a schimbat" "[25] reguli-proiect.tsv: textul unei reguli schimbat in context, registrul nerecitit (pas234a, gasirea 1)"
+t T285 PICA    "„R16”: amprenta = „abc”"           "[25] reguli-proiect.tsv: amprenta in afara formei (pas234a)"
 t T279 TACE    "martorul din jurnal"              "martorul scos (pas227, B13): un amprenta-reguli.txt vechi in jurnal nu mai e citit"
 # ── pas205: uneltele din afara garzii (index.sh, capitol.sh) ─────────────
 u U00 TRECE   "$(printf 'corpus-04\tro\t4\tisrael\t8\t')" "index.sh: corpus-04#israel cu cele 8 marcaje ale lui"  "index.sh corpus-04"
