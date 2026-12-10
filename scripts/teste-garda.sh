@@ -826,6 +826,11 @@ mut_T282() { tt_col F11 4 FACUT; tt_col F11 5 pas999; tt_col V1 4 SCRIS; }   # V
 mut_T283() { tt_col C40 5 -; }
 mut_T284() { rep "$CXT" 's/^43\. Întâi structura (hotărâtă/43. Mai întâi structura (hotărâtă/'; }
 mut_T285() { rp_col R16 8 abc; }
+# pas234b (B20): status 3a e o fereastra spre tinta.tsv — fiecare punct incepe cu id-ul lui de acolo
+STS=norgedan.github.io/status-proiect.html
+mut_T286() { rep "$STS" 's/^<li><strong>B11<\/strong> · /<li>/'; }
+mut_T287() { rep "$STS" 's/^<li><strong>B11<\/strong>/<li><strong>B99<\/strong>/'; }
+mut_T288() { tt_col B4 3 oameni; }   # pasul „om” e ingaduit (pas234b, B11); orice alt cuvant ramane PROBLEMA
 mut_U42() { mut_U21; }
 mut_U43() { mut_U40; }
 mut_U45() { rep "$RO04" 's|(Starea la 11 noiembrie 2026.)|(Starea la 11 noiembrie 2026, 4242.)|'; }
@@ -1132,6 +1137,9 @@ t T282 PICA    "F11 e FACUT, dar cifrele coerentei nu sunt la tinta: V1" "[25] l
 t T283 PICA    "„C40”: ACCEPTAT fara motiv"        "[25] lista de control: ACCEPTAT fara motiv scris (pas234a)"
 t T284 PICA    "„R43”: textul din context-sesiune.html s-a schimbat" "[25] reguli-proiect.tsv: textul unei reguli schimbat in context, registrul nerecitit (pas234a, gasirea 1)"
 t T285 PICA    "„R16”: amprenta = „abc”"           "[25] reguli-proiect.tsv: amprenta in afara formei (pas234a)"
+t T286 PICA    "punctul nu incepe cu id-ul lui din tinta.tsv" "[25] status 3a: un punct fara id-ul lui din tinta.tsv (pas234b, B20)"
+t T287 PICA    "id-ul „B99” nu exista in tinta.tsv" "[25] status 3a: un id care nu exista in tinta.tsv (pas234b, B20)"
+t T288 PICA    "„B4”: pas = „oameni”"             "[25] lista de control: un pas in afara listei (F1-F11, propriu, capitol, om) (pas234b)"
 t T279 TACE    "martorul din jurnal"              "martorul scos (pas227, B13): un amprenta-reguli.txt vechi in jurnal nu mai e citit"
 # ── pas205: uneltele din afara garzii (index.sh, capitol.sh) ─────────────
 u U00 TRECE   "$(printf 'corpus-04\tro\t4\tisrael\t8\t')" "index.sh: corpus-04#israel cu cele 8 marcaje ale lui"  "index.sh corpus-04"

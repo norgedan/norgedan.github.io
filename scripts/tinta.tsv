@@ -44,7 +44,7 @@ B7	(f) arhiva DOCUMENTARE, devreme	F3	FACUT	pas223: 358 KB -> 28 KB; arhiva/DOCU
 B8	Dovada, nu afirmatie	-	SCRIS	regula 44	-	-	-	-
 B9	Modelul amenintarilor pe o pagina (jurnal)	F3	FACUT	pas222: amenintari.md	-	-	-	-
 B10	Mostra citirii de catre om, aleasa dupa risc: din afirmatiile citite doar de Claude, intai FAPT, actualitate, cifre mari (precizat si aprobat de Bogdan, 3 dec., pas224)	F10	DE_FACUT	Grav (aprobat de Bogdan pe 9 dec., pas234a): „verificat” nu spune cine a citit sursa (A2)	-	-	-	Grav
-B11	Revizuirea norvegienei de un vorbitor nativ	-	SCRIS	status 3a (Grav); cere un om - Bogdan; punct slab	-	-	-	-
+B11	Revizuirea norvegienei de un vorbitor nativ	om	DE_FACUT	status 3a (Grav, pas217); cere un om - un vorbitor nativ de norvegiana; aprobat de Bogdan pe 10 dec.: DE_FACUT, Grav, pasul om (textul NO poate spune altceva decat RO, nevazut)	-	-	-	Grav
 B12	Cifra progresului (capitole verificate pe saptamana) in tablou.sh	F10	DE_FACUT	-	-	-	-	Usor
 B13	Martorul din jurnal: pastrat sau scos, dupa ce acopera sigiliul	F4	FACUT	pas227: scos, aprobat de Bogdan pe 6 dec. - sigiliul pazeste si scripts/reguli/reguli.tsv si il scrie doar Bogdan; martorul il scria patch-ul. Motivul in amenintari.md (A4) si in L34; T190-T192 scoase, T279 nou	-	-	-	-
 B14	Intrebarea deschisa: dupa F11, alternanta sau tot "intai structura"?	-	FACUT	pas233: regula 43 - capatul masurabil (V1-V6 la 0 sau acceptate, F11 bifat); pana atunci 3:1, numarat din pas232 (hotarat de Bogdan pe 7 dec., inlocuit pe 8 dec. de B23)	-	-	-	-
@@ -53,7 +53,7 @@ B16	Lista de control devine registru (scripts/tinta.tsv); [25] cere pas si stare
 B17	La inceputul fiecarui pas F, raspunsul lui Claude arata ce puncte din lista inchide pasul (aprobat de Bogdan, 1 dec., pas219)	F1	SE_APLICA	de la F1: pas220 a aratat A5, A7	-	-	-	-
 B18	Formulele de "jailbreak" in romana si norvegiana intra doar dupa ce le masuram pe site, intr-un pas al lor (aprobat de Bogdan, 3 dec., pas222)	propriu	DE_FACUT	-	-	-	-	Mediu
 B19	Garda arata separat afirmatiile cu citatul exact gasit de masina in sursa si pe cele doar declarate; intai se masoara ce face azi `--surse` (aprobat de Bogdan, 3 dec., pas224; remediu pentru A2 din amenintari.md)	F10	DE_FACUT	Grav, impreuna cu B10 (aprobat pe 9 dec.)	-	-	-	Grav
-B20	Un singur drum: tinta.tsv e singurul registru al ordinii (punctele F, V si B, cu cifra de pornire si cifra-tinta); status 3b doar trimite aici; fiecare punct din 3a are un rand aici sau e acceptat cu motiv; un audit adauga randuri, nu liste (aprobat de Bogdan pe 8 dec.; gasirile G1, G2, M8)	propriu	DE_FACUT	pas233: G2; pas234a: tinta.tsv cu 9 coloane, V1-V11 si C, verificate de [25]; ramane pas234b: fiecare punct din 3a cu id de aici (verificat de [25]), 3b doar trimitere, listele vechi in arhiva	-	-	-	Grav
+B20	Un singur drum: tinta.tsv e singurul registru al ordinii (punctele F, V si B, cu cifra de pornire si cifra-tinta); status 3b doar trimite aici; fiecare punct din 3a are un rand aici sau e acceptat cu motiv; un audit adauga randuri, nu liste (aprobat de Bogdan pe 8 dec.; gasirile G1, G2, M8)	propriu	FACUT	pas233: G2; pas234a: tinta.tsv cu 9 coloane, V1-V11 si C, verificate de [25]; pas234b: fiecare punct din 3a incepe cu id de aici (verificat de [25], T286-T287), 3b doar trimitere, listele vechi verbatim in jurnal, arhiva/status-pana-la-pas233.html	-	-	-	-
 B21	O singura harta, structura si continut, in aceeasi limba: fiecare legatura (regula, sectiune, test, script, registru, amenintare, tinta; document, capitol, afirmatie, sursa) e o coloana verificata de garda (aprobat de Bogdan pe 8 dec.; gasirea M6)	propriu	DE_FACUT	primul pas: V5 (pas233); apoi B4 cu familiile, F6, F10	-	-	-	Mediu
 B22	Raul ca date: amenintarile si incidentele (data, pasul, cauza, plasa, testul) intr-un registru citit de [25]; un test numit care nu exista sau nu mai prinde = PROBLEMA (aprobat de Bogdan pe 8 dec.; gasirea G3; pe 8 dec. cele 27 de teste numite exista si prind)	propriu	DE_FACUT	unde sta registrul (hub sau jurnal) - de hotarat de Bogdan	-	-	-	Grav
 B23	Capatul structurii: F11 se incheie cand V1-V6 sunt 0 sau acceptate cu motiv; pana atunci, dupa fiecare 3 pasi de structura vine un capitol, numarat din pas232 (aprobat de Bogdan pe 8 dec.; gasirile G4, M2)	propriu	DE_FACUT	pas233: capatul masurabil; 9 dec. (pas234a, aprobat de Bogdan): intai structura pana la capat, fara capitol pe drum (3:1 la istorie), V10 si V11 adaugate la conditia lui F11 (regula 43)	-	-	-	Grav
@@ -82,15 +82,15 @@ C4	Un singur marcaj pe id intr-un fisier	propriu	DE_FACUT	(00)(3)	-	-	-	Mediu
 C5	L6 si „- -”	propriu	DE_FACUT	-	-	-	-	Usor
 C6	Limita de 20 MB la --surse, cu test	propriu	DE_FACUT	-	-	-	-	Usor
 C7	Avertizarea pentru luna ramasa in urma	F10	DE_FACUT	-	-	-	-	Mediu
-C8	Ordinea din 8 nov.: sursa unica a sursei; riscul ponderat cu erori.tsv; ordinea interna a temelor; graful JSON-LD	propriu	DE_FACUT	-	-	-	-	Mediu
+C8	Ordinea din 8 nov.: sursa unica a sursei; riscul ponderat cu erori.tsv; ordinea interna a temelor; graful JSON-LD	propriu	DE_FACUT	textul intreg: jurnal, arhiva/status-pana-la-pas233.html (3b)	-	-	-	Mediu
 C9	Ancorele numerotate si CSS-ul comun	propriu	DE_FACUT	-	-	-	-	Usor
 C10	tablou.sh [4] si dovezi.html (data lui Bogdan, „sursa notata” fara diacritice)	propriu	DE_FACUT	-	-	-	-	Usor
-C11	Remodelarea, punctele (5) stratul schimbator si (6) curatenia	propriu	DE_FACUT	impreuna cu B26	-	-	-	Mediu
+C11	Remodelarea, punctele (5) stratul schimbator si (6) curatenia	propriu	DE_FACUT	impreuna cu B26; textul intreg: jurnal, arhiva/status-pana-la-pas233.html (3b)	-	-	-	Mediu
 C12	[22] si textul de culoarea fundalului	-	ACCEPTAT	amenintari.md A3: limita acceptata	-	-	-	-
 C13	Indexul doar pe cele 19 documente	-	ACCEPTAT	paginile de prezentare n-au capitole	-	-	-	-
-C20	Termenele din 15 dec. (5 id-uri)	capitol	DE_FACUT	exceptia din regula 43: se fac la scadenta	-	-	-	Grav
+C20	Termenele din 15 dec. (5 id-uri)	capitol	DE_FACUT	exceptia din regula 43: se fac la scadenta; aprobat de Bogdan pe 10 dec.: dupa C69, cel tarziu pe 13-14 dec.	-	-	-	Grav
 C21	(g) auditul de continut: primele 10 din [19], intai corpus3-2#cap9	capitol	DE_FACUT	dupa F11; corpus3-2#cap9 e intai proba de drum (B28)	-	-	-	Mediu
-C22	(h) legaturile: casele lipsa (Iranul, Rusia de azi, Europa), L3, L6, temele AI, NATO, China	capitol	DE_FACUT	-	-	-	-	Mediu
+C22	(h) legaturile: casele lipsa (Iranul, Rusia de azi, Europa), L3, L6, temele AI, NATO, China	capitol	DE_FACUT	textul intreg: jurnal, arhiva/status-pana-la-pas233.html (3b)	-	-	-	Mediu
 C23	Subiectele provizorii (174, loturi de 20) si rutina datelor vii	capitol	DE_FACUT	capitole-subiecte.tsv: 174 provizoriu din 197 (9 dec.)	-	-	-	Mediu
 C24	corpus-01#adn (originea vietii) si Henderson si Adams 2019	capitol	DE_FACUT	-	-	-	-	Mediu
 C25	Termenul pentru rapoarte anuale	capitol	DESCHIS	propunere in asteptare (Bogdan)	-	-	-	Mediu
@@ -98,9 +98,9 @@ C26	sua-romania-2025, perechea RO-NO (L10)	capitol	DE_FACUT	-	-	-	-	Mediu
 C27	Corpus III, „Stare la Septembrie 2026”	capitol	DE_FACUT	atentionarile din garda, din 1 dec.	-	-	-	Mediu
 C28	Gaza: al treilea geaman si randurile vechi din surse.tsv (gaza, iran)	capitol	DE_FACUT	-	-	-	-	Mediu
 C29	Rosia Montana (cheltuielile), bogatii („saracia”), limbaj-etape, iov-datare	capitol	DE_FACUT	-	-	-	-	Mediu
-C30	L8 (cele 49 de perechi citite); in NO PRAIM si cetatenia moldovenilor; [15] corpus3-4 si corpus3-5; citatele biblice din proza	capitol	DE_FACUT	-	-	-	-	Mediu
-C31	Doc VII, VIII, IX, capitolul „Puterea adevarului”, „Stiinta si credinta fata in fata”	capitol	DE_FACUT	continut nou, dupa F11	-	-	-	Usor
-C32	Firul Rosu A (titlul), Herlea, promovarea	capitol	DE_FACUT	-	-	-	-	Usor
+C30	L8 (cele 49 de perechi citite); in NO PRAIM si cetatenia moldovenilor; [15] corpus3-4 si corpus3-5; citatele biblice din proza	capitol	DE_FACUT	textul intreg: jurnal, arhiva/status-pana-la-pas233.html (3b)	-	-	-	Mediu
+C31	Doc VII, VIII, IX, capitolul „Puterea adevarului”, „Stiinta si credinta fata in fata”	capitol	DE_FACUT	continut nou, dupa F11; textul intreg: jurnal, arhiva/status-pana-la-pas233.html (3b)	-	-	-	Usor
+C32	Firul Rosu A (titlul), Herlea, promovarea	capitol	DE_FACUT	textul intreg: jurnal, arhiva/status-pana-la-pas233.html (3b)	-	-	-	Usor
 C40	norgedan-jurnal (privat) fara set de reguli pe planul gratuit: ramura neprotejata	-	ACCEPTAT	10 nov.: planul gratuit nu permite	-	-	-	-
 C41	Sigiliul nu apara de un calculator compromis si nu exista in CI	-	ACCEPTAT	amenintari.md A8: limita acceptata; martorul scos in pas227 (B13)	-	-	-	-
 C42	Surse citite prin copii sau in rezumat (Hickok 2009, Fenson 2000, Parsons 2010 si altele)	-	ACCEPTAT	pas170: Bogdan a incercat originalele	-	-	-	-
@@ -118,10 +118,10 @@ C58	Gasirea 9: performanta fara nicio cifra (cat are voie sa dureze garda si sui
 C60	Gravitatea definita dupa efect (Grav, Mediu, Usor), in regula 39	propriu	FACUT	pas234a (aprobat de Bogdan pe 9 dec.)	-	-	-	-
 C61	Coloana gravitate in tinta.tsv, ceruta de [25] la punctele deschise	propriu	FACUT	pas234a; T280	-	-	-	-
 C62	Pana la capatul structurii, nicio regula noua care nu scoate sau nu uneste alta	-	SE_APLICA	regula 39 (9 dec.)	-	-	-	-
-C63	Fiecare pas scade o cifra V sau inchide un punct Grav	-	SE_APLICA	regula 39 (9 dec.)	-	-	-	-
-C64	Auditul limbii comune: registrele citite cu sectiunea lor din garda, vocabularele de stari, codul (lotul 1), structura continutului	propriu	DE_FACUT	pas235; inaintea punctelor Grav, fiindca poate gasi altele	-	-	-	Grav
+C63	Fiecare pas scade o cifra V sau inchide un punct Grav	-	SE_APLICA	regula 39 (9 dec.); aprobat de Bogdan pe 10 dec.: spus la fiecare pas in „Unde suntem” (ce cifra V a scazut sau ce Grav s-a inchis)	-	-	-	-
+C64	Auditul limbii comune: registrele citite cu sectiunea lor din garda, vocabularele de stari, codul (lotul 1), structura continutului	propriu	DE_FACUT	pas235; aprobat de Bogdan pe 10 dec.: dupa C69 si C20, apoi punctele Grav ramase (poate gasi altele)	-	-	-	Grav
 C65	Coerenta cap-coada a regulilor: cele 6 conditii verificate de garda (categorie si plasa sau ACCEPTAT; textul = contextul; fara dubluri, trimiteri spre reguli vii; test - sectiune - regula, lectia la masina ei; plasa cu mutatie; F11 cu V10, V11)	propriu	DE_FACUT	conditia 2 facuta in pas234a (C50); restul la refacerea regulilor	-	-	-	Mediu
 C66	La fiecare unire de texte, verificarea intocmai: nicio propozitie pierduta, diferenta aratata lui Bogdan inainte de aplicare	-	SE_APLICA	aprobat pe 9 dec.	-	-	-	-
 C67	Fiecare lectie la masina ei: de cod - teste sau mediu.sh; de capitol - capitol.sh; de proces - rutina pasului; textul ramane motiv, in arhiva	propriu	DE_FACUT	cu B5	-	-	-	Mediu
 C68	Istoria sesiunilor iese din context, in arhiva (ca DOCUMENTARE in pas223)	propriu	DE_FACUT	U2 din audit-arhitectura-2026-12-08.md	-	-	-	Usor
-C69	Contra-proba prin SCRIPT= schimba doar verifica-site.sh, nu si regulile mutate (scripts/reguli/*.sh): pe o regula mutata, testele noi trec si pe „garda veche”, deci contra-proba nu dovedeste nimic	propriu	DE_FACUT	gasit in pas234a (T280-T285 trecute cu SCRIPT=, 6 din 6 GRESIT pe o copie a hub-ului cu 25-sistem.sh vechi); de cautat contra-probele raportate pentru reguli/ din pas182 incoace; remediul: teste-garda.sh primeste si regula veche	-	-	-	Grav
+C69	Contra-proba prin SCRIPT= schimba doar verifica-site.sh, nu si regulile mutate (scripts/reguli/*.sh): pe o regula mutata, testele noi trec si pe „garda veche”, deci contra-proba nu dovedeste nimic	propriu	DE_FACUT	gasit in pas234a (T280-T285 trecute cu SCRIPT=, 6 din 6 GRESIT pe o copie a hub-ului cu 25-sistem.sh vechi); de cautat contra-probele raportate pentru reguli/ din pas182 incoace; remediul: teste-garda.sh primeste si regula veche; aprobat de Bogdan pe 10 dec.: imediat dupa pas234b, inaintea lui C20 si C64	-	-	-	Grav

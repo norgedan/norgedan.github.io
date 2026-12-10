@@ -237,9 +237,9 @@ else
       if (NF != 9) { print "tinta.tsv, randul „" $1 "”: " NF " coloane in loc de 9" > P; next }
       for (i = 1; i <= 9; i++) if ($i == "") { print "tinta.tsv, randul „" $1 "”: coloana " i " goala (pune -)" > P; next }
       if ($1 in are) print "tinta.tsv: „" $1 "” de doua ori" > P
-      are[$1] = 1
+      are[$1] = 1; print $1 > (P ".ids")
       if ($1 !~ /^(A[0-9]+|B[0-9]+|C[0-9]+|V[0-9]+|F11)$/) print "tinta.tsv: id-ul „" $1 "” nu are forma A1, B1, C1, V1 sau F11" > P
-      if ($3 !~ /^(F[1-9]|F1[01]|propriu|capitol|-)$/) print "tinta.tsv, „" $1 "”: pas = „" $3 "” (F1-F11, propriu, capitol sau -)" > P
+      if ($3 !~ /^(F[1-9]|F1[01]|propriu|capitol|om|-)$/) print "tinta.tsv, „" $1 "”: pas = „" $3 "” (F1-F11, propriu, capitol, om sau -)" > P
       if ($4 !~ /^(SCRIS|DE_FACUT|FACUT|SE_APLICA|DESCHIS|ACCEPTAT)$/) { print "tinta.tsv, „" $1 "”: stare = „" $4 "” (SCRIS, DE_FACUT, FACUT, SE_APLICA, DESCHIS, ACCEPTAT)" > P; next }
       st[$4]++
       if ($4 == "DE_FACUT" && $3 == "-") print "tinta.tsv, „" $1 "”: DE_FACUT fara pas — fiecare punct deschis are pasul lui" > P
@@ -265,4 +265,30 @@ fi
 if [ -s "$W/r25.tt" ]; then sort -u "$W/r25.tt" | while IFS= read -r l; do problema "$l"; done
 else read -r tn tf td ts ta tq tc gg gm gu < "$W/r25.tt.n"
   ok "tinta.tsv: $tn puncte in lista de control — FACUT $tf, DE_FACUT $td, SCRIS $ts, SE_APLICA $ta, DESCHIS $tq, ACCEPTAT $tc; deschise dupa gravitate: Grav $gg, Mediu $gm, Usor $gu; fiecare punct deschis are pasul si gravitatea lui, cifrele V sunt cifre"
+fi
+# pas234b (B20, 10 dec.): status 3a e o fereastra spre tinta.tsv, nu o a doua lista: fiecare
+# punct din 3a (de la „<h2>3a.” pana la „<h2>3b.”) incepe cu id-ul lui, <li><strong>ID</strong>
+# sau <li><strong>ID, ID</strong>, iar fiecare id exista in tinta.tsv.  Gravitatea si ordinea
+# se citesc din tinta.tsv; eticheta din textul punctului e cea de la data lui.
+ST="$SCRIPT_DIR/../status-proiect.html"; : > "$W/r25.3a"
+if [ ! -s "$ST" ]; then echo "lipseste status-proiect.html — punctele din 3a nu se pot confrunta cu tinta.tsv" >> "$W/r25.3a"
+elif [ ! -s "$W/r25.tt.ids" ]; then echo "status 3a: tinta.tsv n-a dat niciun id — punctele din 3a nu se pot confrunta" >> "$W/r25.3a"
+else
+  awk -v P="$W/r25.3a" -v I="$W/r25.tt.ids" '
+    BEGIN { while ((getline x < I) > 0) are[x] = 1; close(I) }
+    /^<h2>3a\./ { in3a = 1; h = 1; next }
+    /^<h2>3b\./ { in3a = 0 }
+    in3a && /^<li>/ { n++
+      if (substr($0, 1, 12) != "<li><strong>" || index($0, "</strong>") == 0) { print "status 3a, randul " NR ": punctul nu incepe cu id-ul lui din tinta.tsv (<li><strong>ID</strong>) — " substr($0, 1, 70) > P; next }
+      lista = substr($0, 13, index($0, "</strong>") - 13)
+      if (lista !~ /^([ABCV][0-9]+|F11)(, ([ABCV][0-9]+|F11))*$/) { print "status 3a, randul " NR ": punctul nu incepe cu id-ul lui din tinta.tsv (<li><strong>ID</strong>) — " substr($0, 1, 70) > P; next }
+      k = split(lista, id, ", ")
+      for (i = 1; i <= k; i++) if (!(id[i] in are)) print "status 3a, randul " NR ": id-ul „" id[i] "” nu exista in tinta.tsv" > P }
+    END { if (!h) print "status-proiect.html: nu gasesc sectiunea 3a (<h2>3a.)" > P
+          printf "%d\n", n > (P ".n") }' "$ST" \
+    || echo "[25] citirea lui status 3a s-a oprit cu eroare (awk) — punctele nu sunt confruntate" >> "$W/r25.3a"
+fi
+if [ -s "$W/r25.3a" ]; then sort -u "$W/r25.3a" | while IFS= read -r l; do problema "$l"; done
+else read -r sn < "$W/r25.3a.n"
+  ok "status 3a: $sn puncte, fiecare cu id-ul lui din tinta.tsv (ordinea si gravitatea: in tinta.tsv)"
 fi
