@@ -18,15 +18,18 @@
 # Utilizare:
 #   sh ~/norgedan.github.io/scripts/teste-garda.sh              toate testele
 #   sh ~/norgedan.github.io/scripts/teste-garda.sh T03 T05      doar acestea
-#   SCRIPT=/cale/alt-verifica-site.sh sh ...teste-garda.sh      contra-proba:
-#        aceleasi teste pe alta versiune a verificarii (de ex. cea veche,
-#        care trebuie sa pice testele noi)
-#        Atentie (pas234a, C69): SCRIPT= inlocuieste doar verifica-site.sh; o regula din
-#        scripts/reguli/ se contra-probeaza pe o copie a hub-ului care are regula veche.
+#   VECHE=<commit> sh ...teste-garda.sh T271 T272   contra-proba (pas235, C69): in copia de
+#        test, tot codul garzii — scripts/*.sh, *.awk, *.py si scripts/reguli/* (cu reguli.tsv,
+#        care tine amprentele codului) — e luat din acel commit al hub-ului; datele si paginile
+#        raman cele de azi; teste-garda.sh insusi ramane cel de azi.  Testele noi trebuie sa
+#        iasa GRESIT pe garda veche (de ex. VECHE=HEAD, inainte de commitul schimbarii).
+#        SCRIPT= (inlocuia doar verifica-site.sh) a fost scos in pas235: o regula mutata in
+#        scripts/reguli/ sau in alt fisier ramanea noua, iar contra-proba nu dovedea nimic.
+#   sh ...teste-garda.sh --veche <commit> T271 T272   la fel ca VECHE=<commit> (pas235)
 #   VSH=mksh sh ...teste-garda.sh   verificarea rulata cu alt shell (pas64): pe
 #        Linux, mksh e din aceeasi familie (pdksh) cu ksh-ul OpenBSD
 # Cand (pas102): suita completa o data pe saptamana, sambata, pe dash si pe mksh.  La o
-#   schimbare a verificarii: testele noi, contra-proba (SCRIPT=garda veche) si testele
+#   schimbare a verificarii: testele noi, contra-proba (VECHE=garda veche) si testele
 #   sectiunii atinse, pe ambele shell-uri.
 # Cod de iesire: 0 = toate verdictele asteptate, 1 = cel putin unul gresit.
 # Portabil POSIX — BSD si GNU: fara sed -i, fara \n in sed, fara bash.
@@ -34,8 +37,16 @@
 SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd) || exit 1
 HUB=$(dirname "$SCRIPT_DIR")
 RADACINA=$(dirname "$HUB")
-VERIF="${SCRIPT:-$SCRIPT_DIR/verifica-site.sh}"
-[ -f "$VERIF" ] || { echo "nu gasesc $VERIF" >&2; exit 2; }
+# pas235 (C69): SCRIPT= a fost scos; daca e dat, oprim — altfel suita ar rula pe garda de azi
+# si contra-proba ar „trece” fara sa fi verificat nimic.
+[ -z "${SCRIPT:-}" ] || { echo "teste-garda: SCRIPT= a fost scos in pas235 (C69) — contra-proba: VECHE=<commit>; oprit" >&2; exit 2; }
+# pas235: --veche COMMIT, la fel ca VECHE=COMMIT (forma folosita de testul U68, care nu poate da variabile)
+if [ "${1:-}" = --veche ]; then
+  [ -n "${2:-}" ] || { echo "teste-garda: --veche cere un commit; oprit" >&2; exit 2; }
+  VECHE=$2; shift 2
+fi
+# codul garzii, ales cu acelasi filtru la VECHE= si la stergerea din copie
+cod_garda() { grep -E '^scripts/([^/]+\.(sh|awk|py)|reguli/[^/]+)$' | grep -v -x 'scripts/teste-garda.sh'; }
 REPOS="norgedan.github.io corpus corpus2 opera limba limba-ro-final"
 NO1930="$RADACINA/biblii/Norsk-1930.json"
 [ -f "$NO1930" ] || { echo "teste-garda: lipseste $NO1930 (testele [14] au nevoie de el)" >&2; exit 2; }
@@ -48,6 +59,16 @@ command -v "${VSH:-sh}" > /dev/null 2>&1 || { echo "teste-garda: shell-ul cerut 
 T=$(mktemp -d /tmp/teste-garda.XXXXXX) || exit 1
 trap 'rm -rf "$T"' EXIT
 trap 'exit 1' INT TERM
+
+# pas235 (C69): garda veche, scoasa o singura data din commit
+if [ -n "${VECHE:-}" ]; then
+  git -C "$HUB" rev-parse -q --verify "$VECHE^{commit}" > /dev/null || { echo "teste-garda: VECHE=$VECHE nu exista in istoria hub-ului; oprit" >&2; exit 2; }
+  git -C "$HUB" ls-tree -r --name-only "$VECHE" -- scripts | cod_garda > "$T/veche.lista"
+  [ -s "$T/veche.lista" ] || { echo "teste-garda: in $VECHE nu gasesc codul garzii; oprit" >&2; exit 2; }
+  while IFS= read -r f; do
+    mkdir -p "$T/veche/$(dirname "$f")" && git -C "$HUB" show "$VECHE:$f" > "$T/veche/$f" || { echo "teste-garda: nu pot scoate $f din $VECHE; oprit" >&2; exit 2; }
+  done < "$T/veche.lista"
+fi
 
 gresite=0; deschise=0; rulate=0
 ALES="$*"
@@ -86,7 +107,11 @@ pregateste() {
   C="$T/r"; rm -rf "$C"; mkdir -p "$C/biblii"
   for r in $REPOS; do cp -R "$RADACINA/$r" "$C/$r" || return 1; done
   cp "$NO1930" "$C/biblii/Norsk-1930.json"
-  cp "$VERIF" "$C/norgedan.github.io/scripts/verifica-site.sh"
+  # pas235 (C69): cu VECHE=, codul de azi iese din copie si intra cel din commit
+  if [ -n "${VECHE:-}" ]; then
+    ( cd "$C/norgedan.github.io" && find scripts -type f | cod_garda | while IFS= read -r f; do rm -f "$f"; done ) || return 1
+    cp -R "$T/veche/scripts/." "$C/norgedan.github.io/scripts/" || return 1
+  fi
 }
 
 # t <id> <PICA|TRECE|DESCHIS> <tipar asteptat in iesire> <descriere> [mod]
@@ -144,7 +169,7 @@ t() {
 #   TRECE   unealta merge (iesire 0) si spune tiparul — o unealta care tace nu trece
 #   SEMNAL  tiparul apare;  ABSENT  tiparul nu apare, dar unealta a scris ceva
 # Martorii (fara mutatie) sunt numiti in MARTORI_U; ceilalti trec prin santinela din pas63.
-MARTORI_U=" U00 U03 U04 U09 U10 U11 U19 U20 U27 U31 U32 U34 U35 U37 U39 U41 U44 U50 U60 "
+MARTORI_U=" U00 U03 U04 U09 U10 U11 U19 U20 U27 U31 U32 U34 U35 U37 U39 U41 U44 U50 U60 U68 "
 u() {
   id=$1; astept=$2; tip=$3; descr=$4; cmd=$5
   if [ -n "$ALES" ] && ! echo " $ALES " | grep -qF " $id "; then return; fi
@@ -859,12 +884,18 @@ mut_T119() { awk '{ print } /<\/h2>/ && !g { print "<p>Cifra 987654 doar aici.</
 
 echo ""
 echo "===================================================="
-echo "  teste-garda.sh  ·  verificarea testata: $VERIF"
+if [ -n "${VECHE:-}" ]; then echo "  teste-garda.sh  ·  garda veche: codul din commitul $VECHE (contra-proba, pas235)"
+else echo "  teste-garda.sh  ·  garda de azi: $SCRIPT_DIR"; fi
 echo "===================================================="
+g0=$gresite
 t T00 TRECE   "Poti face push"          "martor: copia neatinsa trece"
 # pas127a: daca martorul pica, copia neatinsa nu trece — verdictele de mai jos n-ar spune
 # nimic despre mutatii.  Oprim aici, cu motivul.
-if [ "$gresite" -gt 0 ]; then
+# pas235: pe garda veche (VECHE=), copia de azi poate sa nu treaca — nu oprim, dar o spunem.
+if [ "$g0" -eq 0 ] && [ "$gresite" -gt 0 ] && [ -n "${VECHE:-}" ]; then
+  echo "  ATENTIE: pe garda veche copia neatinsa nu trece — un PICA se citeste dupa tiparul lui, nu dupa exit"
+  gresite=$((gresite - 1))
+elif [ "$gresite" -gt 0 ]; then
   echo ""; echo "  OPRIT: martorul T00 pica — copia neatinsa nu trece; repara asta intai (restul testelor n-ar spune nimic)"; echo ""
   exit 1
 fi
@@ -1215,6 +1246,10 @@ u U64 PICA    "verificari au picat"              "pornire.sh: sumele copiilor ne
 u U65 PICA    "verificari au picat"              "pornire.sh: numele inexistent nu opreste inainte de stergere — proba proprie il prinde (pas231)"  "pornire.sh --proba"
 u U66 PICA    "verificari au picat"              "pornire.sh: sterge si fisierele lui Bogdan (README.md) — proba proprie il prinde (pas231)"  "pornire.sh --proba"
 u U67 PICA    "verificari au picat"              "pornire.sh: fetch picat trecut sub tacere — proba proprie il prinde (pas231)"  "pornire.sh --proba"
+# pas235 (C69): suita insasi — contra-proba cu --veche (VECHE=) ia tot codul garzii din commit.  Pe hub-ul
+# dinainte de pas234a (6c96735) regula [25] nu stia de gravitate: T280 trebuie sa iasa GRESIT.
+# Cu vechiul SCRIPT= iesea ok (25-sistem.sh ramanea cel de azi) — exact ce n-a prins pas234a.
+u U68 PICA    "GRESIT   T280 "                    "teste-garda.sh: --veche ia si regulile mutate — T280 pica pe garda dinainte de pas234a (pas235, C69)"  "teste-garda.sh --veche 6c96735 T280"
 echo ""
 echo "  $rulate teste rulate · $gresite cu verdict gresit · $deschise vulnerabilitati inca deschise"
 echo ""
