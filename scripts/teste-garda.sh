@@ -764,11 +764,13 @@ mut_U18() { rep norgedan.github.io/scripts/legaturi.sh 's/($3 != "-" || $4 != "-
 # pas227: fara semnare — la Bogdan commiturile se semneaza cu cheia SSH; fara cheia in agent,
 # commitul din copie cerea parola si pica (U46 in suita din 5 dec.: „MUTATIA A ESUAT”).
 comite() { GIT_AUTHOR_DATE=2099-06-01T12:00:00 GIT_COMMITTER_DATE=2099-06-01T12:00:00 git -C "$1" -c user.name=test -c user.email=test@test -c core.hooksPath=/dev/null -c commit.gpgsign=false commit -q -a -m mutatie; }
-mut_U21() { rep "$RO04" 's|(Starea la 11 noiembrie 2026.)|(Starea la 12 noiembrie 2026.)|' && comite corpus; }
+# pas236a: mutatiile U21, U25, U30, U45, U46 cautau textul exact „(Starea la 11 noiembrie 2026.)”, schimbat legitim in pas235c;
+# acum orice „(Starea la ...)” din capitol, inlocuit cu o data din 2099 (U45: aceeasi data, plus 4242); asteptarile nu mai fixeaza pasul (era pas185).
+mut_U21() { rep "$RO04" 's|(Starea la [^)]*)|(Starea la 12 noiembrie 2099.)|' && comite corpus; }
 mut_U22() { rep "$RO04" 's|După ONU (UNOSAT, 16 iunie 2026)|<span data-afirmatie="x-nou">După ONU (UNOSAT, 16 iunie 2026)</span>|' && comite corpus; }
 mut_U23() { rep "$RO04" 's|<header class="hero">|<header class="hero"><p>x</p>|' && comite corpus; }
 mut_U24() { mut_U06 && comite norgedan.github.io; }
-mut_U25() { rep "$RO04" 's|(Starea la 11 noiembrie 2026.)|(Starea la 12 noiembrie 2026.)|'; }
+mut_U25() { rep "$RO04" 's|(Starea la [^)]*)|(Starea la 12 noiembrie 2099.)|'; }
 mut_U26() { rm -rf limba/.git && echo x > limba/.git; }
 # pas210: [25] cere ca „teste = da” sa fie adevarat; hook-ul pre-push primeste testul lui
 mut_T246() { TG=norgedan.github.io/scripts/teste-garda.sh; awk '!/schimbari\.sh/' "$TG" > "$TG.t" && mv "$TG.t" "$TG"; }
@@ -778,7 +780,7 @@ mut_T249() { TG=norgedan.github.io/scripts/teste-garda.sh; awk '!/^t T[0-9]+ .*\
 # pas210: cele cinci scripturi fara teste primesc teste u (aplica.sh: patch-uri mici, cu amprenta fixa)
 mut_U28() { printf 'x\n' > p.patch; }
 mut_U29() { printf 'diff --git a/x.txt b/x.txt\n--- a/x.txt\n+++ b/x.txt\n@@ -0,0 +1 @@\n+a\342\200\213b\n' > zw.patch; }
-mut_U30() { printf 'diff --git a/x.txt b/x.txt\n--- a/x.txt\n+++ b/x.txt\n@@ -0,0 +1 @@\n+ab\n' > ok.patch && rep "$RO04" 's|(Starea la 11 noiembrie 2026.)|(Starea la 12 noiembrie 2026.)|'; }
+mut_U30() { printf 'diff --git a/x.txt b/x.txt\n--- a/x.txt\n+++ b/x.txt\n@@ -0,0 +1 @@\n+ab\n' > ok.patch && rep "$RO04" 's|(Starea la [^)]*)|(Starea la 12 noiembrie 2099.)|'; }
 mut_U33() { CSF=norgedan.github.io/scripts/capitole-subiecte.tsv; awk -F'\t' '!($1 == "corpus2-B" && $2 == "orient")' "$CSF" > "$CSF.t" && mv "$CSF.t" "$CSF"; }
 mut_U36() { EVF=norgedan.github.io/scripts/evenimente.tsv; awk -F'\t' -v OFS='\t' '$1 == "gaza-armistitiu-un-an" { $3 = "nuexista" } { print }' "$EVF" > "$EVF.t" && mv "$EVF.t" "$EVF"; }
 mut_U38() { SF=norgedan.github.io/scripts/sistem.tsv; awk -F'\t' '$1 != "capitol.sh"' "$SF" > "$SF.t" && mv "$SF.t" "$SF"; }
@@ -849,7 +851,8 @@ mut_T280() { tt_col B4 9 -; }
 mut_T281() { tt_col V1 7 multe; }
 mut_T282() { tt_col F11 4 FACUT; tt_col F11 5 pas999; tt_col V1 4 SCRIS; }   # V1 nu mai e deschis: ramane doar cifra peste tinta
 mut_T283() { tt_col C40 5 -; }
-mut_T284() { rep "$CXT" 's/^43\. Întâi structura (hotărâtă/43. Mai întâi structura (hotărâtă/'; }
+# pas236a: tiparul cauta inceputul vechii reguli 43, schimbat legitim in pas236; acum orice inceput al regulii 43
+mut_T284() { rep "$CXT" 's/^43\. /43. Mai /'; }
 mut_T285() { rp_col R16 8 abc; }
 # pas234b (B20): status 3a e o fereastra spre tinta.tsv — fiecare punct incepe cu id-ul lui de acolo
 STS=norgedan.github.io/status-proiect.html
@@ -858,8 +861,8 @@ mut_T287() { rep "$STS" 's/^<li><strong>B11<\/strong>/<li><strong>B99<\/strong>/
 mut_T288() { tt_col B4 3 oameni; }   # pasul „om” e ingaduit (pas234b, B11); orice alt cuvant ramane PROBLEMA
 mut_U42() { mut_U21; }
 mut_U43() { mut_U40; }
-mut_U45() { rep "$RO04" 's|(Starea la 11 noiembrie 2026.)|(Starea la 11 noiembrie 2026, 4242.)|'; }
-mut_U46() { rep "$RO04" 's|(Starea la 11 noiembrie 2026.)|(Starea la 12 noiembrie 2026.)|' && comite corpus && mut_U06 && comite norgedan.github.io; }
+mut_U45() { rep "$RO04" 's|(Starea la \([^)]*\)\.)|(Starea la \1, 4242.)|'; }
+mut_U46() { rep "$RO04" 's|(Starea la [^)]*)|(Starea la 12 noiembrie 2099.)|' && comite corpus && mut_U06 && comite norgedan.github.io; }
 mut_U47() { EVF=norgedan.github.io/scripts/evenimente.tsv; awk -F'\t' -v OFS='\t' '$1 == "abu-dhabi-2026-11" { $6 = "2020-01-01" } { print }' "$EVF" > "$EVF.t" && mv "$EVF.t" "$EVF"; }
 # pas213: aplica.sh spune cand un patch e deja aplicat (comenzile unui pas rulate a doua oara)
 mut_U48() { printf 'ab\n' > corpus/zz.txt && git -C corpus add zz.txt && comite corpus && printf 'diff --git a/zz.txt b/zz.txt\nnew file mode 100644\n--- /dev/null\n+++ b/zz.txt\n@@ -0,0 +1 @@\n+ab\n' > zz.patch; }
@@ -1196,7 +1199,7 @@ u U18 PICA    "santinela —"                      "document.sh: santinela — o
 # ── pas209: schimbari.sh, lentila pe schimbare ─────────────────────────────
 u U19 TRECE   "Documente schimbate: 0 din 19"    "schimbari.sh: martor — nimic dupa 2099-01-01"  "schimbari.sh 2099-01-01"
 u U20 PICA    "nu e o zi din calendar"           "schimbari.sh: data imposibila (luna 13)"  "schimbari.sh 2026-13-01"
-u U21 SEMNAL  "schimbat   la sursa: verificat pas185" "schimbari.sh: text schimbat intr-un capitol verificat, cu verificarea de acum"  "schimbari.sh 2099-01-01"
+u U21 SEMNAL  "schimbat   la sursa: verificat pas" "schimbari.sh: text schimbat intr-un capitol verificat, cu verificarea de acum"  "schimbari.sh 2099-01-01"
 u U22 SEMNAL  "marcaje adaugate: x-nou"          "schimbari.sh: marcaj nou in capitol"  "schimbari.sh 2099-01-01"
 u U23 SEMNAL  "doar in afara capitolelor: RO"    "schimbari.sh: fisier schimbat doar in antet — spus, nu tacut"  "schimbari.sh 2099-01-01"
 u U24 SEMNAL  "capitole-verificate.tsv, scoase: 1 — corpus-04#israel" "schimbari.sh: capitol scos din capitole-verificate.tsv"  "schimbari.sh 2099-01-01"
@@ -1223,7 +1226,7 @@ u U42 SEMNAL  "ultima schimbare a capitolului, RO: 2099-06-01" "capitol.sh: ulti
 u U43 SEMNAL  "gallant-2024 (termen 2020-01-01)" "capitol.sh: afirmatie cu termenul trecut = candidat de scos sau de adus la zi"  "capitol.sh corpus-04#israel"
 u U44 TRECE   "capitol verificat, [19] nu-l mai socoteste" "capitol.sh: riscul, cu definitia din [19], martor"  "capitol.sh corpus-04#israel"
 u U45 SEMNAL  "doar RO: 4242"                    "capitol.sh: un numar doar in RO apare la L8"  "capitol.sh corpus-04#israel"
-u U46 SEMNAL  "la sursa: datorie (la inceput: verificat pas185)" "schimbari.sh: capitol schimbat si scos din verificare — se vede cum era la inceput"  "schimbari.sh 2099-01-01"
+u U46 SEMNAL  "la sursa: datorie (la inceput: verificat pas" "schimbari.sh: capitol schimbat si scos din verificare — se vede cum era la inceput"  "schimbari.sh 2099-01-01"
 u U47 SEMNAL  "DEPASIT  2020-01-01  abu-dhabi-2026-11" "tablou.sh: termenul unui eveniment, depasit — apare la „De facut” (pas211)"  "tablou.sh"
 u U48 PICA    "e DEJA APLICAT"                   "aplica.sh: patch-ul unui pas aplicat a doua oara — spus ca atare (pas213)"  "aplica.sh corpus zz.patch 022aaf358a53e319f88dbfae8ee9d1b66afce4753ee484e566bc12c924761864"
 u U49 PICA    "patch-ul nu se aplica"            "aplica.sh: patch care nu se aplica nici direct, nici invers — refuzat, fara „deja aplicat” (pas213)"  "aplica.sh corpus ok.patch 81fbc63c69ab0a8e1095fcba53b397d05855f8d43b791a2a1c3af3d79e3cfa6d"
