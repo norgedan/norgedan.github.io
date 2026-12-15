@@ -41,6 +41,7 @@ eveniment.sh	evenimentul si efectele lui	afirmatii.tsv,efecte.tsv,evenimente.tsv
 index.sh	indexul generat: capitolele si marcajele lor (pas203)	documente.tsv	-	Bogdan,Claude,capitol.sh,document.sh	da
 capitol.sh	lentila pe un capitol: titlu, afirmatii, verificare, subiecte, trimiteri (pas204); riscul, L8, erorile, ultima schimbare, termenele trecute (pas211)	afirmatii-subiecte.tsv,afirmatii.tsv,capitole-subiecte.tsv,capitole-verificate.tsv,documente.tsv,erori.tsv,subiecte.tsv,surse.tsv	-	Bogdan,Claude	da
 document.sh	lentila pe un document: capitolele, marcajele, verificarea, subiectele, orfanii, semnalele legaturi.sh (pas208)	capitole-subiecte.tsv,capitole-verificate.tsv,documente.tsv	-	Bogdan,Claude	da
+fisa.py	fisa unui document pentru verificarea la sursa: fiecare propozitie numerotata, RO langa NO, semnele, dovezile, hotararea propusa; lotul de citit (pas239, C74)	afirmatii.tsv,capitole-verificate.tsv,documente.tsv,surse.tsv,pagini:documentele	afara:Downloads	Bogdan,Claude	da
 schimbari.sh	lentila pe schimbare: de la o data, capitolele si marcajele schimbate, din git, si registrele (pas209)	afirmatii.tsv,capitole-subiecte.tsv,capitole-verificate.tsv,documente.tsv	-	Bogdan,Claude	da
 tablou.sh	tabloul de bord: ce traieste, cat e de proaspat, ce e de facut	afirmatii-subiecte.tsv,afirmatii.tsv,capitole-subiecte.tsv,capitole-verificate.tsv,evenimente.tsv,subiecte.tsv,surse.tsv	-	Bogdan,Claude	da
 sistem.sh	harta sistemului, din acest manifest	sistem.tsv	-	Bogdan,Claude	da
