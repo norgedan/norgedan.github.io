@@ -9,6 +9,9 @@
 #   sh ~/norgedan.github.io/scripts/verifica-site.sh --tablou   doar tabloul
 #   ... --github          ca mai sus + pagina GitHub a fiecarui repo (retea)
 #   ... --ci              in GitHub Actions: tot, fara ce tine de clona locala
+#   ... --doar NN [NN...] doar sectiunile NN, ca la --ci, si cele de care au nevoie (pas238, C72);
+#                         verificare PARTIALA: nu inlocuieste garda intreaga, iar push-ul n-o foloseste
+#   ... --doar-proba      fiecare --doar N comparat cu [N] din garda intreaga (cateva minute)
 #   ... --push <repo>     folosit de hook-ul pre-push (aduce starea de pe GitHub)
 #   ... --amprente        dupa ce o afirmatie a fost (re)verificata la sursa:
 #                         rescrie scripts/amprente.tsv din paginile de acum
@@ -58,7 +61,7 @@ CERT_OK="$SCRIPT_DIR/certitudini-ok.txt"
 TAB=$(printf '\t')
 
 MOD=manual
-PUSH_REPO=""
+PUSH_REPO=""; DOAR=""
 case "${1:-}" in
   "")        ;;
   --tablou)  MOD=tablou ;;
@@ -68,12 +71,15 @@ case "${1:-}" in
   --github)  MOD=github ;;
   --ci)      MOD=ci ;;
   --push)    MOD=push; PUSH_REPO="${2:-}" ;;
+  --doar-proba) MOD=doarproba ;;
+  --doar)    MOD=ci; shift; DOAR="$*"
+             case "$DOAR" in ''|*[!0-9\ ]*) echo "utilizare: sh $0 --doar NN [NN...]   (numerele sectiunilor, de ex. 13 22)" >&2; exit 2 ;; esac ;;
   --cauta)   MOD=cauta; CAUTA="${2:-}" ;;
   --cifre)   MOD=cifre; CIFRE_DOC="${2:-}" ;;
   --curatenie) MOD=curatenie ;;
   --mostra|--confirma) MOD=mostra ;;
   --reguli)  MOD=reguli ;;
-  *)         echo "utilizare: sh $0 [--tablou | --github | --ci | --push <repo> | --amprente | --capitole | --surse | --cauta <text> | --cifre <document> | --curatenie | --mostra [N] [--citat] | --confirma <id> <url> | --reguli]" >&2; exit 2 ;;
+  *)         echo "utilizare: sh $0 [--tablou | --github | --ci | --doar NN... | --doar-proba | --push <repo> | --amprente | --capitole | --surse | --cauta <text> | --cifre <document> | --curatenie | --mostra [N] [--citat] | --confirma <id> <url> | --reguli]" >&2; exit 2 ;;
 esac
 # pas139: --reguli — dupa o schimbare VOITA a unei reguli sau a bibliotecii: rescrie amprentele
 # din scripts/reguli/reguli.tsv.  (Martorul din jurnal, amprenta registrului insusi, scos in
@@ -98,6 +104,24 @@ fi
 if [ "$MOD" = mostra ]; then
   [ -f "$SCRIPT_DIR/mostra.sh" ] || { echo "PROBLEMA scripts/mostra.sh lipseste" >&2; exit 1; }
   exec sh "$SCRIPT_DIR/mostra.sh" "$@"
+fi
+# pas238 (C72): proba lui --doar — o sectiune rulata singura spune exact ce spune in garda intreaga
+if [ "$MOD" = doarproba ]; then
+  P=$(mktemp -d /tmp/verifica-site.XXXXXX) || exit 1
+  trap 'rm -rf "$P"' EXIT; trap 'exit 1' INT TERM HUP
+  NORGEDAN_API_DIR=/nu-exista; export NORGEDAN_API_DIR   # [12] fara retea, la fel in ambele rulari
+  bloc() { awk -v N="[$1]" '/^\[[0-9]+\] / { p = ($1 == N) } /^  TABLOUL|^  REZULTAT|^====/ { p = 0 } p && NF' "$2"; }
+  DP_SH=${VSH:-sh}; n=0; rau=0
+  $DP_SH "$0" --ci < /dev/null > "$P/plin" 2>&1
+  for d_n in $(awk '/^(titlu|regula) [0-9]/ { print $2 }' "$0"); do
+    n=$((n + 1)); $DP_SH "$0" --doar "$d_n" < /dev/null > "$P/doar" 2>&1
+    bloc "$d_n" "$P/plin" > "$P/a"; bloc "$d_n" "$P/doar" > "$P/b"
+    if [ -s "$P/a" ] && cmp -s "$P/a" "$P/b" && grep -q 'REZULTAT PARTIAL' "$P/doar"; then echo "  ok      [$d_n]"
+    else echo "  GRESIT  [$d_n]: singura spune altceva decat in garda intreaga (nevoie_de?)"; rau=$((rau + 1)); fi
+  done
+  [ "$n" -ge 20 ] || { echo "PROBA: doar $n sectiuni gasite — proba nu e intreaga"; exit 1; }
+  [ "$rau" -eq 0 ] && { echo "PROBA: toate cele $n sectiuni, la fel singure si in garda intreaga"; exit 0; }
+  echo "PROBA: $rau din $n sectiuni difera"; exit 1
 fi
 # pas132: rutina de curatenie (regula 24) — doar listeaza; sterge doar Bogdan
 if [ "$MOD" = curatenie ]; then
@@ -412,7 +436,7 @@ e_intern() {
 
 echo ""
 echo "===================================================="
-echo "  verifica-site.sh  ·  v3  ·  mod: $MOD"
+echo "  verifica-site.sh  ·  v3  ·  mod: $MOD${DOAR:+ · DOAR sectiunile $DOAR}"
 echo "  radacina clonelor: $RADACINA"
 echo "===================================================="
 
@@ -488,6 +512,32 @@ tablou() {
 TOTAL_CUV=$(awk -F'\t' '{s += $3} END {print s + 0}' "$W/cuv")
 
 if [ "$MOD" = "tablou" ]; then tablou; echo ""; exit 0; fi
+
+# ── --doar NN (pas238, C72) ──────────────────────────────────────────────
+# Sectiunea nu are o a doua copie: textul ei se taie chiar din acest fisier (de la randul „titlu N”
+# sau „regula N” pana la urmatorul) si se ruleaza aici, dupa [1].  [2] intra mereu: ea citeste
+# paginile pentru celelalte.  nevoie_de spune ce alta sectiune lasa in urma ceva cerut de N;
+# --doar-proba compara fiecare --doar N cu randurile lui [N] din garda intreaga.
+# Partial se spune partial: niciodata „Poti face push”.
+nevoie_de() { case "$1" in 5) echo 4 ;; 19|21) echo 18 ;; 20) echo 13 ;; esac; }
+sectiune() { awk -v N="$1" '/^(titlu|regula) [0-9]/ { p = ($2 == N) } /^tablou$/ { p = 0 } p' "$SCRIPT_DIR/verifica-site.sh"; }
+if [ -n "$DOAR" ]; then
+  for d_n in $DOAR; do   # intai numele, ca sa nu se verifice pe jumatate
+    [ -n "$(sectiune "$d_n")" ] || { echo "  NU: sectiunea [$d_n] nu exista in garda — nimic nu s-a verificat" >&2; exit 2; }
+  done
+  echo 2 > "$W/doar"
+  for d_n in $DOAR; do for d_x in $(nevoie_de "$d_n") "$d_n"; do echo "$d_x" >> "$W/doar"; done; done
+  for d_n in $(sort -n -u "$W/doar"); do
+    [ "$d_n" = 1 ] && continue
+    sectiune "$d_n" > "$W/doar.sh"
+    eval "$(cat "$W/doar.sh")"
+  done
+  echo ""
+  probleme=$(wc -l < "$W/prob" | tr -d ' '); atentii=$(wc -l < "$W/aten" | tr -d ' ')
+  echo "  REZULTAT PARTIAL (doar [$(echo "$DOAR" | sed 's/  */], [/g')] si ce le trebuie): $probleme probleme, $atentii atentionari. NU inlocuieste garda intreaga."
+  echo ""
+  [ "$probleme" -eq 0 ]; exit
+fi
 
 # ════════════════════════════════════════════════════════════════════
 titlu 2 "Inventar: fiecare pagina de pe disc e cunoscuta"

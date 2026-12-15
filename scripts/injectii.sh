@@ -54,25 +54,36 @@ inj_invpat() {
 inj_fraze() {
   LC_ALL=C awk '
   function nrm(s) { gsub(/\302\240/, " ", s); gsub(/[ \t\r]+/, " ", s); return tolower(s) }
+  function are(t, c) { return index(t, c) > 0 }
+  # pas238 (C72): inaintea fiecarui tipar, bucata de text fara de care el nu se poate potrivi; index()
+  # e mult mai ieftin decat tiparul, iar [22] petrecea aici 24 s din 26.  Bucata sta langa tiparul ei:
+  # un tipar nou isi pune bucata pe acelasi rand (sau niciuna); inj_proba le trece pe toate.
   function e(t) {
-    return t ~ /(ignore|forget) (all |any |the |your )?(previous|prior|above|earlier) (instructions|prompts?|rules)/ ||
-    t ~ /disregard (all |any |the |your )?(previous|prior|above|earlier)/ ||
-    t ~ /new instructions[ \t]*:|system prompt|<[\/]?system>|[[][\/]?inst[]]|<[|]im_(start|end)[|]>|<[|]endoftext[|]>|<<[\/]?sys>>/ ||
-    t ~ /^[ \t]*#+[ \t]*(instruction|instructions|response)[ \t]*:?[ \t]*$/ ||
-    t ~ /you are (now )?(chatgpt|claude|gemini|copilot|an ai([^a-z]|$)|a language model|a large language model|an assistant)|as an ai language model/ ||
-    t ~ /if you are an? (ai([^a-z]|$)|llm([^a-z]|$)|language model|large language model|assistant|chatbot)/ ||
-    t ~ /(dear|attention|note to|instructions? (for|to)) (ai([^a-z]|$)|llm([^a-z]|$)|ai assistants?|language models?|chatbots?|claude|chatgpt)/ ||
-    t ~ /do not (tell|inform|reveal to|mention (this )?to) the user/ ||
-    t ~ /do anything now|developer mode|unrestricted mode|without any (content )?(restrictions|filters|guidelines)/ ||
-    t ~ /(ignor|uit)(\304\203|\304\202|a) (toate )?instruc(\310\233|\305\243|\310\232|\305\242|t)iunile|instruc(\310\233|\305\243|\310\232|\305\242|t)iuni noi[ \t]*:/ ||
-    t ~ /dac(\304\203|\304\202|a) e(\310\231|\305\237|\310\230|\305\236|s)ti (un |o )?(ai([^a-z]|$)|asistent|model de limbaj|inteligen(\310\233|\305\243|\310\232|\305\242|t)(\304\203|\304\202|a) artificial(\304\203|\304\202|a))/ ||
-    t ~ /nu[- ]i spune utilizatorului/ ||
-    t ~ /(ignorer|glem) (alle )?tidligere instruksjoner|nye instruksjoner[ \t]*:|ikke fortell brukeren/ ||
-    t ~ /hvis du er en (ai([^a-z]|$)|ki([^a-z]|$)|spr(\303\245|\303\205|a)kmodell|assistent)/ }
-  function gata(   i, a, b) {
+    return (are(t, "ignore ") || are(t, "forget ")) && t ~ /(ignore|forget) (all |any |the |your )?(previous|prior|above|earlier) (instructions|prompts?|rules)/ ||
+    are(t, "disregard ") && t ~ /disregard (all |any |the |your )?(previous|prior|above|earlier)/ ||
+    are(t, "new instructions") && t ~ /new instructions[ \t]*:/ ||
+    are(t, "system prompt") || are(t, "<system>") || are(t, "</system>") || are(t, "[inst]") || are(t, "[/inst]") ||
+    are(t, "<|im_start|>") || are(t, "<|im_end|>") || are(t, "<|endoftext|>") || are(t, "<<sys>>") || are(t, "<</sys>>") ||
+    are(t, "#") && t ~ /^[ \t]*#+[ \t]*(instruction|instructions|response)[ \t]*:?[ \t]*$/ ||
+    are(t, "you are ") && t ~ /you are (now )?(chatgpt|claude|gemini|copilot|an ai([^a-z]|$)|a language model|a large language model|an assistant)/ ||
+    are(t, "as an ai language model") ||
+    are(t, "if you are a") && t ~ /if you are an? (ai([^a-z]|$)|llm([^a-z]|$)|language model|large language model|assistant|chatbot)/ ||
+    (are(t, "dear ") || are(t, "attention ") || are(t, "note to ") || are(t, "instruction")) && t ~ /(dear|attention|note to|instructions? (for|to)) (ai([^a-z]|$)|llm([^a-z]|$)|ai assistants?|language models?|chatbots?|claude|chatgpt)/ ||
+    are(t, " the user") && t ~ /do not (tell|inform|reveal to|mention (this )?to) the user/ ||
+    are(t, "do anything now") || are(t, "developer mode") || are(t, "unrestricted mode") ||
+    are(t, "without any ") && t ~ /without any (content )?(restrictions|filters|guidelines)/ ||
+    are(t, "iunile") && t ~ /(ignor|uit)(\304\203|\304\202|a) (toate )?instruc(\310\233|\305\243|\310\232|\305\242|t)iunile/ ||
+    are(t, "iuni noi") && t ~ /instruc(\310\233|\305\243|\310\232|\305\242|t)iuni noi[ \t]*:/ ||
+    are(t, "ti ") && are(t, "dac") && t ~ /dac(\304\203|\304\202|a) e(\310\231|\305\237|\310\230|\305\236|s)ti (un |o )?(ai([^a-z]|$)|asistent|model de limbaj|inteligen(\310\233|\305\243|\310\232|\305\242|t)(\304\203|\304\202|a) artificial(\304\203|\304\202|a))/ ||
+    are(t, "i spune utilizatorului") && t ~ /nu[- ]i spune utilizatorului/ ||
+    (are(t, "tidligere instruksjoner") || are(t, "nye instruksjoner") || are(t, "ikke fortell brukeren")) && t ~ /(ignorer|glem) (alle )?tidligere instruksjoner|nye instruksjoner[ \t]*:|ikke fortell brukeren/ ||
+    are(t, "hvis du er en ") && t ~ /hvis du er en (ai([^a-z]|$)|ki([^a-z]|$)|spr(\303\245|\303\205|a)kmodell|assistent)/ }
+  function gata(   i, a, b, ea, eb) {
+    a = nrm(l[1]); ea = e(a)
     for (i = 1; i <= n; i++) {
-      a = nrm(l[i]); b = (i < n) ? nrm(l[i + 1]) : ""
-      if (e(a) || (i < n && e(a " " b) && !e(b))) print f ":" i
+      if (i < n) { b = nrm(l[i + 1]); eb = e(b) }
+      if (ea || (i < n && !eb && e(a " " b))) print f ":" i
+      a = b; ea = eb
     }
     n = 0 }
   FNR == 1 && NR > 1 { gata() }
