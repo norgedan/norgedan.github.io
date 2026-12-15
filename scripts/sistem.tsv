@@ -44,4 +44,4 @@ document.sh	lentila pe un document: capitolele, marcajele, verificarea, subiecte
 schimbari.sh	lentila pe schimbare: de la o data, capitolele si marcajele schimbate, din git, si registrele (pas209)	afirmatii.tsv,capitole-subiecte.tsv,capitole-verificate.tsv,documente.tsv	-	Bogdan,Claude	da
 tablou.sh	tabloul de bord: ce traieste, cat e de proaspat, ce e de facut	afirmatii-subiecte.tsv,afirmatii.tsv,capitole-subiecte.tsv,capitole-verificate.tsv,evenimente.tsv,subiecte.tsv,surse.tsv	-	Bogdan,Claude	da
 sistem.sh	harta sistemului, din acest manifest	sistem.tsv	-	Bogdan,Claude	da
-citeste-sursa.py	cititorul de surse al lui Claude (text curat, text ascuns, fraze)	-	-	verifica-site.sh,Claude	da
+citeste-sursa.py	cititorul de surse (text curat, text ascuns, fraze); --lot citeste oricate adrese intr-o arhiva cu sume, --confrunta cauta citatele in ea, fara retea (pas237, C73)	-	afara:Downloads/atasamente	verifica-site.sh,Claude,Bogdan	da

@@ -859,6 +859,12 @@ STS=norgedan.github.io/status-proiect.html
 mut_T286() { rep "$STS" 's/^<li><strong>B11<\/strong> · /<li>/'; }
 mut_T287() { rep "$STS" 's/^<li><strong>B11<\/strong>/<li><strong>B99<\/strong>/'; }
 mut_T288() { tt_col B4 3 oameni; }   # pasul „om” e ingaduit (pas234b, B11); orice alt cuvant ramane PROBLEMA
+# pas237 (C73): citirea in lot — fiecare plasa stricata, proba proprie a cititorului ([22]) o prinde
+mut_T289() { rep norgedan.github.io/scripts/citeste-sursa.py 's/return raw, html\.unescape(/return raw, str(/'; }
+mut_T290() { rep norgedan.github.io/scripts/citeste-sursa.py "s/if s != '-' and suma(/if False and suma(/"; }
+mut_T291() { rep norgedan.github.io/scripts/citeste-sursa.py 's/if c in redus(text):/if c:/'; }
+mut_T292() { rep norgedan.github.io/scripts/citeste-sursa.py 's/if ng + nn == 0:/if False:/'; }
+mut_T293() { rep norgedan.github.io/scripts/citeste-sursa.py 's/elif len(redus(text)) < PUTIN:/elif False:/'; }
 mut_U42() { mut_U21; }
 mut_U43() { mut_U40; }
 mut_U45() { rep "$RO04" 's|(Starea la \([^)]*\)\.)|(Starea la \1, 4242.)|'; }
@@ -1174,6 +1180,11 @@ t T285 PICA    "„R16”: amprenta = „abc”"           "[25] reguli-proiect.
 t T286 PICA    "punctul nu incepe cu id-ul lui din tinta.tsv" "[25] status 3a: un punct fara id-ul lui din tinta.tsv (pas234b, B20)"
 t T287 PICA    "id-ul „B99” nu exista in tinta.tsv" "[25] status 3a: un id care nu exista in tinta.tsv (pas234b, B20)"
 t T288 PICA    "„B4”: pas = „oameni”"             "[25] lista de control: un pas in afara listei (F1-F11, propriu, capitol, om) (pas234b)"
+t T289 PICA    "citeste-sursa.py --proba a picat"  "[22] citirea in lot: entitatile HTML nedecodate (pas237, C73)"
+t T290 PICA    "citeste-sursa.py --proba a picat"  "[22] --confrunta: o pagina schimbata in arhiva trece fara SUMA DIFERITA (pas237, C73)"
+t T291 PICA    "citeste-sursa.py --proba a picat"  "[22] --confrunta: un citat care nu e in pagina iese GASIT (pas237, C73)"
+t T292 PICA    "citeste-sursa.py --proba a picat"  "[22] --confrunta: zero citate confruntate trec drept bine (pas237, C73)"
+t T293 PICA    "citeste-sursa.py --proba a picat"  "[22] citirea in lot: o pagina aproape goala trece drept citita (pas237, C73)"
 t T279 TACE    "martorul din jurnal"              "martorul scos (pas227, B13): un amprenta-reguli.txt vechi in jurnal nu mai e citit"
 # ── pas205: uneltele din afara garzii (index.sh, capitol.sh) ─────────────
 u U00 TRECE   "$(printf 'corpus-04\tro\t4\tisrael\t8\t')" "index.sh: corpus-04#israel cu cele 8 marcaje ale lui"  "index.sh corpus-04"
