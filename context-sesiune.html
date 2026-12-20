@@ -213,8 +213,26 @@ II. MECANICA — cum lucrăm (procedurile și formatele; se schimbă cu motiv sc
     fiecare predare, lângă „cu bune și cu rele”, Claude pune o secțiune separată,
     „Propunerile mele”, cu ce propune, fiecare pe rândul ei, ca Bogdan să le vadă și să
     le aprobe una câte una. Nimic din propuneri nu intră în text fără aprobarea lui.
-32. Ce e slab, slab verificat sau neverificat se tratează PRIORITAR — regula stă în 39 (din
-    pas227, A14; cuvintele ei, mutate acolo neschimbate).
+32. „Dovedit, nu declarat” — metoda (hotărâtă de Bogdan pe 20 dec. 2026, pas245; a luat locul unei
+    trimiteri: ce e slab sau neverificat se tratează întâi, regula stă în 39). „Cu bune și cu
+    rele” rămâne felul în care vorbim; dedesubt stau trei lucruri:
+    (a) orice rău găsit răspunde la cinci întrebări: ce s-a întâmplat; de ce a putut apărea; de ce
+    nu l-a văzut nicio plasă; cât de tare e reparația (1 = nu mai poate apărea, 2 = mașina
+    oprește, 3 = mașina avertizează, 4 = regulă pentru om); proba: greșeala pusă la loc e prinsă.
+    Fără probă rămâne deschis; la a doua apariție, nivelul 4 nu mai ajunge;
+    (b) orice bun are una din trei stări: DOVEDIT (mașina a găsit citatul pe pagină și cifra în
+    citat), CITIT (cine și când), DECLARAT (restul);
+    (c) al doilea cititor caută doar ce dărâmă textul, și e măsurat cu greșeli puse dinadins.
+    Un fapt trece printr-un singur lanț de opt verigi, fiecare cu standardul ei:
+    1 sursa (codul Admiralty, redus: felul sursei, independența, cine a citit); 2 păstrarea
+    paginii citite (Protocolul Berkeley); 3 dovada: cifra din text e în citat ([20], din pas245);
+    4 siguranța (ICD 203; GRADE doar la știință și sănătate); 5 schimbarea (MIL-HDBK-61B, care a
+    înlocuit 61A în aprilie 2020); 6 timpul (NIST SP 800-137: termenele); 7 greșeala (FRACAS și
+    MIL-STD-882E Change 1: punctul a); 8 cititorul vede dovada și corectura (codul IFCN).
+    O verigă ruptă rupe lanțul. Un standard e adoptat doar când are o verificare și un test care
+    o dovedește; până atunci e o intenție, și așa se spune. Pe 20 dec. (pas246) le au
+    verigile 3 ([20]) și 7 (incidente.tsv, [21]); celelalte stau în scripts/tinta.tsv (C85, C86,
+    C88, C95–C98). Starea DOVEDIT o socotește [20], din citate.tsv; n-o scrie nimeni de mână.
 33. Ce nu e scris în repo nu există — REGULĂ A RUTINEI (hotărâtă de Bogdan pe 23 nov.,
     pas186): orice hotărâre, promisiune, punct slab sau propunere aprobată intră în fișier
     în același pas (status 3a sau 3b, context, jurnal), nu „data viitoare”; publicarea
@@ -304,7 +322,7 @@ II. MECANICA — cum lucrăm (procedurile și formatele; se schimbă cu motiv sc
     neschimbate).
 39. Ordinea fiecărui pas — REGULĂ TARE (hotărâtă de Bogdan pe 27 nov., pas197):
     1. Întâi punctele rele și slabe (status 3a) și ce a rămas NEVERIFICAT, după gravitate —
-       grav, mediu, ușor —, ca să nu strice ce construim (regulile 24 și 32).
+       grav, mediu, ușor —, ca să nu strice ce construim (regula 24).
     2. Apoi ordinea noastră: scripts/tinta.tsv, singurul registru al ordinii (din pas233, B20),
        până la capăt. Ordinea nu
        se uită și nu ne abatem de la ea: fiecare pas spune la ce punct suntem și ce urmează,
@@ -552,7 +570,7 @@ commit).  22 — om.  23 — G [13] (semnul ↗, dovezi.html la zi).  24 — tri
 25 — om; aplica.sh cere calea completă.  26 — G [24], [10] (reguli.tsv).
 27 — G [18], [19] arată; om.  28 — U tablou.sh [2] arată ce lipsește; om.  29 — garda
 oprește corpusul publicat înaintea hub-ului (pas167); om.  30 — G [20] (nivelul sursei);
-om.  31, 33 — om.  34 — U pornire.sh (sumele copiilor față de repo; U64); om (atașamentul față de rândul lui Bogdan).  35 — U pornire.sh (--proba: U60–U67; pas231); om (atașarea, verificarea la pornire).  32 — trimite la 39.  36 — om.  37 — G [1] (documente.tsv), [10] (reguli.tsv).  38 — trimite la 39.  39 — om (casa lui 24, 32, 38, din pas227); G [25] din pas234a (gravitatea fiecărui punct deschis din tinta.tsv; T280).  40 — om.  41 — G [25] pentru scripturi și „teste = da” (pas210) și, din pas215, pentru reguli și lecții (scripts/reguli-proiect.tsv) și, din pas234a, pentru textul lor: amprenta fiecărei reguli din context, în registru (T284, T285).  42 — G [11] (contorul, pas215); om; suspendată de 43 — în registru „suspendata:R43”, pe care [11] o citește din pas225 (contorul tace; T274).  43 — G [25] (nivelurile din reguli-proiect.tsv și lista de control scripts/tinta.tsv, din pas225; T271–T273, T275–T278; din pas234a cifrele V, ACCEPTAT cu motiv și F11 oprit cât V1–V6, V10, V11 sunt peste țintă: T281–T283); om.  44 — om (ieșirea lipită).  45 — U mediu.sh (--proba: U50–U59; --repara, --compara din pas230); om (rularea la pornire, ieșirea lipită).
+om.  31, 33 — om.  34 — U pornire.sh (sumele copiilor față de repo; U64); om (atașamentul față de rândul lui Bogdan).  35 — U pornire.sh (--proba: U60–U67; pas231); om (atașarea, verificarea la pornire).  32 — G [20] (cifra în citat, efectele, cele trei stări), [21] (incidentele), [18] (capitolul NO scurt); restul verigilor — om.  36 — om.  37 — G [1] (documente.tsv), [10] (reguli.tsv).  38 — trimite la 39.  39 — om (casa lui 24, 32, 38, din pas227); G [25] din pas234a (gravitatea fiecărui punct deschis din tinta.tsv; T280).  40 — om.  41 — G [25] pentru scripturi și „teste = da” (pas210) și, din pas215, pentru reguli și lecții (scripts/reguli-proiect.tsv) și, din pas234a, pentru textul lor: amprenta fiecărei reguli din context, în registru (T284, T285).  42 — G [11] (contorul, pas215); om; suspendată de 43 — în registru „suspendata:R43”, pe care [11] o citește din pas225 (contorul tace; T274).  43 — G [25] (nivelurile din reguli-proiect.tsv și lista de control scripts/tinta.tsv, din pas225; T271–T273, T275–T278; din pas234a cifrele V, ACCEPTAT cu motiv și F11 oprit cât V1–V6, V10, V11 sunt peste țintă: T281–T283); om.  44 — om (ieșirea lipită).  45 — U mediu.sh (--proba: U50–U59; --repara, --compara din pas230); om (rularea la pornire, ieșirea lipită).
 III. Lecțiile: 3 — U citeste-sursa.py, G [20] (citatul exact); 5 — G [19] (superlativele,
 arătate); 7 — G [3]; 8 — U --cifre, G [23] L8; 9 — G [14]; 13 — G [17], parțial;
 18 — G [13], parțial (același id); 25 — G [22] (din pas221, după punctul (i)); 33 — G [22] (un caracter invizibil ajuns într-un fișier, și în cod), om (tiparul scris ocolit); 34 — om (o plasă scoasă: motivul în amenintari.md);

@@ -54,3 +54,11 @@ function esc(t) { gsub(/&/, "\\&amp;", t); gsub(/</, "\\&lt;", t); gsub(/>/, "\\
 # scurteaza(t, n) — t taiat la cel mult n caractere, la granita unui cuvant, cu " ..." (pas183;
 # tablou.sh, subiect.sh)
 function scurteaza(t, n) { if (length(t) <= n) return t; t = substr(t, 1, n); sub(/ [^ ]*$/, "", t); return t " ..." }
+
+# dom(u) — domeniul inregistrat al unei adrese (pas91; mutat din 20-dovezi.sh in pas246, cand a primit
+# al doilea folositor): amp.cnn.com si edition.cnn.com = cnn.com, cu sufixele de doua niveluri uzuale
+# (co.uk, com.ua, gov.ua ...): aceeasi publicatie e o singura sursa
+function dom(u,  d, n, p, b) { d = tolower(u); sub(/^https:\/\//, "", d); sub(/[\/:?#].*/, "", d)
+  n = split(d, p, "."); if (n < 2) return d; b = p[n - 1] "." p[n]
+  if (n > 2 && length(p[n]) == 2 && p[n - 1] ~ /^(co|com|org|net|gov|ac|edu)$/) b = p[n - 2] "." b
+  return b }

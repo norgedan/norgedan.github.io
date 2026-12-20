@@ -1,0 +1,20 @@
+# incidente.tsv (pas246, C95) - orice rau gasit, cu cele cinci intrebari ale regulii 32.  Verificat de [21].
+# Coloane (TAB):  id  data  fel  gravitate  ce  cauza  plasa  nivel  proba  stare
+#   fel       acelasi cuvant pentru acelasi fel de greseala: asa se vede repetarea
+#   ce        ce s-a intamplat        cauza  de ce a putut aparea
+#   plasa     de ce nu l-a vazut nicio plasa
+#   nivel     taria reparatiei: 1 nu mai poate aparea, 2 masina opreste, 3 masina avertizeaza, 4 regula pentru om
+#   proba     testele care pun greseala la loc (T.., U..); INCHIS cere proba
+#   stare     DESCHIS | INCHIS
+# Erorile de continut raman in erori.tsv; aici intra felul lor, cand arata o gaura a metodei.
+I01	2026-12-08	atasament-vechi	Mediu	Atasamente vechi folosite la pornire pe 5, 6, 7 si 8 dec., desi regula scrisa exista din 1 dec.	Fisierele se luau de mana din mai multe foldere	Doar o regula pentru om; nicio unealta nu compara copiile	2	U61 U62 U64	INCHIS
+I02	2026-12-13	test-ramas-in-urma	Mediu	Sase teste U si T284 cautau un text schimbat legitim si nu mai testau nimic	Mutatia cauta textul exact al paginii	Se afla doar la suita intreaga, dupa ore	2	U79	INCHIS
+I03	2026-12-19	registru-ramas-in-urma	Grav	Minab: 165 corectat in pagini la pas242, ramas in efecte.tsv pana la pas244	Acelasi fapt scris in doua registre	Garda nu citea efecte.tsv (B26)	2	T302	INCHIS
+I04	2026-12-19	fapt-fals-nemarcat	Grav	corpus3-2 cap9: „concluzia instantelor internationale” era fals	Fraza fara cifra si fara marcaj, scrisa din memorie	[13], [19] si [20] vad doar marcaje, cifre si superlative	-	-	DESCHIS
+I05	2026-12-19	fapt-lipsa	Grav	Miile de protestatari ucisi in Iran in ian. 2026 lipseau din cap9	Capitolul scris inaintea faptului	Nicio unealta nu poate vedea ce lipseste	-	-	DESCHIS
+I06	2026-12-19	text-netradus	Mediu	corpus3-2 cap1: un paragraf intreg lipsea din NO	Traducere condensata	[15] masura documentul intreg, nu capitolul	2	T304 T305	INCHIS
+I07	2026-12-20	cifra-fara-dovada	Grav	Proba: 651 in loc de 156, pus cu procedura legala, trecea cu „totul in regula”	Amprenta ingheata textul, nu il compara cu sursa	Textul si citatul nu erau puse fata in fata	2	T297	INCHIS
+I08	2026-12-20	registru-ramas-in-urma	Grav	efecte.tsv: 1.593 de morti dupa armistitiu, afirmatia spunea 1.745	Acelasi fapt scris in doua registre	Ca la I03; gasit de verificarea noua la prima rulare	2	T302	INCHIS
+I09	2026-12-20	test-ramas-in-urma	Mediu	T270: mutatia cauta forma lui injectii.sh dinainte de pas238	Codul rescris fara testele care il cauta	Nimic nu arata repede ca o mutatie nu mai schimba nimic	2	U79	INCHIS
+I10	2026-12-20	test-ramas-in-urma	Mediu	T130 pica din pas241: cap9, devenit verificat, ii schimba amprenta	Testul se sprijinea pe un capitol neverificat	--mutatii nu il prinde: mutatia schimba ceva, verdictul e altul; tot asa T140 si T141 la cap5 (pas250); din pas247 testele care scriu intr-un capitol il scot intai din cele verificate (neverificat), dar un test nou poate uita	-	-	DESCHIS
+I11	2026-12-20	pagina-pierduta	Grav	14 citate nu mai sunt la adresa scrisa	Paginile se schimba; arhivele --lot nu se pastrau	Citatul era cautat doar la --surse, fara urmare in registru	3	T309	DESCHIS

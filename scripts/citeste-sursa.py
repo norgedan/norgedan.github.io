@@ -17,7 +17,8 @@ Citirea in lot (pas237, C73) - o comanda la Bogdan, un singur atasament, oricate
       Scrie in FOLDER (implicit ~/Downloads/atasamente, daca exista; altfel langa LOT.tsv)
       citiri-<lot>-<ora>.tar.gz: raport.txt, sume.tsv, iar pentru fiecare adresa octetii
       primiti (.brut) si textul curat (.txt).  Spune suma arhivei, de lipit in discutie.
-  python3 -I citeste-sursa.py --confrunta ARHIVA.tar.gz SURSE.tsv
+  python3 -I citeste-sursa.py --confrunta ARHIVA.tar.gz SURSE.tsv [CITATE.tsv]
+      Cu CITATE.tsv (pas246), scrie acolo ce a gasit: din el [20] spune DOVEDIT, CITIT sau DECLARAT.
       SURSE.tsv are forma lui scripts/surse.tsv (6 coloane).  Intai suma fiecarui fisier din
       arhiva, apoi fiecare citat cu o adresa din arhiva: cautat in octetii primiti, fara retea.
   Iesire: 0 = tot ce s-a cerut e citit sau gasit; 1 = ceva nu (se spune ce); 2 = folosire gresita.
@@ -318,7 +319,7 @@ def verdict(citat, raw, text, robot):
 def suma(b):
     return hashlib.sha256(b).hexdigest()
 
-def randuri(cale, coloane):
+def randuri(cale, coloane, gol=False):
     """Randurile unui TSV, fara comentarii; o linie cu alt numar de coloane opreste tot."""
     r = []
     with open(cale, encoding='utf-8') as h:
@@ -330,7 +331,7 @@ def randuri(cale, coloane):
             if len(c) != coloane or not all(x.strip() for x in c):
                 raise SystemExit(f'NU: {cale}, randul {n}: {coloane} coloane despartite prin TAB, niciuna goala (are {len(c)}) — nimic nu s-a facut')
             r.append([x.strip() for x in c])
-    if not r:
+    if not r and not gol:
         raise SystemExit(f'NU: {cale} nu are niciun rand — nimic nu s-a facut')
     return r
 
@@ -434,7 +435,29 @@ def lot(cale, folder=None, ia=ia, spune=print, dormi=time.sleep):
     spune('LOT OK — tot ce s-a cerut e citit.' if bine else 'LOT INCOMPLET — arhiva se ataseaza oricum; ce lipseste e spus mai sus.')
     return 0 if bine else 1
 
-def confrunta(arhiva, surse, spune=print):
+def scrie_citate(cale, noi):
+    """pas246: citate.tsv - ce a gasit masina.  Cheia e adresa plus citatul intreg: un citat schimbat
+    nu mosteneste starea celui vechi.  Cea mai noua citire castiga; o pagina necitita nu sterge nimic."""
+    vechi = {}
+    if os.path.exists(cale):
+        for u, c, *rest in randuri(cale, 5, gol=True):
+            vechi[(u, c)] = rest
+    for k, v in noi.items():
+        if v[0] == 'NECITIT' and k in vechi and vechi[k][0] != 'NECITIT':
+            continue
+        if k in vechi and vechi[k][0] != 'NECITIT' and vechi[k][1] > v[1]:
+            continue
+        vechi[k] = v
+    with open(cale + '.nou', 'w', encoding='utf-8') as h:
+        h.write('# citate.tsv (pas246, C95) - ce citate a gasit masina pe pagina lor, cand si in ce octeti.\n'
+                '# NU se scrie de mana:  python3 -I scripts/citeste-sursa.py --confrunta ARHIVA.tar.gz scripts/surse.tsv scripts/citate.tsv\n'
+                '# Coloane (TAB):  adresa  citatul  GASIT|NEGASIT|NECITIT  ziua citirii  sha256 al paginii primite\n')
+        for k in sorted(vechi):
+            h.write('\t'.join([*k, *vechi[k]]) + '\n')
+    os.replace(cale + '.nou', cale)
+    return len(vechi)
+
+def confrunta(arhiva, surse, spune=print, citate=None):
     robot = semne_robot()
     f = {}
     try:
@@ -456,22 +479,26 @@ def confrunta(arhiva, surse, spune=print):
                 raise SystemExit(f'NU: SUMA DIFERITA pentru {nume}{ext} — arhiva nu e cea scrisa de --lot; nimic nu s-a confruntat')
         if st == 'CITIT':
             raw, text, cum = text_din(f[nume + '.brut'], '' if ch == '-' else ch)
-            pagini[url] = (raw, text or f.get(nume + '.txt', b'').decode('utf-8'), st, ora)
+            pagini[url] = (raw, text or f.get(nume + '.txt', b'').decode('utf-8'), st, ora, sb)
         else:
-            pagini[url] = ('', '', st, ora)
+            pagini[url] = ('', '', st, ora, '-')
     ng = nn = alte = fara = 0
+    noi = {}
     for id_, _, url, _, _, cit in randuri(surse, 6):
         if url not in pagini:
             alte += 1; continue
         if cit == '-':
             fara += 1; continue
-        raw, text, st, ora = pagini[url]
+        raw, text, st, ora, sb = pagini[url]
         v = verdict(cit, raw, text, robot) if st == 'CITIT' else 'NECITIT (' + st + ')'
         ng += v == 'GASIT'; nn += v != 'GASIT'
+        noi[(url, cit)] = [v if v in ('GASIT', 'NEGASIT') else 'NECITIT', ora[:10], sb]
         spune(f'  {v:<10} {id_}  citit {ora}  {url}\n             {cit}')
     spune(f'\n{ng + nn} citate confruntate: {ng} gasite, {nn} nu; {fara} randuri fara citat; {alte} randuri cu adrese din afara arhivei, neconfruntate')
     if ng + nn == 0:
         spune('NIMIC CONFRUNTAT — niciun citat din fisier nu are adresa in arhiva'); return 1
+    if citate:
+        spune(f'scris: {citate}, {scrie_citate(citate, noi)} citate')
     return 1 if nn else 0
 
 def proba_lot():
@@ -531,6 +558,13 @@ def proba_lot():
                 if i.name.endswith('01-pod.brut'):
                     b = b.replace(b'gata', b'GATA')
                 y.addfile(i, io.BytesIO(b))
+        ct = os.path.join(d, 'citate.tsv')
+        ruleaza(confrunta, ar, scrie('s.tsv', s1), citate=ct)
+        ruleaza(confrunta, ar, scrie('s.tsv', s1[:5] + ('«Ministerul a spus că podul nu e gata»',)), citate=ct)
+        l1 = randuri(ct, 5)
+        scrie_citate(ct, {(s1[2], s1[5]): ['NECITIT', '2099-01-01', '-']})
+        r.append(('citate.tsv: fiecare citat cu starea lui; un citat schimbat nu mosteneste GASIT; o pagina necitita nu sterge',
+                  sorted(x[2] for x in l1) == ['GASIT', 'NEGASIT'] and sorted(x[2] for x in randuri(ct, 5)) == ['GASIT', 'NEGASIT']))
         e, o = ruleaza(confrunta, rau_ar, scrie('s.tsv', s1))
         r.append(('confrunta: o pagina schimbata in arhiva opreste (SUMA DIFERITA)', e == 2 and 'SUMA DIFERITA' in o))
         e, o, ar = un_lot(('x', 'https://b.example/refuz', '«Un citat oarecare de aici»'), ('pod', a1, '-'))
@@ -566,8 +600,8 @@ def main():
         return proba()
     if sys.argv[1] == '--lot' and len(sys.argv) in (3, 4):
         return lot(sys.argv[2], sys.argv[3] if len(sys.argv) == 4 else None)
-    if sys.argv[1] == '--confrunta' and len(sys.argv) == 4:
-        return confrunta(sys.argv[2], sys.argv[3])
+    if sys.argv[1] == '--confrunta' and len(sys.argv) in (4, 5):
+        return confrunta(sys.argv[2], sys.argv[3], citate=sys.argv[4] if len(sys.argv) == 5 else None)
     if sys.argv[1].startswith('-'):
         print(__doc__); return 2
     url, termeni = sys.argv[1], sys.argv[2:]

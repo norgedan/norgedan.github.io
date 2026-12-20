@@ -12,14 +12,15 @@
 #   chemat-de  alte scripturi din lista, sau: Bogdan, Claude, CI
 #   teste      da = teste in teste-garda.sh (pas210: [25] cere ca un test t/u sa-l pomeneasca); garda = folosit de garda, testat prin ea;
 #              nu = niciun test (semnalat la fiecare rulare)
-verifica-site.sh	garda: verificarea unica a site-ului; opreste push-ul	about.tsv,afirmatii-subiecte.tsv,afirmatii.tsv,amprente.tsv,capitole-verificate.tsv,certitudini-ok.txt,certitudini.txt,cifre-ok.txt,documente.tsv,paritate-ok.txt,piloni.tsv,reguli/reguli.tsv,retrase.txt,subiecte.tsv,surse-datorie.txt,surse.tsv,texte.tsv,pagini:toate	amprente.tsv,capitole-verificate.tsv,reguli/reguli.tsv	hooks/pre-push,CI,Bogdan,Claude	da
-reguli/20-dovezi.sh	regula [20]: dovezile afirmatiilor	afirmatii.tsv,surse.tsv,surse-datorie.txt	-	verifica-site.sh	da
-reguli/21-erori.sh	regula [21]: erorile gasite, pe tipuri	erori.tsv	-	verifica-site.sh	da
+verifica-site.sh	garda: verificarea unica a site-ului; opreste push-ul	about.tsv,afirmatii-subiecte.tsv,afirmatii.tsv,amprente.tsv,capitole-verificate.tsv,certitudini-ok.txt,certitudini.txt,cifre-ok.txt,datorii.tsv,documente.tsv,paritate-ok.txt,piloni.tsv,reguli/reguli.tsv,retrase.txt,subiecte.tsv,surse-datorie.txt,surse.tsv,texte.tsv,pagini:toate	amprente.tsv,capitole-verificate.tsv,reguli/reguli.tsv	hooks/pre-push,CI,Bogdan,Claude	da
+reguli/20-dovezi.sh	regula [20]: dovezile afirmatiilor; din pas245 cifrele din text fata de citate, evenimentele si efectele	afirmatii.tsv,surse.tsv,surse-datorie.txt,datorii.tsv,efecte.tsv,citate.tsv	-	verifica-site.sh	da
+reguli/21-erori.sh	regula [21]: erorile gasite, pe tipuri; din pas246 incidentele, cu cele cinci intrebari	erori.tsv,incidente.tsv	-	verifica-site.sh	da
 reguli/24-sigiliu.sh	regula [24]: sigiliul lui Bogdan, intrebat de garda	-	-	verifica-site.sh	da
 reguli/25-sistem.sh	regula [25]: sistemul se cunoaste pe sine (acest manifest; din pas215 si registrul regulilor si lectiilor)	sistem.tsv,reguli-proiect.tsv,tinta.tsv,pagini:context-sesiune.html,pagini:status-proiect.html	-	verifica-site.sh	da
 lib.awk	functiile awk comune (garda si scripturile ei)	-	-	verifica-site.sh,reguli/20-dovezi.sh,dovezi.sh,legaturi.sh,tablou.sh,subiect.sh	garda
 lib.sh	raportorii comuni ai regulilor (ok, problema, atentie)	-	-	reguli/20-dovezi.sh,reguli/21-erori.sh,reguli/24-sigiliu.sh,reguli/25-sistem.sh	garda
 capitole.awk	cititorul comun al capitolelor	pagini:documentele	-	verifica-site.sh,legaturi.sh,subiect.sh,index.sh,capitol.sh,document.sh,schimbari.sh	garda
+cifre.awk	cititorul comun al cifrelor: aceeasi cifra, oricum ar fi scrisa (pas245)	-	-	reguli/20-dovezi.sh	da
 textcap.awk	textul fiecarui capitol, cum il amprenteaza garda ([18], [19]); mutat din verifica-site.sh (pas211)	pagini:documentele	-	verifica-site.sh,capitol.sh	da
 risc.awk	riscul unui capitol: cifre si superlative ([19]); mutat din verifica-site.sh (pas211)	-	-	verifica-site.sh,capitol.sh	da
 marcaje.awk	cititorul comun al marcajelor de afirmatie (pas196; garda [13] din pas197)	pagini:documentele	-	verifica-site.sh,dovezi.sh,texte.sh,subiect.sh,eveniment.sh,index.sh	da
@@ -37,7 +38,7 @@ aplica.sh	aplica un patch, cu toate verificarile, fara commit	-	pagini:repo-ul t
 mediu.sh	mediul cu care lucram: uneltele si familia lor, proba diferentelor stiute; oprit fara one-true-awk si un shell pdksh (pas220, F1; regula 45); --repara reface mediul lui Claude, semnarea git, --retea, --compara (pas230, V7)	-	-	Claude,Bogdan	da
 pornire.sh	atasamentele de la pornire dintr-o comanda: folderul golit, copiile vechi sterse din Downloads, stare.txt cu ora si suma fiecarui fisier, copiile comparate cu repo-ul (pas231, regula 35, A5)	jurnal:fisierele cerute	afara:stare.txt,afara:Downloads/atasamente	Bogdan	da
 subiect.sh	indexul de subiecte: tot ce spune site-ul despre un subiect	afirmatii-subiecte.tsv,afirmatii.tsv,capitole-subiecte.tsv,capitole-verificate.tsv,documente.tsv,subiecte.tsv	-	Bogdan,Claude	da
-eveniment.sh	evenimentul si efectele lui	afirmatii.tsv,efecte.tsv,evenimente.tsv,subiecte.tsv,texte.tsv	-	subiect.sh,Bogdan,Claude	da
+eveniment.sh	evenimentul si efectele lui	afirmatii.tsv,efecte.tsv,evenimente.tsv,subiecte.tsv,texte.tsv	-	subiect.sh,reguli/20-dovezi.sh,Bogdan,Claude	da
 index.sh	indexul generat: capitolele si marcajele lor (pas203)	documente.tsv	-	Bogdan,Claude,capitol.sh,document.sh	da
 capitol.sh	lentila pe un capitol: titlu, afirmatii, verificare, subiecte, trimiteri (pas204); riscul, L8, erorile, ultima schimbare, termenele trecute (pas211)	afirmatii-subiecte.tsv,afirmatii.tsv,capitole-subiecte.tsv,capitole-verificate.tsv,documente.tsv,erori.tsv,subiecte.tsv,surse.tsv	-	Bogdan,Claude	da
 document.sh	lentila pe un document: capitolele, marcajele, verificarea, subiectele, orfanii, semnalele legaturi.sh (pas208)	capitole-subiecte.tsv,capitole-verificate.tsv,documente.tsv	-	Bogdan,Claude	da
@@ -45,4 +46,4 @@ fisa.py	fisa unui document pentru verificarea la sursa: fiecare propozitie numer
 schimbari.sh	lentila pe schimbare: de la o data, capitolele si marcajele schimbate, din git, si registrele (pas209)	afirmatii.tsv,capitole-subiecte.tsv,capitole-verificate.tsv,documente.tsv	-	Bogdan,Claude	da
 tablou.sh	tabloul de bord: ce traieste, cat e de proaspat, ce e de facut	afirmatii-subiecte.tsv,afirmatii.tsv,capitole-subiecte.tsv,capitole-verificate.tsv,evenimente.tsv,subiecte.tsv,surse.tsv	-	Bogdan,Claude	da
 sistem.sh	harta sistemului, din acest manifest	sistem.tsv	-	Bogdan,Claude	da
-citeste-sursa.py	cititorul de surse (text curat, text ascuns, fraze); --lot citeste oricate adrese intr-o arhiva cu sume, --confrunta cauta citatele in ea, fara retea (pas237, C73)	-	afara:Downloads/atasamente	verifica-site.sh,Claude,Bogdan	da
+citeste-sursa.py	cititorul de surse (text curat, text ascuns, fraze); --lot citeste oricate adrese intr-o arhiva cu sume, --confrunta cauta citatele in ea, fara retea (pas237, C73); cu al treilea fisier scrie citate.tsv (pas246)	surse.tsv,citate.tsv	citate.tsv,afara:Downloads/atasamente	verifica-site.sh,Claude,Bogdan	da

@@ -44,4 +44,36 @@ else
     ok "$(wc -l < "$W/r21.er" | tr -d ' ') erori gasite si corectate, pe tipuri: $(cut -f4 "$W/r21.er" | LC_ALL=C sort | uniq -c | sort -rn | awk '{ printf "%s%s %s", (NR > 1 ? ", " : ""), $2, $1 }')"
   fi
 fi
+
+# ── pas246 (C95): registrul incidentelor ────────────────────────────────────────────
+# Orice rau raspunde la cinci intrebari (regula 32): ce, de ce a putut aparea, de ce nu l-a vazut nicio
+# plasa, cat de tare e reparatia (1-4), proba.  INCHIS cere proba: un test din teste-garda.sh care
+# pune greseala la loc.  Un fel care se repeta dupa ce a fost inchis cu o regula pentru om (4) nu se
+# mai poate inchide tot asa.
+INC="$SCRIPT_DIR/incidente.tsv"; TG="$SCRIPT_DIR/teste-garda.sh"
+if [ ! -s "$INC" ] || [ ! -s "$TG" ]; then problema "[21] lipseste scripts/incidente.tsv sau scripts/teste-garda.sh — incidentele nu pot fi verificate"
+else
+  grep -v '^#' "$INC" | grep -v '^[[:space:]]*$' > "$W/r21.in"
+  grep -E '^(t|u) +[TU][0-9]+ ' "$TG" | awk '{ print $2 }' > "$W/r21.t"
+  awk -F'\t' -v TF="$W/r21.t" '
+    BEGIN { while ((getline l < TF) > 0) te[l] = 1 }
+    NF != 10 { print "P\tincidente.tsv, „" $1 "”: " NF " coloane, trebuie 10"; next }
+    { n++; for (i = 1; i <= 10; i++) if ($i ~ /^[[:space:]]*$/) print "P\tincidente.tsv, „" $1 "”: coloana " i " goala (pune -)"
+      if ($1 !~ /^I[0-9]+$/ || ($1 in are)) print "P\tincidente.tsv: id „" $1 "” (I01, o singura data)"
+      are[$1] = 1
+      if ($2 !~ /^20[0-9][0-9]-[01][0-9]-[0-3][0-9]$/) print "P\tincidente.tsv, „" $1 "”: data „" $2 "”"
+      if ($4 !~ /^(Grav|Mediu|Usor)$/) print "P\tincidente.tsv, „" $1 "”: gravitate „" $4 "”"
+      if ($10 != "DESCHIS" && $10 != "INCHIS") print "P\tincidente.tsv, „" $1 "”: stare „" $10 "” (DESCHIS sau INCHIS)"
+      if ($8 !~ /^[1-4]$/ && !($8 == "-" && $10 == "DESCHIS")) print "P\tincidente.tsv, „" $1 "”: nivelul reparatiei „" $8 "” (1-4; - doar la DESCHIS)"
+      if ($9 != "-") { k = split($9, x, " "); for (i = 1; i <= k; i++) if (!(x[i] in te)) print "P\tincidente.tsv, „" $1 "”: proba „" x[i] "” nu e un test din teste-garda.sh" }
+      if ($10 == "INCHIS" && $9 == "-" && $8 != 4) print "P\tincidente.tsv, „" $1 "”: INCHIS fara proba — greseala se pune la loc si trebuie prinsa"
+      if ($10 == "INCHIS" && $8 == 4 && fel[$3]) print "P\tincidente.tsv, „" $1 "”: felul „" $3 "” s-a repetat — o regula pentru om nu mai ajunge"
+      fel[$3]++
+      if ($10 == "DESCHIS") { d++; if ($4 == "Grav") gr++; lst = lst " " $1 } else c++ }
+    END { if (!n) print "P\tincidente.tsv nu are niciun rand"
+          printf "S\t%d incidente: %d inchise cu proba, %d deschise (Grav %d):%s\n", n, c, d, gr, lst }' "$W/r21.in" > "$W/r21.io" || exit 3
+  grep '^P	' "$W/r21.io" | cut -f2- > "$W/r21.ip"
+  if [ -s "$W/r21.ip" ]; then while IFS= read -r l; do problema "$l"; done < "$W/r21.ip"
+  else ok "$(grep '^S	' "$W/r21.io" | cut -f2-)"; fi
+fi
 exit 0

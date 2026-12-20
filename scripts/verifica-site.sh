@@ -2449,6 +2449,50 @@ else
     atentie "$1 din $2 capitole fara verificare intreaga inregistrata (datoria; afirmatiile marcate sunt verificate separat, in [13]):"
     sed 1d "$W/capdat"
   fi
+  # pas245 (C96): un capitol NO cu mult mai scurt decat perechea lui RO — text netradus?
+  # [15] masoara documentul intreg (sub 70%): un capitol scurtat nu se vede acolo (cap1 din
+  # corpus3-2 n-avea deloc un paragraf in NO, pana in pas244).  Aici, capitol cu capitol: propozitii
+  # sub 80% sau cuvinte sub 75% din RO.  Cele de dinainte stau in datorii.tsv (fel „scurt”), cu
+  # masura de atunci; unul nou, sau unul care scade sub ea, e PROBLEMA.  Plafonul, sub sigiliu:
+  MAX_SCURT=36
+  : > "$W/capsc"
+  while IFS="$TAB" read -r id col repo cro cno tro tno; do
+    for p in "ro$TAB$repo/$cro" "no$TAB$repo/$cno"; do
+      l=${p%%"$TAB"*}; f="$RADACINA/${p#*"$TAB"}"
+      [ -f "$f" ] || continue
+      LC_ALL=C awk -f "$SCRIPT_DIR/textcap.awk" "$f" | LC_ALL=C awk -F'\t' -v id="$id" -v l="$l" '
+        { c = split($3, w, " "); p = 0
+          for (i = 1; i <= c; i++) { gsub(/\302\273|\342\200\235|\342\200\234|["\)]/, "", w[i]); if (w[i] ~ /[.!?]$/) p++ }
+          print id "\t" l "\t" $1 "\t" c "\t" p }' >> "$W/capsc"
+    done
+  done < "$W/m"
+  : > "$W/capdt"; [ -f "$SCRIPT_DIR/datorii.tsv" ] && grep '^scurt	' "$SCRIPT_DIR/datorii.tsv" > "$W/capdt"
+  awk -F'\t' -v H="$W/harta" -v A="$W/capanc" -v D="$W/capdt" -v MAX="$MAX_SCURT" '
+    BEGIN { while ((getline l < H) > 0) { split(l, x, "\t"); if (x[1] == "MAP") r[x[2] "\t" x[4]] = x[3] }
+            while ((getline l < A) > 0) { split(l, x, "\t"); an[x[1] "\t" x[2]] = x[3] }
+            while ((getline l < D) > 0) { split(l, x, "\t"); d[x[2]] = x[3]; stare[x[2]] = x[4]; o[++nd] = x[2]
+              if (x[3] !~ /^[0-9]+\/[0-9]+$/) print "P\tdatorii.tsv, „" x[2] "”: masura „" x[3] "” (propozitii%/cuvinte%)" } }
+    $2 == "ro" { rc[$1 "\t" $3] = $4; rp[$1 "\t" $3] = $5; next }
+    { k = $1 "\t" $3; if (!(k in r)) next; k = $1 "\t" r[k]; if (!rc[k] || !rp[k]) next
+      n++; pp = int($5 * 100 / rp[k]); pc = int($4 * 100 / rc[k]); nume = $1 "#" an[k]; vaz[nume] = 1
+      if (pp >= 80 && pc >= 75) next
+      scurt[nume] = 1
+      if (!(nume in d)) { print "P\t" nume ": capitolul NO are " pp "% din propozitiile si " pc "% din cuvintele RO (prag 80/75) — text netradus? tradu-l, sau scrie motivul in datorii.tsv"; next }
+      split(d[nume], y, "/")
+      if (pp < y[1] || pc < y[2]) print "P\t" nume ": capitolul NO a scazut la " pp "/" pc "% din RO (in datorii.tsv: " d[nume] ")"
+      if (stare[nume] == "veche") V++; else X++ }
+    END { if (!n) print "P\tnicio pereche de capitole masurata — lungimea NO nu a fost verificata"
+          for (i = 1; i <= nd; i++) if (!(o[i] in vaz)) print "P\tdatorii.tsv: „" o[i] "” nu e un capitol cu pereche NO"
+            else if (!(o[i] in scurt)) print "A\tdatorii.tsv: „" o[i] "” nu mai e scurt in NO — scoate randul"
+          if (V > MAX) print "P\tcapitolele NO scurte au crescut: " V ", plafonul e " MAX " (MAX_SCURT, in verifica-site.sh)"
+          printf "S\t%d\t%d\t%d\n", n, V, X }' "$W/capsc" > "$W/capscr"
+  grep '^P	' "$W/capscr" | cut -f2- > "$W/capscp"
+  while IFS= read -r l; do problema "$l"; done < "$W/capscp"
+  grep '^A	' "$W/capscr" | cut -f2- > "$W/capsca"
+  while IFS= read -r l; do atentie "$l"; done < "$W/capsca"
+  set -- $(grep '^S	' "$W/capscr" | cut -f2-)
+  [ -s "$W/capscp" ] || ok "$1 perechi de capitole masurate: niciun capitol NO nou mult mai scurt decat RO"
+  [ "${2:-0}" -gt 0 ] && atentie "$2 capitole NO vechi mult mai scurte decat RO (datoria, plafon $MAX_SCURT): datorii.tsv"
 fi
 
 # ════════════════════════════════════════════════════════════════════

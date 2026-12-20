@@ -12,7 +12,7 @@
 # paginile care poarta afirmatiile evenimentului si daca textul lor sta in texte.tsv.
 #
 # Registre: evenimente.tsv, efecte.tsv (aici), afirmatii.tsv, subiecte.tsv (registrul unic), texte.tsv.
-# Nu face parte din garda si nu opreste niciun push.  Registrele gresite opresc scriptul.
+# Doar citeste.  Registrele gresite opresc scriptul; din pas245 (B26) si push-ul: il cheama [20].
 # Iesire: 0 = bine; 1 = registru gresit sau id necunoscut; 2 = utilizare.
 # POSIX: sh (ksh pe OpenBSD), awk, find, grep, sort, mktemp.  LC_ALL=C.
 

@@ -17,9 +17,9 @@
 #   - iese cu 0 daca a rulat pana la capat (oricate probleme a gasit); orice alt cod
 #     inseamna „n-a rulat” si dirijorul il spune ca PROBLEMA;
 #   - POSIX sh si awk, fara extensii GNU.
-lib	lib.awk	Biblioteca functiilor awk comune	96cc5e7676b379ea0892a439710f71a9787a8a2e2464573db391e0a7eff078a0
+lib	lib.awk	Biblioteca functiilor awk comune	5852a1ec1d5cae75ed2c5f972f5daf4fdb953314fe9d75dd71140207a78ea93a
 libsh	lib.sh	Raportorii comuni ai regulilor (ok, problema, atentie)	e082ef26a865ebd4c294bcf3698969a6bc7c2449c709d61e4d6c0e7eb01da724
-20	reguli/20-dovezi.sh	Dovezile afirmatiilor: nivelul sursei, adresa, cine a citit-o	4f1dc698cf630c5d62aec780126c9618abbb2666388d43b5af8d6230212b5593
-21	reguli/21-erori.sh	Erorile gasite: tipurile, ca sa stim unde sa cautam	f78643ba9c884f890791c624304253ffbf6bfb403dc99413a8f4f6abc1a438bd
+20	reguli/20-dovezi.sh	Dovezile afirmatiilor: nivelul sursei, adresa, cine a citit-o	cb389f21527e22a1364b416b4d03546f1ad4aec2fd38cd47a687672c88d05369
+21	reguli/21-erori.sh	Erorile gasite: tipurile, ca sa stim unde sa cautam	9f0e957146b56721a6001180c88f457da3031b89c7816f44635be82b9aa82007
 24	reguli/24-sigiliu.sh	Sigiliul lui Bogdan: garda pazita din afara ei	d5a564ba4d71f2d757bb3c39cdd2b06f4a0a6273e6bfe375c32a05c4d4abb01e
 25	reguli/25-sistem.sh	Sistemul se cunoaste pe sine: scripturile, ce citesc, ce scriu, cine le cheama	a79269127b8a3c6043c577b01a530f9f6945404b449bb9eec51027ec65c0270e

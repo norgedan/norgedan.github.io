@@ -68,14 +68,14 @@ R28	regula	La sursa sta actul insusi, nu presa	U:tablou.sh om	-	vie	2	1026836804
 R29	regula	Ordinea la aplicare: toate commit-urile, apoi push-urile, hub-ul ultimul	om	-	vie	4	1399385714-621
 R30	regula	Regula in trei trepte pentru orice fapt; nicio sursa slaba (13 dec.), cu sursele respinse; cine citeste (15 dec.): Claude in lot, refuzurile in browserul lui Bogdan	G[20] U:citeste-sursa.py om	-	vie	2	3685814597-1694
 R31	regula	Propunerile, separat, la fiecare predare	om	-	vie	4	4092917111-359
-R32	regula	Ce e slab sau neverificat se trateaza prioritar	om	-	trimite:R39	4	3045525042-150
+R32	regula	Dovedit, nu declarat: metoda (cinci intrebari la orice rau, trei stari la orice bun, al doilea cititor) si lantul de opt verigi; un standard fara verificare si test nu e adoptat (pas245)	G[20] G[21] G[18] U:citeste-sursa.py om	T297 T298 T299 T302 T304 T307 T308 T309 T310 T311 T312 U79	vie	2	776916488-1816
 R33	regula	Ce nu e scris in repo nu exista	om	-	vie	4	3534399472-506
 R34	regula	Atasamentul se verifica, nu se crede	U:pornire.sh om	-	vie	1	859955223-309
 R35	regula	Pornirea unei discutii noi; folderul de atasamente (Downloads/atasamente, din pas220); pornire.sh (din pas231)	U:pornire.sh om	U60 U61 U62 U63 U64 U65 U66 U67	vie	1	558854490-2266
 R36	regula	Unirea capitolelor, numirea, regula surselor (proba de drum si clauzele remodelarii la istorie, pas227, pas233)	om	-	vie	2	1047684969-2613
 R37	regula	Fisierele nu se redenumesc; in scripturi proprii doar sectiunile lente sau schimbatoare (B1, F9), --doar NN (B2)	G[1] G[10]	-	vie	3	3383617572-1680
 R38	regula	Ordinea auditului, pana la capat	om	-	trimite:R39	4	1073520491-103
-R39	regula	Ordinea fiecarui pas: intai slabele, apoi ordinea (casa lui R24, R32, R38, din pas227); gravitatea dupa efect (Grav, Mediu, Usor) in tinta.tsv; nicio regula noua fara sa scoata sau sa uneasca una; fiecare pas scade o cifra V sau inchide un Grav (pas234a)	om G[25]	T280	vie	4	3667742800-4054
+R39	regula	Ordinea fiecarui pas: intai slabele, apoi ordinea (casa lui R24, R38, din pas227); gravitatea dupa efect (Grav, Mediu, Usor) in tinta.tsv; nicio regula noua fara sa scoata sau sa uneasca una; fiecare pas scade o cifra V sau inchide un Grav (pas234a)	om G[25]	T280	vie	4	2353963776-4045
 R40	regula	Inceputul si sfarsitul fiecarei discutii	om	-	vie	4	1476969466-535
 R41	regula	Modelul: tot ce spunem despre sistem e verificat de sistem	G[25]	T284 T285	vie	3	797529002-877
 R42	regula	Alternanta: un pas de structura, apoi un capitol — suspendata de R43 (intre pas233 si pas234a 3:1; din 9 dec. intai structura); trece la istorie la refacerea regulilor (C55)	G[11] om	T261 T262 T274	suspendata:R43	4	2477535595-554
