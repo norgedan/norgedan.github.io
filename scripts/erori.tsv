@@ -350,3 +350,7 @@ pas244	corpus3-2	cap1	superlativ	„a urcat pentru prima oara pe locul unu” (W
 pas244	corpus3-2	cap1	superlativ	AfD „cel mai bun rezultat din istoria partidului” → intr-un land (precizat deja in registru, ramas in cap1); RO si NO	https://statistiken-aktuell.de/landtagswahl-sachsen-anhalt-2026/
 pas244	corpus3-2	cap1	traducere	NO: lipsea intreg paragraful „Lumea in care traim”; „hvert eneste avis” → „hver”; caseta PST numita „arsrapport”, desi citeaza Nasjonal trusselvurdering 2026	https://www.pst.no/wp-content/uploads/2026/02/Nasjonal-trusselvurdering-2026.pdf
 pas244	corpus-04	radiografie	cifra	efecte.tsv spunea inca 165 de morti la Minab dupa pas242 - registrul nu e confruntat de garda cu afirmatiile (B26)	-
+pas250	corpus3-2	cap5	contradictie	concluzia spunea ca Rusia mizeaza pe „fragmentarea CRINK ca sursa de stabilitate”; CRINK e axa ei - acum „fragmentarea Occidentului” (RO si NO)	-
+pas250	corpus3-2	cap5	atribuire	lipsa de peste 3 milioane de lucratori, data doar Uniunii Industriasilor: e prognoza guvernului rus (3,1 mil.); emigrarea ca pricina, fara sursa - scoasa	https://interfax.com/newsroom/top-stories/117631/
+pas250	corpus3-2	cap5	atenuare	judecati spuse ca fapte („nu se apropie de colaps”, „strategia reala”, „exclusiv ca amenintare”): acum „credem”	-
+pas250	corpus3-2	cap5	traducere	NO: lipseau Fondul National de Avutie, bugetul militar, elitele si succesorul	-
