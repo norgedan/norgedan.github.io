@@ -84,7 +84,7 @@ R44	regula	Dovada, nu afirmatie: verificarea raportata vine cu iesirea lipita	om
 R45	regula	Mediul cu care lucram: mediu.sh la pornire, iesirea lipita; fara one-true-awk si un shell pdksh nu se verifica nimic	U:mediu.sh om	U50 U51 U52 U53 U54 U55 U56 U57 U58 U59	vie	1	648329459-1580
 L01	lectie	--cauta pe fiecare fapt corectat, in toate documentele	om	-	vie	5	592178777-160
 L02	lectie	Casetele de cifre si cuprinsul, citite odata cu capitolul	om	-	vie	5	387689787-264
-L03	lectie	Citatul exact, din textul brut; mai multe surse, in lot	U:citeste-sursa.py G[20] G[22]	T289 T290 T291 T292 T293	vie	2	3170326554-254
+L03	lectie	Citatul exact, din textul brut; mai multe surse, in lot	U:citeste-sursa.py G[20] G[22]	T289 T290 T291 T292 T293 T295 T296	vie	2	3170326554-254
 L04	lectie	Sursa moarta	om	-	trimite:M07	2	1860410734-137
 L05	lectie	Superlativele intai	G[19]	-	vie	5	1228425434-94
 L06	lectie	Judecata noastra se spune „credem”	om	-	vie	5	927434713-98

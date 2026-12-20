@@ -12,7 +12,7 @@ coloana „citat” din scripts/surse.tsv.
 
 Citirea in lot (pas237, C73) - o comanda la Bogdan, un singur atasament, oricate surse:
   python3 -I citeste-sursa.py --lot LOT.tsv [FOLDER]
-      LOT.tsv, 3 coloane cu TAB:  id  adresa  termeni   (termenii despartiti prin „ | ”; „-” = fara).
+      LOT.tsv, 3 coloane cu TAB:  id  adresa  termeni   (id-ul: si nr-ul din fisa, cap9.24; termenii despartiti prin „ | ”; „-” = fara).
       Un termen scris intre « » e un citat de confruntat: GASIT sau NEGASIT, ca la --surse.
       Scrie in FOLDER (implicit ~/Downloads/atasamente, daca exista; altfel langa LOT.tsv)
       citiri-<lot>-<ora>.tar.gz: raport.txt, sume.tsv, iar pentru fiecare adresa octetii
@@ -337,8 +337,9 @@ def randuri(cale, coloane):
 def lot(cale, folder=None, ia=ia, spune=print, dormi=time.sleep):
     cerute = randuri(cale, 3)
     for id_, url, _ in cerute:
-        if not re.fullmatch(r'[a-z0-9-]{1,80}', id_):
-            raise SystemExit(f'NU: id-ul „{id_}”: doar litere mici, cifre si „-” — nimic nu s-a descarcat')
+        # pas240: si punctul, ca in fisa (cap9.24, concluzie.03); niciodata la inceput si nici doua la rand
+        if len(id_) > 80 or not re.fullmatch(r'[a-z0-9-]+(\.[a-z0-9-]+)*', id_):
+            raise SystemExit(f'NU: id-ul „{id_}”: doar litere mici, cifre, „-” si un punct intre ele — nimic nu s-a descarcat')
         if urllib.parse.urlsplit(url).scheme not in ('http', 'https'):
             raise SystemExit(f'NU: „{url}”: doar adrese http:// sau https:// — nimic nu s-a descarcat')
     robot = semne_robot()
@@ -544,6 +545,12 @@ def proba_lot():
         n = len(cereri)
         e, o, ar = un_lot(('x', a1, '-'), ('y', 'file:///etc/passwd', '-'))
         r.append(('lot: file:// opreste inainte de orice descarcare', e == 2 and len(cereri) == n and ar is None))
+        e, o, ar = un_lot(('cap9.24', a1, '-'))
+        r.append(('lot: un id ca in fisa (cap9.24) e primit', e == 0 and '01-cap9.24' in o and ar is not None))
+        n = len(cereri)
+        e = [un_lot((i, a1, '-')) for i in ('../x', '.x', 'a..b', 'a/b')]
+        r.append(('lot: un id care poate fi o cale (../x, .x, a..b, a/b) opreste inainte de orice descarcare',
+                  all(x[0] == 2 and x[2] is None for x in e) and len(cereri) == n))
         e, o, ar = un_lot(('x', a1))
         r.append(('lot: un rand cu doua coloane opreste inainte de orice descarcare', e == 2 and len(cereri) == n and ar is None))
         r.append(('pagina fara charset, scrisa in latin-1: litera citita corect', '100 µV' in text_din('<p>100 µV</p>'.encode('cp1252'))[1]))
