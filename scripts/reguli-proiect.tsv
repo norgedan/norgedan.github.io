@@ -75,7 +75,7 @@ R35	regula	Pornirea unei discutii noi; folderul de atasamente (Downloads/atasame
 R36	regula	Unirea capitolelor, numirea, regula surselor (proba de drum si clauzele remodelarii la istorie, pas227, pas233)	om	-	vie	2	1047684969-2613
 R37	regula	Fisierele nu se redenumesc; in scripturi proprii doar sectiunile lente sau schimbatoare (B1, F9), --doar NN (B2)	G[1] G[10]	-	vie	3	3383617572-1680
 R38	regula	Ordinea auditului, pana la capat	om	-	trimite:R39	4	1073520491-103
-R39	regula	Ordinea fiecarui pas: intai slabele, apoi ordinea (casa lui R24, R38, din pas227); gravitatea dupa efect (Grav, Mediu, Usor) in tinta.tsv; nicio regula noua fara sa scoata sau sa uneasca una; fiecare pas scade o cifra V sau inchide un Grav (pas234a)	om G[25]	T280	vie	4	2353963776-4045
+R39	regula	Ordinea fiecarui pas: intai slabele, apoi ordinea (casa lui R24, R38, din pas227); gravitatea dupa efect (Grav, Mediu, Usor) in tinta.tsv; nicio regula noua fara sa scoata sau sa uneasca una; fiecare pas scade o cifra V sau inchide un Grav (pas234a); un pachet nou nu pleaca cat timp altul asteapta la Bogdan (pas251)	om G[25]	T280	vie	4	967926539-4196
 R40	regula	Inceputul si sfarsitul fiecarei discutii	om	-	vie	4	1476969466-535
 R41	regula	Modelul: tot ce spunem despre sistem e verificat de sistem	G[25]	T284 T285	vie	3	797529002-877
 R42	regula	Alternanta: un pas de structura, apoi un capitol — suspendata de R43 (intre pas233 si pas234a 3:1; din 9 dec. intai structura); trece la istorie la refacerea regulilor (C55)	G[11] om	T261 T262 T274	suspendata:R43	4	2477535595-554
