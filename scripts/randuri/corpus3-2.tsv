@@ -1,32 +1,32 @@
 # corpus3-2.tsv — registrul randurilor (scripts/randuri.py); se scrie doar cu --scrie si --hotaraste
 # nr	ro	no	fel	dovada	hotarat
 cap1.00	5ad6f79e98	c7ee4148f0	TITLU	-	pas252:masina
-cap1.01	32b03fa9e6	-	-	-	-
-cap1.02	cfdad2243b	-	-	-	-
-cap1.03	2d34993cd0	-	-	-	-
-cap1.04	1a277818ee	-	-	-	-
-cap1.05	1eea5b2744	-	-	-	-
-cap1.06	1ef0f3da06	-	-	-	-
-cap1.07	85c4d96c53	-	-	-	-
-cap1.08	c5b0f4eb33	-	-	-	-
-cap1.09	99ca298b58	-	-	-	-
+cap1.01	32b03fa9e6	-	REFLECTIE	motiv: aprobat 19 dec.	pas253:claude
+cap1.02	cfdad2243b	-	REFLECTIE	motiv: aprobat 19 dec.	pas253:claude
+cap1.03	2d34993cd0	-	REFLECTIE	motiv: aprobat 19 dec.	pas253:claude
+cap1.04	1a277818ee	-	FAPT	iran-razboi-2026	pas253:claude
+cap1.05	1eea5b2744	-	REFLECTIE	motiv: aprobat 19 dec.	pas253:claude
+cap1.06	1ef0f3da06	-	REFLECTIE	motiv: aprobat 19 dec.	pas253:claude
+cap1.07	85c4d96c53	-	REFLECTIE	motiv: aprobat 19 dec.	pas253:claude
+cap1.08	c5b0f4eb33	-	FAPT	rand	pas253:claude
+cap1.09	99ca298b58	-	REFLECTIE	motiv: aprobat 19 dec.	pas253:claude
 cap1.10	3c80daf521	-	FAPT	wef-riscuri-2026	pas252:masina
-cap1.11	0b41028676	-	-	-	-
+cap1.11	0b41028676	-	FAPT	rand	pas253:claude
 cap1.12	740d817bf6	-	TITLU	-	pas252:masina
-cap1.13	f16b5caa58	-	-	-	-
-cap1.14	858759ba8d	-	-	-	-
-cap1.15	b8fdef39cc	-	-	-	-
-cap1.16	7f57581beb	-	-	-	-
+cap1.13	f16b5caa58	-	FAPT	saxonia-anhalt-2026	pas253:claude
+cap1.14	858759ba8d	-	TITLU	motiv: aprobat 19 dec.	pas253:claude
+cap1.15	b8fdef39cc	-	FAPT	saxonia-anhalt-2026	pas253:claude
+cap1.16	7f57581beb	-	ESTIMARE	pierderi-rusia-dec-2026; motiv: rotunjire a cifrei 1.694.757 din afirmatie	pas253:claude
 cap1.17	e6327df08e	-	ESTIMARE	pierderi-rusia-dec-2026	pas252:masina
 cap1.18	0e3ee4e4c8	-	-	-	-
 cap1.19	351363680a	-	TITLU	-	pas252:masina
-cap1.20	e277160f5a	-	-	-	-
-cap1.21	70f130ca8f	-	-	-	-
-cap1.22	1403447e9d	-	-	-	-
+cap1.20	e277160f5a	-	REFLECTIE	motiv: aprobat 19 dec.	pas253:claude
+cap1.21	70f130ca8f	-	REFLECTIE	motiv: aprobat 19 dec.	pas253:claude
+cap1.22	1403447e9d	-	REFLECTIE	motiv: aprobat 19 dec.	pas253:claude
 cap1.23	fa775e4bb5	-	TITLU	-	pas252:masina
-cap1.24	0480cdc3b4	-	-	-	-
-cap1.25	2839fac453	-	-	-	-
-cap1.26	7cb102f590	-	-	-	-
+cap1.24	0480cdc3b4	-	REFLECTIE	motiv: aprobat 19 dec.	pas253:claude
+cap1.25	2839fac453	-	REFLECTIE	motiv: aprobat 19 dec.	pas253:claude
+cap1.26	7cb102f590	-	REFLECTIE	motiv: aprobat 19 dec.	pas253:claude
 cap1.NO	-	e215b76d18	-	-	-
 cap2.00	d66afa6876	f2712c4f60	TITLU	-	pas252:masina
 cap2.01	9a59755568	cb4992cea9	-	-	-
@@ -169,77 +169,77 @@ cap4.27	9d34d3fa63	930e6772ef	-	-	-
 cap4.28	5060f1846c	842bc30314	-	-	-
 cap4.29	11893f7204	825bcbe178	-	-	-
 cap5.00	bc2c120027	9b04a1f0d1	TITLU	-	pas252:masina
-cap5.01	24a5518796	8ac54dbd61	-	-	-
-cap5.02	816113178b	7785ffecad	-	-	-
-cap5.03	19822846e2	a8f79c1409	-	-	-
-cap5.04	4aa2a8e4c7	d6b82daea3	-	-	-
+cap5.01	24a5518796	8ac54dbd61	INTERPRETARE	motiv: judecata noastra, fara credem in text	pas253:claude
+cap5.02	816113178b	7785ffecad	INTERPRETARE	motiv: judecata noastra, fara credem in text	pas253:claude
+cap5.03	19822846e2	a8f79c1409	INTERPRETARE	motiv: judecata noastra, fara credem in text	pas253:claude
+cap5.04	4aa2a8e4c7	d6b82daea3	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas253:claude
 cap5.05	4e22ca045a	42b449f179	FAPT	rusia-munca-2026	pas252:masina
-cap5.06	c85b70ecfd	6df0777f2a	-	-	-
+cap5.06	c85b70ecfd	6df0777f2a	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas253:claude
 cap5.07	be4cc962e7	dee771c6e2	FAPT	rusia-economie-dec-2026	pas252:masina
-cap5.08	323c474618	eb6f189403	-	-	-
+cap5.08	323c474618	eb6f189403	FAPT	rusia-fond-lichid-2026	pas253:claude
 cap5.09	67f09d6e68	4ac1decab7	FAPT	rusia-fond-lichid-2026	pas252:masina
 cap5.10	01fff7f9e6	6d5e665fae	ESTIMARE	rusia-buget-plan-2026	pas252:masina
 cap5.11	76de0d15a1	9892d97896	ESTIMARE	rusia-buget-militar-2026	pas252:masina
-cap5.12	94ee1f1cef	ddfbf970c4	-	-	-
+cap5.12	94ee1f1cef	ddfbf970c4	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas253:claude
 cap5.13	9663b1ddb9	71702d42fb	ESTIMARE	rusia-regim-osw-2026	pas252:masina
-cap5.14	0854b39c15	64035514eb	-	-	-
-cap5.15	e2816ffb34	3228553125	-	-	-
-cap5.16	235c0658d0	135c1b19cb	-	-	-
-cap5.17	5ff544e245	f321342e95	-	-	-
-cap5.18	ebdf5b3639	396e048e15	-	-	-
-cap5.19	043caead26	dc81449856	-	-	-
+cap5.14	0854b39c15	64035514eb	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas253:claude
+cap5.15	e2816ffb34	3228553125	TITLU	motiv: anul din titlul subcapitolului	pas253:claude
+cap5.16	235c0658d0	135c1b19cb	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas253:claude
+cap5.17	5ff544e245	f321342e95	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas253:claude
+cap5.18	ebdf5b3639	396e048e15	REFLECTIE	motiv: adevar general despre alegeri	pas253:claude
+cap5.19	043caead26	dc81449856	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas253:claude
 cap5.20	a7fddf8be7	af1a3ccac0	TITLU	-	pas252:masina
-cap5.21	e867b1e9e1	d34bb3cd61	-	-	-
-cap5.22	e53107e369	3ae025dcc1	-	-	-
+cap5.21	e867b1e9e1	d34bb3cd61	INTERPRETARE	motiv: judecata noastra, fara credem in text	pas253:claude
+cap5.22	e53107e369	3ae025dcc1	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas253:claude
 cap5.23	c556d9f9af	826cbfff18	FAPT	rusia-anexare-2022	pas252:masina
-cap5.24	c6aec81124	9f821b95d8	-	-	-
+cap5.24	c6aec81124	9f821b95d8	REFLECTIE	motiv: intrebare retorica	pas253:claude
 cap5.25	4c15e56fcf	63245b9141	FAPT	nato-articolul-5	pas252:masina
-cap5.26	2147fdfc92	f73b5c6a35	-	-	-
-cap5.27	2fd6c4c1c8	bbcd24d604	-	-	-
+cap5.26	2147fdfc92	f73b5c6a35	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas253:claude
+cap5.27	2fd6c4c1c8	bbcd24d604	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas253:claude
 cap5.28	2db40ca37d	725dec87bc	FAPT	rusia-doctrina-oresnik-2024	pas252:masina
-cap5.29	55aa3420b3	191cec854a	-	-	-
+cap5.29	55aa3420b3	191cec854a	FAPT	rand	pas253:claude
 cap5.30	363551114f	ab517e84d1	TITLU	-	pas252:masina
-cap5.31	7ea3b57388	dd7b0860ce	-	-	-
-cap5.32	de1851bbea	dabed48743	-	-	-
+cap5.31	7ea3b57388	dd7b0860ce	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas253:claude
+cap5.32	de1851bbea	dabed48743	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas253:claude
 cap6.00	9fb15e4f73	38024bfb35	TITLU	-	pas252:masina
-cap6.01	d2aa90aa23	d58f8cf2aa	-	-	-
-cap6.02	aefc08c136	e184c993c3	-	-	-
-cap6.03	0ca2cf092d	831af96d51	-	-	-
-cap6.04	4b5dea095b	06212062bc	-	-	-
+cap6.01	d2aa90aa23	d58f8cf2aa	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas253:claude
+cap6.02	aefc08c136	e184c993c3	INTERPRETARE	motiv: judecata noastra, fara credem in text	pas253:claude
+cap6.03	0ca2cf092d	831af96d51	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas253:claude
+cap6.04	4b5dea095b	06212062bc	INTERPRETARE	motiv: judecata noastra, fara credem in text	pas253:claude
 cap6.05	d09aa50bdc	da7dce639a	FAPT	krah-nu-stia-2025	pas252:masina
 cap6.06	6d270ed76c	a328d2ee6e	FAPT	china-porturi-2025	pas252:masina
-cap6.07	94f0489f07	29bf1e1025	-	-	-
-cap6.08	93e818540c	84f1723efd	-	-	-
+cap6.07	94f0489f07	29bf1e1025	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas253:claude
+cap6.08	93e818540c	84f1723efd	REFLECTIE	motiv: leaga de afirmatia urmatoare	pas253:claude
 cap6.09	b88905d4e5	1057b3480a	FAPT	china-ormuz-2026	pas252:masina
 cap6.10	74ac158ed9	25104afb9d	TITLU	-	pas252:masina
 cap6.11	af20dffea5	a113e20aff	ESTIMARE	china-materiale	pas252:masina
 cap6.12	6c57793fb3	3771dbddeb	ESTIMARE	china-flota-2026	pas252:masina
 cap6.13	3808fd569b	6d6f5a4b73	FAPT	china-licente-2025	pas252:masina
 cap6.14	57cf872292	a5f062386a	FAPT	china-suspendare-2026	pas252:masina
-cap6.15	2a7e2f979e	d784b2210f	-	-	-
+cap6.15	2a7e2f979e	d784b2210f	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas253:claude
 cap6.16	f3d1ea120a	1ea7480bbe	TITLU	-	pas252:masina
 cap6.17	f58ad54c4a	5d90061bb8	FAPT	china-abtinere-2022	pas252:masina
 cap6.18	5f968dc2a0	5d98ba250f	ESTIMARE	china-tehnologie-2026	pas252:masina
 cap6.19	c30a9b0b35	a0e0ee0683	FAPT	china-arme-letale-2025	pas252:masina
 cap6.20	16d5739632	a77ffa1147	FAPT	china-ue-sanctiuni-2026	pas252:masina
-cap6.21	150927db3c	819a6ee41b	-	-	-
-cap6.22	ec9387714e	6f09354d3c	-	-	-
+cap6.21	150927db3c	819a6ee41b	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas253:claude
+cap6.22	ec9387714e	6f09354d3c	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas253:claude
 cap6.23	ba6c73e842	fd1c5e6037	FAPT	china-wang-yi-2025	pas252:masina
-cap6.24	d9fad1c640	b84feab3d5	-	-	-
+cap6.24	d9fad1c640	b84feab3d5	INTERPRETARE	motiv: judecata noastra, fara credem in text	pas253:claude
 cap6.25	1037a56ebe	4a48002b4c	FAPT	china-thaad-2026	pas252:masina
 cap6.26	bd71e9bbe7	7a9a4330c7	TITLU	-	pas252:masina
 cap6.27	750b45f1a3	c81407ad59	ESTIMARE	taiwan-cipuri-2022	pas252:masina
-cap6.28	eb4dfaf615	15dea6439d	-	-	-
+cap6.28	eb4dfaf615	15dea6439d	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas253:claude
 cap6.29	aff825be86	8de2ecc979	FAPT	taiwan-arme-2025	pas252:masina
 cap6.30	02c3d3dbe4	226cae4105	FAPT	taiwan-pachet-2026	pas252:masina
 cap6.31	b536d51f7a	130ed00751	FAPT	taiwan-japonia-2025	pas252:masina
-cap6.32	526cf81492	a35eccee0c	-	-	-
-cap6.33	2a1ba1f2b2	522be405b8	-	-	-
+cap6.32	526cf81492	a35eccee0c	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas253:claude
+cap6.33	2a1ba1f2b2	522be405b8	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas253:claude
 cap6.34	363551114f	590e04aaad	TITLU	-	pas252:masina
-cap6.35	0eb78ab448	adfb400ad4	-	-	-
-cap6.36	1faeef9df2	4a9bb21cc6	-	-	-
-cap6.37	025884fe9f	e7c41789fc	-	-	-
-cap6.38	99d4fbe6da	290f297e92	-	-	-
+cap6.35	0eb78ab448	adfb400ad4	INTERPRETARE	motiv: judecata noastra, fara credem in text	pas253:claude
+cap6.36	1faeef9df2	4a9bb21cc6	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas253:claude
+cap6.37	025884fe9f	e7c41789fc	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas253:claude
+cap6.38	99d4fbe6da	290f297e92	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas253:claude
 cap7.00	4cc0ce007f	c0925c2258	TITLU	-	pas252:masina
 cap7.01	cfff5aef26	9a38af9481	-	-	-
 cap7.02	15e769c7ba	902f543f7a	-	-	-
@@ -307,49 +307,49 @@ cap8.37	363551114f	590e04aaad	TITLU	-	pas252:masina
 cap8.38	277e5972e3	ef2a945073	-	-	-
 cap8.39	d414c1e0d5	7f0ba066fb	-	-	-
 cap9.00	1a8c226ea0	013b28162e	TITLU	-	pas252:masina
-cap9.01	5f3218cb2b	30bebeffa4	-	-	-
-cap9.02	5170b89cfb	e63223ef51	-	-	-
-cap9.03	9fff20eceb	dbf54475a4	-	-	-
-cap9.04	896c0710b9	aac24dfed6	-	-	-
+cap9.01	5f3218cb2b	30bebeffa4	REFLECTIE	motiv: cifra e o data, nu o afirmatie	pas253:claude
+cap9.02	5170b89cfb	e63223ef51	REFLECTIE	-	pas253:claude
+cap9.03	9fff20eceb	dbf54475a4	REFLECTIE	-	pas253:claude
+cap9.04	896c0710b9	aac24dfed6	REFLECTIE	-	pas253:claude
 cap9.05	6e9ace9a04	b9cff6cd69	TITLU	-	pas252:masina
-cap9.06	3c0583b72f	710e4a440e	-	-	-
-cap9.07	00ab51fb07	09c23d522e	-	-	-
-cap9.08	8b71d6cbcb	782b5bb2e9	-	-	-
-cap9.09	61b408a1ee	e7f772df45	-	-	-
-cap9.10	618990c82b	1b389e6649	-	-	-
-cap9.11	b86214fa10	d536f4316f	-	-	-
+cap9.06	3c0583b72f	710e4a440e	INTERPRETARE	-	pas253:claude
+cap9.07	00ab51fb07	09c23d522e	REFLECTIE	-	pas253:claude
+cap9.08	8b71d6cbcb	782b5bb2e9	REFLECTIE	-	pas253:claude
+cap9.09	61b408a1ee	e7f772df45	REFLECTIE	-	pas253:claude
+cap9.10	618990c82b	1b389e6649	REFLECTIE	-	pas253:claude
+cap9.11	b86214fa10	d536f4316f	FAPT	ungaria-alegeri-2026	pas253:claude
 cap9.12	051598055e	30d9d78094	TITLU	-	pas252:masina
-cap9.13	620a88548a	f7f3d071a0	-	-	-
+cap9.13	620a88548a	f7f3d071a0	FAPT	rand	pas253:claude
 cap9.14	3a8d272cd6	df78179a1a	FAPT	iran-represiune-2026	pas252:masina
 cap9.15	a7d6a709ae	3ca4c9c05a	FAPT	iran-executii-2026	pas252:masina
-cap9.16	e3bf0a81e3	5ae68f0a15	-	-	-
-cap9.17	7125dbf2ff	49138d3215	-	-	-
+cap9.16	e3bf0a81e3	5ae68f0a15	FAPT	oct7-bilant	pas253:claude
+cap9.17	7125dbf2ff	49138d3215	INTERPRETARE	motiv: „credem” adaugat, aprobat 19 dec.	pas253:claude
 cap9.18	c34b9202d2	1fe44d0509	FAPT	iran-internet-2026	pas252:masina
-cap9.19	7d71401b13	7c232ad053	-	-	-
-cap9.20	e6ecfd70da	fc6be4ac31	-	-	-
-cap9.21	d36510f16a	13fb708cf4	-	-	-
-cap9.22	215e122881	fb3a16c846	-	-	-
-cap9.23	dc93bdeaba	70c9583c82	-	-	-
+cap9.19	7d71401b13	7c232ad053	REFLECTIE	-	pas253:claude
+cap9.20	e6ecfd70da	fc6be4ac31	REFLECTIE	-	pas253:claude
+cap9.21	d36510f16a	13fb708cf4	REFLECTIE	-	pas253:claude
+cap9.22	215e122881	fb3a16c846	REFLECTIE	-	pas253:claude
+cap9.23	dc93bdeaba	70c9583c82	INTERPRETARE	-	pas253:claude
 cap9.24	3fd50da4e2	3f0c6efc2f	FAPT	invazie-onu-cedo	pas252:masina
 cap9.25	0526423c1e	8d2ca2db9a	TITLU	-	pas252:masina
-cap9.26	fe2da0a4a8	0d186166e9	-	-	-
+cap9.26	fe2da0a4a8	0d186166e9	TITLU	motiv: data evenimentului, in titlul paragrafului	pas253:claude
 cap9.27	b0d3d5a828	3ebf8d5f4b	FAPT	oct7-bilant	pas252:masina
-cap9.28	638d24a95b	048afa26fe	-	-	-
-cap9.29	052bfb40f0	10bcc5e4bf	-	-	-
-cap9.30	3c7ab70555	056c5919c0	-	-	-
+cap9.28	638d24a95b	048afa26fe	FAPT	rand	pas253:claude
+cap9.29	052bfb40f0	10bcc5e4bf	FAPT	rand	pas253:claude
+cap9.30	3c7ab70555	056c5919c0	FAPT	rand	pas253:claude
 cap9.31	03f85c3c50	e276fb2879	ESTIMARE	gaza-bilant	pas252:masina
 cap9.32	34e79d77aa	da69456044	ESTIMARE	lancet-gaza-2025	pas252:masina
-cap9.33	f2abd778b6	4aee1b96b4	-	-	-
-cap9.34	f55eaedb1f	dbabc2eacf	-	-	-
-cap9.35	917f61c64e	bb46c19ff7	-	-	-
-cap9.36	b198e1d610	cabbfbec7c	-	-	-
-cap9.37	a4e28484ac	277f92c625	-	-	-
-cap9.38	77ff0684c2	b34aae08cb	-	-	-
-cap9.39	c02cda3fd8	95452e68cd	-	-	-
+cap9.33	f2abd778b6	4aee1b96b4	FAPT	rand	pas253:claude
+cap9.34	f55eaedb1f	dbabc2eacf	REFLECTIE	-	pas253:claude
+cap9.35	917f61c64e	bb46c19ff7	REFLECTIE	-	pas253:claude
+cap9.36	b198e1d610	cabbfbec7c	REFLECTIE	motiv: cifra e o data, nu o afirmatie	pas253:claude
+cap9.37	a4e28484ac	277f92c625	REFLECTIE	-	pas253:claude
+cap9.38	77ff0684c2	b34aae08cb	REFLECTIE	-	pas253:claude
+cap9.39	c02cda3fd8	95452e68cd	REFLECTIE	-	pas253:claude
 cap9.40	363551114f	590e04aaad	TITLU	-	pas252:masina
-cap9.41	e2a9c8b099	1beb6c1428	-	-	-
-cap9.42	2809ab8469	235638fc5a	-	-	-
-cap9.43	b7b69793e0	408f8503ae	-	-	-
+cap9.41	e2a9c8b099	1beb6c1428	REFLECTIE	-	pas253:claude
+cap9.42	2809ab8469	235638fc5a	REFLECTIE	-	pas253:claude
+cap9.43	b7b69793e0	408f8503ae	REFLECTIE	motiv: AfD ramane: cap3 spune de ce	pas253:claude
 cap10.00	a122fffece	b733675e69	TITLU	-	pas252:masina
 cap10.01	73be62d05b	88c6bf8cd6	-	-	-
 cap10.02	95ca95e952	77d6c03d5d	-	-	-
@@ -429,8 +429,8 @@ cap10.75	3410ee8cf5	5d2c6e3e40	-	-	-
 cap10.76	6c6f4530d9	8b5a448ca8	-	-	-
 cap10.77	539cdd3ce5	3fc61bd597	-	-	-
 cap10.78	3721fe0071	47dac5c366	-	-	-
-cap10.79	ba34e48fa7	eb15e7f111	-	-	-
-cap10.80	fd85a9a361	c6e7a824b6	-	-	-
+cap10.79	ba34e48fa7	eb15e7f111	VERSET	-	pas253:masina
+cap10.80	fd85a9a361	c6e7a824b6	VERSET	-	pas253:masina
 cap10.81	ec9440a16c	c70cb060d2	TITLU	-	pas252:masina
 cap10.82	b1c3bc4f0e	3d53bc023a	-	-	-
 cap10.83	9fca01f930	756b9672aa	-	-	-
@@ -467,7 +467,7 @@ concluzie.24	3dcf450b0a	ae7c5bda1e	-	-	-
 concluzie.25	9bc0b08b6e	6ea4563574	-	-	-
 concluzie.26	e0f1deff41	e0f1deff41	-	-	-
 concluzie.27	6f892019c9	f18995c039	-	-	-
-concluzie.28	3c54306887	c790bd95b1	-	-	-
+concluzie.28	3c54306887	c790bd95b1	NAVIGARE	-	pas253:masina
 concluzie.29	1ff685df43	e560249de5	-	-	-
 concluzie.30	d0613e6e8c	049b8c97a6	-	-	-
 concluzie.31	8ddc310642	91da3c9fb6	-	-	-

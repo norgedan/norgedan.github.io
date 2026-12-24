@@ -145,13 +145,13 @@ cap5.06	5a503cf797	9f2a5d7dc5	-	-	-
 cap5.07	a0ef477f02	a2a6d05083	-	-	-
 cap5.08	13e3270ad4	0c38aad4ec	TITLU	-	pas252:masina
 cap5.09	861680705c	1a8562a2be	-	-	-
-cap5.10	c977dbe785	c977dbe785	-	-	-
+cap5.10	c977dbe785	c977dbe785	NAVIGARE	-	pas253:masina
 cap5.11	273b4da321	f4439b49d1	-	-	-
-cap5.12	6bc54f13be	6bc54f13be	-	-	-
+cap5.12	6bc54f13be	6bc54f13be	NAVIGARE	-	pas253:masina
 cap5.13	3c9fa6fa71	6638a2b892	-	-	-
-cap5.14	267c23695b	267c23695b	-	-	-
+cap5.14	267c23695b	267c23695b	NAVIGARE	-	pas253:masina
 cap5.15	4a7a3915c8	be4e749982	-	-	-
-cap5.16	23f663630e	23f663630e	-	-	-
+cap5.16	23f663630e	23f663630e	NAVIGARE	-	pas253:masina
 cap5.17	c25e833380	d7dc317a3e	-	-	-
 cap5.18	0205ed0b4b	c792c60640	TITLU	-	pas252:masina
 cap5.19	ac9b853366	693a9e630c	-	-	-
@@ -394,7 +394,7 @@ concluzie.20	9f7fb255b4	-	-	-	-
 concluzie.21	e4941501eb	-	-	-	-
 concluzie.22	7e40028e08	-	-	-	-
 concluzie.23	4c5657dfe5	-	-	-	-
-concluzie.24	3c54306887	c790bd95b1	-	-	-
+concluzie.24	3c54306887	c790bd95b1	NAVIGARE	-	pas253:masina
 concluzie.25	883f2758c2	c4cfdb3b18	-	-	-
 concluzie.26	49307db352	ede1ec5a43	-	-	-
 concluzie.27	43ec4a5590	61957a4057	-	-	-

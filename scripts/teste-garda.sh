@@ -974,6 +974,11 @@ mut_T323() { awk -F'\t' 'BEGIN { OFS = "\t" } $6 == "-" && $1 !~ /\.NO$/ { $4 = 
 mut_T324() { : > "$RDP"; }
 # --hotaraste: o hotarare buna intra; una pe alt text, sau un FAPT fara dovada, nu
 rd_compl() { rn=$(rd_primul corpus3-6); printf '%s\t%s\t%s\tBUN\t-\t-\t-\tmotiv scris de test\n' "$rn" "${1:-$(awk -F'\t' -v n="$rn" '$1 == n { print $2 }' "$RDD/corpus3-6.tsv")}" "$2" > completari-corpus3-6.tsv; }
+# pas253: VERSET si NAVIGARE se dovedesc; cifra randului e in dovada lui
+mut_T325() { rd_pune corpus3-2 "$(rd_primul corpus3-2)" VERSET - pas999:masina; }
+mut_T326() { rd_pune corpus3-2 "$(rd_primul corpus3-2)" NAVIGARE - pas999:masina; }
+mut_T327() { awk -F'\t' 'BEGIN { OFS = "\t" } !/^#/ { gsub(/[0-9]/, "0", $6) } { print }' norgedan.github.io/scripts/surse-randuri.tsv > x && mv x norgedan.github.io/scripts/surse-randuri.tsv; }
+mut_U83() { rd_compl "" FAPT; awk -F'\t' 'BEGIN { OFS = "\t" } { $8 = "afirmatia iran-razboi-2026; proba suitei, fara legatura" } { print }' completari-corpus3-6.tsv > x && mv x completari-corpus3-6.tsv; }
 mut_U80() { rd_compl "" REFLECTIE; }
 mut_U81() { rd_compl 0123456789 REFLECTIE; }
 mut_U82() { rd_compl "" FAPT; }
@@ -1337,6 +1342,9 @@ t T321 PICA    "in afirmatii.tsv — eticheta se schimba in amandoua" "[26] o ES
 t T322 PICA    "lista de pornire e inghetata"      "[26] lista de pornire schimbata (pas252)"
 t T323 PICA    "are o cifra, dar e trecut REFLECTIE fara motiv" "[26] un rand cu cifra trecut reflectie, fara motiv (pas252)"
 t T324 PICA    "randurile nu s-au putut verifica"  "[26] santinela: randuri.py gol nu trece in tacere (pas252)"
+t T325 PICA    "nu e intr-un bloc de verset"       "[26] o propozitie obisnuita trecuta VERSET (pas253)"
+t T326 PICA    "trecut NAVIGARE, dar e text"       "[26] o propozitie obisnuita trecuta NAVIGARE (pas253)"
+t T327 PICA    "nu e in dovada randului"           "[26] cifra unui rand nu e in citatul lui (pas253)"
 t T279 TACE    "martorul din jurnal"              "martorul scos (pas227, B13): un amprenta-reguli.txt vechi in jurnal nu mai e citit"
 # ── pas205: uneltele din afara garzii (index.sh, capitol.sh) ─────────────
 # pas252 (C2): martorii intreaba forma, nu cifra continutului — U00 si U03 picau din pas249 (8 marcaje -> 10)
@@ -1430,6 +1438,7 @@ u U78 PICA    "fisa nu s-a scris"               "fisa.py: pagina pe care n-o cit
 u U80 TRECE   "1 randuri hotarate (pas999:test), 0 neprimite" "randuri.py --hotaraste: o hotarare pe textul de acum intra in registru (pas252, C99)"  "randuri.py --hotaraste completari-corpus3-6.tsv pas999 test"
 u U81 PICA    "textul s-a schimbat de la hotarare" "randuri.py --hotaraste: o hotarare luata pe alt text nu intra (pas252)"  "randuri.py --hotaraste completari-corpus3-6.tsv pas999 test"
 u U82 PICA    "fara dovada destula"            "randuri.py --hotaraste: un FAPT fara sursa nu intra (pas252)"  "randuri.py --hotaraste completari-corpus3-6.tsv pas999 test"
+u U83 TRECE   "1 randuri hotarate (pas999:test), 0 neprimite" "randuri.py --hotaraste: dovada unui FAPT nemarcat e o afirmatie din registru (pas253)"  "randuri.py --hotaraste completari-corpus3-6.tsv pas999 test"
 u U79 PICA    "mutatia n-a schimbat nimic"     "teste-garda.sh: --mutatii gaseste un test ramas in urma codului — cazul T270 (pas246)"  "teste-garda.sh --mutatii T270"
 echo ""
 if [ -n "$MUTATII" ]; then

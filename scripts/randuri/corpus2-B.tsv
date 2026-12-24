@@ -197,13 +197,13 @@ imperii.16	1687a0a001	-	TITLU	-	pas252:masina
 imperii.17	5de88672d0	-	-	-	-
 imperii.18	6a314c4f07	-	-	-	-
 imperii.19	cf62af09ce	-	-	-	-
-imperii.20	629bb1f823	-	-	-	-
-imperii.21	b6febcf363	-	-	-	-
+imperii.20	629bb1f823	-	VERSET	-	pas253:masina
+imperii.21	b6febcf363	-	VERSET	-	pas253:masina
 imperii.22	d97c3c4c1c	-	-	-	-
 imperii.23	ab19d45bf6	-	-	-	-
 imperii.24	10b5d23c09	-	-	-	-
 imperii.25	b56520f671	-	-	-	-
-imperii.26	943ad4894a	-	-	-	-
+imperii.26	943ad4894a	-	VERSET	-	pas253:masina
 imperii.27	a810d55665	-	-	-	-
 imperii.28	16bc149c10	-	-	-	-
 imperii.29	470a8e68a8	-	-	-	-
@@ -237,7 +237,7 @@ dumnezeu-istorie.21	f6e75fde0c	-	-	-	-
 dumnezeu-istorie.22	8afc854a39	-	TITLU	-	pas252:masina
 dumnezeu-istorie.23	86356595e7	-	-	-	-
 dumnezeu-istorie.24	2c9d34726d	-	-	-	-
-dumnezeu-istorie.25	50a4e69716	-	-	-	-
+dumnezeu-istorie.25	50a4e69716	-	VERSET	-	pas253:masina
 dumnezeu-istorie.26	9d3c61a20e	-	-	-	-
 dumnezeu-istorie.27	e51ca3c06b	-	-	-	-
 dumnezeu-istorie.28	91334eeb71	-	-	-	-
@@ -255,7 +255,7 @@ concluzie.08	64bde00509	-	-	-	-
 concluzie.09	cca0de8bee	-	-	-	-
 concluzie.10	53fc284dc8	-	-	-	-
 concluzie.11	f7fd50a27e	-	-	-	-
-concluzie.12	629bb1f823	-	-	-	-
-concluzie.13	b6febcf363	-	-	-	-
+concluzie.12	629bb1f823	-	VERSET	-	pas253:masina
+concluzie.13	b6febcf363	-	VERSET	-	pas253:masina
 concluzie.14	98c2334839	-	-	-	-
 concluzie.NO	-	eb56c7e489	-	-	-

@@ -96,7 +96,7 @@ caderea.07	49926f31dc	-	-	-	-
 caderea.08	6766e6a0b8	-	-	-	-
 caderea.09	04a363d1ca	-	-	-	-
 caderea.10	d5503d0f5c	-	-	-	-
-caderea.11	21477dd3a8	-	-	-	-
+caderea.11	21477dd3a8	-	VERSET	-	pas253:masina
 caderea.12	2cffff805d	-	-	-	-
 caderea.13	6d23c8fc50	-	-	-	-
 caderea.14	1014c8061a	-	-	-	-
@@ -138,7 +138,7 @@ avraam.07	f3f93dd266	-	-	-	-
 avraam.08	fee5b6f5ab	-	-	-	-
 avraam.09	c3b46504bf	-	-	-	-
 avraam.10	860e8c01fc	-	-	-	-
-avraam.11	8fca79c115	-	-	-	-
+avraam.11	8fca79c115	-	VERSET	-	pas253:masina
 avraam.12	849466d624	-	-	-	-
 avraam.13	ccd6e36533	-	-	-	-
 avraam.14	801a528297	-	-	-	-
@@ -162,7 +162,7 @@ avraam.31	29d12e8c51	-	-	-	-
 avraam.32	5bc6d33d03	-	-	-	-
 avraam.33	ab7fc090bb	-	-	-	-
 avraam.34	124e357313	-	-	-	-
-avraam.35	d3b66d6f27	-	-	-	-
+avraam.35	d3b66d6f27	-	VERSET	-	pas253:masina
 avraam.36	34830f2bdc	-	-	-	-
 avraam.37	5d5d2df265	-	-	-	-
 avraam.38	9993f64370	-	-	-	-
@@ -172,7 +172,7 @@ avraam.NO	-	50a700923b	-	-	-
 moise.00	8186675450	68bc125e06	TITLU	-	pas252:masina
 moise.01	d7dc74949b	-	-	-	-
 moise.02	52698e203a	-	-	-	-
-moise.03	18ef25a06f	-	-	-	-
+moise.03	18ef25a06f	-	VERSET	-	pas253:masina
 moise.04	8349e2204c	-	-	-	-
 moise.05	130b508eda	-	-	-	-
 moise.06	f682bb3777	-	-	-	-
@@ -231,7 +231,7 @@ prorocii.34	06fcf53bfa	-	-	-	-
 prorocii.35	f8166c9ba2	-	TITLU	-	pas252:masina
 prorocii.NO	-	6aa680eae4	-	-	-
 hristos.00	3609c72c2d	619a884fd0	TITLU	-	pas252:masina
-hristos.01	b23e5c7e69	-	-	-	-
+hristos.01	b23e5c7e69	-	VERSET	-	pas253:masina
 hristos.02	76be0daf27	-	-	-	-
 hristos.03	8744a35cf7	-	-	-	-
 hristos.04	1bf500a98b	-	-	-	-
@@ -254,7 +254,7 @@ hristos.20	d1a0b13349	-	-	-	-
 hristos.21	9404f16bae	-	-	-	-
 hristos.22	dd9860c55c	-	-	-	-
 hristos.23	f56a4df8af	-	-	-	-
-hristos.24	5a5284f7c0	-	-	-	-
+hristos.24	5a5284f7c0	-	VERSET	-	pas253:masina
 hristos.25	2910595791	-	-	-	-
 hristos.26	6a64baf0c3	-	-	-	-
 hristos.27	4b33da1d42	-	-	-	-
@@ -308,9 +308,9 @@ biserica.16	a6387b282f	-	-	-	-
 biserica.17	20240f0ee0	-	-	-	-
 biserica.18	9370ee589c	5dcab9661f	TITLU	-	pas252:masina
 raul.00	33d70bc125	6273942fed	TITLU	-	pas252:masina
-raul.01	45e809a981	-	-	-	-
-raul.02	c62aacb7db	-	-	-	-
-raul.03	c4d75a85bf	-	-	-	-
+raul.01	45e809a981	-	VERSET	-	pas253:masina
+raul.02	c62aacb7db	-	VERSET	-	pas253:masina
+raul.03	c4d75a85bf	-	VERSET	-	pas253:masina
 raul.04	454e619fc3	-	-	-	-
 raul.05	f891bc2260	-	-	-	-
 raul.06	4f298a2455	-	-	-	-
@@ -338,8 +338,8 @@ raul.27	f99ab73f86	-	-	-	-
 raul.28	53c83e56dc	-	-	-	-
 raul.29	92d2ffa827	-	-	-	-
 raul.30	d30f0e3adb	-	-	-	-
-raul.31	9a39a080f8	-	-	-	-
-raul.32	814ffbbe61	-	-	-	-
+raul.31	9a39a080f8	-	VERSET	-	pas253:masina
+raul.32	814ffbbe61	-	VERSET	-	pas253:masina
 raul.33	8fe24787b3	-	-	-	-
 raul.34	b37667d0af	-	TITLU	-	pas252:masina
 raul.35	e3444f1ca2	-	-	-	-
@@ -364,7 +364,7 @@ raul.53	7988a84382	-	-	-	-
 raul.54	92daa552b9	-	TITLU	-	pas252:masina
 raul.NO	-	6c5e1fea07	-	-	-
 limbi.00	360ae0b526	90b20ec8fb	TITLU	-	pas252:masina
-limbi.01	69a82b1650	-	-	-	-
+limbi.01	69a82b1650	-	VERSET	-	pas253:masina
 limbi.02	9a27552c5a	-	-	-	-
 limbi.03	5f066fa4e0	-	-	-	-
 limbi.04	f5e1e9e33d	-	-	-	-
@@ -389,14 +389,14 @@ limbi.22	33edb95f27	-	-	-	-
 limbi.23	7723bc160b	-	-	-	-
 limbi.24	ca8f09e903	-	-	-	-
 limbi.25	4bf7ae8d28	-	-	-	-
-limbi.26	4cb25e9743	-	-	-	-
-limbi.27	6cc7114d55	-	-	-	-
+limbi.26	4cb25e9743	-	VERSET	-	pas253:masina
+limbi.27	6cc7114d55	-	VERSET	-	pas253:masina
 limbi.28	a70d787fdf	-	-	-	-
 limbi.29	520fd21e5e	-	-	-	-
 limbi.30	408f6799ef	-	TITLU	-	pas252:masina
 limbi.31	140e312352	-	-	-	-
 limbi.32	bf7ac4e215	-	-	-	-
-limbi.33	14d58db659	-	-	-	-
+limbi.33	14d58db659	-	VERSET	-	pas253:masina
 limbi.34	553100eda7	-	-	-	-
 limbi.35	f31316ac26	-	-	-	-
 limbi.36	607648c5ae	-	-	-	-
@@ -451,9 +451,9 @@ sfarsit.11	25da048380	-	-	-	-
 sfarsit.12	a978a26276	-	-	-	-
 sfarsit.13	0f47727e89	-	-	-	-
 sfarsit.14	d6c53d1854	-	-	-	-
-sfarsit.15	dc5ac20fc7	-	-	-	-
-sfarsit.16	4fe9ef6aea	-	-	-	-
-sfarsit.17	f5afc34546	-	-	-	-
+sfarsit.15	dc5ac20fc7	-	VERSET	-	pas253:masina
+sfarsit.16	4fe9ef6aea	-	VERSET	-	pas253:masina
+sfarsit.17	f5afc34546	-	VERSET	-	pas253:masina
 sfarsit.18	064e6edff2	-	-	-	-
 sfarsit.19	c5db99b91c	-	-	-	-
 sfarsit.20	af1931d2bb	-	-	-	-
@@ -511,7 +511,7 @@ azi.43	2575aac27d	4c842e71b7	-	-	-
 azi.44	c676ee1764	886d23ae59	-	-	-
 azi.45	ddfaa546f3	817e465f5e	-	-	-
 azi.46	87abbf1504	612eccbd5e	-	-	-
-azi.47	3f47312a81	b0a5a06c01	-	-	-
+azi.47	3f47312a81	b0a5a06c01	VERSET	-	pas253:masina
 azi.48	84a992a429	c2a071290b	-	-	-
 azi.49	5599c61407	7711d6f7b7	TITLU	-	pas252:masina
 alegerea.00	9e6e45788d	4a8aa65257	TITLU	-	pas252:masina
@@ -546,6 +546,6 @@ alegerea.28	fa8fec2d50	1bcb8b21b2	-	-	-
 alegerea.29	b4384d91cd	84912e1178	-	-	-
 alegerea.30	a60d7c0da8	12ce97263a	-	-	-
 alegerea.31	c14c271fe1	7acbdfa376	-	-	-
-alegerea.32	3aebbfa26c	e9f3c42a4b	-	-	-
-alegerea.33	7c8c4cad63	f7621b487d	-	-	-
+alegerea.32	3aebbfa26c	e9f3c42a4b	VERSET	-	pas253:masina
+alegerea.33	7c8c4cad63	f7621b487d	VERSET	-	pas253:masina
 alegerea.34	6c4b6f3f3a	75d03b0ce8	-	-	-

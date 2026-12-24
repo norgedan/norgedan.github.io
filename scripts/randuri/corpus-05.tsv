@@ -1,9 +1,9 @@
 # corpus-05.tsv — registrul randurilor (scripts/randuri.py); se scrie doar cu --scrie si --hotaraste
 # nr	ro	no	fel	dovada	hotarat
 pamantul-viu.00	5cbb1e73f3	94b6dd80b7	TITLU	-	pas252:masina
-pamantul-viu.01	ee2a55b083	-	-	-	-
-pamantul-viu.02	57166e4a73	-	-	-	-
-pamantul-viu.03	a84540d500	-	-	-	-
+pamantul-viu.01	ee2a55b083	-	VERSET	-	pas253:masina
+pamantul-viu.02	57166e4a73	-	VERSET	-	pas253:masina
+pamantul-viu.03	a84540d500	-	VERSET	-	pas253:masina
 pamantul-viu.04	71218a904f	-	-	-	-
 pamantul-viu.05	cd55fda9a3	-	-	-	-
 pamantul-viu.06	5a4f2194da	-	-	-	-
@@ -75,8 +75,8 @@ aer-apa-sol.41	cc0c21902d	-	-	-	-
 aer-apa-sol.42	bcef73506c	-	TITLU	-	pas252:masina
 aer-apa-sol.NO	-	a33afb9701	-	-	-
 furnici-albine.00	5e111ff18d	1b8d385ba3	TITLU	-	pas252:masina
-furnici-albine.01	698a9ae783	-	-	-	-
-furnici-albine.02	586e89db59	-	-	-	-
+furnici-albine.01	698a9ae783	-	VERSET	-	pas253:masina
+furnici-albine.02	586e89db59	-	VERSET	-	pas253:masina
 furnici-albine.03	8d0017b232	-	-	-	-
 furnici-albine.04	0df47a9506	-	-	-	-
 furnici-albine.05	bee2edd87d	-	TITLU	-	pas252:masina
@@ -184,8 +184,8 @@ fauna.19	8def1b831f	-	-	-	-
 fauna.20	f8166c9ba2	-	TITLU	-	pas252:masina
 fauna.NO	-	efe1be0932	-	-	-
 movile.00	25a364b521	23676f036b	TITLU	-	pas252:masina
-movile.01	8f21aa9123	12e16594dc	-	-	-
-movile.02	aba1e80a93	445ab8dab2	-	-	-
+movile.01	8f21aa9123	12e16594dc	VERSET	-	pas253:masina
+movile.02	aba1e80a93	445ab8dab2	VERSET	-	pas253:masina
 movile.03	6bf2af3fcf	53e78920d0	-	-	-
 movile.04	1a53158c49	e97b586903	-	-	-
 movile.05	1eda6b5b2d	847908cfa7	TITLU	-	pas252:masina
@@ -218,8 +218,8 @@ movile.31	bbf7f3bb13	791958973d	-	-	-
 movile.32	2038d7953d	75cb34b472	-	-	-
 movile.33	632d75c719	b05ee41ca8	TITLU	-	pas252:masina
 responsabilitate.00	d6cb8e0ab3	2d6e5b3ed1	TITLU	-	pas252:masina
-responsabilitate.01	146a2e0724	-	-	-	-
-responsabilitate.02	b07b9a0c32	-	-	-	-
+responsabilitate.01	146a2e0724	-	VERSET	-	pas253:masina
+responsabilitate.02	b07b9a0c32	-	VERSET	-	pas253:masina
 responsabilitate.03	3a40a1ac77	-	-	-	-
 responsabilitate.04	10eb6ee713	-	-	-	-
 responsabilitate.05	0a1fff3f9a	-	-	-	-
@@ -273,8 +273,8 @@ brancusi.18	6bc34dc9cb	2aee962ca4	-	-	-
 brancusi.19	72c5ca61e7	be8218edf0	-	-	-
 brancusi.20	0196f9b7ac	d48cd0598a	TITLU	-	pas252:masina
 concluzie.00	f3c47c631d	45df6080a8	TITLU	-	pas252:masina
-concluzie.01	b82ff41c7b	-	-	-	-
-concluzie.02	8e76a3b9fe	-	-	-	-
+concluzie.01	b82ff41c7b	-	VERSET	-	pas253:masina
+concluzie.02	8e76a3b9fe	-	VERSET	-	pas253:masina
 concluzie.03	fba0387719	-	-	-	-
 concluzie.04	738196f2bf	-	-	-	-
 concluzie.05	ab7b5c930d	-	-	-	-

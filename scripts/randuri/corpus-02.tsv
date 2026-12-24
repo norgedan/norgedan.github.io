@@ -9,8 +9,8 @@ suflarea.05	eb902cdb91	666b40d14b	-	-	-
 suflarea.06	6234e988d6	c9e29928c8	-	-	-
 suflarea.07	d5c9cd0e36	5c5b3c2d70	-	-	-
 suflarea.08	c339f00151	1c008c9ac5	-	-	-
-suflarea.09	6fc600b6d0	d7cc909f43	-	-	-
-suflarea.10	c1614534bf	85fd67c59d	-	-	-
+suflarea.09	6fc600b6d0	d7cc909f43	VERSET	-	pas253:masina
+suflarea.10	c1614534bf	85fd67c59d	VERSET	-	pas253:masina
 suflarea.11	539cb29737	b4afe3acf8	-	-	-
 suflarea.12	0684f4a4ab	fc390ee10d	-	-	-
 suflarea.13	3f279637f9	b572b0d364	-	-	-
@@ -25,8 +25,8 @@ suflarea.21	0fa6055a3b	64c19865e0	-	-	-
 suflarea.22	bc71c2e903	f513a51f59	-	-	-
 suflarea.23	bba48123c4	5067408652	-	-	-
 suflarea.24	64643bbfac	4f324ff136	-	-	-
-suflarea.25	92fd8109ad	fde26d4f24	-	-	-
-suflarea.26	8a445cfcbe	172b98037f	-	-	-
+suflarea.25	92fd8109ad	fde26d4f24	VERSET	-	pas253:masina
+suflarea.26	8a445cfcbe	172b98037f	VERSET	-	pas253:masina
 suflarea.27	ff6e276ece	365a5ff043	-	-	-
 suflarea.28	6213636055	15afd839ae	-	-	-
 suflarea.29	990fd07bec	ce47c2aaa5	-	-	-
@@ -39,8 +39,8 @@ suflarea.35	26e737b139	36e2cc80f5	-	-	-
 suflarea.36	a2760e866e	18b8389075	-	-	-
 suflarea.37	0a1b1dbdda	5c2497933e	TITLU	-	pas252:masina
 chip.00	dd86960ce6	702f59f97e	TITLU	-	pas252:masina
-chip.01	34373fe178	-	-	-	-
-chip.02	bf241e7a10	-	-	-	-
+chip.01	34373fe178	-	VERSET	-	pas253:masina
+chip.02	bf241e7a10	-	VERSET	-	pas253:masina
 chip.03	a72f7f96f9	-	-	-	-
 chip.04	c58b51aae7	-	-	-	-
 chip.05	de038d1834	-	-	-	-
@@ -82,7 +82,7 @@ minte-inima.01	22f699e70a	-	-	-	-
 minte-inima.02	77e4d3dd00	-	-	-	-
 minte-inima.03	840cd6b273	-	-	-	-
 minte-inima.04	d98b0fadee	-	CREDINTA	scriptura-inima	pas252:masina
-minte-inima.05	1136623a70	-	-	-	-
+minte-inima.05	1136623a70	-	VERSET	-	pas253:masina
 minte-inima.06	da2f4d35ce	-	-	-	-
 minte-inima.07	afe0388930	-	-	-	-
 minte-inima.08	b33257a56e	-	-	-	-
@@ -127,8 +127,8 @@ suflet-duh.10	44ce17cba2	-	-	-	-
 suflet-duh.11	ae0063f8e2	-	-	-	-
 suflet-duh.12	edc7ae4eaa	-	-	-	-
 suflet-duh.13	c2ccc80846	-	-	-	-
-suflet-duh.14	0b443a8bcc	-	-	-	-
-suflet-duh.15	3fb2f06899	-	-	-	-
+suflet-duh.14	0b443a8bcc	-	VERSET	-	pas253:masina
+suflet-duh.15	3fb2f06899	-	VERSET	-	pas253:masina
 suflet-duh.16	95af826ba9	-	-	-	-
 suflet-duh.17	9ba1e6ceed	-	-	-	-
 suflet-duh.18	0511ff685a	-	-	-	-
@@ -249,8 +249,8 @@ ebraica.29	11e63960d4	-	-	-	-
 ebraica.30	43a41d5ce9	-	-	-	-
 ebraica.31	0de7d31629	-	-	-	-
 ebraica.32	40dfa2c41f	-	-	-	-
-ebraica.33	21477dd3a8	-	-	-	-
-ebraica.34	66cc0cf282	-	-	-	-
+ebraica.33	21477dd3a8	-	VERSET	-	pas253:masina
+ebraica.34	66cc0cf282	-	VERSET	-	pas253:masina
 ebraica.35	5074159b91	-	-	-	-
 ebraica.36	71686d991f	-	-	-	-
 ebraica.37	f68c030150	-	-	-	-
@@ -326,8 +326,8 @@ muzica.NO	-	f56bad9418	-	-	-
 moarte-inviere.00	5f8bdea729	6d46bd3fd7	TITLU	-	pas252:masina
 moarte-inviere.01	6fe0a4d9d0	19f49cae69	-	-	-
 moarte-inviere.02	2cf32032f5	19db0cb8d7	-	-	-
-moarte-inviere.03	f582911f3d	dbf5f0f344	-	-	-
-moarte-inviere.04	b72e3884bd	f53e6892b0	-	-	-
+moarte-inviere.03	f582911f3d	dbf5f0f344	VERSET	-	pas253:masina
+moarte-inviere.04	b72e3884bd	f53e6892b0	VERSET	-	pas253:masina
 moarte-inviere.05	ec12ad66f0	9e427fb544	-	-	-
 moarte-inviere.06	ce9bbfcc9a	aeb4f7e9d5	-	-	-
 moarte-inviere.07	39bc9437b0	749b9fd873	-	-	-
@@ -385,8 +385,8 @@ moarte-inviere.58	87e5254dba	418c5ae37d	-	-	-
 moarte-inviere.59	92aa89a449	95a8fef8c0	-	-	-
 moarte-inviere.60	0196f9b7ac	d48cd0598a	TITLU	-	pas252:masina
 concluzie.00	7165467cda	c593aa508c	TITLU	-	pas252:masina
-concluzie.01	038cddf2e7	-	-	-	-
-concluzie.02	677ecf3329	-	-	-	-
+concluzie.01	038cddf2e7	-	VERSET	-	pas253:masina
+concluzie.02	677ecf3329	-	VERSET	-	pas253:masina
 concluzie.03	56dd3cd096	-	-	-	-
 concluzie.04	839f637846	-	-	-	-
 concluzie.05	2021dff798	-	-	-	-
