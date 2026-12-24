@@ -2428,7 +2428,7 @@ else
   else
     nv=$(wc -l < "$W/capv" | tr -d ' ')
     if [ "$nv" -eq 0 ]; then ok "registrul capitolelor verificate e gol"
-    else ok "$nv capitole verificate la sursa, cu titlul la locul lui si textul RO si NO neschimbat de atunci"; fi
+    else ok "$nv capitole trecute verificate, cu titlul la locul lui si textul RO si NO neschimbat de atunci"; fi
   fi
   # pas120: perechea RO-NO din harta (inainte: atentionarea „pozitiile pot sa nu corespunda”)
   while IFS= read -r l; do problema "cele doua citiri ale capitolelor nu se potrivesc — $l"; done < "$W/capsent"
@@ -2967,6 +2967,10 @@ regula 24
 # ════════════════════════════════════════════════════════════════════
 # pas182: sistemul se cunoaste pe sine — manifestul scripturilor (scripts/sistem.tsv)
 regula 25
+
+# ════════════════════════════════════════════════════════════════════
+# pas252: registrul randurilor — puntea dintre structura si continut (scripts/randuri.py)
+regula 26
 
 # ════════════════════════════════════════════════════════════════════
 tablou

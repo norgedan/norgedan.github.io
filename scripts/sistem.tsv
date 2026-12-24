@@ -17,6 +17,7 @@ reguli/20-dovezi.sh	regula [20]: dovezile afirmatiilor; din pas245 cifrele din t
 reguli/21-erori.sh	regula [21]: erorile gasite, pe tipuri; din pas246 incidentele, cu cele cinci intrebari	erori.tsv,incidente.tsv	-	verifica-site.sh	da
 reguli/24-sigiliu.sh	regula [24]: sigiliul lui Bogdan, intrebat de garda	-	-	verifica-site.sh	da
 reguli/25-sistem.sh	regula [25]: sistemul se cunoaste pe sine (acest manifest; din pas215 si registrul regulilor si lectiilor)	sistem.tsv,reguli-proiect.tsv,tinta.tsv,pagini:context-sesiune.html,pagini:status-proiect.html	-	verifica-site.sh	da
+reguli/26-randuri.sh	regula [26]: fiecare rand al site-ului are textul din registru si, daca s-a schimbat, o hotarare (pas252)	randul:pornire.txt	-	verifica-site.sh	da
 lib.awk	functiile awk comune (garda si scripturile ei)	-	-	verifica-site.sh,reguli/20-dovezi.sh,dovezi.sh,legaturi.sh,tablou.sh,subiect.sh	garda
 lib.sh	raportorii comuni ai regulilor (ok, problema, atentie)	-	-	reguli/20-dovezi.sh,reguli/21-erori.sh,reguli/24-sigiliu.sh,reguli/25-sistem.sh	garda
 capitole.awk	cititorul comun al capitolelor	pagini:documentele	-	verifica-site.sh,legaturi.sh,subiect.sh,index.sh,capitol.sh,document.sh,schimbari.sh	garda
@@ -42,7 +43,8 @@ eveniment.sh	evenimentul si efectele lui	afirmatii.tsv,efecte.tsv,evenimente.tsv
 index.sh	indexul generat: capitolele si marcajele lor (pas203)	documente.tsv	-	Bogdan,Claude,capitol.sh,document.sh	da
 capitol.sh	lentila pe un capitol: titlu, afirmatii, verificare, subiecte, trimiteri (pas204); riscul, L8, erorile, ultima schimbare, termenele trecute (pas211)	afirmatii-subiecte.tsv,afirmatii.tsv,capitole-subiecte.tsv,capitole-verificate.tsv,documente.tsv,erori.tsv,subiecte.tsv,surse.tsv	-	Bogdan,Claude	da
 document.sh	lentila pe un document: capitolele, marcajele, verificarea, subiectele, orfanii, semnalele legaturi.sh (pas208)	capitole-subiecte.tsv,capitole-verificate.tsv,documente.tsv	-	Bogdan,Claude	da
-fisa.py	fisa unui document pentru verificarea la sursa: fiecare propozitie numerotata, RO langa NO, semnele, dovezile, hotararea propusa; lotul de citit (pas239, C74)	afirmatii.tsv,capitole-verificate.tsv,documente.tsv,surse.tsv,pagini:documentele	afara:Downloads	Bogdan,Claude	da
+fisa.py	fisa unui document pentru verificarea la sursa: fiecare propozitie numerotata, RO langa NO, semnele, dovezile, hotararea propusa; lotul de citit (pas239, C74)	afirmatii.tsv,capitole-verificate.tsv,documente.tsv,surse.tsv,pagini:documentele	afara:Downloads	randuri.py,Bogdan,Claude	da
+randuri.py	registrul randurilor, puntea structura-continut: --verifica (garda, [26]), --stare, --scrie, --hotaraste (pas252, C99)	afirmatii.tsv,capitole-verificate.tsv,documente.tsv,surse-randuri.tsv,tinta.tsv,randul:DOC.tsv,pagini:documentele,pagini:status-proiect.html	surse-randuri.tsv,tinta.tsv,randul:DOC.tsv,pagini:status-proiect.html	reguli/26-randuri.sh,Claude	da
 schimbari.sh	lentila pe schimbare: de la o data, capitolele si marcajele schimbate, din git, si registrele (pas209)	afirmatii.tsv,capitole-subiecte.tsv,capitole-verificate.tsv,documente.tsv	-	Bogdan,Claude	da
 tablou.sh	tabloul de bord: ce traieste, cat e de proaspat, ce e de facut	afirmatii-subiecte.tsv,afirmatii.tsv,capitole-subiecte.tsv,capitole-verificate.tsv,evenimente.tsv,subiecte.tsv,surse.tsv	-	Bogdan,Claude	da
 sistem.sh	harta sistemului, din acest manifest	sistem.tsv	-	Bogdan,Claude	da

@@ -63,12 +63,12 @@ R23	regula	Cititorul vede dovezile (semnul spre dovezi.html)	G[13]	-	vie	3	60091
 R24	regula	Punctele slabe nu se pierd si au intaietate	om	-	trimite:R39	4	1604686630-211
 R25	regula	Forma unei livrari: pasi numerotati, cai complete; la final stergerea patch-urilor, cu numele lor	om U:aplica.sh	-	vie	1	3459763898-675
 R26	regula	Sigiliul lui Bogdan (pazeste si registrul regulilor; martorul din jurnal scos in pas227)	G[24] G[10]	-	vie	1	321595187-517
-R27	regula	Capitolul atins iese din lista de risc sau e spus	G[18] G[19] om	-	vie	3	3550133251-268
+R27	regula	Capitolul atins iese din lista de risc sau e spus; „verificat” se socoteste din randuri (pas252)	G[26] G[18] G[19] om	T313 T314 T316 T317 T318	vie	3	962886034-554
 R28	regula	La sursa sta actul insusi, nu presa	U:tablou.sh om	-	vie	2	1026836804-549
 R29	regula	Ordinea la aplicare: toate commit-urile, apoi push-urile, hub-ul ultimul	om	-	vie	4	1399385714-621
 R30	regula	Regula in trei trepte pentru orice fapt; nicio sursa slaba (13 dec.), cu sursele respinse; cine citeste (15 dec.): Claude in lot, refuzurile in browserul lui Bogdan	G[20] U:citeste-sursa.py om	-	vie	2	3685814597-1694
 R31	regula	Propunerile, separat, la fiecare predare	om	-	vie	4	4092917111-359
-R32	regula	Dovedit, nu declarat: metoda (cinci intrebari la orice rau, trei stari la orice bun, al doilea cititor) si lantul de opt verigi; un standard fara verificare si test nu e adoptat (pas245)	G[20] G[21] G[18] U:citeste-sursa.py om	T297 T298 T299 T302 T304 T307 T308 T309 T310 T311 T312 U79	vie	2	776916488-1816
+R32	regula	Dovedit, nu declarat: metoda (cinci intrebari la orice rau, trei stari la orice bun, al doilea cititor) si lantul de opt verigi; un standard fara verificare si test nu e adoptat (pas245)	G[20] G[21] G[18] G[26] U:citeste-sursa.py om	T297 T298 T299 T302 T304 T307 T308 T309 T310 T311 T312 U79 T315	vie	2	3812757001-1933
 R33	regula	Ce nu e scris in repo nu exista	om	-	vie	4	3534399472-506
 R34	regula	Atasamentul se verifica, nu se crede	U:pornire.sh om	-	vie	1	859955223-309
 R35	regula	Pornirea unei discutii noi; folderul de atasamente (Downloads/atasamente, din pas220); pornire.sh (din pas231)	U:pornire.sh om	U60 U61 U62 U63 U64 U65 U66 U67	vie	1	558854490-2266
@@ -79,7 +79,7 @@ R39	regula	Ordinea fiecarui pas: intai slabele, apoi ordinea (casa lui R24, R38,
 R40	regula	Inceputul si sfarsitul fiecarei discutii	om	-	vie	4	1476969466-535
 R41	regula	Modelul: tot ce spunem despre sistem e verificat de sistem	G[25]	T284 T285	vie	3	797529002-877
 R42	regula	Alternanta: un pas de structura, apoi un capitol — suspendata de R43 (intre pas233 si pas234a 3:1; din 9 dec. intai structura); trece la istorie la refacerea regulilor (C55)	G[11] om	T261 T262 T274	suspendata:R43	4	2477535595-554
-R43	regula	Ordinea de acum (13 dec., Bogdan): pilotul pe Corpus III doc. 2, apoi R1-R6 (tinta.tsv C71-C94); exceptii: termenele la scadenta si un fapt gasit fals; pana atunci (istorie): intai structura, V1-V6, V10, V11 si F11	G[25] om	T271 T272 T273 T275 T276 T277 T278 T281 T282 T283	vie	4	417566379-3195
+R43	regula	Ordinea de acum (24 dec., Bogdan): Puntea, Dovada, cap7, Viteza, Regulile, apoi continutul pe documente; o regula care impiedica schimbarea cade; „Audit cap-coada”; exceptii: termenele la scadenta si un fapt gasit fals; istorie: 13 dec. (pilotul, R1-R6) si inainte	G[25] om	T271 T272 T273 T275 T276 T277 T278 T281 T282 T283	vie	4	2451787180-4548
 R44	regula	Dovada, nu afirmatie: verificarea raportata vine cu iesirea lipita	om	-	vie	1	2691787668-378
 R45	regula	Mediul cu care lucram: mediu.sh la pornire, iesirea lipita; fara one-true-awk si un shell pdksh nu se verifica nimic	U:mediu.sh om	U50 U51 U52 U53 U54 U55 U56 U57 U58 U59	vie	1	648329459-1580
 L01	lectie	--cauta pe fiecare fapt corectat, in toate documentele	om	-	vie	5	592178777-160

@@ -275,6 +275,8 @@ def registre(d, folder):
     if d['are_comp']:
         for c in tsv(f, 8):
             nr = c[0]
+            if nr.endswith(('.NO', '.00')):   # pas252: ale registrului randurilor (randuri.py)
+                continue
             if nr not in nrs:
                 d['rau'].append(f'{nr}: nu mai exista in pagina'); continue
             if nr in d['comp']:

@@ -1,0 +1,3 @@
+# surse-randuri.tsv (pas252) — sursele randurilor hotarate FAPT sau ESTIMARE care nu sunt afirmatii marcate.
+# Il scrie doar randuri.py --hotaraste; verificat de [26].  Forma lui surse.tsv, 6 coloane (TAB):
+#   id  nivel  url  accesat  cine  citat        id = DOC#amprenta textului RO (vezi scripts/randuri/DOC.tsv)
