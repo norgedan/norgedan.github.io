@@ -1,5 +1,5 @@
 #!/bin/sh
-# curatenie.sh (pas132) — rutina de curatenie, regula 24.  DOAR LISTEAZA.
+# curatenie.sh (pas132) — rutina de curatenie, regula 11.  DOAR LISTEAZA.
 #
 # Nu sterge nimic: o stergere nu se ia inapoi, deci o face doar Bogdan, dupa ce
 # citeste lista.  Ruleaza la rularea saptamanala:  sh scripts/verifica-site.sh --curatenie

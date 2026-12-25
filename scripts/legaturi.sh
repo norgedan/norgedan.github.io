@@ -16,7 +16,7 @@
 #   L2  o singura casa pe tema: subiecte.tsv corect (temele = randurile cu casa), casa exista in RO si NO
 #   L3  legaturi lipsa: capitolele care trateaza o tema si nu trimit spre casa ei.
 #       Din pas194 „trateaza” = declarat in capitole-subiecte.tsv (principal sau secundar),
-#       nu ghicit din tipar (regula 17: subiectul se declara, tiparul doar alarmeaza).
+#       nu ghicit din tipar (regula 5: subiectul se declara, tiparul doar alarmeaza).
 #       Rularea separata arata si nepotrivirile: doar declarat / doar dupa tipar.
 #   L4  faptele: cifre nemarcate dintr-un capitol care apar si in casa temei —
 #       acelasi fapt in doua locuri, fara id comun de afirmatie

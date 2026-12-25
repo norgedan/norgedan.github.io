@@ -2,7 +2,7 @@
 # document.sh — lentila pe un document intreg: capitolele lui si tot ce stim despre ele, pe o pagina
 # (pas208, punctul (d)).
 #
-# A doua lentila din regula 38 (d), dupa scripts/capitol.sh.  Construita pe indexul generat
+# A doua lentila din regula 11 (d), dupa scripts/capitol.sh.  Construita pe indexul generat
 # (scripts/index.sh), pe harta RO-NO (scripts/harta.awk), pe registre si pe iesirea lui
 # scripts/legaturi.sh; doar CITESTE: nu schimba nicio pagina si niciun registru, nu face
 # parte din garda.

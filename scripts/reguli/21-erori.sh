@@ -4,7 +4,7 @@
 #
 # Din pas67.  scripts/erori.tsv — o eroare gasita si corectata = un rand (TAB):
 #   pas  id  ancora  tip  descriere  sursa
-#   tip: superlativ | atribuire | cifra | cronologie | atenuare | traducere | contradictie | alta
+#   tip: din scripts/limba.tsv, grupul „tip” (pas257; pana atunci lista era scrisa aici)
 #   ancora: numele capitolului RO (ca in capitole-verificate.tsv, din pas128; pana atunci
 #           pozitia <h2>) sau "-";  sursa: https://... sau "-"
 # Nu blocheaza decat un rand stricat; altfel numara erorile pe tipuri.
@@ -33,15 +33,19 @@ else
   [ "$a" = "$ERORI_SHA" ] || problema "[21] istoria corecturilor s-a schimbat: primele $ERORI_N de randuri din erori.tsv nu mai sunt cele de la pas254 — o corectura nu se sterge si nu se rescrie, se adauga alta"
   # santinela: fara lista ancorelor din [18], verificarea ancorelor n-ar vedea nimic
   [ -s "$W/capanc" ] || problema "[21] lista ancorelor capitolelor (din [18]) e goala — ancorele din erori.tsv nu pot fi verificate"
-  awk -F'\t' -v MF="$W/m" -v AF="$W/capanc" '
-    BEGIN { while ((getline l < MF) > 0) { split(l, x, "\t"); doc[x[1]] = 1 }
+  # pas257: felurile vin din limba.tsv (grupul „tip”), aceleasi la erori, la intrebari si la citiri
+  grep -v '^#' "$SCRIPT_DIR/limba.tsv" 2>/dev/null | awk -F'\t' '$1 == "tip" { print $2 }' > "$W/r21.tip"
+  [ -s "$W/r21.tip" ] || problema "[21] lipseste scripts/limba.tsv sau grupul „tip” — felurile de greseli nu pot fi verificate"
+  awk -F'\t' -v MF="$W/m" -v AF="$W/capanc" -v TF="$W/r21.tip" '
+    BEGIN { while ((getline l < TF) > 0) tip[l] = 1
+            while ((getline l < MF) > 0) { split(l, x, "\t"); doc[x[1]] = 1 }
             while ((getline l < AF) > 0) { split(l, x, "\t"); anc[x[1] "\t" x[3]] = 1 } }
     NF != 6 { print "erori.tsv rand " NR ": " NF " coloane, trebuie 6"; next }
     $1 !~ /^pas[0-9]+[a-z]?$/ { print "erori.tsv rand " NR ": pas \"" $1 "\"" }
     !($2 in doc) { print "erori.tsv rand " NR ": \"" $2 "\" nu e in manifest" }
     $3 ~ /^[0-9]+$/ { print "erori.tsv rand " NR ": pozitia \"" $3 "\" — din pas128 capitolul se numeste prin ancora (ca in capitole-verificate.tsv)"; next }
     $3 != "-" && ($2 in doc) && !(($2 "\t" $3) in anc) { print "erori.tsv rand " NR ": ancora \"" $3 "\" nu e un capitol RO din " $2 }
-    $4 !~ /^(superlativ|atribuire|cifra|cronologie|atenuare|traducere|contradictie|alta)$/ { print "erori.tsv rand " NR ": tip \"" $4 "\"" }
+    !($4 in tip) { print "erori.tsv rand " NR ": tip \"" $4 "\"" }
     $5 ~ /^[[:space:]]*-?[[:space:]]*$/ { print "erori.tsv rand " NR ": fara descriere" }
     $6 != "-" && $6 !~ /^https:\/\// { print "erori.tsv rand " NR ": sursa \"" $6 "\" — https://... sau -" }
   ' "$W/r21.er" > "$W/r21.err" || exit 3
@@ -53,7 +57,7 @@ else
 fi
 
 # ── pas246 (C95): registrul incidentelor ────────────────────────────────────────────
-# Orice rau raspunde la cinci intrebari (regula 32): ce, de ce a putut aparea, de ce nu l-a vazut nicio
+# Orice rau raspunde la cinci intrebari (regula 7): ce, de ce a putut aparea, de ce nu l-a vazut nicio
 # plasa, cat de tare e reparatia (1-4), proba.  INCHIS cere proba: un test din teste-garda.sh care
 # pune greseala la loc.  Un fel care se repeta dupa ce a fost inchis cu o regula pentru om (4) nu se
 # mai poate inchide tot asa.
@@ -83,4 +87,8 @@ else
   if [ -s "$W/r21.ip" ]; then while IFS= read -r l; do problema "$l"; done < "$W/r21.ip"
   else ok "$(grep '^S	' "$W/r21.io" | cut -f2-)"; fi
 fi
+
+# ── pas257 (regulile 6 si 8): cititul, masurat — intrebarile si scorul cititorilor ─────
+if python3 -I -B "$SCRIPT_DIR/citire.py" --verifica > "$W/r21.c" 2> "$W/r21.ce" && [ -s "$W/r21.c" ]; then cat "$W/r21.c"
+else problema "[21] cititul nu s-a putut verifica: $(tail -n 1 "$W/r21.ce")"; fi
 exit 0

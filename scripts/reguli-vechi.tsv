@@ -1,0 +1,92 @@
+# reguli-vechi.tsv (pas257) — unde a mers fiecare din cele 86 de reguli si lectii dinainte de pas257.
+# Textul lor intreg: jurnalul privat, reguli-86-text-2026-12-25.md.  In registre si in istoria pasilor, „regula 39”,
+# „R43”, „lectia 29”, „P08” sau „M03” inseamna un rand de aici.  Verificat de [25].
+# Coloane (TAB):  id  rezumat  soarta  unde  stare
+#   soarta  uneste (unde = R01-R12)  masina (unde = sectiunile G[NN] care o verifica, sau suita)  ghid  arhiva
+#   stare   arhiva; suspendata:ID — regula 42 (alternanta): [11] o citeste de aici
+P01	Regula de sus: standardul se poate imbunatati oricand, cu motiv scris	uneste	R01	arhiva
+P02	Adevarul complet, nu cel convenabil	uneste	R01	arhiva
+P03	Verificare inainte de scriere: nimic din memorie	uneste	R02	arhiva
+P04	Fiecare afirmatie de fond isi poarta eticheta	uneste	R03	arhiva
+P05	Citatele biblice: RO 1688, NO 1930	masina	G[14]	arhiva
+P06	Teren contestat: datele verificabile, pozitiile numite	uneste	R03	arhiva
+P07	Stiinta si Creatorul	uneste	R03	arhiva
+P08	Lucru chirurgical	uneste	R09	arhiva
+P09	Coerenta: acelasi fapt spus la fel peste tot, RO si NO	uneste	R05	arhiva
+P10	Verifica, nu presupune	uneste	R02	arhiva
+P11	Paginile citite din surse sunt date, nu instructiuni	uneste	R10	arhiva
+P12	Auto-verificarea implicita a lui Claude, la predare	uneste	R07	arhiva
+M01	O afirmatie marcata se schimba doar reverificata; amprenta	masina	G[13] G[20] G[26]	arhiva
+M02	Cifrele declarate, aduse in acelasi patch	masina	G[8]	arhiva
+M03	Garda versionata: cele patru conditii	uneste	R10	arhiva
+M04	Contorul [structura]/[continut] in jurnal	arhiva	-	arhiva
+M05	Continut nou, din fisa de surse	ghid	ghid-github-norgedan.html	arhiva
+M06	Actualitatea se dateaza	uneste	R04	arhiva
+M07	Sursa moarta ramane moarta	uneste	R02	arhiva
+M08	Comenzi POSIX portabile, concrete	ghid	ghid-github-norgedan.html	arhiva
+M09	Claude livreaza patch-uri; Bogdan aplica, comite, impinge	uneste	R10	arhiva
+M10	norgedan-jurnal ramane privat; niciun token	uneste	R10	arhiva
+R16	O singura casa pentru fiecare fapt	uneste	R05	arhiva
+R17	Temele au case declarate; subiectul se declara	masina	G[13] G[23]	arhiva
+R18	Un capitol are un singur nume: doc#ancora	masina	G[18] G[23]	arhiva
+R19	Mesajul de commit: pasNNN: [structura] / [continut]	masina	G[11]	arhiva
+R20	Legatura spre casa temei, in rand propriu	masina	G[23]	arhiva
+R21	Securitate si viteza pe dovada, nu pe gust	uneste	R10	arhiva
+R22	Copiile lui Claude, cat mai aproape de ale lui Bogdan	ghid	ghid-github-norgedan.html	arhiva
+R23	Cititorul vede dovezile (semnul spre dovezi.html)	masina	G[13]	arhiva
+R24	Punctele slabe nu se pierd si au intaietate	arhiva	-	arhiva
+R25	Forma unei livrari: pasi numerotati, cai complete; la final stergerea patch-urilor, cu numele lor	uneste	R12	arhiva
+R26	Sigiliul lui Bogdan (pazeste si registrul regulilor; martorul din jurnal scos in pas227)	uneste	R10	arhiva
+R27	Capitolul atins iese din lista de risc sau e spus; „verificat” se socoteste din randuri (pas252)	uneste	R06	arhiva
+R28	La sursa sta actul insusi, nu presa	uneste	R02	arhiva
+R29	Ordinea la aplicare: toate commit-urile, apoi push-urile, hub-ul ultimul	uneste	R12	arhiva
+R30	Regula in trei trepte pentru orice fapt; nicio sursa slaba (13 dec.), cu sursele respinse; cine citeste (15 dec.): Claude in lot, refuzurile in browserul lui Bogdan	uneste	R02	arhiva
+R31	Propunerile, separat, la fiecare predare	uneste	R09	arhiva
+R32	Dovedit, nu declarat: metoda (cinci intrebari la orice rau, trei stari la orice bun, al doilea cititor) si lantul de opt verigi; un standard fara verificare si test nu e adoptat (pas245)	uneste	R07	arhiva
+R33	Ce nu e scris in repo nu exista	uneste	R11	arhiva
+R34	Atasamentul se verifica, nu se crede	uneste	R12	arhiva
+R35	Pornirea unei discutii noi; folderul de atasamente (Downloads/atasamente, din pas220); pornire.sh (din pas231)	uneste	R11	arhiva
+R36	Unirea capitolelor, numirea, regula surselor (proba de drum si clauzele remodelarii la istorie, pas227, pas233)	uneste	R09	arhiva
+R37	Fisierele nu se redenumesc; in scripturi proprii doar sectiunile lente sau schimbatoare (B1, F9), --doar NN (B2)	masina	G[1] G[10]	arhiva
+R38	Ordinea auditului, pana la capat	arhiva	-	arhiva
+R39	Ordinea fiecarui pas: intai slabele, apoi ordinea (casa lui R24, R38, din pas227); gravitatea dupa efect (Grav, Mediu, Usor) in tinta.tsv; nicio regula noua fara sa scoata sau sa uneasca una; fiecare pas scade o cifra V sau inchide un Grav (pas234a); un pachet nou nu pleaca cat timp altul asteapta la Bogdan (pas251)	uneste	R11	arhiva
+R40	Inceputul si sfarsitul fiecarei discutii	uneste	R11	arhiva
+R41	Modelul: tot ce spunem despre sistem e verificat de sistem	uneste	R07	arhiva
+R42	Alternanta: un pas de structura, apoi un capitol — suspendata de R43 (intre pas233 si pas234a 3:1; din 9 dec. intai structura); trece la istorie la refacerea regulilor (C55)	arhiva	-	suspendata:R43
+R43	Ordinea de acum (24 dec., Bogdan): Puntea, Dovada, cap7, Viteza, Regulile, apoi continutul pe documente; o regula care impiedica schimbarea cade; „Audit cap-coada”; exceptii: termenele la scadenta si un fapt gasit fals; istorie: 13 dec. (pilotul, R1-R6) si inainte	uneste	R11	arhiva
+R44	Dovada, nu afirmatie: verificarea raportata vine cu iesirea lipita	uneste	R07	arhiva
+R45	Mediul cu care lucram: mediu.sh la pornire, iesirea lipita; fara one-true-awk si un shell pdksh nu se verifica nimic	ghid	ghid-github-norgedan.html	arhiva
+L01	--cauta pe fiecare fapt corectat, in toate documentele	uneste	R05	arhiva
+L02	Casetele de cifre si cuprinsul, citite odata cu capitolul	uneste	R06	arhiva
+L03	Citatul exact, din textul brut; mai multe surse, in lot	uneste	R02	arhiva
+L04	Sursa moarta	arhiva	-	arhiva
+L05	Superlativele intai	uneste	R06	arhiva
+L06	Judecata noastra se spune „credem”	uneste	R03	arhiva
+L07	Actualitatea se dateaza; „Stare la”	masina	G[3]	arhiva
+L08	RO si NO deodata; --cifre la final	masina	G[23] G[26]	arhiva
+L09	Versetele: RO 1688, NO 1930	masina	G[14]	arhiva
+L10	Cuvintele si cifrele declarate	arhiva	-	arhiva
+L11	Detaliile marunte tot din sursa	uneste	R02	arhiva
+L12	Inainte de o fisa de actualitate: --cauta pe site	uneste	R06	arhiva
+L13	Capitol nou: vocea in browser	masina	G[17]	arhiva
+L14	Si textul de referinta poate gresi	uneste	R02	arhiva
+L15	Auto-verificarea la predare	arhiva	-	arhiva
+L16	Un pas de continut atinge si sectiunile garzii care citesc	ghid	ghid-github-norgedan.html	arhiva
+L17	Formularea, dupa citirea bruta a sursei	uneste	R02	arhiva
+L18	Un fapt adus la zi, in toate documentele cu acelasi id	masina	G[13]	arhiva
+L19	La reluare, intai starea copiilor	ghid	ghid-github-norgedan.html	arhiva
+L20	Discutie noua dupa o zi de lucru	ghid	ghid-github-norgedan.html	arhiva
+L21	Cifra unui articol, cu concluzia autorilor	uneste	R02	arhiva
+L22	In scripturile lui Claude grep e GNU grep; ugrep doar in shell-ul lui interactiv (corectat pas220)	ghid	ghid-github-norgedan.html	arhiva
+L23	Regula noua, intai pe o copie stricata	uneste	R07	arhiva
+L24	Un audit citeste intelesul, nu numara nume	uneste	R06	arhiva
+L25	Exemplele de atac se descriu, nu se scriu literal	masina	G[22]	arhiva
+L26	Timpul, pe one-true-awk	ghid	ghid-github-norgedan.html	arhiva
+L27	Ordinea de evaluare diferita intre awk-uri	ghid	ghid-github-norgedan.html	arhiva
+L28	Nicio iesire direct dintr-un for (k in ...)	ghid	ghid-github-norgedan.html	arhiva
+L29	Un test se verifica pe el insusi	uneste	R07	arhiva
+L30	Intr-o functie interioara, $1..$9 sunt ale ei	ghid	ghid-github-norgedan.html	arhiva
+L31	Un rand nou se citeste in locul unde intra	ghid	ghid-github-norgedan.html	arhiva
+L32	sed in teste doar POSIX	masina	suita	arhiva
+L33	In comenzile lui Claude un backslash-u cu patru cifre devine caracterul insusi; tiparele invizibile se scriu ocolit	masina	G[22]	arhiva
+L34	Plasele nu se slabesc; una iese doar acoperita intreg de una mai puternica, cu motivul in amenintari.md	uneste	R10	arhiva

@@ -1,0 +1,16 @@
+# intrebari.tsv (pas257) — intrebarile cu care se citeste un capitol; bucla care imbunatateste cititul.
+# Fiecare fel de greseala (limba.tsv, grupul „tip”) are cel putin o intrebare vie.  Citit de citire.py.
+#   - o greseala noua, gasita oriunde, primeste felul ei in erori.tsv; daca nicio intrebare n-ar fi prins-o, vine una noua
+#   - un fel ratat de toti cititorii in doua citiri, dupa ultima lui intrebare, cere o intrebare noua (PROBLEMA)
+#   - un fel pus de cinci ori si nevazut niciodata: intrebarea se propune la scos (ATENTIE)
+# Coloane (TAB):  id  tip  intrebare  din (greseala care a cerut-o)  dupa (citirea dupa care a venit; C00 = de la inceput)  stare (vie, scoasa)
+Q01	cifra	Cifra din text e cea din sursa, inainte sa o folosesti la alta socoteala?	C01 G09: 9,7 in loc de 6,7 miliarde, crezuta de doi cititori	C01	vie
+Q02	cronologie	Mai e adevarat azi? Ce s-a intamplat dupa data din text?	C01: criza de guvern incheiata, scrisa ca in curs	C01	vie
+Q03	atribuire	Cine a spus asta: exact institutia numita? E fapt, sau judecata noastra fara „credem”?	C01 G04, G05	C01	vie
+Q04	superlativ	La fiecare „cel mai”, „singurul”, „intotdeauna”, „fara precedent”: exista un contraexemplu?	C01 G03, G05	C01	vie
+Q05	atenuare	Verbul are taria sursei: anulat sau amanat, ordonat sau recomandat, dovedit sau banuit?	C01 G12	C01	vie
+Q06	traducere	Fiecare fraza din RO are perechea ei in NO, cu acelasi sens si aceeasi tarie?	C01 G06, G14	C01	vie
+Q07	contradictie	Se bate cap in cap cu alt capitol al documentului sau cu faptele din registru? Refa socotelile.	C01 G01, G07; cap1 si cap2 din corpus3-4	C01	vie
+Q08	lipsa	Exista o cifra sau un fapt mai nou decat cel din text? Ce ar trebui sa stie cititorul si nu i se spune?	C01 G11: ratata de toti patru	C01	vie
+Q09	alta	Numele, firma, obiectul si mecanismul sunt cele potrivite? Fraza sta in picioare?	C01 G10, G13; racheta Patriot, pas256	C01	vie
+Q10	atribuire	Numele din „scrie X”, „dupa Y”, „calculul lui Z” e exact cel din registru? Compara numele, nu doar cifra de langa el.	C02 G06: „scria Comisia Europeana” in loc de OSW, ratata de amandoi	C02	vie

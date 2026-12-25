@@ -1,8 +1,8 @@
 #!/bin/sh
 # mediu.sh — mediul cu care lucram: ce e fiecare unealta si daca se poate verifica (pas220, F1).
 #
-# Regula 45 (nivelul 1, lantul de incredere): Claude ruleaza scriptul la pornirea fiecarei
-# discutii si lipeste iesirea (regula 44).  Fara one-true-awk (awk-ul din OpenBSD) si fara un
+# Regula 7 (nivelul 1, lantul de incredere): Claude ruleaza scriptul la pornirea fiecarei
+# discutii si lipeste iesirea (regula 7).  Fara one-true-awk (awk-ul din OpenBSD) si fara un
 # shell din familia pdksh (ksh-ul din OpenBSD; mksh e ruda lui) nu se raporteaza nimic drept
 # verificat.  Scriptul doar CITESTE, cu o exceptie: --repara schimba mediul lui Claude (doar Linux
 # cu apt-get; pe OpenBSD refuza si nu atinge nimic).  Nu e in garda.
@@ -33,7 +33,7 @@
 #   3. verdictul: MEDIU OK (iese cu 0) sau MEDIU OPRIT (iese cu 1), cu ce lipseste, si caile de
 #      comparat, alese explicit (nu „awk”).
 # Grep: scriptul vede grep-ul din scripturi; un shell interactiv poate avea alta functie grep
-# (la Claude: ugrep — lectia 22).
+# (la Claude: ugrep — lectia veche 22).
 #
 # Pentru --proba (si doar pentru ea): MEDIU_AWKS si MEDIU_SHS dau listele de cautat, iar
 # MEDIU_FARA_PROBE=1 sare proba diferentelor (uneltele false nu ruleaza programe).
@@ -111,7 +111,7 @@ if [ "$1" = "--proba" ]; then
   dir git; falsd git git 'case "$*" in *commit.gpgsign*) echo true ;; *gpg.format*) echo ssh ;; *) echo "git version 2.43.0" ;; esac'
   dir ret; falsd ret curl "case \"\$*\" in *http*) echo \"curl \$*\" >> $P/jurnal; printf 200 ;; *) echo 'curl 8.5.0' ;; esac"
   dir c; fals c/awk 'echo "awk version 20240728"'; dir vid
-  printf '%s\n' '== mediu.sh: mediul cu care lucram (regula 45)' \
+  printf '%s\n' '== mediu.sh: mediul cu care lucram (regula 7)' \
     '  awk            /usr/bin/awk -> familia one-true-awk   (awk version 20250116 )' \
     '  ksh            /bin/ksh -> familia pdksh   (@(#)PD KSH v5.2.14 99/07/13.2)' > "$P/bogdan.txt"
   echo 'altceva' > "$P/strain.txt"
@@ -187,7 +187,7 @@ if [ "$1" = "--repara" ] && [ $# -eq 1 ]; then
     exit 2
   fi
   S=""; [ "$(id -u 2>/dev/null)" = 0 ] || S=sudo
-  echo "== mediu.sh --repara (regula 45): apt-get update, instalarea, „awk” pus pe one-true-awk"
+  echo "== mediu.sh --repara (regula 7): apt-get update, instalarea, „awk” pus pe one-true-awk"
   $S apt-get update -qq || { echo "REPARARE ESUATA: apt-get update (fara el, instalarea pica — 6 dec., exit 100)"; exit 1; }
   # shellcheck disable=SC2086
   $S env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq $MEDIU_PACHETE || { echo "REPARARE ESUATA: apt-get install"; exit 1; }
@@ -257,7 +257,7 @@ fi
 
 [ $# -eq 0 ] || { echo "folosire: sh mediu.sh [--proba | --repara | --retea | --compara FISIER]" >&2; exit 2; }
 
-echo "== mediu.sh: mediul cu care lucram (regula 45)"
+echo "== mediu.sh: mediul cu care lucram (regula 7)"
 echo "sistem: $(uname -sr 2>/dev/null)   data: $(date '+%Y-%m-%d %H:%M')"
 echo ""
 echo "-- awk (familia din versiune, nu din nume)"
@@ -310,7 +310,7 @@ if [ -z "$MEDIU_FARA_PROBE" ]; then
     esac
     printf '  %-14s %s   %s\n' "$n" "$c" "$v"
   done
-  echo "  (grep: cel din scripturi; un shell interactiv poate avea alta functie grep — lectia 22)"
+  echo "  (grep: cel din scripturi; un shell interactiv poate avea alta functie grep — lectia veche 22)"
 
   echo ""
   echo "-- proba diferentelor stiute, pe fiecare awk"
@@ -343,7 +343,7 @@ if [ -z "$PDK" ]; then
 fi
 if [ -n "$LIPSA" ]; then
   echo "MEDIU OPRIT — lipseste $LIPSA."
-  echo "Nimic nu se raporteaza drept verificat (identic, trece, pe patru awk-uri) pana nu se instaleaza (regula 45)."
+  echo "Nimic nu se raporteaza drept verificat (identic, trece, pe patru awk-uri) pana nu se instaleaza (regula 7)."
   echo "Cum se repara in mediul lui Claude (Linux, apt): sh $0 --repara"
   echo "  (apt-get update, apt-get install -y $MEDIU_PACHETE, „awk” pus pe one-true-awk, apoi verificarea din nou;"
   echo "  pe OpenBSD, awk si ksh sunt in sistemul de baza)"

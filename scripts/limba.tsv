@@ -1,0 +1,43 @@
+# limba.tsv (pas257) — cuvintele noastre: aceleasi in registre, in scripturi, in reguli si la citit.
+# Un registru foloseste, in coloana numita aici, doar cuvintele grupului lui; [25] (reguli/25-sistem.sh) le confrunta:
+#   PROBLEMA  un cuvant folosit intr-un registru si nescris aici;  un cuvant de aici pe care nu-l foloseste nimeni
+# [21] ia de aici felurile de greseli, citire.py la fel: lista lor nu se mai scrie a doua oara in cod.
+# Coloane (TAB):  grup  cuvant  inteles  unde (fisier:coloana, prin spatiu; acelasi la tot grupul)
+eticheta	FAPT	masurat, hotarat sau intamplat; cere o sursa P sau doua S	afirmatii.tsv:2 piloni.tsv:2
+eticheta	ESTIMARE	socotit de cineva numit; cere o sursa	afirmatii.tsv:2 piloni.tsv:2
+eticheta	INTERPRETARE	judecata noastra: „credem”	afirmatii.tsv:2 piloni.tsv:2
+eticheta	CREDINTA	ce credem despre Dumnezeu, spus ca atare	afirmatii.tsv:2 piloni.tsv:2
+fel	FAPT	ca la eticheta	randuri/*.tsv:4
+fel	ESTIMARE	ca la eticheta	randuri/*.tsv:4
+fel	INTERPRETARE	ca la eticheta	randuri/*.tsv:4
+fel	CREDINTA	ca la eticheta	randuri/*.tsv:4
+fel	REFLECTIE	fraza care nu afirma un fapt	randuri/*.tsv:4
+fel	TITLU	titlu de capitol sau de caseta	randuri/*.tsv:4
+fel	NO	textul norvegian intreg al capitolului, cand nu sta rand langa rand	randuri/*.tsv:4
+fel	VERSET	citat biblic confruntat de [14]	randuri/*.tsv:4
+fel	NAVIGARE	butoane, numere de capitol	randuri/*.tsv:4
+fel	-	nehotarat, datoria dinainte de pas252	randuri/*.tsv:4
+gravitate	Grav	site-ul poate spune ceva fals, sau o unealta spune OK fara sa fi verificat	incidente.tsv:4 tinta.tsv:9
+gravitate	Mediu	doua parti spun lucruri diferite despre acelasi lucru	incidente.tsv:4 tinta.tsv:9
+gravitate	Usor	marime, forma, comoditate	incidente.tsv:4 tinta.tsv:9
+gravitate	-	nu se aplica (punct inchis)	incidente.tsv:4 tinta.tsv:9
+tip	cifra	o cifra sau o data gresita ori fara dovada	erori.tsv:4 intrebari.tsv:2 citiri.tsv:6
+tip	cronologie	ordinea sau momentul gresit; un fapt depasit	erori.tsv:4 intrebari.tsv:2 citiri.tsv:6
+tip	atribuire	spus de altcineva, sau judecata noastra data drept fapt	erori.tsv:4 intrebari.tsv:2 citiri.tsv:6
+tip	superlativ	cel mai, singurul, niciodata, fara precedent: absolut fara dovada	erori.tsv:4 intrebari.tsv:2 citiri.tsv:6
+tip	atenuare	spune mai putin sau mai mult decat sursa	erori.tsv:4 intrebari.tsv:2 citiri.tsv:6
+tip	traducere	NO are alt sens decat RO sau ii lipseste text	erori.tsv:4 intrebari.tsv:2 citiri.tsv:6
+tip	contradictie	se ciocneste cu alt loc de pe site sau cu registrul	erori.tsv:4 intrebari.tsv:2 citiri.tsv:6
+tip	lipsa	lipseste un fapt fara de care cititorul ramane cu o impresie falsa (pas257)	erori.tsv:4 intrebari.tsv:2 citiri.tsv:6
+tip	alta	orice alt fel; nume, obiect sau logica gresita	erori.tsv:4 intrebari.tsv:2 citiri.tsv:6
+aprobare	aprobat	citit si aprobat de Bogdan	afirmatii-subiecte.tsv:4
+aprobare	propus	pus de Claude, asteapta aprobarea	afirmatii-subiecte.tsv:4
+stare	DE_FACUT	are pasul lui	tinta.tsv:4
+stare	DESCHIS	fara solutie inca	tinta.tsv:4
+stare	SCRIS	cifra tinuta la zi	tinta.tsv:4
+stare	SE_APLICA	regula de lucru, nu se termina	tinta.tsv:4
+stare	FACUT	dovedit, cu pasul numit	tinta.tsv:4
+stare	ACCEPTAT	ramane asa, cu motiv scris	tinta.tsv:4
+verdict	GASIT	citatul e pe pagina citita	citate.tsv:3
+verdict	NEGASIT	pagina citita, citatul nu e	citate.tsv:3
+verdict	NECITIT	pagina nu s-a putut citi	citate.tsv:3

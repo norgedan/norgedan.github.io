@@ -1,6 +1,6 @@
 # erori.tsv — erorile de continut gasite si corectate (verifica-site.sh [21], din pas67).
 # 6 coloane, TAB:  pas  id  ancora  tip  descriere  sursa
-# tip: superlativ | atribuire | cifra | cronologie | atenuare | traducere | contradictie | alta
+# tip: din limba.tsv, grupul „tip” (din pas257 si „lipsa”)
 # ancora: numele capitolului RO, ca in capitole-verificate.tsv (din pas128; inainte pozitia <h2>), sau -;
 #         sursa: adresa care a corectat, sau -
 # Scopul: sa stim unde se ascund erorile, ca sa verificam tintit (auditul din pas67).
@@ -383,3 +383,15 @@ pas256	corpus3-2	cap8	alta	Ucraina „zona-tampon” — regula numirii: tara at
 pas256	corpus3-2	cap8	atribuire	strategia Chinei si beneficiarul fragmentarii, spuse ca fapt; „fara ca nimeni sa fi intentionat”	-
 pas256	corpus3-2	concluzie	cronologie	„Polonia se consolideaza democratic” — in nov. 2026, conflict deschis pentru Tribunalul Constitutional	https://notesfrompoland.com/2026/11/10/what-is-at-stake-in-polands-constitutional-tribunal-dispute/
 pas256	corpus3-2	cap1	traducere	NO: „KAPITTELS KONKLUSJON” -> „KAPITTELETS”, 41 de locuri in Corpus III; gasit de al doilea cititor	-
+pas257	corpus3-2	cap3	cronologie	NO: AfD „holdt utenfor av alle andre partier”; din 8 dec. 2026 conduce guvernul din Saxonia-Anhalt	-
+pas257	corpus3-2	cap8	atenuare	Rusia „a beneficiat direct” de petrol, fara urmare: pe tot anul venitul scade cu 6%, minimul din 2020	https://www.marinelink.com/news/russian-oil-revenue-set-drop-lowest-545326
+pas257	corpus3-2	cap7	lipsa	Putin din nou in Tadjikistan (20 nov. 2026) si retragerea tarii din Statutul CPI	https://theins.press/en/news/299927
+pas257	corpus3-2	cap8	lipsa	drona de la Galati: un singur motiv din cele trei date de MApN	https://www.monitoruldegalati.ro/stirea-zilei/explicatiile-mapn-de-ce-n-a-doborat-armata-drona-care-a-lovit-blocul-din-galati.html
+pas257	corpus3-2	cap3	atribuire	„retele de influenta documentate”, nenumite: Storm-1516, atribuita Rusiei de guvernul german	https://www.bundestag.de/presse/hib/kurzmeldungen-1182116
+pas257	corpus3-2	cap4	superlativ	CSIS vorbea despre principalele ofensive din 2024 incoace, nu despre toata inaintarea rusa	https://www.kyivpost.com/amp/post/68964
+pas257	corpus3-2	cap3	contradictie	caseta: „a rupt un inel din lant”, apoi „lantul nu s-a rupt”; titlul numea un coridor care nu mai era in text	-
+pas257	corpus3-2	cap3	traducere	NO: lipsea partea despre raspunsurile care functioneaza si cele care nu; „Ungaria” in loc de „Ungarn”	-
+pas257	corpus3-4	cap1	contradictie	criza de guvern scrisa ca in curs („160+ zile la 17 octombrie”), desi cap2 spune ca s-a incheiat pe 20 octombrie	-
+pas257	corpus3-4	cap1	cronologie	AUR „circa 40%”: INSCOP, sept. 2026; in decembrie 33% (CURS) si 35% (Avangarde); si in cap7, concluzie si corpus3-3 cap3	https://www.euronews.ro/articole/sondaje-curs-si-avangarde-cum-vad-romanii-romania-la-finalul-unui-an-cu-crize-pol
+pas257	corpus3-4	cap1	traducere	NO: „seks millioner” si „institusjonelle investorer” in loc de „milioane” si investitii straine directe	-
+pas257	corpus3-3	cap3	atribuire	AUR „cu conexiuni documentate la retele de dezinformare pro-ruse”: nicio dovada in registru, niciuna gasita; scos aici si din caseta corpus3-4 cap1	-

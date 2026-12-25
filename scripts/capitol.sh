@@ -1,7 +1,7 @@
 #!/bin/sh
 # capitol.sh — lentila pe un capitol: tot ce stim despre el, pe o pagina (pas204, punctul (d)).
 #
-# Prima lentila din regula 38 (d).  Construita pe indexul generat (scripts/index.sh) si pe
+# Prima lentila din regula 11 (d).  Construita pe indexul generat (scripts/index.sh) si pe
 # registre; doar CITESTE: nu schimba nicio pagina si niciun registru, nu face parte din garda.
 #
 #   sh ~/norgedan.github.io/scripts/capitol.sh <doc#ancora>     ex.  corpus-04#israel

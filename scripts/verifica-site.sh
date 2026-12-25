@@ -123,7 +123,7 @@ if [ "$MOD" = doarproba ]; then
   [ "$rau" -eq 0 ] && { echo "PROBA: toate cele $n sectiuni, la fel singure si in garda intreaga"; exit 0; }
   echo "PROBA: $rau din $n sectiuni difera"; exit 1
 fi
-# pas132: rutina de curatenie (regula 24) — doar listeaza; sterge doar Bogdan
+# pas132: rutina de curatenie (regula 11) — doar listeaza; sterge doar Bogdan
 if [ "$MOD" = curatenie ]; then
   [ -f "$SCRIPT_DIR/curatenie.sh" ] || { echo "PROBLEMA scripts/curatenie.sh lipseste" >&2; exit 1; }
   RADACINA="$RADACINA" exec sh "$SCRIPT_DIR/curatenie.sh"
@@ -1311,20 +1311,20 @@ if [ "$MOD" != ci ] && [ "$MOD" != tablou ]; then
     elif [ -n "$hs" ] && ! grep -q -w -- "$hs" "$JURNAL/DOCUMENTARE.md"; then
       atentie "DOCUMENTARE.md a ramas in urma: ultimul pas din hub ($hs) nu apare in jurnal (ultima intrare: $jd) — de adus la zi in norgedan-jurnal"
     fi
-    # pas215 (regula 42, alternanta): contorul pazit de masina.  Eticheta fiecarui pas din
+    # pas215 (regula veche 42, alternanta): contorul pazit de masina.  Eticheta fiecarui pas din
     # jurnal („pasNNN [structura]”, „pasNNN [continut]”, „[dovezi + continut]”...); un pas e
     # de continut daca eticheta lui contine „con”.  Ultimii doi pasi, amandoi de structura:
     # urmeaza un capitol.  Sub doua randuri cu eticheta, tace (nu are ce numara).
     # doar eticheta de la inceputul randului (in text pot fi pomeniti si alti pasi)
     al=$(grep -E '^\| 20[0-9][0-9]-[01][0-9]-[0-3][0-9]' "$JURNAL/DOCUMENTARE.md" | sed -n 's/^| [^|]*| \(pas[0-9][0-9]*[a-z]* \[[^]]*\]\).*/\1/p' | tail -n 2)
-    # pas225 (F4, punctul A9): regula ca data — starea regulii 42 se citeste din registru; cat
+    # pas225 (F4, punctul A9): regula ca data — starea regulii vechi 42 se citeste din registru; cat
     # timp e „suspendata:R43” (intai structura), contorul nu cere un capitol.
-    r42=$(awk -F'\t' '$1 == "R42" { print $6 }' "$HUB/scripts/reguli-proiect.tsv" 2>/dev/null)
+    r42=$(awk -F'\t' '$1 == "R42" { print $5 }' "$HUB/scripts/reguli-vechi.tsv" 2>/dev/null)   # pas257: regula e in arhiva
     case "$r42" in
-      suspendata:*) ok "regula 42 (alternanta) e suspendata de ${r42#suspendata:} (reguli-proiect.tsv): contorul nu cere un capitol"; al="" ;;
+      suspendata:*) ok "regula veche 42 (alternanta) e suspendata de ${r42#suspendata:}, amandoua in arhiva (reguli-vechi.tsv): contorul nu cere un capitol"; al="" ;;
     esac
     if [ "$(printf '%s\n' "$al" | grep -c '\[')" -eq 2 ] && ! printf '%s\n' "$al" | grep -q '\[[^]]*con'; then
-      atentie "regula 42 (alternanta): ultimii doi pasi din jurnal sunt de structura ($(printf '%s\n' "$al" | cut -d' ' -f1 | tr '\n' ' ' | sed 's/ $//')) — urmeaza un capitol"
+      atentie "regula veche 42 (alternanta): ultimii doi pasi din jurnal sunt de structura ($(printf '%s\n' "$al" | cut -d' ' -f1 | tr '\n' ' ' | sed 's/ $//')) — urmeaza un capitol"
     fi
     if [ -d "$JURNAL/.git" ]; then
       [ -n "$(git -C "$JURNAL" status --porcelain)" ] && atentie "norgedan-jurnal: modificari necomise"

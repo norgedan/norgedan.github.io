@@ -16,7 +16,7 @@
 #        tau si data de azi, apoi rescrie dovezi.html.  Verificarile se fac INAINTE de
 #        scriere; daca una pica, surse.tsv ramane neatinsa.
 #   Daca sursa NU sustine afirmatia: nu confirma nimic; spune-i lui Claude — intra la
-#   „Grav” in punctele slabe (regula 24) si se repara la pasul urmator.
+#   „Grav” in punctele slabe (regula 11) si se repara la pasul urmator.
 #
 # Cititorul: NORGEDAN_CITITOR (implicit bogdan); litere mici; niciodata „claude”.
 # Iesire: 0 = bine, 1 = verificare picata (nimic scris), 2 = utilizare gresita.
@@ -89,7 +89,7 @@ case $MOD in
             for (z = 1; z <= n[i]; z++) if (!((i, u[i, z]) in dat)) { dat[i, u[i, z]] = 1
               printf "       sh %s --confirma %s \047%s\047\n", VSH, i, u[i, z] } } }' "$SURSE"
   echo ""
-  echo "  Daca o sursa NU sustine afirmatia: nu confirma; spune-i lui Claude (regula 24, „Grav”)."
+  echo "  Daca o sursa NU sustine afirmatia: nu confirma; spune-i lui Claude (regula 11, „Grav”)."
   exit 0 ;;
 # ────────────────────────────────────────────────────────────────────
 --confirma)

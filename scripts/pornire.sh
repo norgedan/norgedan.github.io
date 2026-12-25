@@ -1,5 +1,5 @@
 #!/bin/sh
-# pornire.sh (pas231, regula 35; amenintari.md A5) — atasamentele de la pornirea unei discutii noi,
+# pornire.sh (pas231, regula 11; amenintari.md A5) — atasamentele de la pornirea unei discutii noi,
 # dintr-o singura comanda: folderul golit, copiile vechi sterse, stare.txt refacut, fiecare fisier
 # copiat cu suma lui in stare.txt, verificata fata de repo.
 #

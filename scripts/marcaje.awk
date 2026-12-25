@@ -1,4 +1,4 @@
-# marcaje.awk — cititorul unic al marcajelor de afirmatie (pas196, punctul (c) din regula 38).
+# marcaje.awk — cititorul unic al marcajelor de afirmatie (pas196, punctul (c) din regula 11).
 #
 # Un marcaj e forma exacta <span data-afirmatie="ID"> ... pana la </span>-ul pereche,
 # in afara comentariilor HTML (<!-- ... -->).  Orice alt tag care poarta data-afirmatie=

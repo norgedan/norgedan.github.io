@@ -2,7 +2,7 @@
 # schimbari.sh — lentila pe schimbare: ce s-a schimbat de la o data, pe capitole, marcaje si registre
 # (pas209, punctul (d)).
 #
-# A treia lentila din regula 38 (d), dupa capitol.sh si document.sh.  Citeste istoria git a
+# A treia lentila din regula 11 (d), dupa capitol.sh si document.sh.  Citeste istoria git a
 # fiecarui repo din documente.tsv si capitolele prin scripts/capitole.awk (acelasi cititor ca
 # garda si indexul); doar CITESTE: nu schimba nicio pagina, niciun registru si niciun repo,
 # nu face parte din garda.

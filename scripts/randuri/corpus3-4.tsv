@@ -1,6 +1,6 @@
 # corpus3-4.tsv — registrul randurilor (scripts/randuri.py); se scrie doar cu --scrie si --hotaraste
 # nr	ro	no	fel	dovada	hotarat
-prag.00	1b5c874bba	e5098a5631	-	-	-
+prag.00	52f8e0b1f9	7a8818abef	REFLECTIE	motiv: titlul, subtitlul si introducerea; 33% e in aur-sondaj-2026-12, criza in interimat-record	pas257:claude
 cap1.00	fa8e22618b	54ef852cc3	TITLU	-	pas252:masina
 cap1.01	36561833ef	-	-	-	-
 cap1.02	0eb9540caa	-	-	-	-
@@ -11,25 +11,27 @@ cap1.06	e422397576	-	-	-	-
 cap1.07	f895381f4b	-	-	-	-
 cap1.08	516cc47d62	-	-	-	-
 cap1.09	eb8641aece	-	-	-	-
-cap1.10	09545ab36c	-	-	-	-
-cap1.11	ef9a67ad1b	-	-	-	-
-cap1.12	34cce21e58	-	-	-	-
-cap1.13	e14b4bfa19	-	-	-	-
-cap1.14	ee95482ab4	-	-	-	-
-cap1.15	676495d7ff	-	-	-	-
-cap1.16	fd1d5b046e	-	-	-	-
-cap1.17	0c8cd9ad01	-	-	-	-
-cap1.18	c39cc391bd	-	-	-	-
-cap1.19	9f8128e49d	-	-	-	-
-cap1.20	13031bac56	-	-	-	-
-cap1.21	9e26a2e296	-	-	-	-
-cap1.22	adc5735162	-	-	-	-
-cap1.23	72d268fdd5	-	-	-	-
-cap1.24	902371f6d2	-	TITLU	-	pas252:masina
-cap1.25	43d2fddcec	-	-	-	-
-cap1.26	eb8913c53e	-	-	-	-
-cap1.27	705fcc17db	-	-	-	-
-cap1.NO	-	1d216b5820	-	-	-
+cap1.10	e6b12f32d6	-	FAPT	interimat-record	pas257:claude
+cap1.11	edc54ed6de	-	FAPT	galati-drona	pas257:claude
+cap1.12	46b38dc18b	-	ESTIMARE	aur-sondaj-2026-12; motiv: motiv: prima parte, saracia copiilor, e afirmatia saracie-copii-2024	pas257:claude
+cap1.13	80c3cd40fa	-	FAPT	interimat-record; motiv: motiv: 168 de zile socotite de la 5 mai la 20 octombrie	pas257:claude
+cap1.14	e0a3449848	-	FAPT	interimat-record	pas257:claude
+cap1.15	e14b4bfa19	-	-	-	-
+cap1.16	ee95482ab4	-	-	-	-
+cap1.17	676495d7ff	-	-	-	-
+cap1.18	fd1d5b046e	-	-	-	-
+cap1.19	0c8cd9ad01	-	-	-	-
+cap1.20	c39cc391bd	-	-	-	-
+cap1.21	9f8128e49d	-	-	-	-
+cap1.22	13031bac56	-	-	-	-
+cap1.23	9e26a2e296	-	-	-	-
+cap1.24	7453ed0875	-	ESTIMARE	aur-sondaj-2026-12	pas257:claude
+cap1.25	512224fa99	-	ESTIMARE	aur-sondaj-2026-12	pas257:claude
+cap1.26	902371f6d2	-	TITLU	-	pas252:masina
+cap1.27	43d2fddcec	-	-	-	-
+cap1.28	eb8913c53e	-	-	-	-
+cap1.29	705fcc17db	-	-	-	-
+cap1.NO	-	fdb662a8f9	NO	motiv: citit langa RO la pas257; caseta norvegiana e in plus	pas257:claude
 cap2.00	540d18a301	acafc8cc53	TITLU	-	pas252:masina
 cap2.01	2ce5e1a241	1d5553b8d7	FAPT	interimat-record	pas252:masina
 cap2.02	530197de24	205b3982c1	-	-	-
@@ -173,34 +175,35 @@ cap6.12	363551114f	590e04aaad	TITLU	-	pas252:masina
 cap6.13	9094b4658f	2ad2ddbc4a	-	-	-
 cap6.14	b70531b639	33797c1e08	-	-	-
 cap7.00	e9f39081b1	b95fc4a020	TITLU	-	pas252:masina
-cap7.01	58ad929fe4	-	-	-	-
-cap7.02	16dc542030	-	-	-	-
-cap7.03	d61afda5cd	-	-	-	-
-cap7.04	6639999e7e	-	TITLU	-	pas252:masina
-cap7.05	aed17519a2	-	-	-	-
-cap7.06	078749b136	-	-	-	-
-cap7.07	fb1a010c2d	-	-	-	-
-cap7.08	e8132bdf7b	-	-	-	-
-cap7.09	19119641be	-	TITLU	-	pas252:masina
-cap7.10	46a7e1bf6e	-	-	-	-
-cap7.11	68b599038c	-	-	-	-
-cap7.12	989191ea85	-	-	-	-
-cap7.13	05c39f1104	-	-	-	-
-cap7.14	65068b5c49	-	-	-	-
-cap7.15	38ea4d0a74	-	-	-	-
-cap7.16	49aecb3035	-	-	-	-
-cap7.17	dd209c82da	-	-	-	-
-cap7.18	2b288a8811	-	-	-	-
-cap7.19	4ec2e8ef63	-	TITLU	-	pas252:masina
-cap7.20	9204f2720b	-	-	-	-
-cap7.21	bd8eef32ec	-	-	-	-
-cap7.22	99c495b672	-	-	-	-
-cap7.23	ff063afda9	-	-	-	-
-cap7.24	363551114f	-	TITLU	-	pas252:masina
-cap7.25	8636b165df	-	-	-	-
-cap7.26	ca700bae71	-	-	-	-
-cap7.27	23ac1c0444	-	-	-	-
-cap7.NO	-	163a282d5c	-	-	-
+cap7.01	8102900640	-	ESTIMARE	aur-sondaj-2026-12	pas257:claude
+cap7.02	43e547c26a	-	ESTIMARE	aur-sondaj-2026-12	pas257:claude
+cap7.03	16dc542030	-	-	-	-
+cap7.04	d61afda5cd	-	-	-	-
+cap7.05	6639999e7e	-	TITLU	-	pas252:masina
+cap7.06	aed17519a2	-	-	-	-
+cap7.07	078749b136	-	-	-	-
+cap7.08	fb1a010c2d	-	-	-	-
+cap7.09	e8132bdf7b	-	-	-	-
+cap7.10	19119641be	-	TITLU	-	pas252:masina
+cap7.11	46a7e1bf6e	-	-	-	-
+cap7.12	68b599038c	-	-	-	-
+cap7.13	989191ea85	-	-	-	-
+cap7.14	05c39f1104	-	-	-	-
+cap7.15	65068b5c49	-	-	-	-
+cap7.16	38ea4d0a74	-	-	-	-
+cap7.17	49aecb3035	-	-	-	-
+cap7.18	dd209c82da	-	-	-	-
+cap7.19	2b288a8811	-	-	-	-
+cap7.20	4ec2e8ef63	-	TITLU	-	pas252:masina
+cap7.21	9204f2720b	-	-	-	-
+cap7.22	bd8eef32ec	-	-	-	-
+cap7.23	99c495b672	-	-	-	-
+cap7.24	ff063afda9	-	-	-	-
+cap7.25	363551114f	-	TITLU	-	pas252:masina
+cap7.26	8636b165df	-	-	-	-
+cap7.27	ca700bae71	-	-	-	-
+cap7.28	23ac1c0444	-	-	-	-
+cap7.NO	-	6a999c2a32	NO	motiv: pas257: citit langa RO; NO e mai scurt: lipsesc generatiile si narativele AUR (de completat)	pas257:claude
 cap8.00	bfa7259de3	623508022c	TITLU	-	pas252:masina
 cap8.01	bda5403a2a	-	-	-	-
 cap8.02	4f09165b35	-	-	-	-
@@ -276,8 +279,8 @@ concluzie.03	2a77ee3473	c6b84864cc	-	-	-
 concluzie.04	c033a64b81	6f8916e8ba	-	-	-
 concluzie.05	26e86a49c0	245696d2c8	-	-	-
 concluzie.06	b1a3d698fb	a350d8b642	-	-	-
-concluzie.07	ee7aba2c75	447b5b2e50	-	-	-
-concluzie.08	3c6d98e62a	1f92e8513a	-	-	-
+concluzie.07	af7f791fef	b090c60952	INTERPRETARE	motiv: judecata noastra, fara credem in text; 168 de zile, 5 mai - 20 octombrie, in interimat-record	pas257:claude
+concluzie.08	7f992bbf05	a84f415c17	INTERPRETARE	motiv: judecata noastra, fara credem in text; 33% in aur-sondaj-2026-12	pas257:claude
 concluzie.09	a25ae2f1ea	7d7ff79f25	-	-	-
 concluzie.10	c6128c8ffc	5618d0d9d8	-	-	-
 concluzie.11	62a5be15c6	61be3d1c74	-	-	-
