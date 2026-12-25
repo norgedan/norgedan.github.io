@@ -40,7 +40,7 @@ td:nth-child(2),td:nth-child(3),th:nth-child(2),th:nth-child(3){text-align:right
 <body>
 <div class="container">
 <h1>Status Proiect Norgedan</h1>
-<p class="subtitle">Ce ESTE acum — document de continuitate · la zi după pas255, 25 decembrie 2026: repo-urile, tabloul, punctele slabe (3a), pașii următori (3b), comenzile. Istoricul pașilor: jurnalul (DOCUMENTARE §9) și arhiva lui; statusul de până la pas222 și cel de până la pas233, verbatim, în jurnal: arhiva/status-pana-la-pas222.html, arhiva/status-pana-la-pas233.html. Istoria și lecțiile: ghidul, capitolul XII.</p>
+<p class="subtitle">Ce ESTE acum — document de continuitate · la zi după pas256, 25 decembrie 2026: repo-urile, tabloul, punctele slabe (3a), pașii următori (3b), comenzile. Istoricul pașilor: jurnalul (DOCUMENTARE §9) și arhiva lui; statusul de până la pas222 și cel de până la pas233, verbatim, în jurnal: arhiva/status-pana-la-pas222.html, arhiva/status-pana-la-pas233.html. Istoria și lecțiile: ghidul, capitolul XII.</p>
 
 <h2>1. Repo-uri GitHub — 6, toate active</h2>
 <div class="done"><span class="tag tag-done">STRUCTURA</span>
@@ -64,13 +64,14 @@ Cuvintele sunt rotunjite la mie; documentele sunt exacte. <code>scripts/verifica
 Cifra exacta, la cuvant: <code>sh ~/norgedan.github.io/scripts/verifica-site.sh --tablou</code></div>
 
 <h2>1c. Starea conținutului — socotită de mașină</h2>
-<p id="stare-socotita">7.030 rânduri: 1.581 hotărâte (din ele 1.461 de mașină: titluri, afirmații marcate, versete, navigare), 5.449 nehotărâte. 197 capitole: 4 verificate rând cu rând, 51 după metoda veche, 142 neverificate. 267 de afirmații marcate.</p>
+<p id="stare-socotita">7.028 rânduri: 1.753 hotărâte (din ele 1.456 de mașină: titluri, afirmații marcate, versete, navigare), 5.275 nehotărâte. 197 capitole: 3 verificate rând cu rând, 49 după metoda veche, 145 neverificate. 271 de afirmații marcate.</p>
 <p>Scrisă de <code>scripts/randuri.py --scrie</code> din registrul rândurilor și verificată de garda [26]; nu se scrie de mână. „După metoda veche”: capitolul a fost declarat verificat înainte de pas252; devine „verificat rând cu rând” când fiecare propoziție a lui e hotărâtă. Pe capitole: <code>python3 -I -B scripts/randuri.py --stare</code></p>
 
 <h2>3a. Puncte slabe deschise (regula 24) — au intaietate, dupa gravitate</h2>
 <p>Ordinea și gravitatea: <code>scripts/tinta.tsv</code>, singurul registru al ordinii (B20, regula 43). Fiecare punct de mai jos începe cu id-ul lui de acolo (garda [25], din pas234b); eticheta din text e cea de la data punctului. Punctele rezolvate au ieșit în pas234b; textul lor, ca și 3b de până atunci: jurnal, <code>arhiva/status-pana-la-pas233.html</code>, verbatim.</p>
 <ul>
 <li><strong>C103</strong> · <strong>Grav (pas254):</strong> ce rămâne după „Dovada, omul și timpul”: un citat care susține doar o parte din afirmație trece, dacă partea lipsă nu e scrisă cu cifre (I15); o sursă S cu adresa schimbată e doar semnalată; motivele celor mai multe domenii primare sunt necercetate; 46 de afirmații despre 2026 n-au termen; aprobările „bogdan” scrise înainte de pas254 nu pot fi dovedite. Paginile de prezentare nu sunt în registrul rândurilor.</li>
+<li><strong>C104</strong> · <strong>Grav (pas256):</strong> 12 puncte găsite de al doilea cititor în „Lumea în 2026” (cap3, 4, 7, 8), cu text de aprobat; lista: jurnal, al-doilea-cititor-2026-12-25.md.</li>
 <li><strong>C102</strong> · <strong>Grav (pas253):</strong> rândurile nehotărâte: cifra de azi, la 1c. Drumul: mașina (versete, navigare), clasificarea citită în lot, pe documente, apoi sursele doar la fapte; ce nu se poate dovedi se scoate sau se spune ca părere.</li>
 <li><strong>C101</strong> · <strong>Grav (pas252):</strong> verigile metodei fără verificare și test (hotărât de Bogdan pe 20 dec.): 4 siguranța, 5 schimbarea (în parte, din pas252, prin [26]), 8 cititorul; 1, 2 și 6 au din pas254 verificare și test, în parte (C103).</li>
 <li><strong>B22, B23</strong> · <strong>Grav (pas232) — auditul în amănunt al arhitecturii informației</strong> (jurnal: audit-arhitectura-2026-12-08.md): 4 grave (G1 opt liste de ordine; G2 două priorități absolute, regulile 39 și 43; G3 răul cunoscut în proză, necitit de mașină; G4 structura fără capăt — 40 de pași de structură, 1 de conținut din pas186), 8 medii (M1 fapte false despre mediu în reguli; M2 patru case pentru alternanță; M3 dubluri de casă; M4 stratul III amestecat; M5 tabelul „Cine aplică”, a doua casă; M6 legăturile nepăzite se strică — V4 62; M7 remodelarea la jumătate; M8 puncte depășite în 3a), 4 ușoare. Fiecare are rândul lui în <code>scripts/tinta.tsv</code> (B20–B29); cele 27 de teste numite de amenințări există și prind (8 dec.).</li>

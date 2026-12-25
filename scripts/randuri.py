@@ -25,7 +25,8 @@ scripts/randuri/DOC.tsv — un rand = o propozitie, cum o numara fisa.py.  Coloa
            SCHIMBAT     text schimbat sau nou, inca nehotarat: opreste push-ul
            pasNNN:cine  hotarat (masina = titlurile fara cifra si afirmatiile marcate, la pornire)
 Starea unui capitol nu se scrie nicaieri, se socoteste:
-  VERIFICAT      toate randurile hotarate, fiecare FAPT si ESTIMARE cu dovada
+  VERIFICAT      toate randurile hotarate, fiecare FAPT si ESTIMARE cu dovada, si (pas256, aprobat de Bogdan pe
+                 25 dec.) al doilea cititor masurat: nota din capitole-verificate.tsv are „al doilea cititor: N din N”
   METODA VECHE   trecut verificat in capitole-verificate.tsv inainte de pas252 (lista in pornire.txt)
   NEVERIFICAT    restul
 Limite, spuse: masina nu stie daca o fraza e adevarata sau daca NO are acelasi inteles; cere doar ca orice
@@ -244,12 +245,15 @@ def citeste():
         rau.append(f'surse-randuri.tsv: „{i}” nu e dovada niciunui rand')
     if not nr['randuri']:
         rau.append('niciun rand citit din pagini — registrul nu a verificat nimic')
-    decl = {(c[0], c[1]) for c in F.tsv(os.path.join(AICI, 'capitole-verificate.tsv'), 8)}
+    cv = F.tsv(os.path.join(AICI, 'capitole-verificate.tsv'), 8)
+    decl = {(c[0], c[1]) for c in cv}
+    # pas256: cap7 a fost declarat verificat inainte de al doilea cititor, care i-a gasit apoi o greseala grava
+    doi = {(c[0], c[1]) for c in cv for m in re.findall(r'al doilea cititor\D*(\d+) din (\d+)', c[7]) if m[0] == m[1] != '0'}
     for k, (n, h) in stari.items():
         nume = '#'.join(k)
-        stari[k] = 'VERIFICAT' if n == h else 'METODA VECHE' if k in decl and nume in vechi else 'NEVERIFICAT'
+        stari[k] = 'VERIFICAT' if n == h and k in doi else 'METODA VECHE' if k in decl and nume in vechi else 'NEVERIFICAT'
         if k in decl and stari[k] == 'NEVERIFICAT':
-            rau.append(f'{nume}: trecut verificat in capitole-verificate.tsv, dar {n - h} din {n} randuri nu sunt hotarate — starea se socoteste, nu se declara')
+            rau.append(f'{nume}: trecut verificat in capitole-verificate.tsv, dar ' + (f'{n - h} din {n} randuri nu sunt hotarate' if n > h else 'al doilea cititor nu l-a citit („al doilea cititor: N din N” in nota)') + ' — starea se socoteste, nu se declara')
     nr['afirmatii'] = len(af)
     return rau, stari, nr
 

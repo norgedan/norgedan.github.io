@@ -68,10 +68,10 @@ R28	regula	La sursa sta actul insusi, nu presa	U:tablou.sh om	-	vie	2	1026836804
 R29	regula	Ordinea la aplicare: toate commit-urile, apoi push-urile, hub-ul ultimul	om	-	vie	4	1399385714-621
 R30	regula	Regula in trei trepte pentru orice fapt; nicio sursa slaba (13 dec.), cu sursele respinse; cine citeste (15 dec.): Claude in lot, refuzurile in browserul lui Bogdan	G[20] U:citeste-sursa.py om	-	vie	2	3685814597-1694
 R31	regula	Propunerile, separat, la fiecare predare	om	-	vie	4	4092917111-359
-R32	regula	Dovedit, nu declarat: metoda (cinci intrebari la orice rau, trei stari la orice bun, al doilea cititor) si lantul de opt verigi; un standard fara verificare si test nu e adoptat (pas245)	G[20] G[21] G[18] G[26] U:citeste-sursa.py om	T297 T298 T299 T302 T304 T307 T308 T309 T310 T311 T312 U79 T315 T328 T331 T332 T333 T335	vie	2	1569138597-2128
+R32	regula	Dovedit, nu declarat: metoda (cinci intrebari la orice rau, trei stari la orice bun, al doilea cititor) si lantul de opt verigi; un standard fara verificare si test nu e adoptat (pas245)	G[20] G[21] G[18] G[26] U:citeste-sursa.py om	T297 T298 T299 T302 T304 T307 T308 T309 T310 T311 T312 U79 T315 T328 T331 T332 T333 T335 T338	vie	2	3394293772-2208
 R33	regula	Ce nu e scris in repo nu exista	om	-	vie	4	3534399472-506
 R34	regula	Atasamentul se verifica, nu se crede	U:pornire.sh om	-	vie	1	859955223-309
-R35	regula	Pornirea unei discutii noi; folderul de atasamente (Downloads/atasamente, din pas220); pornire.sh (din pas231)	U:pornire.sh om	U60 U61 U62 U63 U64 U65 U66 U67	vie	1	558854490-2266
+R35	regula	Pornirea unei discutii noi; folderul de atasamente (Downloads/atasamente, din pas220); pornire.sh (din pas231)	U:pornire.sh om	U60 U61 U62 U63 U64 U65 U66 U67	vie	1	2394798033-2433
 R36	regula	Unirea capitolelor, numirea, regula surselor (proba de drum si clauzele remodelarii la istorie, pas227, pas233)	om	-	vie	2	1047684969-2613
 R37	regula	Fisierele nu se redenumesc; in scripturi proprii doar sectiunile lente sau schimbatoare (B1, F9), --doar NN (B2)	G[1] G[10]	-	vie	3	3383617572-1680
 R38	regula	Ordinea auditului, pana la capat	om	-	trimite:R39	4	1073520491-103

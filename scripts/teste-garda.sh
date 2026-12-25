@@ -1022,6 +1022,9 @@ mut_U87() { mut_U86; }
 mut_U88() { mut_U86; }
 # I16: aceleasi hotarari trecute a doua oara nu primesc data si numele celei de azi
 mut_U89() { rd_compl "" REFLECTIE; python3 -I -B "$RDP" --hotaraste completari-corpus3-6.tsv pas998 test > /dev/null; }
+# pas256: un capitol declarat verificat fara al doilea cititor (cap7, pas255: greseala gasita dupa declarare)
+mut_T338() { awk -F'\t' 'BEGIN { OFS = "\t" } $1 == "corpus3-2" && $2 == "cap7" { $8 = "al doilea cititor: nefacut" } { print }' "$CV" > x && mv x "$CV"; }
+mut_T339() { awk -F'\t' 'BEGIN { OFS = "\t" } $1 == "corpus3-2" && $2 == "cap7" { $8 = "al doilea cititor: 5 din 6" } { print }' "$CV" > x && mv x "$CV"; }
 mut_U80() { rd_compl "" REFLECTIE; }
 mut_U81() { rd_compl 0123456789 REFLECTIE; }
 mut_U82() { rd_compl "" FAPT; }
@@ -1398,6 +1401,8 @@ t T334 PICA    "nu are termen de reverificare"     "[20] o afirmatie despre 2026
 t T335 PICA    "istoria corecturilor s-a schimbat" "[21] D11: o corectura stearsa din erori.tsv (pas254)"
 t T336 PICA    "fara motiv in randuri-iesite.tsv"  "[26] o propozitie stearsa din pagina, cu --scrie dupa (pas254)"
 t T337 PICA    "corpus3-2#prag.00: textul RO nu mai e" "[26] textul dinaintea primului capitol, schimbat (pas254)"
+t T338 PICA    "al doilea cititor nu l-a citit"    "[26] capitol declarat verificat fara al doilea cititor (pas256)"
+t T339 PICA    "al doilea cititor nu l-a citit"    "[26] al doilea cititor n-a gasit toate greselile puse (pas256)"
 t T279 TACE    "martorul din jurnal"              "martorul scos (pas227, B13): un amprenta-reguli.txt vechi in jurnal nu mai e citit"
 # ── pas205: uneltele din afara garzii (index.sh, capitol.sh) ─────────────
 # pas252 (C2): martorii intreaba forma, nu cifra continutului — U00 si U03 picau din pas249 (8 marcaje -> 10)

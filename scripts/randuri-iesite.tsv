@@ -1,3 +1,25 @@
 # randuri-iesite.tsv (pas254) — randurile sterse din pagini.  Le scrie randuri.py --scrie, cand un capitol ramane cu
 # mai putine randuri; motivul il scrie cine a sters.  Verificat de [26].
 # Coloane (TAB):  document  nr  ro  no  fel  motiv
+corpus3-2	cap4.26	363551114f	590e04aaad	TITLU	text rescris, aprobat de Bogdan pe 25 dec. (B1-B8, C1-C7); caseta redenumita in NO
+corpus3-2	cap8.37	363551114f	590e04aaad	TITLU	text rescris, aprobat de Bogdan pe 25 dec. (B1-B8, C1-C7); caseta redenumita in NO
+corpus3-2	cap3.38	38f0db2fec	-	-	text rescris, aprobat de Bogdan pe 25 dec. (B1-B8, C1-C7); caseta redenumita in NO
+corpus3-2	cap3.39	8d9d427068	-	-	text rescris, aprobat de Bogdan pe 25 dec. (B1-B8, C1-C7); caseta redenumita in NO
+corpus3-2	cap3.40	4f47b47adf	-	-	text rescris, aprobat de Bogdan pe 25 dec. (B1-B8, C1-C7); caseta redenumita in NO
+corpus3-2	cap3.49	4db02c69fc	-	-	text rescris, aprobat de Bogdan pe 25 dec. (B1-B8, C1-C7); caseta redenumita in NO
+corpus3-2	cap3.50	a87e900e0a	-	-	text rescris, aprobat de Bogdan pe 25 dec. (B1-B8, C1-C7); caseta redenumita in NO
+corpus3-2	cap3.51	ce99ce874f	-	-	text rescris, aprobat de Bogdan pe 25 dec. (B1-B8, C1-C7); caseta redenumita in NO
+corpus3-2	cap3.66	6190c3ce95	-	-	text rescris, aprobat de Bogdan pe 25 dec. (B1-B8, C1-C7); caseta redenumita in NO
+corpus3-2	cap4.08	43996d8b73	1cb14a0332	-	text rescris, aprobat de Bogdan pe 25 dec. (B1-B8, C1-C7); caseta redenumita in NO
+corpus3-2	cap4.09	656d119f1a	37c0b19d11	-	text rescris, aprobat de Bogdan pe 25 dec. (B1-B8, C1-C7); caseta redenumita in NO
+corpus3-2	cap4.11	ead6b2d3a2	19ab20ea5b	-	text rescris, aprobat de Bogdan pe 25 dec. (B1-B8, C1-C7); caseta redenumita in NO
+corpus3-2	cap4.22	513be3c9b5	4a4a86dbed	-	text rescris, aprobat de Bogdan pe 25 dec. (B1-B8, C1-C7); caseta redenumita in NO
+corpus3-2	cap8.06	90ebbaa06e	7dbd625cb6	-	text rescris, aprobat de Bogdan pe 25 dec. (B1-B8, C1-C7); caseta redenumita in NO
+corpus3-2	cap8.11	16f87fd1c7	b216063700	-	text rescris, aprobat de Bogdan pe 25 dec. (B1-B8, C1-C7); caseta redenumita in NO
+corpus3-2	cap8.15	29ad6623b7	d9f7342e2e	-	text rescris, aprobat de Bogdan pe 25 dec. (B1-B8, C1-C7); caseta redenumita in NO
+corpus3-2	cap8.19	5cd8d29429	67acff37d0	INTERPRETARE	text rescris, aprobat de Bogdan pe 25 dec. (B1-B8, C1-C7); caseta redenumita in NO
+corpus3-2	cap8.20	81fbad1de6	-	-	text rescris, aprobat de Bogdan pe 25 dec. (B1-B8, C1-C7); caseta redenumita in NO
+corpus3-2	cap8.21	eb8aa84e5f	-	-	text rescris, aprobat de Bogdan pe 25 dec. (B1-B8, C1-C7); caseta redenumita in NO
+corpus3-2	cap8.24	9f9f94b1cc	a24fb8d9dc	-	text rescris, aprobat de Bogdan pe 25 dec. (B1-B8, C1-C7); caseta redenumita in NO
+corpus3-2	cap8.35	2bdbd3c601	d4e1818610	-	text rescris, aprobat de Bogdan pe 25 dec. (B1-B8, C1-C7); caseta redenumita in NO
+corpus3-2	cap8.39	d414c1e0d5	7f0ba066fb	-	text rescris, aprobat de Bogdan pe 25 dec. (B1-B8, C1-C7); caseta redenumita in NO
