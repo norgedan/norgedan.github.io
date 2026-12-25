@@ -268,8 +268,10 @@ RDP=norgedan.github.io/scripts/randuri.py
 randuri_zi() {
   python3 -I -B "$RDP" --scrie > /dev/null 2>&1
   for rz in norgedan.github.io/scripts/randuri/*.tsv; do
-    awk -F'\t' 'BEGIN { OFS = "\t"; while ((getline l < "norgedan.github.io/scripts/afirmatii.tsv") > 0) { split(l, x, "\t"); e[x[1]] = x[2] } }
-      $6 == "SCHIMBAT" { $6 = "pas999:test"; if ($1 ~ /\.NO$/) $4 = "NO"; else if ($5 != "-") $4 = e[$5]; else { $4 = "REFLECTIE"; $5 = "motiv: rand pus de test" } } { print }' "$rz" > x && mv x "$rz"
+    awk -F'\t' 'BEGIN { OFS = "\t"; while ((getline l < "norgedan.github.io/scripts/afirmatii.tsv") > 0) { split(l, x, "\t"); e[x[1]] = x[2] }
+        while ((getline l < "norgedan.github.io/scripts/surse-randuri.tsv") > 0) { split(l, x, "\t"); sr[x[1]] = 1 }   # pas254 (T142): randul care are surse ramane FAPT
+        doc = ARGV[1]; sub(/.*\//, "", doc); sub(/\.tsv$/, "", doc) }
+      $6 == "SCHIMBAT" { $6 = "pas999:test"; if ($1 ~ /\.NO$/) $4 = "NO"; else if ($5 != "-") $4 = e[$5]; else if ((doc "#" $2) in sr) { $4 = "FAPT"; $5 = "rand" } else { $4 = "REFLECTIE"; $5 = "motiv: rand pus de test" } } { print }' "$rz" > x && mv x "$rz"
   done
   python3 -I -B "$RDP" --scrie > /dev/null 2>&1; :; }
 # o clasa care doar incepe cu "verse" nu e citat biblic: nu se confrunta
@@ -932,7 +934,7 @@ mut_T312() { awk -F'\t' 'BEGIN { OFS = "\t" } $1 == "I08" { $8 = 4; $9 = "-" } {
 RDD=norgedan.github.io/scripts/randuri
 rd_pune() { awk -F'\t' -v n="$2" -v f="$3" -v d="$4" -v h="$5" 'BEGIN { OFS = "\t" } $1 == n { $4 = f; $5 = d; $6 = h } { print }' "$RDD/$1.tsv" > x && mv x "$RDD/$1.tsv"; }
 # primul rand nehotarat al documentului; rd_cifra: primul care are o cifra in text (din lotul fisei)
-rd_primul() { awk -F'\t' '$6 == "-" && $1 !~ /\.NO$/ { print $1; exit }' "$RDD/$1.tsv"; }
+rd_primul() { awk -F'\t' '$6 == "-" && $1 !~ /\.NO$/ && $1 != "prag.00" { print $1; exit }' "$RDD/$1.tsv"; }
 # D1 din auditul de pe 24 dec.: intelesul intors intr-un capitol neverificat, la primul rand nehotarat al
 # documentului: un cuvant in plus in propozitia lui (fara sa caute un text anume al paginii)
 rd_strica() { python3 -I -B - "$RDP" "$1" <<'PY'
@@ -979,6 +981,47 @@ mut_T325() { rd_pune corpus3-2 "$(rd_primul corpus3-2)" VERSET - pas999:masina; 
 mut_T326() { rd_pune corpus3-2 "$(rd_primul corpus3-2)" NAVIGARE - pas999:masina; }
 mut_T327() { awk -F'\t' 'BEGIN { OFS = "\t" } !/^#/ { gsub(/[0-9]/, "0", $6) } { print }' norgedan.github.io/scripts/surse-randuri.tsv > x && mv x norgedan.github.io/scripts/surse-randuri.tsv; }
 mut_U83() { rd_compl "" FAPT; awk -F'\t' 'BEGIN { OFS = "\t" } { $8 = "afirmatia iran-razboi-2026; proba suitei, fara legatura" } { print }' completari-corpus3-6.tsv > x && mv x completari-corpus3-6.tsv; }
+# ── pas254 (C100): sursa, pagina pastrata, omul, timpul ──────────────────────
+HS=norgedan.github.io/scripts
+# D7: prima sursa S, trecuta P, fara nicio alta schimbare
+mut_T328() { awk -F'\t' 'BEGIN { OFS = "\t" } !/^#/ && !f && $2 == "S" { $2 = "P"; f = 1 } { print }' $HS/surse.tsv > x && mv x $HS/surse.tsv; }
+mut_T329() { rm $HS/domenii-primare.tsv; }
+mut_T330() { echo 000000000000 >> $HS/citate-pornire.txt; }
+# D5: toate NEGASIT rescrise GASIT; la Bogdan jurnalul e langa hub, cu arhivele paginilor
+gasit_mana() { awk -F'\t' 'BEGIN { OFS = "\t" } $3 == "NEGASIT" { $3 = "GASIT" } { print }' $HS/citate.tsv > x && mv x $HS/citate.tsv; }
+mut_T331() { gasit_mana; mkdir -p norgedan-jurnal/citiri; }
+# aceeasi pagina e in arhiva, dar fara citat: un rand GASIT nou, cu suma paginii din arhiva
+citat_arh() { mkdir -p norgedan-jurnal/citiri d; printf '<html><body><p>%s</p></body></html>' "Pagina de proba a suitei spune ca marea este albastra si adanca. Restul articolului, ca pagina sa aiba text destul pentru cititor." > d/001.brut
+  sb=$( { sha256sum d/001.brut 2> /dev/null || sha256 -q d/001.brut; } | cut -d' ' -f1); (cd d && tar czf ../norgedan-jurnal/citiri/citiri-proba.tar.gz 001.brut)
+  printf 'https://exemplu.test/a\t%s\tGASIT\t2026-12-24\t%s\n' "$1" "$sb" > noi.tsv; }
+mut_U84() { citat_arh "marea este albastra si adanca"; }
+mut_U85() { citat_arh "marea este verde si adanca"; }
+# D12: termene depasite cu mult peste 14 zile, la o afirmatie si la un eveniment; o afirmatie din 2026 fara termen
+mut_T332() { mut_U40; }
+mut_T333() { mut_U47; }
+mut_T334() { awk -F'\t' 'BEGIN { OFS = "\t" } !/^#/ && !f && $2 == "FAPT" && $6 ~ /2026/ && $8 ~ /^20/ { $8 = "-"; f = 1 } { print }' $HS/afirmatii.tsv > x && mv x $HS/afirmatii.tsv; }
+# D11: o corectura stearsa
+mut_T335() { awk '!/^#/ && !f && NF { f = 1; next } { print }' $HS/erori.tsv > x && mv x $HS/erori.tsv; }
+# un rand nehotarat sters din RO si din registru, cu --scrie dupa: iese doar cu motiv
+mut_T336() { python3 -I -B - "$RDP" <<'PY'
+import importlib.util, os, sys
+sys.dont_write_bytecode = True
+s = importlib.util.spec_from_file_location('r', sys.argv[1]); R = importlib.util.module_from_spec(s); s.loader.exec_module(R)
+m = [c for c in R.F.tsv(R.AICI + '/documente.tsv', 7) if c[0] == 'corpus3-2'][0]
+cale = os.path.join(R.AICI, '..', '..', m[2], m[3]); t = open(cale, encoding='utf-8').read()
+for x in R.pagina('corpus3-2'):
+    if x[0] == 'cap7' and not x[4] and not x[5] and len(x[7]) > 40 and t.count(x[7]) == 1:
+        open(cale, 'w', encoding='utf-8').write(t.replace(x[7], '')); break
+PY
+  python3 -I -B "$RDP" --scrie > /dev/null 2>&1; }
+# textul dinaintea primului capitol: un cuvant in plus in introducere
+mut_T337() { rep norgedan.github.io/corpus3/ro/2-lumea-in-2026-ro.html 's|<h1>|<h1>Proba |'; }
+# D4: aprobarea omului scrisa de Claude intr-un patch
+mut_U86() { printf 'diff --git a/scripts/surse.tsv b/scripts/surse.tsv\nnew file mode 100644\n--- /dev/null\n+++ b/scripts/surse.tsv\n@@ -0,0 +1 @@\n+proba\tP\thttps://exemplu.test/a\t2026-12-24\tbogdan\tcitat\n' > om.patch; }
+mut_U87() { mut_U86; }
+mut_U88() { mut_U86; }
+# I16: aceleasi hotarari trecute a doua oara nu primesc data si numele celei de azi
+mut_U89() { rd_compl "" REFLECTIE; python3 -I -B "$RDP" --hotaraste completari-corpus3-6.tsv pas998 test > /dev/null; }
 mut_U80() { rd_compl "" REFLECTIE; }
 mut_U81() { rd_compl 0123456789 REFLECTIE; }
 mut_U82() { rd_compl "" FAPT; }
@@ -1345,6 +1388,16 @@ t T324 PICA    "randurile nu s-au putut verifica"  "[26] santinela: randuri.py g
 t T325 PICA    "nu e intr-un bloc de verset"       "[26] o propozitie obisnuita trecuta VERSET (pas253)"
 t T326 PICA    "trecut NAVIGARE, dar e text"       "[26] o propozitie obisnuita trecuta NAVIGARE (pas253)"
 t T327 PICA    "nu e in dovada randului"           "[26] cifra unui rand nu e in citatul lui (pas253)"
+t T328 PICA    "nu e in domenii-primare.tsv"       "[20] D7: o sursa S trecuta P (pas254, C100)"
+t T329 PICA    "sursele primare nu pot fi verificate" "[20] santinela: domenii-primare.tsv lipseste (pas254)"
+t T330 PICA    "citate-pornire.txt s-a schimbat"   "[20] lista de pornire a citatelor, schimbata (pas254)"
+t T331 PICA    "pagina nu e in nicio arhiva"       "[20] D5: NEGASIT rescris GASIT de mana (pas254)"
+t T332 PICA    "termenul 2020-01-01 e depasit"     "[20] D12: termenul unei afirmatii, depasit de peste 14 zile (pas254)"
+t T333 PICA    "evenimentul „abu-dhabi-2026-11”: termenul 2020-01-01 e depasit" "[20] D12: termenul unui eveniment, depasit de peste 14 zile (pas254)"
+t T334 PICA    "nu are termen de reverificare"     "[20] o afirmatie despre 2026 ramasa fara termen (pas254)"
+t T335 PICA    "istoria corecturilor s-a schimbat" "[21] D11: o corectura stearsa din erori.tsv (pas254)"
+t T336 PICA    "fara motiv in randuri-iesite.tsv"  "[26] o propozitie stearsa din pagina, cu --scrie dupa (pas254)"
+t T337 PICA    "corpus3-2#prag.00: textul RO nu mai e" "[26] textul dinaintea primului capitol, schimbat (pas254)"
 t T279 TACE    "martorul din jurnal"              "martorul scos (pas227, B13): un amprenta-reguli.txt vechi in jurnal nu mai e citit"
 # ── pas205: uneltele din afara garzii (index.sh, capitol.sh) ─────────────
 # pas252 (C2): martorii intreaba forma, nu cifra continutului — U00 si U03 picau din pas249 (8 marcaje -> 10)
@@ -1439,6 +1492,12 @@ u U80 TRECE   "1 randuri hotarate (pas999:test), 0 neprimite" "randuri.py --hota
 u U81 PICA    "textul s-a schimbat de la hotarare" "randuri.py --hotaraste: o hotarare luata pe alt text nu intra (pas252)"  "randuri.py --hotaraste completari-corpus3-6.tsv pas999 test"
 u U82 PICA    "fara dovada destula"            "randuri.py --hotaraste: un FAPT fara sursa nu intra (pas252)"  "randuri.py --hotaraste completari-corpus3-6.tsv pas999 test"
 u U83 TRECE   "1 randuri hotarate (pas999:test), 0 neprimite" "randuri.py --hotaraste: dovada unui FAPT nemarcat e o afirmatie din registru (pas253)"  "randuri.py --hotaraste completari-corpus3-6.tsv pas999 test"
+u U84 TRECE   "regasite in 1 arhive"            "citeste-sursa.py --arhive: un GASIT nou se regaseste in arhiva lui (pas254, C100)"  "citeste-sursa.py --arhive norgedan-jurnal/citiri noi.tsv norgedan.github.io/scripts/citate-pornire.txt"
+u U85 PICA    "arhiva nu are citatul"           "citeste-sursa.py --arhive: pagina e in arhiva, citatul nu (pas254)"  "citeste-sursa.py --arhive norgedan-jurnal/citiri noi.tsv norgedan.github.io/scripts/citate-pornire.txt"
+u U86 PICA    "scrie 1 randuri in numele omului" "aplica.sh: D4, un patch care scrie „bogdan” e oprit, cu lista (pas254, C100)"  "aplica.sh corpus om.patch 825de2cec6ac21a26970d36ec64a97f5fda588d7f5f10c70392d17f9944282e1"
+u U87 PICA    "confirmate cu --om"              "aplica.sh: aceleasi randuri, confirmate cu --om 1, trec de 1c (se opreste abia la „# raw:”, pe care proba nu-l are) (pas254)"  "aplica.sh corpus om.patch 825de2cec6ac21a26970d36ec64a97f5fda588d7f5f10c70392d17f9944282e1 --om 1"
+u U88 PICA    "scrie 1 randuri in numele omului" "aplica.sh: --om cu alta cifra decat cea din lista nu trece (pas254)"  "aplica.sh corpus om.patch 825de2cec6ac21a26970d36ec64a97f5fda588d7f5f10c70392d17f9944282e1 --om 2"
+u U89 PICA    "1 hotarari erau deja in registru" "randuri.py --hotaraste: aceeasi hotarare a doua oara nu primeste data de azi (pas254, I16)"  "randuri.py --hotaraste completari-corpus3-6.tsv pas999 test"
 u U79 PICA    "mutatia n-a schimbat nimic"     "teste-garda.sh: --mutatii gaseste un test ramas in urma codului — cazul T270 (pas246)"  "teste-garda.sh --mutatii T270"
 echo ""
 if [ -n "$MUTATII" ]; then

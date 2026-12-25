@@ -1,5 +1,6 @@
 # corpus-05.tsv — registrul randurilor (scripts/randuri.py); se scrie doar cu --scrie si --hotaraste
 # nr	ro	no	fel	dovada	hotarat
+prag.00	91f0b7a774	9b159620ab	-	-	-
 pamantul-viu.00	5cbb1e73f3	94b6dd80b7	TITLU	-	pas252:masina
 pamantul-viu.01	ee2a55b083	-	VERSET	-	pas253:masina
 pamantul-viu.02	57166e4a73	-	VERSET	-	pas253:masina

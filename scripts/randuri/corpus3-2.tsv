@@ -1,5 +1,6 @@
 # corpus3-2.tsv — registrul randurilor (scripts/randuri.py); se scrie doar cu --scrie si --hotaraste
 # nr	ro	no	fel	dovada	hotarat
+prag.00	ff18f58227	b88fc0fde3	-	-	-
 cap1.00	5ad6f79e98	c7ee4148f0	TITLU	-	pas252:masina
 cap1.01	32b03fa9e6	-	REFLECTIE	motiv: aprobat 19 dec.	pas253:claude
 cap1.02	cfdad2243b	-	REFLECTIE	motiv: aprobat 19 dec.	pas253:claude
@@ -18,7 +19,7 @@ cap1.14	858759ba8d	-	TITLU	motiv: aprobat 19 dec.	pas253:claude
 cap1.15	b8fdef39cc	-	FAPT	saxonia-anhalt-2026	pas253:claude
 cap1.16	7f57581beb	-	ESTIMARE	pierderi-rusia-dec-2026; motiv: rotunjire a cifrei 1.694.757 din afirmatie	pas253:claude
 cap1.17	e6327df08e	-	ESTIMARE	pierderi-rusia-dec-2026	pas252:masina
-cap1.18	0e3ee4e4c8	-	-	-	-
+cap1.18	0e3ee4e4c8	-	ESTIMARE	crink-ponderi; motiv: 50 inseamna jumatate, cum scrie in afirmatie	pas254:claude
 cap1.19	351363680a	-	TITLU	-	pas252:masina
 cap1.20	e277160f5a	-	REFLECTIE	motiv: aprobat 19 dec.	pas253:claude
 cap1.21	70f130ca8f	-	REFLECTIE	motiv: aprobat 19 dec.	pas253:claude

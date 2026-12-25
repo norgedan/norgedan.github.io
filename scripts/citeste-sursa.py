@@ -21,6 +21,9 @@ Citirea in lot (pas237, C73) - o comanda la Bogdan, un singur atasament, oricate
       Cu CITATE.tsv (pas246), scrie acolo ce a gasit: din el [20] spune DOVEDIT, CITIT sau DECLARAT.
       SURSE.tsv are forma lui scripts/surse.tsv (6 coloane).  Intai suma fiecarui fisier din
       arhiva, apoi fiecare citat cu o adresa din arhiva: cautat in octetii primiti, fara retea.
+  python3 -I citeste-sursa.py --arhive FOLDER CITATE.tsv PORNIRE.txt      (pas254, chemat de [20])
+      Fiecare citat GASIT care nu e in lista inghetata trebuie sa se gaseasca iar, fara retea, intr-o arhiva
+      din FOLDER: aceeasi pagina (suma din CITATE.tsv), acelasi citat.  Un GASIT scris de mana e prins.
   Iesire: 0 = tot ce s-a cerut e citit sau gasit; 1 = ceva nu (se spune ce); 2 = folosire gresita.
   Nimic confruntat nu e niciodata „bine”: zero citate = iesire 1.
 
@@ -501,6 +504,38 @@ def confrunta(arhiva, surse, spune=print, citate=None):
         spune(f'scris: {citate}, {scrie_citate(citate, noi)} citate')
     return 1 if nn else 0
 
+def arhive(folder, citate, pornire, spune=print):
+    vechi = {l.strip() for l in open(pornire, encoding='utf-8') if l.strip() and l[0] != '#'}
+    if not vechi:
+        raise SystemExit('NU: lista de pornire a citatelor e goala')
+    noi = [c for c in randuri(citate, 5) if c[2] == 'GASIT' and hashlib.sha256('\t'.join(c).encode()).hexdigest()[:12] not in vechi]
+    if folder == '-':   # GitHub Actions sau Claude: arhivele stau doar in jurnalul privat
+        spune(f'OK       {len(noi)} citate noi GASIT; arhivele paginilor nu sunt aici (jurnalul privat) — le confrunta garda lui Bogdan'); return 0
+    robot, pag, cauta_ = semne_robot(), {}, {c[4] for c in noi}
+    nume = sorted(x for x in os.listdir(folder) if x.endswith('.tar.gz')) if os.path.isdir(folder) else []
+    for x in nume if cauta_ else []:
+        with tarfile.open(os.path.join(folder, x), 'r:gz') as a:
+            ch, gasite = {}, []
+            for i in a:
+                if i.isfile() and i.size <= 8 * MAX and os.path.basename(i.name) == 'sume.tsv':
+                    ch = {l.split('\t')[0]: l.split('\t')[5] for l in a.extractfile(i).read().decode('utf-8').split('\n') if l.count('\t') == 8 and l[0] != '#'}
+                if i.isfile() and i.name.endswith('.brut') and i.size <= 8 * MAX:
+                    b = a.extractfile(i).read()
+                    if suma(b) in cauta_:
+                        gasite.append((os.path.basename(i.name)[:-5], b))
+        for n, b in gasite:
+            pag[suma(b)] = (b, ch.get(n, '-'))
+    rau = 0
+    for url, cit, _, zi, sb in noi:
+        if sb not in pag:
+            rau += 1; spune(f'PROBLEMA citate.tsv: GASIT, dar pagina nu e in nicio arhiva din norgedan-jurnal/citiri — {url}'); continue
+        raw, text, _ = text_din(pag[sb][0], '' if pag[sb][1] == '-' else pag[sb][1])
+        if verdict(cit, raw, text, robot) != 'GASIT':
+            rau += 1; spune(f'PROBLEMA citate.tsv: GASIT, dar arhiva nu are citatul — {url}: {cit[:80]}')
+    if not rau:
+        spune(f'OK       {len(noi)} citate noi GASIT, regasite in {len(nume)} arhive; {len(vechi)} dinainte de arhive')
+    return 1 if rau else 0
+
 def proba_lot():
     """Citirea in lot, pe pagini false, fara retea: (descriere, a trecut?)."""
     plin = '<p>' + 'Restul articolului, ca pagina sa aiba text. ' * 8 + '</p>'
@@ -602,6 +637,8 @@ def main():
         return lot(sys.argv[2], sys.argv[3] if len(sys.argv) == 4 else None)
     if sys.argv[1] == '--confrunta' and len(sys.argv) in (4, 5):
         return confrunta(sys.argv[2], sys.argv[3], citate=sys.argv[4] if len(sys.argv) == 5 else None)
+    if sys.argv[1] == '--arhive' and len(sys.argv) == 5:
+        return arhive(*sys.argv[2:])
     if sys.argv[1].startswith('-'):
         print(__doc__); return 2
     url, termeni = sys.argv[1], sys.argv[2:]

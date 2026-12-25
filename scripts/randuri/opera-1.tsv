@@ -1,5 +1,6 @@
 # opera-1.tsv — registrul randurilor (scripts/randuri.py); se scrie doar cu --scrie si --hotaraste
 # nr	ro	no	fel	dovada	hotarat
+prag.00	f632dfa8af	b491035a10	-	-	-
 cap1.00	51e1ff6f4d	ee92d4885e	TITLU	-	pas252:masina
 cap1.01	0151b8112e	2bc4decbbe	-	-	-
 cap1.02	306df55735	c520f3f320	-	-	-

@@ -1,5 +1,6 @@
 # limba-ro-final-1.tsv — registrul randurilor (scripts/randuri.py); se scrie doar cu --scrie si --hotaraste
 # nr	ro	no	fel	dovada	hotarat
+prag.00	8be3546851	3d45f2286b	-	-	-
 cap1.00	d4cb823473	fd9da4d712	TITLU	-	pas252:masina
 cap1.01	4c11125a47	-	-	-	-
 cap1.02	445b0198cd	-	-	-	-

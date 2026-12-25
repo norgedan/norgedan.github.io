@@ -1,5 +1,6 @@
 # corpus3-6.tsv — registrul randurilor (scripts/randuri.py); se scrie doar cu --scrie si --hotaraste
 # nr	ro	no	fel	dovada	hotarat
+prag.00	1c4dc59486	21268bb895	-	-	-
 cap1.00	2eeda06eda	aa9f9f28b1	TITLU	-	pas252:masina
 cap1.01	5c227d514d	-	-	-	-
 cap1.02	03d291c0e0	-	-	-	-

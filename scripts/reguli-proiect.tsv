@@ -68,7 +68,7 @@ R28	regula	La sursa sta actul insusi, nu presa	U:tablou.sh om	-	vie	2	1026836804
 R29	regula	Ordinea la aplicare: toate commit-urile, apoi push-urile, hub-ul ultimul	om	-	vie	4	1399385714-621
 R30	regula	Regula in trei trepte pentru orice fapt; nicio sursa slaba (13 dec.), cu sursele respinse; cine citeste (15 dec.): Claude in lot, refuzurile in browserul lui Bogdan	G[20] U:citeste-sursa.py om	-	vie	2	3685814597-1694
 R31	regula	Propunerile, separat, la fiecare predare	om	-	vie	4	4092917111-359
-R32	regula	Dovedit, nu declarat: metoda (cinci intrebari la orice rau, trei stari la orice bun, al doilea cititor) si lantul de opt verigi; un standard fara verificare si test nu e adoptat (pas245)	G[20] G[21] G[18] G[26] U:citeste-sursa.py om	T297 T298 T299 T302 T304 T307 T308 T309 T310 T311 T312 U79 T315	vie	2	3812757001-1933
+R32	regula	Dovedit, nu declarat: metoda (cinci intrebari la orice rau, trei stari la orice bun, al doilea cititor) si lantul de opt verigi; un standard fara verificare si test nu e adoptat (pas245)	G[20] G[21] G[18] G[26] U:citeste-sursa.py om	T297 T298 T299 T302 T304 T307 T308 T309 T310 T311 T312 U79 T315 T328 T331 T332 T333 T335	vie	2	4264046113-2017
 R33	regula	Ce nu e scris in repo nu exista	om	-	vie	4	3534399472-506
 R34	regula	Atasamentul se verifica, nu se crede	U:pornire.sh om	-	vie	1	859955223-309
 R35	regula	Pornirea unei discutii noi; folderul de atasamente (Downloads/atasamente, din pas220); pornire.sh (din pas231)	U:pornire.sh om	U60 U61 U62 U63 U64 U65 U66 U67	vie	1	558854490-2266

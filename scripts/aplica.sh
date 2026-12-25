@@ -17,7 +17,11 @@
 # chiar tiparele sau testele lor le contine legitim: atunci ATENTIE e de asteptat.
 # Commit-ul si push-ul raman ale lui Bogdan: scriptul doar pregateste si spune ce a vazut.
 # Portabil POSIX: OpenBSD (sha256 -q) si Linux (sha256sum).
-[ $# -eq 3 ] || { echo "utilizare: sh $0 <repo> <patch> <sha256>" >&2; exit 2; }
+# pas254 (C100, D4): un patch care scrie in numele omului — „bogdan” la cine a citit sau a hotarat,
+# „aprobat” la un efect sau la un subiect — se opreste, cu lista.  Daca le-ai hotarat chiar tu, aceeasi
+# comanda se da din nou cu  --om N  la sfarsit, N = numarul lor din lista.
+{ [ $# -eq 3 ] || { [ $# -eq 5 ] && [ "$4" = --om ]; }; } || { echo "utilizare: sh $0 <repo> <patch> <sha256> [--om N]" >&2; exit 2; }
+om=${5:-0}
 r=$1; p=$2; h=$3
 case $p in /*) ;; *) p=$(pwd)/$p ;; esac
 # pas135: a doua oara (pas108, pas134) s-a dat numele repo-ului in loc de cale.  Nu ghicim
@@ -69,6 +73,28 @@ if [ -s "$tm/adaugat" ]; then
 else
   echo "ok   1b. patch-ul nu adauga linii"
 fi
+LC_ALL=C awk -F'\t' '
+  function om(f, s,   c, n) { n = split(s, c, "\t")
+    if (f ~ /scripts\/surse(-randuri)?\.tsv$/ && n == 6 && c[5] != "claude") return c[1] "\t" c[3] "\t" c[5] "\t" c[6]
+    if (f ~ /scripts\/randuri\/[^\/]*\.tsv$/ && n == 6 && c[6] ~ /:/ && c[6] !~ /:(claude|masina)$/) return c[2] "\t" c[3] "\t" c[4] "\t" c[6]
+    if (f ~ /scripts\/efecte\.tsv$/ && n == 7 && c[6] == "aprobat") return c[1] "\t" c[2] "\t" c[3] "\taprobat"
+    if (f ~ /scripts\/afirmatii-subiecte\.tsv$/ && c[n] == "aprobat") return c[1] "\t" c[2] "\t" c[3] "\taprobat"
+    return "" }
+  /^diff --git / { d = 1; f = ""; next }
+  d && /^\+\+\+ / { f = $0; sub(/^\+\+\+ (b\/)?/, "", f); next }
+  d && /^--- / { next }
+  d && /^[-+]/ { k = om(f, substr($0, 2)); if (k == "") next
+    if (substr($0, 1, 1) == "-") v[f SUBSEP k]++; else { a[++n] = f SUBSEP k } }
+  END { for (i = 1; i <= n; i++) { if (v[a[i]] > 0) { v[a[i]]--; continue } split(a[i], x, SUBSEP); gsub(/\t/, " | ", x[2]); print x[1] ": " substr(x[2], 1, 150) } }' "$p" > "$tm/om"
+nom=$(wc -l < "$tm/om" | tr -d ' ')
+if [ "$nom" != "$om" ]; then
+  if [ "$nom" -gt 0 ]; then
+    echo "NU: patch-ul scrie $nom randuri in numele omului — nimic nu s-a schimbat:"; head -n 40 "$tm/om" | sed 's/^/    /'
+    echo "    Le-ai citit sau aprobat chiar tu? Aceeasi comanda, cu  --om $nom  la sfarsit.  Altfel spune-i lui Claude."
+  else echo "NU: --om $om, dar patch-ul nu scrie nimic in numele omului"; fi
+  exit 1
+fi
+[ "$nom" -gt 0 ] && echo "ok   1c. $nom randuri in numele omului, confirmate cu --om"
 if [ -n "$(git -C "$r" status --short)" ]; then
   echo "NU: $r are modificari necomise — te opresti si spui:"; git -C "$r" status --short; exit 1
 fi

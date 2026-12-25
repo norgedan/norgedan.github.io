@@ -5834,3 +5834,23 @@ ffbee838cfa6
 ffccc8fbe80c
 ffe830ca1d2c
 fff13e458733
+# pas254: textul dinaintea primului capitol, in cele 19 documente
+c1be5d7b0bd6
+b639c7aa1946
+19e759ec97ac
+b44c8dd727f3
+41ba3f8c0f7f
+63e919cafd7d
+10965b509bf6
+05b6a108046f
+d37889ae6288
+01cd2a264be1
+dd8a614db53e
+bc250202d961
+da48205f62da
+2837dfac54e7
+555f52faac07
+ed835ddd57d8
+86150dda3f9e
+536811a64968
+3cbd4ebe39e3

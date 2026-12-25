@@ -24,6 +24,13 @@ if [ ! -f "$ERORI" ]; then
   problema "lipseste scripts/erori.tsv"
 else
   grep -v '^#' "$ERORI" | grep -v '^[[:space:]]*$' > "$W/r21.er"
+  # pas254 (D11): o corectura stearsa trecea.  Primele 359 de randuri sunt inghetate, cu suma aici, sub
+  # sigiliu; randurile noi vin dupa ele (la o resigilare, cifra si suma pot urca).
+  ERORI_N=359
+  ERORI_SHA=8f0f2a249f99505872af7a05713a733b573763d73cf34d13138252179e8bcfe2
+  head -n "$ERORI_N" "$W/r21.er" > "$W/r21.ei"
+  if command -v sha256 > /dev/null 2>&1; then a=$(sha256 -q "$W/r21.ei"); else a=$(sha256sum "$W/r21.ei" | cut -d' ' -f1); fi
+  [ "$a" = "$ERORI_SHA" ] || problema "[21] istoria corecturilor s-a schimbat: primele $ERORI_N de randuri din erori.tsv nu mai sunt cele de la pas254 — o corectura nu se sterge si nu se rescrie, se adauga alta"
   # santinela: fara lista ancorelor din [18], verificarea ancorelor n-ar vedea nimic
   [ -s "$W/capanc" ] || problema "[21] lista ancorelor capitolelor (din [18]) e goala — ancorele din erori.tsv nu pot fi verificate"
   awk -F'\t' -v MF="$W/m" -v AF="$W/capanc" '

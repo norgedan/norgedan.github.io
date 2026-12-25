@@ -4,6 +4,8 @@
 # Coloane (TAB):  fel  id  ce  stare  motiv
 #   fel     cifra   o cifra dintr-o afirmatie verificata, pe care niciun citat din surse.tsv n-o spune
 #           scurt   un capitol NO mult mai scurt decat perechea RO (text netradus?)
+#           termen  o afirmatie despre 2026 sau mai tarziu fara termen de reverificare (pas254): veche, sau
+#                   explicata („fapt incheiat” etc.)
 #   id      cifra: id-ul din afirmatii.tsv;  scurt: document#ancora RO
 #   ce      cifra: cifra, normalizata (1.701 = 1701; 43,8 = 43.8)
 #           scurt: propozitii%/cuvinte% NO fata de RO, la inregistrare; mai putin decat atat = PROBLEMA
@@ -222,3 +224,49 @@ scurt	corpus3-5#cap7	70/64	veche	-
 scurt	corpus3-5#concluzie	70/79	veche	-
 cifra	rusia-fond-lichid-2026	9700	explicata	sursa scrie 9.7 trillion, adica 9.700 de miliarde
 cifra	rusia-fond-lichid-2026	3600	explicata	sursa scrie 3.6 trillion, adica 3.600 de miliarde
+termen	iov-datare	-	veche	-
+termen	neshamah-frecventa	-	veche	-
+termen	rosia-montana	-	veche	-
+termen	petrol-1857	-	veche	-
+termen	delta-romania	-	veche	-
+termen	pelicani-delta	-	veche	-
+termen	romania-imuna	-	veche	-
+termen	galati-drona	-	veche	-
+termen	mythos-leak	-	veche	-
+termen	glasswing	-	veche	-
+termen	firefox-271	-	veche	-
+termen	nasteri-2025	-	veche	-
+termen	bacau-2026	-	veche	-
+termen	fable-mythos-iunie	-	veche	-
+termen	ungaria-alegeri-2026	-	veche	-
+termen	bulgaria-alegeri-2026	-	veche	-
+termen	romania-criza-2026	-	veche	-
+termen	criza-cost-imm	-	veche	-
+termen	interimat-record	-	veche	-
+termen	criza-2026-final	-	veche	-
+termen	harvard-rezilienta	-	veche	-
+termen	iran-beidou-shahed	-	veche	-
+termen	sea-shield-2026	-	veche	-
+termen	gas-lisbon-2026	-	veche	-
+termen	hub-marea-neagra	-	veche	-
+termen	ucraina-drone-2026	-	veche	-
+termen	ria-drone-2026	-	veche	-
+termen	pierderi-rusia-2026	-	veche	-
+termen	patriot-golf-2026	-	veche	-
+termen	saxonia-anhalt-2026	-	veche	-
+termen	chrupalla-trupe-2026	-	veche	-
+termen	ucraina-energie-2026	-	veche	-
+termen	galati-f16	-	veche	-
+termen	germania-strategie-2026	-	veche	-
+termen	alegeri-sua-2026	-	veche	-
+termen	maduro-capturat-2026	-	veche	-
+termen	iran-scrisoare-2026	-	veche	-
+termen	iran-fara-congres	-	veche	-
+termen	iran-evaluari-nucleare	-	veche	-
+termen	iran-internet-2026	-	veche	-
+termen	wef-riscuri-2026	-	veche	-
+termen	gaza-soldati-armistitiu	-	veche	-
+termen	rusia-munca-2026	-	veche	-
+termen	rusia-buget-plan-2026	-	veche	-
+termen	china-ormuz-2026	-	veche	-
+termen	china-thaad-2026	-	veche	-

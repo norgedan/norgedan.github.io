@@ -1,5 +1,6 @@
 # corpus-01.tsv — registrul randurilor (scripts/randuri.py); se scrie doar cu --scrie si --hotaraste
 # nr	ro	no	fel	dovada	hotarat
+prag.00	d2185fdeba	575072a616	-	-	-
 treime.00	4f49d28a5a	9ddb90e59a	TITLU	-	pas252:masina
 treime.01	2c0d25c564	8af0594eb1	-	-	-
 treime.02	d987b48e8e	c95249d04f	-	-	-

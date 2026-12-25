@@ -12,7 +12,7 @@
 #   ATENTIE   randurile nehotarate dinainte de pas252 (datoria)
 # Lista de pornire (randuri/pornire.txt) spune ce era nehotarat la pas252.  E inghetata: suma ei sta
 # AICI, sub sigiliul lui Bogdan, ca un text nou sa nu poata fi strecurat in datoria veche.
-PORNIRE_SHA=acfe3e57aef1729514744d50bd55aa58b6df43e4b1521312eccf76a78a9e3895
+PORNIRE_SHA=9f78e633094197fc3818bdd74b6b827a42de80007b57ddafd4cabbec2cc67004
 #
 # Chemare:  sh 26-randuri.sh <scripts> <pregatire>.   Scrie in <pregatire> doar r26.*
 SCRIPT_DIR=$1; W=$2

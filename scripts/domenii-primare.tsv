@@ -1,0 +1,136 @@
+# domenii-primare.tsv (pas254, C100) — site-urile de la care o sursa poate fi trecuta P (primara).  Citit de [20].
+# O sursa P de la un domeniu care nu e aici opreste push-ul: o publicatie nu devine primara schimband o litera.
+# Un domeniu nou intra cu motivul lui: institutia care masoara, documentul oficial, studiul original.
+#   La un domeniu cu presa sau comentarii (surse P si S) se scrie pagina intreaga, fara https:// si www.
+# Coloane (TAB):  domeniu  motiv
+admin.iea.org	in registru la pas254, motivul necercetat inca
+alphafold.ebi.ac.uk	in registru la pas254, motivul necercetat inca
+amnestyusa.org	in registru la pas254, motivul necercetat inca
+anthropic.com	in registru la pas254, motivul necercetat inca
+archive.org	in registru la pas254, motivul necercetat inca
+arxiv.org	in registru la pas254, motivul necercetat inca
+austria.representation.ec.europa.eu	in registru la pas254, motivul necercetat inca
+av-comparatives.org	in registru la pas254, motivul necercetat inca
+bem.fi	in registru la pas254, motivul necercetat inca
+bg.copernicus.org	in registru la pas254, motivul necercetat inca
+biblehub.com	in registru la pas254, motivul necercetat inca
+bkv.unifr.ch	in registru la pas254, motivul necercetat inca
+blueletterbible.org	in registru la pas254, motivul necercetat inca
+bofit.fi	in registru la pas254, motivul necercetat inca
+bundeswahlleiterin.de	in registru la pas254, motivul necercetat inca
+bvbvf1.bib-bvb.de	in registru la pas254, motivul necercetat inca
+calteches.library.caltech.edu	in registru la pas254, motivul necercetat inca
+carta.anthropogeny.org	in registru la pas254, motivul necercetat inca
+cas.org	in registru la pas254, motivul necercetat inca
+cbo.gov	in registru la pas254, motivul necercetat inca
+cbr.ru	in registru la pas254, motivul necercetat inca
+cdc.gov	in registru la pas254, motivul necercetat inca
+cisa.gov	in registru la pas254, motivul necercetat inca
+cloud.google.com	in registru la pas254, motivul necercetat inca
+collections.nlm.nih.gov	in registru la pas254, motivul necercetat inca
+congress.gov	in registru la pas254, motivul necercetat inca
+crl.ucsd.edu	in registru la pas254, motivul necercetat inca
+csis.org	in registru la pas254, motivul necercetat inca
+datatilsynet.no	in registru la pas254, motivul necercetat inca
+datazone.birdlife.org	in registru la pas254, motivul necercetat inca
+developingchild.harvard.edu	in registru la pas254, motivul necercetat inca
+digitalcommons.usf.edu	in registru la pas254, motivul necercetat inca
+documents.un.org	in registru la pas254, motivul necercetat inca
+doi.org	in registru la pas254, motivul necercetat inca
+dppa.un.org	in registru la pas254, motivul necercetat inca
+ec.europa.eu	in registru la pas254, motivul necercetat inca
+ecdc.europa.eu	in registru la pas254, motivul necercetat inca
+echr.coe.int	in registru la pas254, motivul necercetat inca
+ecoi.net	in registru la pas254, motivul necercetat inca
+emro.who.int	in registru la pas254, motivul necercetat inca
+eprints.lancs.ac.uk	in registru la pas254, motivul necercetat inca
+escholarship.org	in registru la pas254, motivul necercetat inca
+euda.europa.eu	in registru la pas254, motivul necercetat inca
+eur-lex.europa.eu	in registru la pas254, motivul necercetat inca
+euronatur.org	in registru la pas254, motivul necercetat inca
+forest.eea.europa.eu	in registru la pas254, motivul necercetat inca
+formiche.net	publicatie: P doar pentru ce a declarat sau a cercetat ea insasi
+ftp.ineteconomics.org	in registru la pas254, motivul necercetat inca
+g4media.ro/wp-content/uploads/2024/12/Decizia-CCR-anulare-alegeri-prezidentiale.pdf	pagina exacta, nu domeniul: acolo stau si surse S (pas254)
+genome.gov	in registru la pas254, motivul necercetat inca
+govinfo.gov	in registru la pas254, motivul necercetat inca
+grignoux.be	in registru la pas254, motivul necercetat inca
+gwern.net	in registru la pas254, motivul necercetat inca
+hal.inrae.fr	in registru la pas254, motivul necercetat inca
+health.ec.europa.eu	in registru la pas254, motivul necercetat inca
+hrw.org	in registru la pas254, motivul necercetat inca
+ia601905.us.archive.org	in registru la pas254, motivul necercetat inca
+ic3.gov	in registru la pas254, motivul necercetat inca
+ice.gov	in registru la pas254, motivul necercetat inca
+icrc.org	in registru la pas254, motivul necercetat inca
+icsid.worldbank.org	in registru la pas254, motivul necercetat inca
+icsidfiles.worldbank.org	in registru la pas254, motivul necercetat inca
+iea.org	in registru la pas254, motivul necercetat inca
+inshr-ew.ro	in registru la pas254, motivul necercetat inca
+iris.unitn.it	in registru la pas254, motivul necercetat inca
+journals.plos.org	in registru la pas254, motivul necercetat inca
+jta.org	publicatie: P doar pentru ce a declarat sau a cercetat ea insasi
+legislatie.just.ro	in registru la pas254, motivul necercetat inca
+legislation.gov.uk	in registru la pas254, motivul necercetat inca
+lib.cam.ac.uk	in registru la pas254, motivul necercetat inca
+link.springer.com	in registru la pas254, motivul necercetat inca
+links.jstor.org	in registru la pas254, motivul necercetat inca
+m.bvb.ro	in registru la pas254, motivul necercetat inca
+manuscript.isc.ac	in registru la pas254, motivul necercetat inca
+mdpi.com	in registru la pas254, motivul necercetat inca
+minerva-access.unimelb.edu.au	in registru la pas254, motivul necercetat inca
+mod.gov.ua	in registru la pas254, motivul necercetat inca
+nato.int	in registru la pas254, motivul necercetat inca
+nbim.no	in registru la pas254, motivul necercetat inca
+news.un.org	in registru la pas254, motivul necercetat inca
+nobelprize.org	in registru la pas254, motivul necercetat inca
+ochaopt.org	in registru la pas254, motivul necercetat inca
+ohchr.org	in registru la pas254, motivul necercetat inca
+omvpetrom.com	in registru la pas254, motivul necercetat inca
+openwall.com	in registru la pas254, motivul necercetat inca
+osw.waw.pl/en/publikacje/analyses/2026-07-27/china-hits-europes-defence-industry-response-to-eus-21st-sanctions	pagina exacta, nu domeniul: acolo stau si surse S (pas254)
+osw.waw.pl/en/publikacje/osw-commentary/2025-03-17/turning-tide-us-pushes-back-against-chinese-influence-european	pagina exacta, nu domeniul: acolo stau si surse S (pas254)
+osw.waw.pl/en/publikacje/osw-commentary/2026-05-18/rising-tensions-within-russias-ruling-elite-a-mounting?page=0	pagina exacta, nu domeniul: acolo stau si surse S (pas254)
+pages.ucsd.edu	in registru la pas254, motivul necercetat inca
+palestine.un.org	in registru la pas254, motivul necercetat inca
+pdodds.w3.uvm.edu	in registru la pas254, motivul necercetat inca
+pewresearch.org	in registru la pas254, motivul necercetat inca
+pmc.ncbi.nlm.nih.gov	in registru la pas254, motivul necercetat inca
+pnas.org	in registru la pas254, motivul necercetat inca
+pred.uni-regensburg.de	in registru la pas254, motivul necercetat inca
+press.un.org	in registru la pas254, motivul necercetat inca
+prezenta.roaep.ro	in registru la pas254, motivul necercetat inca
+pst.no	in registru la pas254, motivul necercetat inca
+psy.miami.edu	in registru la pas254, motivul necercetat inca
+pubmed.ncbi.nlm.nih.gov	in registru la pas254, motivul necercetat inca
+pubs.usgs.gov	in registru la pas254, motivul necercetat inca
+pure.psu.edu	in registru la pas254, motivul necercetat inca
+push-zb.helmholtz-munich.de	in registru la pas254, motivul necercetat inca
+recercat.cat	in registru la pas254, motivul necercetat inca
+reports.weforum.org	in registru la pas254, motivul necercetat inca
+research-portal.st-andrews.ac.uk	in registru la pas254, motivul necercetat inca
+researchconnect.stonybrook.edu	in registru la pas254, motivul necercetat inca
+researchonline.lshtm.ac.uk	in registru la pas254, motivul necercetat inca
+researchportalplus.anu.edu.au	in registru la pas254, motivul necercetat inca
+rockefeller.edu	in registru la pas254, motivul necercetat inca
+romania.europalibera.org/amp/operatiunea-georgescu-presedinte-documente-secrete-declasificate-sie-romania-tinta-unei-actiuni-hibride-agresive-ruse-/33226882.html	pagina exacta, nu domeniul: acolo stau si surse S (pas254)
+scilit.com	in registru la pas254, motivul necercetat inca
+search.worldcat.org	in registru la pas254, motivul necercetat inca
+see.leeds.ac.uk	in registru la pas254, motivul necercetat inca
+sipri.org	in registru la pas254, motivul necercetat inca
+sites.socsci.uci.edu	in registru la pas254, motivul necercetat inca
+southampton.ac.uk	in registru la pas254, motivul necercetat inca
+spglobal.com	in registru la pas254, motivul necercetat inca
+state.gov	in registru la pas254, motivul necercetat inca
+statistica.gov.md	in registru la pas254, motivul necercetat inca
+theguardian.com	publicatie: P doar pentru ce a declarat sau a cercetat ea insasi
+treaties.un.org	in registru la pas254, motivul necercetat inca
+unicef.org	in registru la pas254, motivul necercetat inca
+upcommons.upc.edu	in registru la pas254, motivul necercetat inca
+urmc.rochester.edu	in registru la pas254, motivul necercetat inca
+uscc.gov	in registru la pas254, motivul necercetat inca
+webdisclosure.com	in registru la pas254, motivul necercetat inca
+webgate.ec.europa.eu	in registru la pas254, motivul necercetat inca
+who.int	in registru la pas254, motivul necercetat inca
+wmo.int	in registru la pas254, motivul necercetat inca
+zona.media	publicatie: P doar pentru ce a declarat sau a cercetat ea insasi

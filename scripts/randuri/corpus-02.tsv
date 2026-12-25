@@ -1,5 +1,6 @@
 # corpus-02.tsv — registrul randurilor (scripts/randuri.py); se scrie doar cu --scrie si --hotaraste
 # nr	ro	no	fel	dovada	hotarat
+prag.00	7f37bddee7	bcefedd419	-	-	-
 suflarea.00	604ad3f4ef	ba0046bdde	TITLU	-	pas252:masina
 suflarea.01	c978bbfac5	2b00564384	-	-	-
 suflarea.02	1550ae0a22	31fd1247c2	-	-	-

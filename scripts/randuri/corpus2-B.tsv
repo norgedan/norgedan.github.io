@@ -1,5 +1,6 @@
 # corpus2-B.tsv — registrul randurilor (scripts/randuri.py); se scrie doar cu --scrie si --hotaraste
 # nr	ro	no	fel	dovada	hotarat
+prag.00	4f056e713b	a76812e682	-	-	-
 tabloul.00	d42a06c40a	39e1acd523	TITLU	-	pas252:masina
 tabloul.01	b9d8f573a2	-	-	-	-
 tabloul.02	e0ddc7b7dd	-	-	-	-

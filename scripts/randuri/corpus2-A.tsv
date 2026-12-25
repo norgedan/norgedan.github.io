@@ -1,5 +1,6 @@
 # corpus2-A.tsv — registrul randurilor (scripts/randuri.py); se scrie doar cu --scrie si --hotaraste
 # nr	ro	no	fel	dovada	hotarat
+prag.00	b1257d907d	a8c98fe2e1	-	-	-
 dumnezeu.00	61a2238f6d	18eb9c12f2	TITLU	-	pas252:masina
 dumnezeu.01	f73105e1ee	150a94b1a2	-	-	-
 dumnezeu.02	8a20f2d1d1	d43c45421f	-	-	-

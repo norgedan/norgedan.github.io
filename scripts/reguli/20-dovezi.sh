@@ -107,7 +107,7 @@ BEGIN {
     cifre_citat(x[6], Q); for (q in Q) { are[x[1], q] = 1; delete Q[q] } }
   while ((getline l < DT) > 0) { r++; n = split(l, x, "\t")
     if (n != 5) { print "P\tdatorii.tsv, randul „" x[1] " " x[2] "”: " n " coloane, trebuie 5"; continue }
-    if (x[1] != "cifra" && x[1] != "scurt") print "P\tdatorii.tsv: fel „" x[1] "” (cifra sau scurt)"
+    if (x[1] !~ /^(cifra|scurt|termen)$/) print "P\tdatorii.tsv: fel „" x[1] "” (cifra, scurt sau termen)"
     if (x[4] != "veche" && x[4] != "explicata") print "P\tdatorii.tsv, „" x[2] " " x[3] "”: stare „" x[4] "” (veche sau explicata)"
     if (x[4] == "explicata" && split(x[5], y, " ") < 3) print "P\tdatorii.tsv, „" x[2] " " x[3] "”: explicata fara motiv (minim 3 cuvinte)"
     if (x[1] != "cifra") continue
@@ -200,5 +200,60 @@ AWK
   [ "${5:-0}" -gt 0 ] && atentie "$5 citate inca neconfruntate de masina cu pagina lor (citeste-sursa.py --lot, apoi --confrunta)"
   nn=$(grep -c '^N	' "$W/r20.st")
   [ "$nn" -gt 0 ] && { atentie "$nn citate nu mai sunt pe pagina lor (pagina schimbata sau citat inexact):"; grep '^N	' "$W/r20.st" | cut -f2- | LC_ALL=C sort | sed 's/^/             /'; }
+fi
+# ── pas254 (C100): sursa, pagina pastrata, timpul ───────────────────────────────────
+# Auditul din 24 dec. 2026: o sursa S rebotezata P (D7), un NEGASIT rescris GASIT (D5) si un termen
+# depasit (D12) treceau.  Listele de pornire sunt inghetate, cu suma aici, sub sigiliu.
+CITATE_SHA=7798acbf9946aefa6b9548fda6510c919d7941d63a3b407c4423e71e094b754d
+MAX_TERMEN=46
+DP="$SCRIPT_DIR/domenii-primare.tsv"; CP="$SCRIPT_DIR/citate-pornire.txt"; SRR="$SCRIPT_DIR/surse-randuri.tsv"
+if [ ! -s "$DP" ] || [ ! -s "$SRR" ]; then problema "[20] lipseste scripts/domenii-primare.tsv sau scripts/surse-randuri.tsv — sursele primare nu pot fi verificate"
+else
+  grep -v '^#' "$SRR" | grep -v '^[[:space:]]*$' | cat "$W/r20.sr" - | awk -F'\t' -v DP="$DP" '
+    BEGIN { while ((getline l < DP) > 0) { if (l ~ /^#/ || l ~ /^[ \t]*$/) continue
+              n = split(l, x, "\t"); if (n != 2 || split(x[2], w, " ") < 3) print "P\tdomenii-primare.tsv, „" x[1] "”: domeniu si motiv (minim 3 cuvinte)"; d[x[1]] = 1; nd++ }
+            if (!nd) print "P\tdomenii-primare.tsv nu are niciun domeniu" }
+    $2 == "P" { u = $3; sub(/^https:\/\/(www\.)?/, "", u); w0 = u; sub(/\/.*/, "", u); np++
+      if (!(u in d) && !(w0 in d)) print "P\tsursa „" $1 "” e trecuta P, dar " u " nu e in domenii-primare.tsv — e institutia, documentul sau studiul insusi? atunci domeniul intra acolo, cu motiv; altfel S" }
+    END { if (!np) print "P\t[20] nicio sursa primara citita"; printf "S\t%d\t%d\n", np, nd }' > "$W/r20.dp" || exit 3
+  if grep -q '^P	' "$W/r20.dp"; then grep '^P	' "$W/r20.dp" | cut -f2- | LC_ALL=C sort -u > "$W/r20.dq"; while IFS= read -r l; do problema "$l"; done < "$W/r20.dq"
+  else set -- $(grep '^S	' "$W/r20.dp" | cut -f2-); ok "$1 surse primare, toate de la cele $2 domenii sau pagini declarate"; fi
+fi
+if [ ! -s "$CP" ]; then problema "[20] lipseste scripts/citate-pornire.txt — citatele noi nu se pot deosebi de cele vechi"
+else
+  if command -v sha256 > /dev/null 2>&1; then a=$(sha256 -q "$CP"); else a=$(sha256sum "$CP" | cut -d' ' -f1); fi
+  [ "$a" = "$CITATE_SHA" ] || problema "scripts/citate-pornire.txt s-a schimbat — lista de pornire e inghetata"
+  J="$SCRIPT_DIR/../../norgedan-jurnal"; if [ -d "$J" ]; then J="$J/citiri"; else J=-; fi
+  python3 -I -B "$SCRIPT_DIR/citeste-sursa.py" --arhive "$J" "$CIT" "$CP" > "$W/r20.ar" 2> "$W/r20.ae"
+  if [ ! -s "$W/r20.ar" ]; then problema "[20] citatele noi nu s-au putut confrunta cu arhivele: $(tail -n 1 "$W/r20.ae")"
+  else while IFS= read -r l; do case $l in "PROBLEMA "*) problema "${l#PROBLEMA }" ;; "OK "*) ok "${l#OK       }" ;; esac; done < "$W/r20.ar"; fi
+fi
+# termenele: ATENTIE la depasire ([13]); aici, dupa 14 zile, opreste — si evenimentele sunt pazite
+EVT="$SCRIPT_DIR/evenimente.tsv"
+if [ ! -s "$EVT" ]; then problema "[20] lipseste scripts/evenimente.tsv — termenele evenimentelor nu pot fi verificate"
+else
+  { awk -F'\t' '{ print "afirmatia\t" $1 "\t" $8 "\t" $2 "\t" $6 }' "$W/af"
+    grep -v '^#' "$EVT" | grep -v '^[[:space:]]*$' | awk -F'\t' '{ print "evenimentul\t" $1 "\t" $6 "\t-\t-" }'; } | awk -F'\t' -v AZI="$AZI" -v DT="$W/r20.dt" -v MAX="$MAX_TERMEN" '
+    function zi(s,   a, y, m) { split(s, a, "-"); y = a[1] + 0; m = a[2] + 0; if (m < 3) { y--; m += 12 }
+      return 365 * y + int(y / 4) - int(y / 100) + int(y / 400) + int((153 * (m - 3) + 2) / 5) + a[3] }
+    BEGIN { while ((getline l < DT) > 0) { split(l, x, "\t"); if (x[1] == "termen") { dt[x[2]] = x[4]; o[++k] = x[2] } } }
+    { n[$1]++; if ($1 == "afirmatia") af[$2] = 1 }
+    $3 != "-" { if ($3 !~ /^20[0-9][0-9]-[01][0-9]-[0-3][0-9]$/) next
+      t = zi(AZI) - zi($3)
+      if (t > 14) print "P\t" $1 " „" $2 "”: termenul " $3 " e depasit de " t " zile (cel mult 14) — se confrunta din nou cu sursa"
+      else if (t >= 0 && $1 == "evenimentul") print "A\tevenimentul „" $2 "”: termenul " $3 " a trecut — dupa 14 zile opreste push-ul"
+      if ($2 in dt) print "A\tdatorii.tsv: „" $2 "” are acum termen — scoate randul"; next }
+    $1 == "afirmatia" && ($4 == "FAPT" || $4 == "ESTIMARE") && $5 ~ /20(2[6-9]|[3-9][0-9])/ {
+      if (!($2 in dt)) print "P\tafirmatia „" $2 "” e despre " $5 " si nu are termen de reverificare — un termen, sau „termen” in datorii.tsv, explicata"
+      else if (dt[$2] == "veche") V++; else X++ }
+    END { for (i = 1; i <= k; i++) if (!(o[i] in af)) print "P\tdatorii.tsv: „" o[i] "” (termen) nu e in afirmatii.tsv"
+      if (!n["afirmatia"] || !n["evenimentul"]) print "P\t[20] niciun termen citit"
+      if (V > MAX) print "P\tdatoria termenelor a crescut: " V ", plafonul e " MAX " (MAX_TERMEN)"
+      printf "S\t%d\t%d\t%d\t%d\n", n["afirmatia"], n["evenimentul"], V, X }' > "$W/r20.te" || exit 3
+  grep '^P	' "$W/r20.te" | cut -f2- > "$W/r20.tp"; while IFS= read -r l; do problema "$l"; done < "$W/r20.tp"
+  grep '^A	' "$W/r20.te" | cut -f2- > "$W/r20.ta"; while IFS= read -r l; do atentie "$l"; done < "$W/r20.ta"
+  set -- $(grep '^S	' "$W/r20.te" | cut -f2-)
+  [ -s "$W/r20.tp" ] || ok "termenele a $1 afirmatii si $2 evenimente: niciunul depasit de peste 14 zile"
+  [ "${3:-0}" -gt 0 ] && atentie "$3 afirmatii vechi despre 2026 fara termen de reverificare (datoria, plafon $MAX_TERMEN): datorii.tsv"
 fi
 exit 0

@@ -1,5 +1,6 @@
 # corpus-04.tsv — registrul randurilor (scripts/randuri.py); se scrie doar cu --scrie si --hotaraste
 # nr	ro	no	fel	dovada	hotarat
+prag.00	5a61736990	dff9ab7123	-	-	-
 radiografie.00	f2afb74d10	f6840f661d	TITLU	-	pas252:masina
 radiografie.01	33913992f4	-	-	-	-
 radiografie.02	30b3e25cbf	-	-	-	-

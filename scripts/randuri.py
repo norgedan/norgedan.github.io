@@ -13,7 +13,7 @@
                                              confruntate de [14] si randurile de navigare (pas253)
 
 scripts/randuri/DOC.tsv — un rand = o propozitie, cum o numara fisa.py.  Coloane (TAB):
-  nr       cap9.12; cap9.00 = titlul capitolului; cap9.NO = textul NO intreg, cand nu se poate pune
+  nr       cap9.12; cap9.00 = titlul capitolului; prag.00 = tot textul dinaintea primului capitol (pas254); cap9.NO = textul NO intreg, cand nu se poate pune
            rand langa rand cu RO
   ro, no   amprentele celor doua texte (sha256, 10 cifre); „-” = nu exista singur
   fel      FAPT ESTIMARE INTERPRETARE CREDINTA REFLECTIE TITLU NO, sau „-” (nehotarat); din pas253 VERSET
@@ -29,7 +29,9 @@ Starea unui capitol nu se scrie nicaieri, se socoteste:
   METODA VECHE   trecut verificat in capitole-verificate.tsv inainte de pas252 (lista in pornire.txt)
   NEVERIFICAT    restul
 Limite, spuse: masina nu stie daca o fraza e adevarata sau daca NO are acelasi inteles; cere doar ca orice
-text schimbat sa fie rehotarat, pe nume.  Textul dinaintea primului <h2> si paginile de prezentare nu sunt aici.
+text schimbat sa fie rehotarat, pe nume.  Paginile de prezentare nu sunt aici.
+scripts/randuri-iesite.tsv (pas254): cand un capitol ramane cu mai putine randuri, --scrie noteaza ce a iesit;
+fara motiv scris, opreste push-ul — un fapt nu dispare in tacere.
 """
 import collections, hashlib, importlib.util, os, re, sys
 sys.dont_write_bytecode = True
@@ -55,9 +57,20 @@ def amp(t):
 def documente():
     return [c[0] for c in F.tsv(os.path.join(AICI, 'documente.tsv'), 7)]
 
+def inceput(doc, col):
+    """Textul dinaintea primului <h2>: titlul, subtitlul, introducerea (pas254) — un singur rand pe limba."""
+    m = [c for c in F.tsv(os.path.join(AICI, 'documente.tsv'), 7) if c[0] == doc][0]
+    with open(os.path.join(AICI, '..', '..', m[2], m[col]), encoding='utf-8') as h:
+        t = h.read()
+    t = re.sub(r'<!--.*?-->|<(script|style)\b.*?</\1>', ' ', t, flags=re.S)
+    i, j = t.find('<body'), t.find('<h2')
+    if i < 0 or j < i:
+        raise F.Oprit(f'{doc}: nu gasesc textul dinaintea primului <h2>')
+    return F.curat(F.html.unescape(re.sub(r'<[^>]+>', ' ', t[i:j]))) or '-'
+
 def pagina(doc):
     """Randurile de acum ale documentului: [(cap, nr, ro, no, marcaj, titlu, semne, text)]."""
-    r = []
+    r = [('prag', 'prag.00', amp(inceput(doc, 3)), amp(inceput(doc, 4)), None, False, '', '(textul dinaintea primului capitol)')]
     for c in F.aduna(doc, '')['capitole']:
         a = c['anc']
         r.append((a, a + '.00', amp(c['titlu']), amp(c['titlu_no']), None, True, '', c['titlu']))
@@ -175,7 +188,7 @@ def citeste():
             rau.append(f'{doc}#{n}: in registru, dar nu mai e in pagina — randuri.py --scrie')
         for cap, n, ro, no, marc, titlu, sem, text in pg:
             nume = f'{doc}#{n}'; nr['randuri'] += 1
-            st = stari.setdefault((doc, cap), [0, 0])
+            st = [0, 0] if cap == 'prag' else stari.setdefault((doc, cap), [0, 0])
             st[0] += 1
             if n not in r:
                 rau.append(f'{nume}: rand nou in pagina, fara hotarare — randuri.py --scrie, apoi --hotaraste: „{text[:70]}”'); continue
@@ -224,6 +237,9 @@ def citeste():
     for (nume, text, _), l in zip(decitit, cifre([(t, d) for _, t, d in decitit])):
         if l:
             rau.append(f'{nume}: cifra {" ".join(sorted(l))} nu e in dovada randului — alta dovada, sau „; motiv: ...”: „{text[:70]}”')
+    for c in F.tsv(os.path.join(AICI, 'randuri-iesite.tsv'), 6):
+        if len(c[5].split()) < 3:
+            rau.append(f'{c[0]}#{c[1]}: rand sters din pagina, fara motiv in randuri-iesite.tsv (minim 3 cuvinte)')
     for i in sorted(set(sr) - folosite):
         rau.append(f'surse-randuri.tsv: „{i}” nu e dovada niciunui rand')
     if not nr['randuri']:
@@ -311,8 +327,13 @@ def la_zi():
             else:
                 nou.append([n, ro, no, '-', marc or '-', 'SCHIMBAT']); sch += 1
                 print(f'  schimbat: {doc}#{n}  „{text[:90]}”')
+        nv, nn = (collections.Counter(c[0].rsplit('.', 1)[0] for c in x if not c[0].endswith(('.00', '.NO'))) for x in (rg, nou))
         for l in vechi.values():
             for c in l:
+                k = c[0].rsplit('.', 1)[0]
+                if nv[k] > nn[k] and not c[0].endswith(('.00', '.NO')):
+                    with open(os.path.join(AICI, 'randuri-iesite.tsv'), 'a', encoding='utf-8') as h:
+                        h.write('\t'.join([doc, c[0], c[1], c[2], c[3], '-']) + '\n')
                 sco += 1; print(f'  iesit:    {doc}#{c[0]}  ({c[3]}, {c[5]})')
         if nou != rg:
             scrie_registru(doc, nou)
@@ -336,7 +357,7 @@ def hotaraste(a):
         dupa[x[2]].append(x)
     rg = registru(doc); r = {c[0]: c for c in rg}
     af = {c[0]: c for c in F.tsv(os.path.join(AICI, 'afirmatii.tsv'), 8)}
-    sr = surse_randuri(); ad, bune, nu, scos = [], 0, [], 0
+    sr = surse_randuri(); ad, bune, nu, scos, la_fel = [], 0, [], 0, 0
     for c in F.tsv(a[0], 8):
         n, amprenta, fel, h, _, tro, _, motiv = c
         if fel == '-' or h == '-':
@@ -385,7 +406,11 @@ def hotaraste(a):
                 ad.append(f'{doc}#{ro}')
         elif not marc and 'C' in sem and len(dov.split()) < 4:
             nu.append(f'{n}: are o cifra, dar e trecut {fel} fara motiv'); continue
+        if r[nn][3:5] == [fel, dov] and r[nn][5] not in ('-', 'SCHIMBAT') and not ss:
+            la_fel += 1; continue   # pas254 (I16): aceeasi hotarare nu primeste data de azi
         r[nn][3:] = [fel, dov, hot]; bune += 1
+    if la_fel:
+        print(f'  {la_fel} hotarari erau deja in registru, la fel: raman cu data si numele lor')
     if not bune:
         for l in nu[:20]:
             print('  NU: ' + l)

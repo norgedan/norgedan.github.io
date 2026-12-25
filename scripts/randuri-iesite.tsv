@@ -1,0 +1,3 @@
+# randuri-iesite.tsv (pas254) — randurile sterse din pagini.  Le scrie randuri.py --scrie, cand un capitol ramane cu
+# mai putine randuri; motivul il scrie cine a sters.  Verificat de [26].
+# Coloane (TAB):  document  nr  ro  no  fel  motiv
