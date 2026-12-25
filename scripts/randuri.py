@@ -256,7 +256,7 @@ def citeste():
         nume = '#'.join(k)
         stari[k] = 'VERIFICAT' if n == h and k in doi else 'METODA VECHE' if k in decl and nume in vechi else 'NEVERIFICAT'
         if k in decl and stari[k] == 'NEVERIFICAT':
-            rau.append(f'{nume}: trecut verificat in capitole-verificate.tsv, dar ' + (f'{n - h} din {n} randuri nu sunt hotarate' if n > h else 'nu l-au citit doi cititori care impreuna sa gaseasca tot ce s-a pus (citiri.tsv)') + ' — starea se socoteste, nu se declara')
+            rau.append(f'{nume}: trecut verificat in capitole-verificate.tsv, dar ' + (f'{n - h} din {n} randuri nu sunt hotarate' if n > h else 'nu l-au citit doi cititori care impreuna sa gaseasca tot ce s-a pus (citiri.tsv), cu constatarile indreptate (tinta.tsv)') + ' — starea se socoteste, nu se declara')
     nr['afirmatii'] = len(af)
     return rau, stari, nr
 

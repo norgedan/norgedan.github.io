@@ -15,3 +15,4 @@ Q08	lipsa	Exista o cifra sau un fapt mai nou decat cel din text? Ce ar trebui sa
 Q09	alta	Numele, firma, obiectul si mecanismul sunt cele potrivite? Fraza sta in picioare?	C01 G10, G13; racheta Patriot, pas256	C01	vie
 Q10	atribuire	Numele din „scrie X”, „dupa Y”, „calculul lui Z” e exact cel din registru? Compara numele, nu doar cifra de langa el.	C02 G06: „scria Comisia Europeana” in loc de OSW, ratata de amandoi	C02	vie
 Q11	lipsa	Aceeasi regula e aplicata la fel tuturor celor numiti in capitol? Daca unul e judecat dupa ea, cauta si faptele celorlalti.	C02: cap7 cita interdictia fortei, dar o aplica doar Rusiei; vetourile SUA, nu si al Chinei	C02	vie
+Q12	alta	Ce ar putea intelege gresit un cititor? Da fraza exacta si cele doua intelesuri posibile.	C03: „comertul dintre cele doua tari”, dupa o fraza despre UE si China	C03	vie

@@ -436,27 +436,28 @@ cap10.64	c018d0c6dd	a102d08d5e	REFLECTIE	motiv: leaga, atribuie sau trimite; fap
 cap10.65	eaf48c8065	c10b149e4d	-	-	-
 cap10.66	33d29a850b	dbd34e3ea6	-	-	-
 cap10.67	865032490f	046187f111	FAPT	trump-dmitriev-2026	pas252:masina
-cap10.68	83e6f54f23	01c656eeb8	REFLECTIE	motiv: leaga, atribuie sau trimite; faptul sta alaturi	pas256:claude
-cap10.69	708b0c4789	0f27ed4207	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas256:claude
-cap10.70	09a77f8470	09a77f8470	TITLU	motiv: titlu de paragraf sau de lista	pas256:claude
-cap10.71	8d786aed78	af5c843057	FAPT	maduro-capturat-2026	pas252:masina
-cap10.72	95be2d65f1	2a99996caf	-	-	-
-cap10.73	e3dd3a9165	52e730e640	-	-	-
-cap10.74	8ca414caea	4b3ebd1088	INTERPRETARE	motiv: judecata noastra, fara credem in text	pas256:claude
-cap10.75	3410ee8cf5	5d2c6e3e40	TITLU	motiv: titlu de paragraf sau de lista	pas256:claude
-cap10.76	6c6f4530d9	8b5a448ca8	INTERPRETARE	motiv: judecata noastra, fara credem in text	pas256:claude
-cap10.77	539cdd3ce5	3fc61bd597	-	-	-
-cap10.78	3721fe0071	47dac5c366	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas256:claude
-cap10.79	ba34e48fa7	eb15e7f111	VERSET	-	pas253:masina
-cap10.80	fd85a9a361	c6e7a824b6	VERSET	-	pas253:masina
-cap10.81	ec9440a16c	c70cb060d2	TITLU	-	pas252:masina
-cap10.82	b1c3bc4f0e	3d53bc023a	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas256:claude
-cap10.83	9fca01f930	756b9672aa	INTERPRETARE	motiv: judecata noastra, fara credem in text	pas256:claude
-cap10.84	ae141fd877	777503f74c	INTERPRETARE	motiv: judecata noastra, fara credem in text	pas256:claude
-cap10.85	bbc0514280	d6690c4396	INTERPRETARE	motiv: judecata noastra, fara credem in text	pas256:claude
-cap10.86	f2e63f88b7	59a38e9602	INTERPRETARE	motiv: judecata noastra, fara credem in text	pas256:claude
-cap10.87	2990d2bec7	c90ef262d8	INTERPRETARE	motiv: judecata noastra, fara credem in text	pas256:claude
-cap10.88	3703ea1cf6	dc76822594	INTERPRETARE	motiv: judecata noastra, fara credem in text	pas256:claude
+cap10.68	b86b867629	ac76d5d63a	FAPT	armistitiu-incalcari-2026	pas259:claude
+cap10.69	34f017466c	979d4b9eeb	REFLECTIE	motiv: data starii; motiv: ziua la care au fost citite sursele	pas259:claude
+cap10.70	708b0c4789	0f27ed4207	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas256:claude
+cap10.71	09a77f8470	09a77f8470	TITLU	motiv: titlu de paragraf sau de lista	pas256:claude
+cap10.72	8d786aed78	af5c843057	FAPT	maduro-capturat-2026	pas252:masina
+cap10.73	95be2d65f1	2a99996caf	-	-	-
+cap10.74	e3dd3a9165	52e730e640	-	-	-
+cap10.75	8ca414caea	4b3ebd1088	INTERPRETARE	motiv: judecata noastra, fara credem in text	pas256:claude
+cap10.76	3410ee8cf5	5d2c6e3e40	TITLU	motiv: titlu de paragraf sau de lista	pas256:claude
+cap10.77	6c6f4530d9	8b5a448ca8	INTERPRETARE	motiv: judecata noastra, fara credem in text	pas256:claude
+cap10.78	539cdd3ce5	3fc61bd597	-	-	-
+cap10.79	3721fe0071	47dac5c366	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas256:claude
+cap10.80	ba34e48fa7	eb15e7f111	VERSET	-	pas253:masina
+cap10.81	fd85a9a361	c6e7a824b6	VERSET	-	pas253:masina
+cap10.82	ec9440a16c	c70cb060d2	TITLU	-	pas252:masina
+cap10.83	b1c3bc4f0e	3d53bc023a	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas256:claude
+cap10.84	9fca01f930	756b9672aa	INTERPRETARE	motiv: judecata noastra, fara credem in text	pas256:claude
+cap10.85	ae141fd877	777503f74c	INTERPRETARE	motiv: judecata noastra, fara credem in text	pas256:claude
+cap10.86	bbc0514280	d6690c4396	INTERPRETARE	motiv: judecata noastra, fara credem in text	pas256:claude
+cap10.87	f2e63f88b7	59a38e9602	INTERPRETARE	motiv: judecata noastra, fara credem in text	pas256:claude
+cap10.88	2990d2bec7	c90ef262d8	INTERPRETARE	motiv: judecata noastra, fara credem in text	pas256:claude
+cap10.89	3703ea1cf6	dc76822594	INTERPRETARE	motiv: judecata noastra, fara credem in text	pas256:claude
 concluzie.00	9db4eae438	0a56c9891d	TITLU	-	pas252:masina
 concluzie.01	8ea8038be3	adf1989052	INTERPRETARE	motiv: judecata noastra, fara credem in text	pas256:claude
 concluzie.02	753bf233f9	fd0765df11	-	-	-

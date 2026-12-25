@@ -30,8 +30,8 @@ tip	traducere	NO are alt sens decat RO sau ii lipseste text	erori.tsv:4 intrebar
 tip	contradictie	se ciocneste cu alt loc de pe site sau cu registrul	erori.tsv:4 intrebari.tsv:2 citiri.tsv:6
 tip	lipsa	lipseste un fapt fara de care cititorul ramane cu o impresie falsa (pas257)	erori.tsv:4 intrebari.tsv:2 citiri.tsv:6
 tip	alta	orice alt fel; nume, obiect sau logica gresita	erori.tsv:4 intrebari.tsv:2 citiri.tsv:6
-aprobare	aprobat	citit si aprobat de Bogdan	afirmatii-subiecte.tsv:4
-aprobare	propus	pus de Claude, asteapta aprobarea	afirmatii-subiecte.tsv:4
+aprobare	aprobat	citit si aprobat de Bogdan	afirmatii-subiecte.tsv:4 idei.tsv:3
+aprobare	propus	pus de Claude, asteapta aprobarea	afirmatii-subiecte.tsv:4 idei.tsv:3
 stare	DE_FACUT	are pasul lui	tinta.tsv:4
 stare	DESCHIS	fara solutie inca	tinta.tsv:4
 stare	SCRIS	cifra tinuta la zi	tinta.tsv:4

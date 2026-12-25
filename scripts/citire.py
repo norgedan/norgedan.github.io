@@ -31,10 +31,16 @@ def pe_citire(ci):
         x[2][c[4]] = (c[5], c[6] == 'da' or x[2].get(c[4], ('', False))[1])
     return r
 
+def deschise():
+    """Citirile cu greseli adevarate inca neindreptate: un punct deschis din tinta.tsv care spune „(citirea Cnn)” (pas259)."""
+    return {k for c in F.tsv(cale('tinta.tsv'), 9) if c[3] not in ('FACUT', 'ACCEPTAT') for k in re.findall(r'citirea (C\d\d)', c[1])}
+
 def cititi():
-    """Capitolele care au o citire cu cel putin doi cititori, care impreuna au gasit tot ce s-a pus."""
-    return {tuple(k.split('#')) for cap, cit, gr in pe_citire(date()[2]).values()
-            if len(cit) >= 2 and gr and all(g for _, g in gr.values()) for k in cap}
+    """Capitolele care au o citire cu cel putin doi cititori, care impreuna au gasit tot ce s-a pus, si ale carei
+    constatari sunt indreptate (pas259: scorul plin nu ajunge, daca greselile adevarate gasite sunt inca pe site)."""
+    desc = deschise()
+    return {tuple(k.split('#')) for c, (cap, cit, gr) in pe_citire(date()[2]).items()
+            if c not in desc and len(cit) >= 2 and gr and all(g for _, g in gr.values()) for k in cap}
 
 def verifica():
     rau, slab = [], []
@@ -54,6 +60,12 @@ def verifica():
     for t in tip:
         if not vii[t]:
             rau.append(f'felul de greseala „{t}” nu are nicio intrebare vie in intrebari.tsv')
+    ide = F.tsv(cale('idei.tsv'), 3)
+    if not ide:
+        rau.append('idei.tsv e gol — proba intelesului nu are cu ce compara')
+    for i, c in enumerate(ide):
+        if not re.fullmatch(r'[a-z0-9-]+#[\w-]+', c[0]) or len(c[1].split()) < 8 or c[2] not in ('aprobat', 'propus') or c[0] in [x[0] for x in ide[:i]]:
+            rau.append(f'idei.tsv, „{c[0]}”: rand stricat (doc#ancora o singura data, ideea de cel putin 8 cuvinte, aprobat sau propus)')
     vazut, cate = set(), collections.defaultdict(collections.Counter)
     for c in ci:
         if (c[0], c[3], c[4]) in vazut or c[6] not in ('da', 'nu') or not re.fullmatch(r'C\d\d', c[0]):
@@ -72,7 +84,7 @@ def verifica():
         if len(pus) >= 5 and not any(pus):
             slab.append(f'felul „{t}”: pus de {len(pus)} ori, nevazut niciodata — intrebarea se propune la scos')
     n = sum(len(g) for _, _, g in pc.values()); d = sum(b for _, _, g in pc.values() for _, b in g.values())
-    return rau, slab, f'cititul: {len([c for c in it if c[5] == "vie"])} intrebari vii, cate una cel putin pentru fiecare din cele {len(tip)} feluri de greseli; {len(pc)} citiri masurate, {d} din {n} greseli puse gasite de cel putin un cititor'
+    return rau, slab, f'cititul: {len([c for c in it if c[5] == "vie"])} intrebari vii, cate una cel putin pentru fiecare din cele {len(tip)} feluri de greseli; {len(pc)} citiri masurate, {d} din {n} greseli puse gasite de cel putin un cititor; {len(ide)} capitole cu ideea scrisa'
 
 def scor():
     tip, it, ci = date(); pc = pe_citire(ci); r = []
@@ -84,6 +96,7 @@ def scor():
     for p, t, n, d, a, b in sorted(r):
         print(f'{t:<14} {n:>4}  {d:>16}  {a} din {b}' + ('' if n else '   (nepus inca)'))
     print('de pus data viitoare, intai: ' + ', '.join(t for _, t, *_ in sorted(r)[:4]))
+    print('citiri cu constatari inca deschise: ' + (', '.join(sorted(deschise())) or 'niciuna'))
     print('capitole citite de doi, cu tot gasit: ' + (', '.join('#'.join(k) for k in sorted(cititi())) or 'niciunul'))
 
 def foaie(doc, anc, unde):
