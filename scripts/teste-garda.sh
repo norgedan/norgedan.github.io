@@ -1032,7 +1032,7 @@ cv_cap7() { printf 'corpus3-2\tcap7\tInstituțiile internaționale — paralizat
 mut_T338() { cv_cap7; awk -F'\t' 'BEGIN { OFS = "\t" } $4 == "cititor-6" { next } $1 == "C02" { $7 = "da" } { print }' "$CTT" > x && mv x "$CTT"; }
 mut_T339() { cv_cap7; }
 # pas257: aceeasi limba, cap-coada — regulile vechi, numerele lor, cuvintele registrelor, scorul cititorilor
-mut_T340() { grep -v '^Q08' norgedan.github.io/scripts/intrebari.tsv > x && mv x norgedan.github.io/scripts/intrebari.tsv; }
+mut_T340() { awk -F'\t' '$2 != "lipsa"' norgedan.github.io/scripts/intrebari.tsv > x && mv x norgedan.github.io/scripts/intrebari.tsv; }
 mut_T341() { awk -F'\t' 'BEGIN { OFS = "\t" } { print } $1 == "C01" { a[++n] = $0 } END { for (k = 2; k <= 3; k++) for (i = 1; i <= n; i++) { split(a[i], x, "\t"); print "C9" k, x[2], x[3], x[4], x[5], x[6], (x[6] == "lipsa" ? "nu" : x[7]) } }' "$CTT" > x && mv x "$CTT"; }
 mut_T342() { rp_col R08 4 'U:citire.py U:teste-garda.sh om'; }
 mut_T343() { rp_col R12 4 'G[11] U:aplica.sh om'; }

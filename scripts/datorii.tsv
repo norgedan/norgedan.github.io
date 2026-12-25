@@ -14,7 +14,6 @@
 #           explicata  citita la sursa, cu motivul (o data, o suma calculata, o rotunjire)
 #   motiv   minim 3 cuvinte la explicata; - la veche
 cifra	adn-probabilitate	150	veche	-
-cifra	afd-bundestag-2025	10.3	veche	-
 cifra	afd-bundestag-2025	28.5	veche	-
 cifra	alegeri-sua-2026	3	veche	-
 cifra	alphafold	50	veche	-
@@ -166,7 +165,6 @@ cifra	saxonia-anhalt-2026	42	veche	-
 cifra	securitate-informatori	650000	veche	-
 cifra	sipri-europa-2025	30	veche	-
 cifra	sondaje-afd-2026	19	veche	-
-cifra	sondaje-afd-2026	20	veche	-
 cifra	sondaje-afd-2026	24	veche	-
 cifra	sondaje-afd-2026	38	veche	-
 cifra	sua-supradoze-2024	10	veche	-
@@ -222,7 +220,6 @@ scurt	corpus3-5#cap6	80/69	veche	-
 scurt	corpus3-5#cap7	70/64	veche	-
 scurt	corpus3-5#concluzie	70/79	veche	-
 cifra	rusia-fond-lichid-2026	9700	explicata	sursa scrie 9.7 trillion, adica 9.700 de miliarde
-cifra	rusia-fond-lichid-2026	3600	explicata	sursa scrie 3.6 trillion, adica 3.600 de miliarde
 termen	iov-datare	-	veche	-
 termen	neshamah-frecventa	-	veche	-
 termen	rosia-montana	-	veche	-
@@ -272,3 +269,7 @@ termen	china-thaad-2026	-	veche	-
 cifra	drona-pantsir-cost	1	explicata	numele dronei, FP-1, nu o cifra
 cifra	sondaje-afd-2026	22	explicata	data sondajului Forsa, 22.12.2026, in adresa dawum.de
 cifra	rusia-petrol-2026	23	explicata	data calculului Reuters, 23 decembrie 2026
+cifra	rusia-fond-lichid-2026	3480	explicata	sursa scrie 3,48 триллиона, adica 3.480 de miliarde
+termen	onu-veto-ormuz-2026	-	explicata	votul din 7 aprilie 2026, incheiat
+termen	onu-iran-2026	-	explicata	declaratia din 28 februarie 2026, incheiata
+termen	cpi-ungaria-2026	-	explicata	retragerea notificarii, incheiata in mai 2026
