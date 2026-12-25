@@ -242,31 +242,36 @@ cap6.36	1faeef9df2	4a9bb21cc6	INTERPRETARE	motiv: judecata noastra, spusa cu cre
 cap6.37	025884fe9f	e7c41789fc	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas253:claude
 cap6.38	99d4fbe6da	290f297e92	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas253:claude
 cap7.00	4cc0ce007f	c0925c2258	TITLU	-	pas252:masina
-cap7.01	cfff5aef26	9a38af9481	-	-	-
-cap7.02	15e769c7ba	902f543f7a	-	-	-
-cap7.03	f040f23486	b04862b489	-	-	-
-cap7.04	a0da89bcc7	-	-	-	-
-cap7.05	6dc3773296	-	-	-	-
-cap7.06	f503e7a358	-	-	-	-
+cap7.01	af09d2b822	-	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas255:claude
+cap7.02	143186463c	-	FAPT	carta-onu-forta	pas255:claude
+cap7.03	f1cd2765eb	-	REFLECTIE	motiv: leaga de afirmatia urmatoare	pas255:claude
+cap7.04	729bc89b48	-	FAPT	onu-membri-veto	pas255:claude
+cap7.05	003bb85beb	-	FAPT	veto-rusia-ucraina	pas255:claude
+cap7.06	f503e7a358	-	FAPT	veto-gaza-sua	pas255:claude
 cap7.07	f5581e60d9	-	FAPT	veto-gaza-sua	pas252:masina
-cap7.08	1c4e0dfa97	-	-	-	-
-cap7.09	b951a15e55	-	-	-	-
-cap7.10	2319289dc5	d0ba231b02	TITLU	-	pas252:masina
-cap7.11	11357517fc	bfd9b7fcd1	-	-	-
-cap7.12	b27cf5f68d	-	-	-	-
-cap7.13	4ab8e150a7	-	-	-	-
-cap7.14	89c70cf8d3	-	-	-	-
-cap7.15	54279460e2	-	-	-	-
-cap7.16	c3c0daa243	-	-	-	-
-cap7.17	4d453b8562	7f724af46e	-	-	-
-cap7.18	fd2579260a	d6f680db5a	-	-	-
-cap7.19	4d9a00fb60	da6f50686f	-	-	-
-cap7.20	39e3a9585e	8991da823c	TITLU	-	pas252:masina
-cap7.21	5de916b213	8ef1ceb96d	-	-	-
-cap7.22	363551114f	590e04aaad	TITLU	-	pas252:masina
-cap7.23	d55556d8ac	9bdd4e014b	-	-	-
-cap7.24	7a51b11e43	-	-	-	-
-cap7.25	69e6b270b7	-	-	-	-
+cap7.08	48ecce14a6	-	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas255:claude
+cap7.09	b12e159f0b	-	INTERPRETARE	motiv: judecata noastra, leaga de credem din propozitia dinainte	pas255:claude
+cap7.10	2319289dc5	-	TITLU	motiv: titlul casetei	pas255:claude
+cap7.11	e9a45da904	-	FAPT	onu-veto-adunare	pas255:claude
+cap7.12	b710f64bd1	-	FAPT	cij-executare	pas255:claude
+cap7.13	8e249ca5de	-	FAPT	cij-israel-ajutor	pas255:claude
+cap7.14	dbccd26c87	-	FAPT	cij-rusia-2022	pas255:claude
+cap7.15	5d58be8a21	-	FAPT	iran-aiea-2026	pas255:claude
+cap7.16	085cdbf43b	-	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas255:claude
+cap7.17	4d453b8562	-	INTERPRETARE	motiv: judecata noastra, explicata in propozitia urmatoare	pas255:claude
+cap7.18	e79585d677	-	FAPT	rand	pas255:claude
+cap7.19	04444df7f7	-	FAPT	omc-apel	pas255:claude
+cap7.20	640b55377f	-	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas255:claude
+cap7.21	39e3a9585e	-	TITLU	motiv: titlul subcapitolului	pas255:claude
+cap7.22	7fa512b9e5	-	FAPT	nato-articolul-5; motiv: NATO, alianta de aparare colectiva; restul leaga de afirmatiile urmatoare	pas255:claude
+cap7.23	6aff01b24c	-	FAPT	ue-conditii	pas255:claude
+cap7.24	a6a1d43078	-	FAPT	cpi-mandate-executare	pas255:claude
+cap7.25	f8e18d4204	-	ESTIMARE	sanctiuni-resurse-rusia	pas255:claude
+cap7.26	363551114f	-	TITLU	motiv: titlul casetei	pas255:claude
+cap7.27	6828aa57a0	-	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas255:claude
+cap7.28	a3f4c8e4ca	-	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas255:claude
+cap7.29	adf6baf138	-	INTERPRETARE	motiv: judecata noastra, spusa cu vedem	pas255:claude
+cap7.NO	-	692b8bc151	NO	motiv: citit langa RO, propozitie cu propozitie; caseta norvegiana dupa Stortinget, 12 iun. 2026 (1 854 mrd., in unanimitate)	pas255:claude
 cap8.00	e77185b993	81f42aa8ad	TITLU	-	pas252:masina
 cap8.01	79b20954e1	a040ae3413	-	-	-
 cap8.02	47cf23b825	7bcb3ba191	-	-	-
