@@ -1039,6 +1039,7 @@ mut_T343() { rp_col R12 4 'G[11] U:aplica.sh om'; }
 mut_T344() { printf '# vezi regula %s\n' 39 >> norgedan.github.io/scripts/tablou.sh; }
 mut_T345() { rv_col R16 4 R77; }
 mut_T346() { tt_col B4 9 Mare; }
+mut_T355() { for f in afirmatii-subiecte idei; do rep "norgedan.github.io/scripts/$f.tsv" 's/propus$/aprobat/'; done; rep norgedan.github.io/scripts/limba.tsv 's/pus de Claude, asteapta aprobarea/pus de Claude/'; }
 mut_T347() { printf 'gravitate\tEnorm\tcuvant de proba\tincidente.tsv:4 tinta.tsv:9\n' >> norgedan.github.io/scripts/limba.tsv; }
 mut_T348() { rep norgedan.github.io/scripts/documente.tsv '1s|^|un rand stricat, fara coloane\n|'; }
 mut_T349() { rep norgedan.github.io/index.html 's|href="[^"]*/opera/[^"]*"|href="#"|g'; }
@@ -1055,6 +1056,8 @@ mut_U93() { cit_doi; }
 cit_schimbat() { cit_doi; tt_col C999 4 FACUT; rep "$1" 's/șase țări de naștere/șapte țări de naștere/'; }
 mut_U94() { cit_schimbat "$RO6"; rep norgedan.github.io/scripts/citire.py 's/ if citit_azi(c, k)}/}/'; }
 mut_U95() { cit_schimbat "$RO6"; }
+mut_U97() { cit_doi; tt_col C999 9 Usor; }
+mut_U98() { cit_doi; tt_col C999 9 Mediu; }
 mut_U96() { cit_doi; tt_col C999 4 FACUT; }
 mut_T353() { rep norgedan.github.io/scripts/afirmatii.tsv 's/doar in NO, voit/doar in NO/'; }
 mut_T354() { printf 'C98\tcorpus3-6#cap1\tscris de mana\n' >> norgedan.github.io/scripts/citiri-texte.tsv; }
@@ -1453,6 +1456,7 @@ t T351 PICA    "lipseste scripts/piloni.tsv"        "[16] santinela: registrul p
 t T352 PICA    "rand stricat (doc#ancora"          "[21] ideea unui capitol, cu locul stricat (pas259)"
 t T353 PICA    "norvegia-forsvar-2026\" marcat in NO, lipseste in RO" "[13] o afirmatie doar in NO, fara nota care spune ca e voit (pas260)"
 t T354 PICA    "citiri-texte.tsv, C98"             "[21] suma unui text citit, scrisa de mana (pas260)"
+t T355 PICA    "cuvantul „propus” nu e folosit de nimeni" "[25] un cuvant care nu e de asteptare si nu mai e folosit (pas261)"
 t T279 TACE    "martorul din jurnal"              "martorul scos (pas227, B13): un amprenta-reguli.txt vechi in jurnal nu mai e citit"
 # ── pas205: uneltele din afara garzii (index.sh, capitol.sh) ─────────────
 # pas252 (C2): martorii intreaba forma, nu cifra continutului — U00 si U03 picau din pas249 (8 marcaje -> 10)
@@ -1560,6 +1564,8 @@ u U93 ABSENT  "corpus3-6#cap1"                   "citire.py: scor plin, dar o gr
 u U94 TRECE   "corpus3-6#cap1"                   "citire.py: copia stricata, care nu compara textul, da drept citit un capitol schimbat dupa citire (pas260)"  "citire.py --scor"
 u U95 ABSENT  "corpus3-6#cap1"                   "citire.py: textul schimbat dupa citire cere recitire (pas260)"  "citire.py --scor"
 u U96 TRECE   "corpus3-6#cap1"                   "citire.py: martor — doi cititori, constatarile inchise, textul neschimbat: capitolul e citit (pas260)"  "citire.py --scor"
+u U97 TRECE   "corpus3-6#cap1"                   "citire.py: o nuanta usoara ramasa deschisa nu opreste capitolul (pas261)"  "citire.py --scor"
+u U98 ABSENT  "corpus3-6#cap1"                   "citire.py: o constatare medie ramasa deschisa il opreste (pas261)"  "citire.py --scor"
 u U79 PICA    "mutatia n-a schimbat nimic"     "teste-garda.sh: --mutatii gaseste un test ramas in urma codului — cazul T270 (pas246)"  "teste-garda.sh --mutatii T270"
 echo ""
 if [ -n "$MUTATII" ]; then

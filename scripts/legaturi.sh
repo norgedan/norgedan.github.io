@@ -598,7 +598,7 @@ else
       }
       for (k in no) if (!(k in ro)) { split(k, z, "\t"); print z[2] " (" z[1] "): doar in NO" }
       print "TOTAL " nmk + 0 }' "$W/map" "$W/mk" > "$W/l10"
-  t10=$(sed -n 's/^TOTAL //p' "$W/l10"); grep -v '^TOTAL ' "$W/l10" | sort > "$W/l10b"; n10=$(wc -l < "$W/l10b" | tr -d ' ')
+  t10=$(sed -n 's/^TOTAL //p' "$W/l10"); grep -v '^TOTAL ' "$W/l10" | awk -v V="$SCRIPT_DIR/afirmatii.tsv" 'BEGIN { while ((getline l < V) > 0) { split(l, c, "\t"); if (c[7] ~ /doar in NO, voit/) v[c[1]] = 1 } } !(/: doar in NO$/ && $1 in v)' | sort > "$W/l10b"; n10=$(wc -l < "$W/l10b" | tr -d ' ')
   if [ "$n10" -eq 0 ]; then ok "$t10 marcaje RO, fiecare cu perechea lui NO in capitolul pereche"
   else atentie "$n10 afirmatii stau in RO si in NO in capitole care nu sunt pereche (harta.awk) — de citit la (g):"; lista "$W/l10b"; fi
 fi

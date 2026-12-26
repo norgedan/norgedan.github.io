@@ -34,8 +34,9 @@ def pe_citire(ci):
     return r
 
 def deschise():
-    """Citirile cu greseli adevarate inca neindreptate: un punct deschis din tinta.tsv care spune „(citirea Cnn)” (pas259)."""
-    return {k for c in F.tsv(cale('tinta.tsv'), 9) if c[3] not in ('FACUT', 'ACCEPTAT') for k in re.findall(r'citirea (C\d\d)', c[1])}
+    """Citirile cu greseli adevarate inca neindreptate: un punct deschis din tinta.tsv care spune „(citirea Cnn)” (pas259).
+    Doar cele Grave si Medii opresc (hotarat de Bogdan pe 26 dec. 2026, pas261): nuantele usoare se noteaza, altfel recitirea nu s-ar termina."""
+    return {k for c in F.tsv(cale('tinta.tsv'), 9) if c[3] not in ('FACUT', 'ACCEPTAT') and c[8] != 'Usor' for k in re.findall(r'citirea (C\d\d)', c[1])}
 
 TEXTE = {}
 def suma(doc, anc):
@@ -117,7 +118,7 @@ def scor():
     for p, t, n, d, a, b in sorted(r):
         print(f'{t:<14} {n:>4}  {d:>16}  {a} din {b}' + ('' if n else '   (nepus inca)'))
     print('de pus data viitoare, intai: ' + ', '.join(t for _, t, *_ in sorted(r)[:4]))
-    print('citiri cu constatari inca deschise: ' + (', '.join(sorted(deschise())) or 'niciuna'))
+    print('citiri cu constatari grave sau medii inca deschise: ' + (', '.join(sorted(deschise())) or 'niciuna'))
     print('capitole citite de doi, cu tot gasit: ' + (', '.join('#'.join(k) for k in sorted(cititi())) or 'niciunul'))
 
 def inscrie(c, doc, anc):

@@ -254,7 +254,9 @@ else
     done
     sort -u "$W/r25.lf" > "$W/r25.ls"; nl=$((nl + $(wc -l < "$W/r25.lc")))
     comm -13 "$W/r25.lc" "$W/r25.ls" | while IFS= read -r c; do echo "cuvantul „$c” e folosit ($un), dar nu e in limba.tsv, grupul $g" ; done >> "$W/r25.l"
-    comm -23 "$W/r25.lc" "$W/r25.ls" | while IFS= read -r c; do echo "limba.tsv, grupul $g: cuvantul „$c” nu e folosit de nimeni ($un)" ; done >> "$W/r25.l"
+    # pas261: un cuvant de asteptare („propus”) poate lipsi: inseamna ca nimic nu mai asteapta
+    grep -v '^#' "$LB" | awk -F'\t' -v g="$g" '$1 == g && $3 !~ /asteapta/ { print $2 }' | sort -u > "$W/r25.lc2"
+    comm -23 "$W/r25.lc2" "$W/r25.ls" | while IFS= read -r c; do echo "limba.tsv, grupul $g: cuvantul „$c” nu e folosit de nimeni ($un)" ; done >> "$W/r25.l"
   done < "$W/r25.lu"
 fi
 if [ -s "$W/r25.l" ]; then sort -u "$W/r25.l" | while IFS= read -r l; do problema "$l"; done
