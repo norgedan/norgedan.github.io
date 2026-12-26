@@ -1,0 +1,8 @@
+# citiri-texte.tsv (pas260) — ce text au primit cititorii: suma textului RO si NO al capitolului, la fiecare citire.
+# Il scrie doar citire.py --inscrie, pe textul din pagini, cand se pregateste citirea.  Un capitol e „citit” doar cat timp
+# textul lui de azi e cel citit: o fraza indreptata dupa citire cere recitire (hotarat de Bogdan pe 26 dec. 2026).
+# Citirile C01-C04 sunt dinainte: textul lor s-a schimbat de atunci, deci nu au rand aici.
+# Coloane (TAB):  citire  loc (doc#ancora)  suma
+C05	corpus3-2#cap5	80f5545f15e4942d
+C05	corpus3-2#cap6	d4dd8ce155801651
+C05	corpus3-2#cap7	aca850d01d7fa8b1

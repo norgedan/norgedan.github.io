@@ -1520,7 +1520,9 @@ while IFS="$TAB" read -r id col repo cro cno tro tno; do
   # diferenta de multimi cu awk (fara comm; corect si cand un fisier e gol)
   awk -v A="$W/afno" 'BEGIN {while ((getline l < A) > 0) a[l] = 1} !($0 in a)' "$W/afro" \
     | sed "s|^|$id: \"|; s|\$|\" marcat in RO, lipseste in NO ($repo/$cno)|" >> "$W/afpar"
-  awk -v A="$W/afro" 'BEGIN {while ((getline l < A) > 0) a[l] = 1} !($0 in a)' "$W/afno" \
+  # pas260: o caseta scrisa voit doar in NO („Norsk perspektiv”): nota din afirmatii.tsv o spune („doar in NO, voit”)
+  awk -v A="$W/afro" -v V="$SCRIPT_DIR/afirmatii.tsv" 'BEGIN {while ((getline l < A) > 0) a[l] = 1
+      while ((getline l < V) > 0) {split(l, c, "\t"); if (c[7] ~ /doar in NO, voit/) a[c[1]] = 1}} !($0 in a)' "$W/afno" \
     | sed "s|^|$id: \"|; s|\$|\" marcat in NO, lipseste in RO ($repo/$cro)|" >> "$W/afpar"
 done < "$W/m"
 while read -r l; do problema "$l"; greseli=1; done < "$W/afpar"

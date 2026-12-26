@@ -3,7 +3,9 @@
 
   python3 -I -B citire.py --foaie DOC ANCORA[,ANCORA] FOLDER
         scrie in FOLDER: ro.txt, no.txt (textul capitolelor), fapte.txt (ce spune registrul nostru: afirmatiile
-        documentului intreg si cele cu acelasi subiect), intrebari.txt (intrebarile vii)
+        documentului intreg si cele cu acelasi subiect, cu sursele lor, din pas260), intrebari.txt (intrebarile vii)
+  python3 -I -B citire.py --inscrie Cnn DOC ANCORA[,ANCORA]     textul de acum al capitolelor e cel citit la Cnn (pas260);
+        se ruleaza inainte de a pune greselile, pe paginile din care se face foaia
   python3 -I -B citire.py --scor       pe feluri de greseli: puse, gasite, ratate de toti; ce se pune data viitoare
   python3 -I -B citire.py --verifica   ce ruleaza garda, [21]: OK / PROBLEMA / ATENTIE
 
@@ -11,7 +13,7 @@ Greselile puse dinadins le pune cine pregateste citirea, intr-o copie, din felur
 Limite, spuse: masina nu stie daca greselile puse au fost grele sau usoare, nici daca cititorii au fost
 independenti; cititorii de pana acum sunt acelasi model, deci pot rata toti acelasi lucru.
 """
-import collections, importlib.util, os, re, sys
+import collections, hashlib, importlib.util, os, re, sys
 sys.dont_write_bytecode = True
 AICI = os.path.dirname(os.path.abspath(__file__))
 s = importlib.util.spec_from_file_location('fisa', os.path.join(AICI, 'fisa.py'))
@@ -35,12 +37,28 @@ def deschise():
     """Citirile cu greseli adevarate inca neindreptate: un punct deschis din tinta.tsv care spune „(citirea Cnn)” (pas259)."""
     return {k for c in F.tsv(cale('tinta.tsv'), 9) if c[3] not in ('FACUT', 'ACCEPTAT') for k in re.findall(r'citirea (C\d\d)', c[1])}
 
+TEXTE = {}
+def suma(doc, anc):
+    """Suma textului RO si NO al unui capitol, asa cum il primesc cititorii; '' daca nu mai exista."""
+    if doc not in TEXTE:
+        try:
+            TEXTE[doc] = {c['anc']: hashlib.sha256('\n'.join([c['titlu'], c['titlu_no']] + [x[k] or '' for x in c['randuri'] for k in ('ro', 'no')]
+                          + (c['no_altfel'] or [])).encode()).hexdigest()[:16] for c in F.aduna(doc, '')['capitole']}
+        except F.Oprit:
+            TEXTE[doc] = {}
+    return TEXTE[doc].get(anc, '')
+
+def citit_azi(c, loc):
+    """Textul de azi al capitolului e cel pe care l-au primit cititorii la citirea c (pas260)."""
+    return any(x[0] == c and x[1] == loc and x[2] == suma(*loc.split('#')) for x in F.tsv(cale('citiri-texte.tsv'), 3))
+
 def cititi():
     """Capitolele care au o citire cu cel putin doi cititori, care impreuna au gasit tot ce s-a pus, si ale carei
-    constatari sunt indreptate (pas259: scorul plin nu ajunge, daca greselile adevarate gasite sunt inca pe site)."""
+    constatari sunt indreptate (pas259: scorul plin nu ajunge, daca greselile adevarate gasite sunt inca pe site);
+    textul de azi e cel citit (pas260)."""
     desc = deschise()
     return {tuple(k.split('#')) for c, (cap, cit, gr) in pe_citire(date()[2]).items()
-            if c not in desc and len(cit) >= 2 and gr and all(g for _, g in gr.values()) for k in cap}
+            if c not in desc and len(cit) >= 2 and gr and all(g for _, g in gr.values()) for k in cap if citit_azi(c, k)}
 
 def verifica():
     rau, slab = [], []
@@ -66,6 +84,9 @@ def verifica():
     for i, c in enumerate(ide):
         if not re.fullmatch(r'[a-z0-9-]+#[\w-]+', c[0]) or len(c[1].split()) < 8 or c[2] not in ('aprobat', 'propus') or c[0] in [x[0] for x in ide[:i]]:
             rau.append(f'idei.tsv, „{c[0]}”: rand stricat (doc#ancora o singura data, ideea de cel putin 8 cuvinte, aprobat sau propus)')
+    for c in F.tsv(cale('citiri-texte.tsv'), 3):
+        if c[0] not in {x[0] for x in ci} or not re.fullmatch(r'[a-z0-9-]+#[\w-]+', c[1]) or not re.fullmatch(r'[0-9a-f]{16}', c[2]):
+            rau.append(f'citiri-texte.tsv, {c[0]} {c[1]}: rand stricat (o citire din citiri.tsv, doc#ancora, suma scrisa de --inscrie)')
     vazut, cate = set(), collections.defaultdict(collections.Counter)
     for c in ci:
         if (c[0], c[3], c[4]) in vazut or c[6] not in ('da', 'nu') or not re.fullmatch(r'C\d\d', c[0]):
@@ -99,6 +120,19 @@ def scor():
     print('citiri cu constatari inca deschise: ' + (', '.join(sorted(deschise())) or 'niciuna'))
     print('capitole citite de doi, cu tot gasit: ' + (', '.join('#'.join(k) for k in sorted(cititi())) or 'niciunul'))
 
+def inscrie(c, doc, anc):
+    p = cale('citiri-texte.tsv')
+    r = [x for x in F.tsv(p, 3) if not (x[0] == c and x[1] in [f'{doc}#{a}' for a in anc])]
+    for a in anc:
+        if not suma(doc, a):
+            raise F.Oprit(f'{doc}: nu gasesc capitolul {a}')
+        r.append([c, f'{doc}#{a}', suma(doc, a)])
+    with open(p, encoding='utf-8') as h:
+        ant = [l for l in h if l.startswith('#')]
+    with open(p, 'w', encoding='utf-8') as h:
+        h.write(''.join(ant) + ''.join('\t'.join(x) + '\n' for x in r))
+    print(f'  {c}: textul de acum inscris pentru {" ".join(anc)}')
+
 def foaie(doc, anc, unde):
     os.makedirs(unde, exist_ok=True)
     caps = [c for c in F.aduna(doc, '')['capitole']]
@@ -116,7 +150,7 @@ def foaie(doc, anc, unde):
     aici = [x['marc'] for c in caps if c['anc'] in anc for x in c['randuri'] if x['marc']]
     teme = set().union(*[su.get(i, set()) for i in aici]) if aici else set()
     alese = list(dict.fromkeys(ale + [i for i in af if su.get(i, set()) & teme]))
-    for n, t in (('ro.txt', ro), ('no.txt', no), ('fapte.txt', [f'{i} ({af[i][1]}): {af[i][3]}' for i in alese if i in af]),
+    for n, t in (('ro.txt', ro), ('no.txt', no), ('fapte.txt', [f'{i} ({af[i][1]}): {af[i][3]}  | surse: {af[i][4]}' for i in alese if i in af]),
                  ('intrebari.txt', [f'{c[0]} [{c[1]}] {c[2]}' for c in date()[1] if c[5] == 'vie'])):
         with open(os.path.join(unde, n), 'w', encoding='utf-8') as h:
             h.write('\n'.join(t) + '\n')
@@ -133,6 +167,8 @@ def main(a):
             print('  OK       ' + bun)
     elif a == ['--scor']:
         scor()
+    elif len(a) == 4 and a[0] == '--inscrie' and re.fullmatch(r'C\d\d', a[1]):
+        inscrie(a[1], a[2], a[3].split(','))
     elif len(a) == 4 and a[0] == '--foaie':
         foaie(a[1], a[2].split(','), a[3])
     else:

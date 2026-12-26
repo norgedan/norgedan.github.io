@@ -78,6 +78,7 @@ LC_ALL=C awk -F'\t' '
     if (f ~ /scripts\/surse(-randuri)?\.tsv$/ && n == 6 && c[5] != "claude") return c[1] "\t" c[3] "\t" c[5] "\t" c[6]
     if (f ~ /scripts\/randuri\/[^\/]*\.tsv$/ && n == 6 && c[6] ~ /:/ && c[6] !~ /:(claude|masina)$/) return c[2] "\t" c[3] "\t" c[4] "\t" c[6]
     if (f ~ /scripts\/efecte\.tsv$/ && n == 7 && c[6] == "aprobat") return c[1] "\t" c[2] "\t" c[3] "\taprobat"
+    if (f ~ /scripts\/idei\.tsv$/ && c[n] == "aprobat") return c[1] "\t" c[2] "\t-\taprobat"   # pas260: ideea unui capitol
     if (f ~ /scripts\/afirmatii-subiecte\.tsv$/ && c[n] == "aprobat") return c[1] "\t" c[2] "\t" c[3] "\taprobat"
     return "" }
   /^diff --git / { d = 1; f = ""; next }

@@ -1,6 +1,6 @@
 # corpus3-2.tsv — registrul randurilor (scripts/randuri.py); se scrie doar cu --scrie si --hotaraste
 # nr	ro	no	fel	dovada	hotarat
-prag.00	ff18f58227	b88fc0fde3	-	-	-
+prag.00	b26b8fdcb5	04d806afde	REFLECTIE	motiv: titlul, subtitlul si introducerea; la pas260 s-a schimbat doar un cuvant: slabite, nu paralizate	pas260:claude
 cap1.00	5ad6f79e98	c7ee4148f0	TITLU	-	pas252:masina
 cap1.01	32b03fa9e6	-	REFLECTIE	motiv: aprobat 19 dec.	pas253:claude
 cap1.02	cfdad2243b	-	REFLECTIE	motiv: aprobat 19 dec.	pas253:claude
@@ -157,25 +157,26 @@ cap4.15	aa6f8579b2	2bdf5a75c2	TITLU	-	pas252:masina
 cap4.16	f61929ba5a	dded607681	FAPT	pierderi-rusia-2026	pas252:masina
 cap4.17	d134473a41	bc7fc4d900	REFLECTIE	motiv: leaga, atribuie sau trimite; faptul sta alaturi	pas256:claude
 cap4.18	bd8ffedd09	3c28d76c5e	ESTIMARE	csis-inaintare	pas257:claude
-cap4.19	906fe91be0	732a875013	-	-	-
-cap4.20	f32f06d778	c475984487	INTERPRETARE	motiv: judecata noastra, fara credem in text	pas256:claude
-cap4.21	00f5abf249	d08c26b307	TITLU	motiv: titlul casetei	pas256:claude
-cap4.22	fccf091f2b	d8bd7e52ff	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas256:claude
-cap4.23	cf812ca83c	d0df82e23c	FAPT	patriot-golf-2026	pas252:masina
-cap4.24	13aae3f469	7ef1888434	INTERPRETARE	motiv: judecata noastra, fara credem in text	pas256:claude
-cap4.25	363551114f	ab517e84d1	TITLU	motiv: titlul casetei	pas256:claude
-cap4.26	9d34d3fa63	930e6772ef	INTERPRETARE	motiv: judecata noastra, fara credem in text	pas256:claude
-cap4.27	5060f1846c	842bc30314	INTERPRETARE	motiv: judecata noastra, fara credem in text	pas256:claude
-cap4.28	11893f7204	825bcbe178	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas256:claude
+cap4.19	3b4bdfd621	5c21d9138d	ESTIMARE	csis-huliaipole-2026	pas260:claude
+cap4.20	906fe91be0	732a875013	-	-	-
+cap4.21	f32f06d778	c475984487	INTERPRETARE	motiv: judecata noastra, fara credem in text	pas256:claude
+cap4.22	00f5abf249	d08c26b307	TITLU	motiv: titlul casetei	pas256:claude
+cap4.23	fccf091f2b	d8bd7e52ff	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas256:claude
+cap4.24	cf812ca83c	d0df82e23c	FAPT	patriot-golf-2026	pas252:masina
+cap4.25	13aae3f469	7ef1888434	INTERPRETARE	motiv: judecata noastra, fara credem in text	pas256:claude
+cap4.26	363551114f	ab517e84d1	TITLU	motiv: titlul casetei	pas256:claude
+cap4.27	9d34d3fa63	930e6772ef	INTERPRETARE	motiv: judecata noastra, fara credem in text	pas256:claude
+cap4.28	5060f1846c	842bc30314	INTERPRETARE	motiv: judecata noastra, fara credem in text	pas256:claude
+cap4.29	11893f7204	825bcbe178	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas256:claude
 cap5.00	bc2c120027	9b04a1f0d1	TITLU	-	pas252:masina
 cap5.01	24a5518796	8ac54dbd61	INTERPRETARE	motiv: judecata noastra, fara credem in text	pas253:claude
 cap5.02	816113178b	7785ffecad	INTERPRETARE	motiv: judecata noastra, fara credem in text	pas253:claude
 cap5.03	1192688e80	4b0890b6b5	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas258:claude
 cap5.04	4aa2a8e4c7	ae0436b425	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas258:claude
 cap5.05	4e22ca045a	42b449f179	FAPT	rusia-munca-2026	pas252:masina
-cap5.06	b76df7e594	82889f6133	ESTIMARE	csis-rusia; motiv: motiv: numarul mortilor, partea din estimarea CSIS	pas258:claude
-cap5.07	c85b70ecfd	4ee067a05c	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas258:claude
-cap5.08	be4cc962e7	dee771c6e2	FAPT	rusia-economie-dec-2026	pas252:masina
+cap5.06	be4cc962e7	dee771c6e2	FAPT	rusia-economie-dec-2026	pas252:masina
+cap5.07	9882d26b13	89eb6a7d25	ESTIMARE	csis-rusia; motiv: motiv: mortii ambelor parti, din aceeasi estimare CSIS	pas260:claude
+cap5.08	c85b70ecfd	4ee067a05c	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas258:claude
 cap5.09	323c474618	eb6f189403	FAPT	rusia-fond-lichid-2026	pas253:claude
 cap5.10	5ae23ee0ac	fa5c544d72	FAPT	rusia-fond-lichid-2026	pas258:claude
 cap5.11	a12a343f12	9b33e5a6a5	ESTIMARE	rusia-petrol-2026; motiv: motiv: acelasi calcul Reuters, spus pe scurt; intreg e in cap8	pas258:claude
@@ -214,7 +215,7 @@ cap6.06	6d270ed76c	a328d2ee6e	FAPT	china-porturi-2025	pas252:masina
 cap6.07	94f0489f07	9ad1ddf929	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas258:claude
 cap6.08	93e818540c	84f1723efd	REFLECTIE	motiv: leaga de afirmatia urmatoare	pas253:claude
 cap6.09	f73ca9044e	98ce344cd8	FAPT	china-ormuz-2026	pas258:claude
-cap6.10	2c09c38c48	273defbbe3	FAPT	iran-razboi-2026; motiv: motiv: inceputul inchiderii e acolo, starea din decembrie si la CBS News	pas258:claude
+cap6.10	24cc1e1965	1f6d451e52	FAPT	ormuz-redeschis-2026	pas260:claude
 cap6.11	74ac158ed9	25104afb9d	TITLU	-	pas252:masina
 cap6.12	af20dffea5	a113e20aff	ESTIMARE	china-materiale	pas252:masina
 cap6.13	6c57793fb3	3771dbddeb	ESTIMARE	china-flota-2026	pas252:masina
@@ -226,7 +227,7 @@ cap6.18	f58ad54c4a	5d90061bb8	FAPT	china-abtinere-2022	pas252:masina
 cap6.19	5f968dc2a0	5d98ba250f	ESTIMARE	china-tehnologie-2026	pas252:masina
 cap6.20	c30a9b0b35	a0e0ee0683	FAPT	china-arme-letale-2025	pas252:masina
 cap6.21	16d5739632	a77ffa1147	FAPT	china-ue-sanctiuni-2026	pas252:masina
-cap6.22	7b6dab6113	1c8281e3da	FAPT	china-rusia-comert-2025	pas258:claude
+cap6.22	1ca426ece4	d29605277f	FAPT	china-rusia-comert-2025	pas260:claude
 cap6.23	150927db3c	e7f98ef0e7	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas258:claude
 cap6.24	ec9387714e	7eb24527d3	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas258:claude
 cap6.25	db638ebb55	ce5f818049	FAPT	china-wang-yi-2025	pas258:claude
@@ -238,14 +239,14 @@ cap6.30	eb4dfaf615	d1b6470e07	INTERPRETARE	motiv: judecata noastra, spusa cu cre
 cap6.31	aff825be86	8de2ecc979	FAPT	taiwan-arme-2025	pas252:masina
 cap6.32	02c3d3dbe4	226cae4105	FAPT	taiwan-pachet-2026	pas252:masina
 cap6.33	b536d51f7a	130ed00751	FAPT	taiwan-japonia-2025	pas252:masina
-cap6.34	526cf81492	907bced303	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas258:claude
+cap6.34	68431dc7bc	e4ec62cbf8	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas260:claude
 cap6.35	2a1ba1f2b2	f06ebdf62e	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas258:claude
 cap6.36	363551114f	ab517e84d1	TITLU	motiv: titlul casetei	pas256:claude
 cap6.37	0eb78ab448	adfb400ad4	INTERPRETARE	motiv: judecata noastra, fara credem in text	pas253:claude
 cap6.38	1faeef9df2	f8b3a01e0f	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas258:claude
 cap6.39	025884fe9f	4834542f4c	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas258:claude
 cap6.40	99d4fbe6da	1af97b80c5	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas258:claude
-cap7.00	4cc0ce007f	c0925c2258	TITLU	-	pas252:masina
+cap7.00	fc417c32fd	ada9d84bdd	TITLU	motiv: pas260, „slabite” in loc de „paralizate”	pas260:claude
 cap7.01	af09d2b822	-	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas255:claude
 cap7.02	143186463c	-	FAPT	carta-onu-forta	pas255:claude
 cap7.03	f1cd2765eb	-	REFLECTIE	motiv: leaga de afirmatia urmatoare	pas255:claude
@@ -261,8 +262,8 @@ cap7.12	ce2913579f	-	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas25
 cap7.13	2319289dc5	-	TITLU	motiv: titlul casetei	pas255:claude
 cap7.14	e9a45da904	-	FAPT	onu-veto-adunare	pas255:claude
 cap7.15	b710f64bd1	-	FAPT	cij-executare	pas255:claude
-cap7.16	f5620312c2	-	FAPT	cij-israel-ajutor	pas256:claude
-cap7.17	c48abe98a3	-	FAPT	gaza-armistitiu; motiv: motiv: data si aplicarea limitata sunt in registru	pas258:claude
+cap7.16	aa4b0e24cb	-	FAPT	cij-israel-ajutor	pas260:claude
+cap7.17	5c1085a2a6	-	FAPT	gaza-armistitiu; motiv: motiv: data si aplicarea limitata sunt in registru	pas260:claude
 cap7.18	dbccd26c87	-	FAPT	cij-rusia-2022	pas255:claude
 cap7.19	034b59a82e	-	FAPT	maduro-capturat-2026; motiv: motiv: Guterres si raspunsul SUA, amandoua cu sursa	pas258:claude
 cap7.20	1c6a1cd01b	-	FAPT	onu-iran-2026	pas258:claude
@@ -272,19 +273,20 @@ cap7.23	4d453b8562	-	INTERPRETARE	motiv: judecata noastra, explicata in propozit
 cap7.24	e79585d677	-	FAPT	rand	pas255:claude
 cap7.25	04444df7f7	-	FAPT	omc-apel	pas255:claude
 cap7.26	640b55377f	-	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas255:claude
-cap7.27	39e3a9585e	-	TITLU	motiv: titlul subcapitolului	pas255:claude
+cap7.27	bfe88d2611	-	INTERPRETARE	motiv: subtitlul capitolului; motiv: spune doar ca acolo Consiliul e blocat	pas260:claude
 cap7.28	7fa512b9e5	-	FAPT	nato-articolul-5; motiv: NATO, alianta de aparare colectiva; restul leaga de afirmatiile urmatoare	pas255:claude
-cap7.29	6aff01b24c	-	FAPT	ue-conditii	pas255:claude
-cap7.30	b957ab2435	-	FAPT	cpi-mandate-executare	pas257:claude
+cap7.29	2febb0578e	-	FAPT	ue-conditii	pas260:claude
+cap7.30	f38b68fea8	-	FAPT	cpi-mandate-executare	pas260:claude
 cap7.31	3c440e4aa7	-	FAPT	cpi-ungaria-2026	pas258:claude
 cap7.32	21e565b1c1	-	FAPT	cpi-energie-ucraina	pas258:claude
 cap7.33	205dedc04d	-	FAPT	cpi-nemembri	pas258:claude
 cap7.34	f8e18d4204	-	ESTIMARE	sanctiuni-resurse-rusia	pas255:claude
 cap7.35	363551114f	-	TITLU	motiv: titlul casetei	pas255:claude
 cap7.36	6828aa57a0	-	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas255:claude
-cap7.37	a3f4c8e4ca	-	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas255:claude
-cap7.38	adf6baf138	-	INTERPRETARE	motiv: judecata noastra, spusa cu vedem	pas255:claude
-cap7.NO	-	539c8da3bb	NO	motiv: pas258: citit langa RO fraza cu fraza schimbarile D1-D3, D5, D14; restul, citit la pas257	pas258:claude
+cap7.37	8c39c95d2a	-	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas260:claude
+cap7.38	a3f4c8e4ca	-	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas255:claude
+cap7.39	eef0d952e4	-	INTERPRETARE	motiv: judecata noastra, spusa cu vedem	pas260:claude
+cap7.NO	-	965facca41	NO	motiv: pas260: citite langa RO, fraza cu fraza, schimbarile E2, E3, E8-E11; caseta norvegiana, voita doar in NO	pas260:claude
 cap8.00	e77185b993	81f42aa8ad	TITLU	-	pas252:masina
 cap8.01	79b20954e1	a040ae3413	INTERPRETARE	motiv: judecata noastra, fara credem in text	pas256:claude
 cap8.02	47cf23b825	7bcb3ba191	INTERPRETARE	motiv: judecata noastra, fara credem in text	pas256:claude
@@ -436,7 +438,7 @@ cap10.64	c018d0c6dd	a102d08d5e	REFLECTIE	motiv: leaga, atribuie sau trimite; fap
 cap10.65	eaf48c8065	c10b149e4d	-	-	-
 cap10.66	33d29a850b	dbd34e3ea6	-	-	-
 cap10.67	865032490f	046187f111	FAPT	trump-dmitriev-2026	pas252:masina
-cap10.68	b86b867629	ac76d5d63a	FAPT	armistitiu-incalcari-2026	pas259:claude
+cap10.68	426fd945e4	8912e118c0	FAPT	armistitiu-incalcari-2026	pas260:claude
 cap10.69	34f017466c	979d4b9eeb	REFLECTIE	motiv: data starii; motiv: ziua la care au fost citite sursele	pas259:claude
 cap10.70	708b0c4789	0f27ed4207	INTERPRETARE	motiv: judecata noastra, spusa cu credem	pas256:claude
 cap10.71	09a77f8470	09a77f8470	TITLU	motiv: titlu de paragraf sau de lista	pas256:claude

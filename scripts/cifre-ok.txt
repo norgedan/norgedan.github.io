@@ -6,3 +6,4 @@ bacau-2026	ora scrisa 13:51 / 14:22 in RO si 13.51 / 14.22 in NO (conventia norv
 demografie-2024	„la mie” in RO, „per 1000” in NO
 galati-drona	„paisprezece ani” in litere in RO, „14 år” in NO
 iov-datare	„secolele al VI-lea si al IV-lea î.Hr.” in RO, „500- og 300-tallet f.Kr.” in NO — aceleasi secole
+norvegia-forsvar-2026	caseta „Norsk perspektiv”, scrisa voit doar in NO (hotarat de Bogdan pe 26 dec. 2026)

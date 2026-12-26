@@ -683,7 +683,7 @@ mut_T187() { f=norgedan.github.io/scripts/reguli/reguli.tsv; grep -v '^21' "$f" 
 mut_T188() { echo '# o schimbare mica, neinregistrata' >> norgedan.github.io/scripts/reguli/21-erori.sh; }
 mut_T189() { echo '# o schimbare mica, neinregistrata' >> norgedan.github.io/scripts/lib.awk; }
 # pas227: un martor vechi ramas in jurnal nu mai e citit — garda trece si nu-l pomeneste
-mut_T279() { mkdir -p norgedan-jurnal && echo 0000 > norgedan-jurnal/amprenta-reguli.txt; }
+mut_T279() { mkdir -p norgedan-jurnal && ln -s "$RADACINA/norgedan-jurnal/citiri" norgedan-jurnal/citiri && echo 0000 > norgedan-jurnal/amprenta-reguli.txt; }
 # pas143: regula [20] mutata — fisierul ei lipsa opreste garda; paznicul se citeste in terminal: doar ASCII
 mut_T198() { rm norgedan.github.io/scripts/reguli/20-dovezi.sh; }
 mut_T199() { printf '# o liniuta lunga \342\200\224 in paznic\n' >> norgedan.github.io/scripts/pazitor.sh; }
@@ -885,7 +885,7 @@ mut_T278() { tt_col A1 4 FACUT; tt_col A1 5 -; }
 # ── pas234a (G1 si auditul regulilor, 9 dec.): gravitatea, cifrele V, ACCEPTAT, amprenta regulilor ──
 mut_T280() { tt_col B3 9 -; }
 mut_T281() { tt_col V1 7 multe; }
-mut_T282() { tt_col F11 4 FACUT; tt_col F11 5 pas999; tt_col V1 4 SCRIS; }   # V1 nu mai e deschis: ramane doar cifra peste tinta
+mut_T282() { tt_col F11 4 FACUT; tt_col F11 5 pas999; tt_col V1 4 SCRIS; tt_col V1 7 9; }   # V1 nu mai e deschis: ramane doar cifra peste tinta
 mut_T283() { tt_col C40 5 -; }
 # pas236a: tiparul cauta inceputul unei reguli, schimbat legitim in pas236; acum orice inceput al ei (din pas257, regula 11)
 mut_T284() { rep "$CXT" 's/^11\. /11. Mai /'; }
@@ -1028,7 +1028,7 @@ mut_U89() { rd_compl "" REFLECTIE; python3 -I -B "$RDP" --hotaraste completari-c
 # pas256: un capitol declarat verificat fara al doilea cititor (cap7, pas255: greseala gasita dupa declarare)
 CTT=norgedan.github.io/scripts/citiri.tsv
 # pas257: capitolul e declarat verificat in copie; T338: un singur cititor, care a gasit tot; T339: doi, dar G06 ratata de amandoi
-cv_cap7() { printf 'corpus3-2\tcap7\tInstituțiile internaționale — paralizate în fața lumii din 2026\tpas999\t2026-12-25\t1-1\t1-1\tproba\n' >> "$CV"; }
+cv_cap7() { printf 'corpus3-2\tcap7\tInstituțiile internaționale — slăbite în fața lumii din 2026\tpas999\t2026-12-25\t1-1\t1-1\tproba\n' >> "$CV"; }
 mut_T338() { cv_cap7; awk -F'\t' 'BEGIN { OFS = "\t" } $4 == "cititor-6" { next } $1 == "C02" { $7 = "da" } { print }' "$CTT" > x && mv x "$CTT"; }
 mut_T339() { cv_cap7; }
 # pas257: aceeasi limba, cap-coada — regulile vechi, numerele lor, cuvintele registrelor, scorul cititorilor
@@ -1044,13 +1044,21 @@ mut_T348() { rep norgedan.github.io/scripts/documente.tsv '1s|^|un rand stricat,
 mut_T349() { rep norgedan.github.io/index.html 's|href="[^"]*/opera/[^"]*"|href="#"|g'; }
 mut_T350() { rep norgedan.github.io/corpus3/ro/2-lumea-in-2026-ro.html 's|<script src="/asculta.js" defer></script>||'; }
 mut_T351() { rm norgedan.github.io/scripts/piloni.tsv; }
-cit_un() { printf 'C99\t2026-12-25\tcorpus3-9#cap1\tcititor-9\tG01\tcifra\tda\n' >> norgedan.github.io/scripts/citiri.tsv; }
+cit_un() { printf 'C99\t2026-12-25\tcorpus3-6#cap1\tcititor-9\tG01\tcifra\tda\n' >> norgedan.github.io/scripts/citiri.tsv; python3 -I -B norgedan.github.io/scripts/citire.py --inscrie C99 corpus3-6 cap1 > /dev/null; }
 mut_U90() { cit_un; rep norgedan.github.io/scripts/citire.py 's/len(cit) >= 2 and //'; }
 mut_U91() { cit_un; }
 # pas259: o citire cu scor plin, dar cu o greseala adevarata inca deschisa in tinta.tsv, nu da capitolul drept citit
-cit_doi() { cit_un; printf 'C99\t2026-12-25\tcorpus3-9#cap1\tcititor-8\tG01\tcifra\tda\n' >> norgedan.github.io/scripts/citiri.tsv; printf 'C999\tProba (citirea C99)\tcapitol\tDE_FACUT\tproba\t-\t-\t-\tGrav\n' >> "$TTS"; }
+cit_doi() { cit_un; printf 'C99\t2026-12-25\tcorpus3-6#cap1\tcititor-8\tG01\tcifra\tda\n' >> norgedan.github.io/scripts/citiri.tsv; printf 'C999\tProba (citirea C99)\tcapitol\tDE_FACUT\tproba\t-\t-\t-\tGrav\n' >> "$TTS"; }
 mut_U92() { cit_doi; rep norgedan.github.io/scripts/citire.py 's/if c not in desc and /if /'; }
 mut_U93() { cit_doi; }
+# pas260: fraza indreptata dupa citire cere recitire
+cit_schimbat() { cit_doi; tt_col C999 4 FACUT; rep "$1" 's/șase țări de naștere/șapte țări de naștere/'; }
+mut_U94() { cit_schimbat "$RO6"; rep norgedan.github.io/scripts/citire.py 's/ if citit_azi(c, k)}/}/'; }
+mut_U95() { cit_schimbat "$RO6"; }
+mut_U96() { cit_doi; tt_col C999 4 FACUT; }
+mut_T353() { rep norgedan.github.io/scripts/afirmatii.tsv 's/doar in NO, voit/doar in NO/'; }
+mut_T354() { printf 'C98\tcorpus3-6#cap1\tscris de mana\n' >> norgedan.github.io/scripts/citiri-texte.tsv; }
+RO6=norgedan.github.io/$(grep '^corpus3-6	' "$SCRIPT_DIR/documente.tsv" | cut -f4)
 mut_T352() { sed 's/^corpus3-2#cap7/corpus3-2 cap7/' norgedan.github.io/scripts/idei.tsv > x && mv x norgedan.github.io/scripts/idei.tsv; }
 mut_U80() { rd_compl "" REFLECTIE; }
 mut_U81() { rd_compl 0123456789 REFLECTIE; }
@@ -1443,6 +1451,8 @@ t T349 PICA    "nu sunt linkuite din hub"          "[5] hub-ul nu mai trimite sp
 t T350 PICA    "nu incarca /asculta.js"            "[17] un document fara voce (pas257)"
 t T351 PICA    "lipseste scripts/piloni.tsv"        "[16] santinela: registrul pilonilor lipseste (pas257)"
 t T352 PICA    "rand stricat (doc#ancora"          "[21] ideea unui capitol, cu locul stricat (pas259)"
+t T353 PICA    "norvegia-forsvar-2026\" marcat in NO, lipseste in RO" "[13] o afirmatie doar in NO, fara nota care spune ca e voit (pas260)"
+t T354 PICA    "citiri-texte.tsv, C98"             "[21] suma unui text citit, scrisa de mana (pas260)"
 t T279 TACE    "martorul din jurnal"              "martorul scos (pas227, B13): un amprenta-reguli.txt vechi in jurnal nu mai e citit"
 # ── pas205: uneltele din afara garzii (index.sh, capitol.sh) ─────────────
 # pas252 (C2): martorii intreaba forma, nu cifra continutului — U00 si U03 picau din pas249 (8 marcaje -> 10)
@@ -1543,10 +1553,13 @@ u U86 PICA    "scrie 1 randuri in numele omului" "aplica.sh: D4, un patch care s
 u U87 PICA    "confirmate cu --om"              "aplica.sh: aceleasi randuri, confirmate cu --om 1, trec de 1c (se opreste abia la „# raw:”, pe care proba nu-l are) (pas254)"  "aplica.sh corpus om.patch 825de2cec6ac21a26970d36ec64a97f5fda588d7f5f10c70392d17f9944282e1 --om 1"
 u U88 PICA    "scrie 1 randuri in numele omului" "aplica.sh: --om cu alta cifra decat cea din lista nu trece (pas254)"  "aplica.sh corpus om.patch 825de2cec6ac21a26970d36ec64a97f5fda588d7f5f10c70392d17f9944282e1 --om 2"
 u U89 PICA    "1 hotarari erau deja in registru" "randuri.py --hotaraste: aceeasi hotarare a doua oara nu primeste data de azi (pas254, I16)"  "randuri.py --hotaraste completari-corpus3-6.tsv pas999 test"
-u U90 TRECE   "corpus3-9#cap1"                   "citire.py: copia stricata, care nu mai cere doi cititori, primeste capitolul citit de unul singur (pas257)"  "citire.py --scor"
-u U91 ABSENT  "corpus3-9#cap1"                   "citire.py: un capitol citit de un singur cititor nu e „citit de doi” (pas257)"  "citire.py --scor"
-u U92 TRECE   "corpus3-9#cap1"                   "citire.py: copia stricata, care nu se uita la constatari, da capitolul drept citit (pas259)"  "citire.py --scor"
-u U93 ABSENT  "corpus3-9#cap1"                   "citire.py: scor plin, dar o greseala adevarata inca deschisa — capitolul nu e „citit” (pas259)"  "citire.py --scor"
+u U90 TRECE   "corpus3-6#cap1"                   "citire.py: copia stricata, care nu mai cere doi cititori, primeste capitolul citit de unul singur (pas257)"  "citire.py --scor"
+u U91 ABSENT  "corpus3-6#cap1"                   "citire.py: un capitol citit de un singur cititor nu e „citit de doi” (pas257)"  "citire.py --scor"
+u U92 TRECE   "corpus3-6#cap1"                   "citire.py: copia stricata, care nu se uita la constatari, da capitolul drept citit (pas259)"  "citire.py --scor"
+u U93 ABSENT  "corpus3-6#cap1"                   "citire.py: scor plin, dar o greseala adevarata inca deschisa — capitolul nu e „citit” (pas259)"  "citire.py --scor"
+u U94 TRECE   "corpus3-6#cap1"                   "citire.py: copia stricata, care nu compara textul, da drept citit un capitol schimbat dupa citire (pas260)"  "citire.py --scor"
+u U95 ABSENT  "corpus3-6#cap1"                   "citire.py: textul schimbat dupa citire cere recitire (pas260)"  "citire.py --scor"
+u U96 TRECE   "corpus3-6#cap1"                   "citire.py: martor — doi cititori, constatarile inchise, textul neschimbat: capitolul e citit (pas260)"  "citire.py --scor"
 u U79 PICA    "mutatia n-a schimbat nimic"     "teste-garda.sh: --mutatii gaseste un test ramas in urma codului — cazul T270 (pas246)"  "teste-garda.sh --mutatii T270"
 echo ""
 if [ -n "$MUTATII" ]; then
