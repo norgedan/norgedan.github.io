@@ -29,8 +29,8 @@
 #   sh ...teste-garda.sh --mutatii [T..]   doar mutatiile, fara garda: care nu mai schimba nimic (pas245)
 #   VSH=mksh sh ...teste-garda.sh   verificarea rulata cu alt shell (pas64): pe
 #        Linux, mksh e din aceeasi familie (pdksh) cu ksh-ul OpenBSD
-# Cand (pas102): suita completa o data pe saptamana, sambata, pe dash si pe mksh.  La o
-#   schimbare a verificarii: testele noi, contra-proba (VECHE=garda veche) si testele
+# Cand (hotarat de Bogdan pe 26 dec. 2026; inainte, sambata): suita completa la fiecare pas, la
+#   Bogdan, inainte de push.  La o schimbare a verificarii, la Claude: testele noi, contra-proba (VECHE=garda veche) si testele
 #   sectiunii atinse, pe ambele shell-uri.
 # Cod de iesire: 0 = toate verdictele asteptate, 1 = cel putin unul gresit.
 # Portabil POSIX — BSD si GNU: fara sed -i, fara \n in sed, fara bash.
@@ -1050,7 +1050,7 @@ mut_U90() { cit_un; rep norgedan.github.io/scripts/citire.py 's/len(cit) >= 2 an
 mut_U91() { cit_un; }
 # pas259: o citire cu scor plin, dar cu o greseala adevarata inca deschisa in tinta.tsv, nu da capitolul drept citit
 cit_doi() { cit_un; printf 'C99\t2026-12-25\tcorpus3-6#cap1\tcititor-8\tG01\tcifra\tda\n' >> norgedan.github.io/scripts/citiri.tsv; printf 'C999\tProba (citirea C99)\tcapitol\tDE_FACUT\tproba\t-\t-\t-\tGrav\n' >> "$TTS"; }
-mut_U92() { cit_doi; rep norgedan.github.io/scripts/citire.py 's/if c not in desc and /if /'; }
+mut_U92() { cit_doi; rep norgedan.github.io/scripts/citire.py 's/ if not desc\.get(c, set()) & {[^}]*}//'; }
 mut_U93() { cit_doi; }
 # pas260: fraza indreptata dupa citire cere recitire
 cit_schimbat() { cit_doi; tt_col C999 4 FACUT; rep "$1" 's/șase țări de naștere/șapte țări de naștere/'; }
@@ -1059,6 +1059,11 @@ mut_U95() { cit_schimbat "$RO6"; }
 mut_U97() { cit_doi; tt_col C999 9 Usor; }
 mut_U98() { cit_doi; tt_col C999 9 Mediu; }
 mut_U96() { cit_doi; tt_col C999 4 FACUT; }
+# pas264 (K7): punctul din tinta.tsv numeste capitolul, si doar acela e oprit
+cit_cap() { cit_doi; tt_col C999 2 "Proba (citirea C99: $1)"; }
+mut_U99() { cit_cap corpus3-6#cap2; rep norgedan.github.io/scripts/citiri.tsv '/^C99/s/corpus3-6#cap1/corpus3-6#cap1 corpus3-6#cap2/'; }
+mut_U100() { cit_cap corpus3-6#cap1; }
+mut_T356() { cit_cap corpus3-6#cap3; }
 mut_T353() { rep norgedan.github.io/scripts/afirmatii.tsv 's/doar in NO, voit/doar in NO/'; }
 mut_T354() { printf 'C98\tcorpus3-6#cap1\tscris de mana\n' >> norgedan.github.io/scripts/citiri-texte.tsv; }
 RO6=norgedan.github.io/$(grep '^corpus3-6	' "$SCRIPT_DIR/documente.tsv" | cut -f4)
@@ -1456,6 +1461,7 @@ t T351 PICA    "lipseste scripts/piloni.tsv"        "[16] santinela: registrul p
 t T352 PICA    "rand stricat (doc#ancora"          "[21] ideea unui capitol, cu locul stricat (pas259)"
 t T353 PICA    "norvegia-forsvar-2026\" marcat in NO, lipseste in RO" "[13] o afirmatie doar in NO, fara nota care spune ca e voit (pas260)"
 t T354 PICA    "citiri-texte.tsv, C98"             "[21] suma unui text citit, scrisa de mana (pas260)"
+t T356 PICA    "citirea aceea nu are capitolul"   "[21] un punct deschis numeste un capitol pe care citirea nu l-a citit (pas264, K7)"
 t T355 PICA    "cuvantul „propus” nu e folosit de nimeni" "[25] un cuvant care nu e de asteptare si nu mai e folosit (pas261)"
 t T279 TACE    "martorul din jurnal"              "martorul scos (pas227, B13): un amprenta-reguli.txt vechi in jurnal nu mai e citit"
 # ── pas205: uneltele din afara garzii (index.sh, capitol.sh) ─────────────
@@ -1566,6 +1572,8 @@ u U95 ABSENT  "corpus3-6#cap1"                   "citire.py: textul schimbat dup
 u U96 TRECE   "corpus3-6#cap1"                   "citire.py: martor — doi cititori, constatarile inchise, textul neschimbat: capitolul e citit (pas260)"  "citire.py --scor"
 u U97 TRECE   "corpus3-6#cap1"                   "citire.py: o nuanta usoara ramasa deschisa nu opreste capitolul (pas261)"  "citire.py --scor"
 u U98 ABSENT  "corpus3-6#cap1"                   "citire.py: o constatare medie ramasa deschisa il opreste (pas261)"  "citire.py --scor"
+u U99 TRECE   "tot gasit: corpus3-6#cap1"        "citire.py: punctul deschis numeste alt capitol al citirii; acesta ramane citit (pas264, K7)"  "citire.py --scor"
+u U100 ABSENT  "tot gasit: corpus3-6#cap1"        "citire.py: punctul deschis numeste chiar capitolul; el nu e „citit” (pas264, K7)"  "citire.py --scor"
 u U79 PICA    "mutatia n-a schimbat nimic"     "teste-garda.sh: --mutatii gaseste un test ramas in urma codului — cazul T270 (pas246)"  "teste-garda.sh --mutatii T270"
 echo ""
 if [ -n "$MUTATII" ]; then

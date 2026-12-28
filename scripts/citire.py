@@ -34,9 +34,16 @@ def pe_citire(ci):
     return r
 
 def deschise():
-    """Citirile cu greseli adevarate inca neindreptate: un punct deschis din tinta.tsv care spune „(citirea Cnn)” (pas259).
-    Doar cele Grave si Medii opresc (hotarat de Bogdan pe 26 dec. 2026, pas261): nuantele usoare se noteaza, altfel recitirea nu s-ar termina."""
-    return {k for c in F.tsv(cale('tinta.tsv'), 9) if c[3] not in ('FACUT', 'ACCEPTAT') and c[8] != 'Usor' for k in re.findall(r'citirea (C\d\d)', c[1])}
+    """{citire: capitolele oprite}: greseli adevarate inca neindreptate, din punctele deschise ale lui tinta.tsv (pas259).
+    Doar cele Grave si Medii opresc (hotarat de Bogdan pe 26 dec. 2026, pas261): nuantele usoare se noteaza, altfel recitirea nu s-ar termina.
+    pas264 (K7): „(citirea C08: corpus3-2#cap5 corpus3-2#cap7)” opreste doar capitolele numite; „(citirea C08)”, fara
+    nume, le opreste pe toate, ca inainte ('*')."""
+    r = collections.defaultdict(set)
+    for c in F.tsv(cale('tinta.tsv'), 9):
+        if c[3] not in ('FACUT', 'ACCEPTAT') and c[8] != 'Usor':
+            for k, u in re.findall(r'citirea (C\d\d)(?::((?: [a-z0-9-]+#[\w-]+)+)\))?', c[1]):
+                r[k].update(u.split() or ['*'])
+    return r
 
 TEXTE = {}
 def suma(doc, anc):
@@ -59,7 +66,7 @@ def cititi():
     textul de azi e cel citit (pas260)."""
     desc = deschise()
     return {tuple(k.split('#')) for c, (cap, cit, gr) in pe_citire(date()[2]).items()
-            if c not in desc and len(cit) >= 2 and gr and all(g for _, g in gr.values()) for k in cap if citit_azi(c, k)}
+            if len(cit) >= 2 and gr and all(g for _, g in gr.values()) for k in cap if not desc.get(c, set()) & {'*', k} if citit_azi(c, k)}
 
 def verifica():
     rau, slab = [], []
@@ -97,6 +104,10 @@ def verifica():
         if len(set(x.values())) != 1:
             rau.append(f'citiri.tsv, {k}: cititorii nu au aceleasi greseli puse ({dict(x)}) — ce s-a ratat se scrie si el')
     pc = pe_citire(ci)
+    for k, u in deschise().items():
+        straine = sorted(u - {'*'} - (pc[k][0] if k in pc else set()))
+        if straine:
+            rau.append(f'tinta.tsv: un punct deschis spune „citirea {k}: {" ".join(straine)}”, dar citirea aceea nu are capitolul — nu ar opri nimic')
     for t in tip:
         dupa = max([c[4] for c in vii[t]], default='C00')
         ratat = [k for k, (_, _, g) in pc.items() if k > dupa and any(a == t and not b for a, b in g.values())]
@@ -118,7 +129,7 @@ def scor():
     for p, t, n, d, a, b in sorted(r):
         print(f'{t:<14} {n:>4}  {d:>16}  {a} din {b}' + ('' if n else '   (nepus inca)'))
     print('de pus data viitoare, intai: ' + ', '.join(t for _, t, *_ in sorted(r)[:4]))
-    print('citiri cu constatari grave sau medii inca deschise: ' + (', '.join(sorted(deschise())) or 'niciuna'))
+    print('citiri cu constatari grave sau medii inca deschise: ' + ('; '.join(f'{k} ({"tot" if "*" in u else " ".join(sorted(u))})' for k, u in sorted(deschise().items())) or 'niciuna'))
     print('capitole citite de doi, cu tot gasit: ' + (', '.join('#'.join(k) for k in sorted(cititi())) or 'niciunul'))
 
 def inscrie(c, doc, anc):

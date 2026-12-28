@@ -200,7 +200,7 @@ sh ~/norgedan.github.io/scripts/verifica-site.sh --tablou     # doar tabloul
 sh ~/norgedan.github.io/scripts/verifica-site.sh --amprente   # după (re)verificarea unei afirmații
 sh ~/norgedan.github.io/scripts/verifica-site.sh --capitole   # după (re)verificarea unui capitol
 sh ~/norgedan.github.io/scripts/verifica-site.sh --surse      # citatele din surse.tsv recitite în pagina lor (rețea)
-sh ~/norgedan.github.io/scripts/teste-garda.sh                # suita completă (sâmbăta, pe ksh la Bogdan)
+sh ~/norgedan.github.io/scripts/teste-garda.sh                # suita completă (la fiecare pas, pe ksh la Bogdan)
 sh ~/norgedan.github.io/scripts/teste-garda.sh T85 T90        # doar testele numite
 sh ~/norgedan.github.io/scripts/legaturi.sh                  # legăturile, temele, cifrele RO-NO (L1–L10), lista completă
 sh ~/norgedan.github.io/scripts/legaturi.sh --scrie          # rescrie teme.html din subiecte.tsv (temele)
@@ -468,7 +468,7 @@ ssh-add -t 8h /home/bogdan/.ssh/id_ed25519_github</pre>
 
 <p><strong>La push:</strong> verificarea rulează singură, local și apoi pe GitHub. Un pas pe mai multe repo-uri: întâi commit în toate, apoi push-urile unul după altul. Dacă push-ul e blocat, citește liniile <code>PROBLEMA</code> și repară cauza — nu ocoli garda.</p>
 
-<p><strong>Suita gărzii:</strong> completă o dată pe săptămână, sâmbăta, pe ksh la Bogdan și pe dash la Claude (mksh nu e instalat la niciunul) — o plasă nefolosită se strică în tăcere. La un pas care atinge garda: testele noi, contra-proba și testele secțiunii atinse, pe ambele shell-uri (pas102).</p>
+<p><strong>Suita gărzii:</strong> completă la fiecare pas, pe ksh la Bogdan, înainte de push (hotărât de el pe 26 dec. 2026) — o plasă nefolosită se strică în tăcere. La un pas care atinge garda: testele noi, contra-proba și testele secțiunii atinse, pe ambele shell-uri (pas102).</p>
 <p><strong>La sfârșit:</strong> golește Downloads.</p>
 
 <div class="alerta">

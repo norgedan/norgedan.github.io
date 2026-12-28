@@ -105,7 +105,7 @@ C40	norgedan-jurnal (privat) fara set de reguli pe planul gratuit: ramura neprot
 C41	Sigiliul nu apara de un calculator compromis si nu exista in CI	-	ACCEPTAT	amenintari.md A8: limita acceptata; martorul scos in pas227 (B13)	-	-	-	-
 C42	Surse citite prin copii sau in rezumat (Hickok 2009, Fenson 2000, Parsons 2010 si altele)	-	ACCEPTAT	pas170: Bogdan a incercat originalele	-	-	-	-
 C43	Sarbu si Lascu 1997, King si Wilkins 2002 fara adresa	-	ACCEPTAT	pas172: hotararea lui Bogdan; nu sunt in surse.tsv	-	-	-	-
-C44	Rularea saptamanala (sambata): suita, --surse, --curatenie, --mostra	-	SE_APLICA	status 3b	-	-	-	-
+C44	Rularea saptamanala (sambata): --surse, --curatenie, --mostra; suita, la fiecare pas (hotarat de Bogdan pe 26 dec. 2026)	-	SE_APLICA	status 3b	-	-	-	-
 C50	Auditul regulilor, gasirea 1: registrul spune altceva decat contextul (R42, R43), iar [25] dadea OK	propriu	FACUT	pas234a: amprenta textului fiecarei reguli in reguli-proiect.tsv (coloana 8), confruntata de [25]; T284, T285	-	-	-	-
 C51	Gasirea 2: dubluri vii (P05+L09, M06+L07) si regula surselor in 8 locuri	propriu	FACUT	la refacerea regulilor; cifra V10; unirea verificata intocmai (C66); pas257	-	-	-	-
 C52	Gasirea 3: randurile care doar trimit (R24, R38, L04, L10, L15) numarate ca reguli	propriu	FACUT	numerele raman (A4), nu se mai numara ca reguli; R32 a primit alt continut in pas245; pas257: trimiterile, in arhiva	-	-	-	-
