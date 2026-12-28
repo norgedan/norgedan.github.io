@@ -136,74 +136,78 @@ cap4.31	363551114f	590e04aaad	TITLU	-	pas252:masina
 cap4.32	f7faac71a9	123af1667f	-	-	-
 cap4.33	723be5f607	7b89e12655	-	-	-
 cap4.34	1f19918dcc	ce320d659a	-	-	-
-cap5.00	c4ae4fdd70	130a60f8f3	TITLU	-	pas252:masina
-cap5.01	3d3a7e9e8d	-	-	-	-
-cap5.02	c798a2ead8	-	-	-	-
-cap5.03	6e0f43ded6	-	-	-	-
-cap5.04	e2cc0a8b66	-	-	-	-
-cap5.05	a237f254ae	-	TITLU	-	pas252:masina
-cap5.06	2ab14e67bf	-	-	-	-
-cap5.07	5e636c0e5b	-	-	-	-
-cap5.08	70f27d55c7	-	-	-	-
-cap5.09	a0ce0b2b8c	-	-	-	-
-cap5.10	0e156b0d0b	-	TITLU	-	pas252:masina
-cap5.11	ee26799374	-	-	-	-
-cap5.12	7525834ed3	-	-	-	-
-cap5.13	23c4310882	-	TITLU	-	pas252:masina
-cap5.14	633ae507e1	-	-	-	-
-cap5.15	9a6c9d56a1	-	-	-	-
-cap5.16	c348f2d927	-	-	-	-
-cap5.17	0263317e2b	-	-	-	-
-cap5.18	363551114f	-	TITLU	-	pas252:masina
-cap5.19	357201f7d3	-	-	-	-
-cap5.20	ae2e4639ac	-	-	-	-
-cap5.21	02ee410170	-	-	-	-
-cap5.NO	-	b374f94a2a	-	-	-
+cap5.00	c4ae4fdd70	6e95ed6047	TITLU	-	pas264:claude
+cap5.01	63f8e9a94a	-	FAPT	ro-dependenta-energie-2025	pas264:claude
+cap5.02	7b1d7dfa1e	-	INTERPRETARE	motiv: text aprobat de Bogdan pe 28 dec. 2026; leaga cele doua cifre	pas264:claude
+cap5.03	9eefad636a	-	FAPT	ro-importuri-energie-2025	pas264:claude
+cap5.04	6e0f43ded6	-	-	-	-
+cap5.05	e2cc0a8b66	-	-	-	-
+cap5.06	a237f254ae	-	TITLU	-	pas252:masina
+cap5.07	2ab14e67bf	-	-	-	-
+cap5.08	de29baf606	-	FAPT	cernavoda-repornire-2026; motiv: Jurnalul de Arges si Informat.ro: oprite pe 28 iulie si pe 13 august, din cauza Dunarii; „pentru prima data” e din textul vechi, neverificat	pas264:claude
+cap5.09	3afa10302e	-	FAPT	dunare-minim-2026	pas264:claude
+cap5.10	b26dc21c6d	-	FAPT	cernavoda-repornire-2026	pas264:claude
+cap5.11	70f27d55c7	-	-	-	-
+cap5.12	a0ce0b2b8c	-	-	-	-
+cap5.13	0e156b0d0b	-	TITLU	-	pas252:masina
+cap5.14	ee26799374	-	-	-	-
+cap5.15	7525834ed3	-	-	-	-
+cap5.16	23c4310882	-	TITLU	-	pas252:masina
+cap5.17	633ae507e1	-	-	-	-
+cap5.18	9a6c9d56a1	-	-	-	-
+cap5.19	c348f2d927	-	-	-	-
+cap5.20	c8739871dc	-	INTERPRETARE	motiv: text aprobat de Bogdan pe 28 dec. 2026; judecata noastra, spusa cu „credem”	pas264:claude
+cap5.21	363551114f	-	TITLU	-	pas252:masina
+cap5.22	357201f7d3	-	-	-	-
+cap5.23	ae2e4639ac	-	-	-	-
+cap5.24	02ee410170	-	-	-	-
+cap5.NO	-	6190df84ad	NO	motiv: text aprobat de Bogdan pe 28 dec. 2026, citit langa RO; o caseta norvegiana in plus, voit (Oljefondet)	pas264:claude
 cap6.00	ac98031392	cc81398bd1	TITLU	-	pas252:masina
 cap6.01	cf81d24c25	ba46036161	-	-	-
-cap6.02	aea9a59eb2	e751e034fa	-	-	-
-cap6.03	995c67842e	976ea10fb2	-	-	-
-cap6.04	2af5d7badb	fd9c66cd50	-	-	-
-cap6.05	3e64c296e0	a88313f2c2	-	-	-
-cap6.06	397a73dc10	27422365ef	-	-	-
-cap6.07	3c17e425bb	eba2d3d710	TITLU	-	pas252:masina
-cap6.08	0944fb75b0	7aafc0694c	-	-	-
-cap6.09	6d20fad4dd	cbbac571c0	-	-	-
-cap6.10	dc546c9bcf	387b0d1abe	-	-	-
-cap6.11	efa509cdb5	fa9300b655	-	-	-
-cap6.12	363551114f	590e04aaad	TITLU	-	pas252:masina
-cap6.13	9094b4658f	2ad2ddbc4a	-	-	-
-cap6.14	b70531b639	33797c1e08	-	-	-
+cap6.02	42e5df06d8	3969adb11a	ESTIMARE	criza-cost-imm	pas264:claude
+cap6.03	9b2dc0d389	e3793cb131	INTERPRETARE	motiv: text aprobat de Bogdan pe 28 dec. 2026; spune cine a facut socoteala	pas264:claude
+cap6.04	995c67842e	976ea10fb2	-	-	-
+cap6.05	2af5d7badb	fd9c66cd50	-	-	-
+cap6.06	34305b4abf	18d38a8211	TITLU	-	pas264:claude
+cap6.07	6d96279c06	424564294b	FAPT	inflatie-nov-2026	pas264:claude
+cap6.08	3daabf6146	8e35f71496	FAPT	pnrr-incasari-2026; motiv: ultima plata si inchiderea, dec. 2026	pas264:claude
+cap6.09	33fd64a476	d124fd542f	FAPT	pnrr-incasari-2026	pas264:claude
+cap6.10	3c17e425bb	eba2d3d710	TITLU	-	pas252:masina
+cap6.11	2b9dc69553	20f7028218	INTERPRETARE	motiv: doar cele „~80 de miliarde” scoase (C7, aprobat pe 28 dec. 2026); restul, text vechi, nerecitit la sursa	pas264:claude
+cap6.12	6d20fad4dd	cbbac571c0	-	-	-
+cap6.13	dc546c9bcf	387b0d1abe	-	-	-
+cap6.14	efa509cdb5	fa9300b655	-	-	-
+cap6.15	363551114f	590e04aaad	TITLU	-	pas252:masina
+cap6.16	9094b4658f	2ad2ddbc4a	-	-	-
+cap6.17	b70531b639	33797c1e08	-	-	-
 cap7.00	e9f39081b1	b95fc4a020	TITLU	-	pas252:masina
 cap7.01	8102900640	-	ESTIMARE	aur-sondaj-2026-12	pas257:claude
 cap7.02	43e547c26a	-	ESTIMARE	aur-sondaj-2026-12	pas257:claude
-cap7.03	16dc542030	-	-	-	-
-cap7.04	d61afda5cd	-	-	-	-
-cap7.05	6639999e7e	-	TITLU	-	pas252:masina
-cap7.06	aed17519a2	-	-	-	-
-cap7.07	078749b136	-	-	-	-
-cap7.08	fb1a010c2d	-	-	-	-
-cap7.09	e8132bdf7b	-	-	-	-
-cap7.10	19119641be	-	TITLU	-	pas252:masina
-cap7.11	46a7e1bf6e	-	-	-	-
-cap7.12	68b599038c	-	-	-	-
-cap7.13	989191ea85	-	-	-	-
-cap7.14	05c39f1104	-	-	-	-
-cap7.15	65068b5c49	-	-	-	-
-cap7.16	38ea4d0a74	-	-	-	-
-cap7.17	49aecb3035	-	-	-	-
-cap7.18	dd209c82da	-	-	-	-
-cap7.19	2b288a8811	-	-	-	-
-cap7.20	4ec2e8ef63	-	TITLU	-	pas252:masina
-cap7.21	9204f2720b	-	-	-	-
-cap7.22	bd8eef32ec	-	-	-	-
-cap7.23	99c495b672	-	-	-	-
-cap7.24	ff063afda9	-	-	-	-
+cap7.03	b6d0cb96ff	-	INTERPRETARE	motiv: text aprobat de Bogdan pe 28 dec. 2026; judecata noastra, spusa cu „credem”	pas264:claude
+cap7.04	6639999e7e	-	TITLU	-	pas252:masina
+cap7.05	f93f269f5e	-	FAPT	csat-note-aur-2024	pas264:claude
+cap7.06	5d5a0ce65f	-	INTERPRETARE	motiv: text aprobat de Bogdan pe 28 dec. 2026; leaga cele doua fapte	pas264:claude
+cap7.07	ff267b7c13	-	FAPT	simion-interdictii-2024	pas264:claude
+cap7.08	40d1fb6613	-	FAPT	aur-program	pas264:claude
+cap7.09	d48574c65a	-	FAPT	aur-raport-2026	pas264:claude
+cap7.10	4a6560690a	-	FAPT	romania-2024-csat	pas264:claude
+cap7.11	6a86adc234	-	FAPT	tiktok-raspuns-2024	pas264:claude
+cap7.12	dbe6ed3ffe	-	FAPT	tiktok-retea-aur-2024	pas264:claude
+cap7.13	f7e923d96f	-	FAPT	ccr-motive-2024	pas264:claude
+cap7.14	7ffb2de7c7	-	FAPT	dan-anulare-2026	pas264:claude
+cap7.15	19119641be	-	TITLU	-	pas252:masina
+cap7.16	46a7e1bf6e	-	-	-	-
+cap7.17	3678fd2c3e	-	FAPT	inflatie-nov-2026; motiv: aproape 38% = 37,87%, dupa INS	pas264:claude
+cap7.18	83727799a1	-	INTERPRETARE	motiv: text aprobat de Bogdan pe 28 dec. 2026; judecata noastra, spusa cu „credem”	pas264:claude
+cap7.19	ebc99c91bf	-	INTERPRETARE	motiv: text aprobat de Bogdan pe 28 dec. 2026; judecata noastra, spusa cu „credem”	pas264:claude
+cap7.20	9cb351bb1c	-	INTERPRETARE	motiv: text aprobat de Bogdan pe 28 dec. 2026; continua „credem” din fraza dinainte	pas264:claude
+cap7.21	0b9c2d9dc9	-	INTERPRETARE	motiv: text aprobat de Bogdan pe 28 dec. 2026; judecata noastra, spusa cu „credem”	pas264:claude
+cap7.22	9014df0767	-	TITLU	-	pas264:claude
+cap7.23	fa40c748b6	-	ESTIMARE	aur-varsta-2026	pas264:claude
+cap7.24	d424d26413	-	INTERPRETARE	motiv: text aprobat de Bogdan pe 28 dec. 2026; judecata noastra, spusa cu „credem”	pas264:claude
 cap7.25	363551114f	-	TITLU	-	pas252:masina
-cap7.26	8636b165df	-	-	-	-
-cap7.27	ca700bae71	-	-	-	-
-cap7.28	23ac1c0444	-	-	-	-
-cap7.NO	-	6a999c2a32	NO	motiv: pas257: citit langa RO; NO e mai scurt: lipsesc generatiile si narativele AUR (de completat)	pas257:claude
+cap7.26	a70423ec6f	-	INTERPRETARE	motiv: text aprobat de Bogdan pe 28 dec. 2026; judecata noastra, spusa cu „credem”	pas264:claude
+cap7.NO	-	844b6a907f	NO	motiv: text aprobat de Bogdan pe 28 dec. 2026, citit langa RO; caseta FrP-AUR in plus, voit, de recitit	pas264:claude
 cap8.00	bfa7259de3	623508022c	TITLU	-	pas252:masina
 cap8.01	bda5403a2a	-	-	-	-
 cap8.02	4f09165b35	-	-	-	-

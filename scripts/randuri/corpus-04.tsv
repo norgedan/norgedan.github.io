@@ -7,7 +7,7 @@ radiografie.02	30b3e25cbf	-	-	-	-
 radiografie.03	7c51937ebf	-	TITLU	-	pas252:masina
 radiografie.04	3a78611656	-	-	-	-
 radiografie.05	39c9b368fa	-	ESTIMARE	csis-rusia	pas263:claude
-radiografie.06	ef83ab9d14	-	ESTIMARE	rusia-morti-rosstat-2026	pas263:claude
+radiografie.06	201fa1fce0	-	ESTIMARE	rusia-morti-rosstat-2026	pas264:claude
 radiografie.07	a3e01981e2	-	FAPT	mediazona-nume	pas263:claude
 radiografie.08	9ec6bca11f	-	TITLU	-	pas252:masina
 radiografie.09	ba84435d26	-	FAPT	ohchr-ucraina	pas252:masina
@@ -42,7 +42,7 @@ radiografie.37	f41a2fed7c	-	-	-	-
 radiografie.38	6a5f9a0cc1	-	-	-	-
 radiografie.39	b1499205f6	-	-	-	-
 radiografie.40	0a1b1dbdda	-	TITLU	-	pas252:masina
-radiografie.NO	-	ce6a340100	NO	motiv: pas263: citite langa RO, fraza cu fraza, schimbarile J1-J5, J7	pas263:claude
+radiografie.NO	-	ffa1a57e05	NO	motiv: text aprobat de Bogdan pe 28 dec. 2026 (K5), „minst 720 000”; restul neschimbat	pas264:claude
 imperii.00	9dbf149159	b2cc6afc88	TITLU	-	pas252:masina
 imperii.01	5855e8a72d	-	-	-	-
 imperii.02	5219f2a88b	-	-	-	-

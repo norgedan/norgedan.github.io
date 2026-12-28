@@ -428,3 +428,16 @@ pas263	corpus-04	radiografie	cronologie	comertul China-Rusia oprit la scaderea d
 pas263	corpus2-B	prietenii	cronologie	comertul China-Rusia oprit la recordul din 2024	https://tass.com/economy/2231069
 pas263	corpus3-2	cap6	lipsa	Ormuz: 80% din exporturi, fara putinele traversari si atacurile dese	-
 pas263	corpus3-2	cap5	alta	„s-au cheltuit 4,7% din PIB”, fara „pentru armata”	-
+pas264	corpus3-4	cap7	atribuire	„legaturile AUR cu retele pro-ruse, documentate de SRI”: notele SRI nu numesc AUR	https://formiche.net/wp-content/blogs.dir/10051/files/2024/12/Document-CSAT-SRI-I-EN.pdf
+pas264	corpus3-4	cap7	lipsa	cele 25.000 de conturi, fara Georgescu si fara raspunsul TikTok; reteaua de 27.217 conturi care promova AUR lipsea	https://newsroom.tiktok.com/en-eu/continuing-to-protect-the-integrity-of-tiktok-during-romanian-elections
+pas264	corpus3-4	cap7	alta	„romanul de 28 de ani” ca votant tipic AUR: sondajele arata varful la 30-59 de ani	https://alephnews.ro/guvern/inscop-aur-conduce-in-preferintele-de-vot-ale-romanilor-sub-60-de-ani-psd-este-pe-primul-loc-in-randul-seniorilor/
+pas264	corpus3-4	cap7	cronologie	inflatia „peste 10%” si curentul „cu 60% mai scump”, depasite: 6,74% si 7,31% in nov. 2026	-
+pas264	corpus3-4	cap5	superlativ	„cel mai mic procent de dependenta de gazul rusesc din regiune” si „80% din productie interna”, fara dovada	-
+pas264	corpus3-4	cap5	cronologie	Cernavoda ramasa oprita in text, desi lucra din nou din 14 nov. 2026	-
+pas264	corpus3-4	cap5	traducere	„istoria ratarilor” tradus „historien om svik” (tradare)	-
+pas264	corpus3-4	cap6	atribuire	cele 64 de milioane pe zi puse pe seama „mediului de afaceri”; sunt calculul IMM Romania	-
+pas264	corpus3-4	cap6	cronologie	PNRR: „circa 78%”, estimarea din august; si „~80 de miliarde” ca resursa de azi, dupa inchiderea programului	-
+pas264	corpus3-4	cap5	cronologie	greseala lui Claude, prinsa inainte de punere: propunerea C1 dadea 30,4% (2024) dintr-un articol din martie; tabelul Eurostat avea deja 2025	https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_id?format=JSON&geo=RO&geo=EU27_2020&siec=TOTAL&sinceTimePeriod=2021
+pas264	corpus3-2	cap5	lipsa	armistitiul de Craciun, fara „primul din trei convenite”	-
+pas264	corpus3-2	cap7	lipsa	Gaza: a treia cauza din raportul Board of Peace si raspunsul Israelului	-
+pas264	corpus3-2	cap4	cronologie	inaintarea rusa: CSIS din ianuarie, desi exista cel din iulie, cu pierderea neta de teren	-

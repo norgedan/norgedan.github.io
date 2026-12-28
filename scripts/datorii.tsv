@@ -131,11 +131,6 @@ cifra	patriot-donatie	127	veche	-
 cifra	patriot-golf-2026	28	veche	-
 cifra	patriot-golf-2026	5	veche	-
 cifra	pelicani-delta	450	veche	-
-cifra	pierderi-rusia-2026	12300	veche	-
-cifra	pierderi-rusia-2026	1498000	veche	-
-cifra	pierderi-rusia-2026	24	veche	-
-cifra	pierderi-rusia-2026	49000	veche	-
-cifra	pierderi-rusia-2026	7	veche	-
 cifra	pierderi-rusia-dec-2026	19	veche	-
 cifra	pnrr-final-2026	13	veche	-
 cifra	pnrr-final-2026	29.2	veche	-
@@ -245,7 +240,6 @@ termen	gas-lisbon-2026	-	veche	-
 termen	hub-marea-neagra	-	veche	-
 termen	ucraina-drone-2026	-	veche	-
 termen	ria-drone-2026	-	veche	-
-termen	pierderi-rusia-2026	-	veche	-
 termen	patriot-golf-2026	-	veche	-
 termen	saxonia-anhalt-2026	-	veche	-
 termen	chrupalla-trupe-2026	-	veche	-
@@ -275,3 +269,15 @@ cifra	armistitiu-incalcari-2026	23	explicata	sursa scrie „Wednesday”: miercu
 cifra	armistitiu-incalcari-2026	16	explicata	articolul Anadolu e din miercuri, 16 decembrie 2026
 termen	csis-huliaipole-2026	-	explicata	masuratoare incheiata, 5 nov. 2025 - 5 ian. 2026
 termen	norvegia-forsvar-2026	-	explicata	votul din 12 iunie 2026, incheiat
+cifra	isw-castig-2026	10	explicata	ziua evaluarii ISW, 10 decembrie 2026
+cifra	isw-castig-2026	83	explicata	83,20 la ISW, rotunjit
+cifra	isw-castig-2026	4866	explicata	4.866,11 la ISW, rotunjit
+cifra	pierderi-rusia-2026	1699000	explicata	1.698.574 la Statul Major, rotunjit la mie
+cifra	pierderi-rusia-2026	12500	explicata	12.568 la sursa; textul spune „peste”
+cifra	pierderi-rusia-2026	53800	explicata	53.832 la sursa; textul spune „peste”
+cifra	ro-dependenta-energie-2025	30.6	explicata	30,589 in tabelul Eurostat (JSON, fara text de citat), rotunjit
+cifra	ro-dependenta-energie-2025	56.7	explicata	56,711 in tabelul Eurostat (JSON, fara text de citat), rotunjit
+cifra	inflatie-nov-2026	38	explicata	37,87% la INS; textul spune „aproape”
+cifra	inflatie-nov-2026	7.3	explicata	7,31% la INS, rotunjit
+termen	dunare-minim-2026	-	explicata	masuratoare incheiata, din 17 august 2026
+cifra	pierderi-rusia-2026	24	explicata	data inceputului razboiului, 24 februarie 2022
