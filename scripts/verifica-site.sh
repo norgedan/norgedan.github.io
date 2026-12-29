@@ -1185,10 +1185,21 @@ while read -r repo; do
     [ "$pu" = "git@github.com:norgedan/$repo.git" ] || { problema "$repo: push-ul merge spre \"${pu:-nimic}\" — trebuie git@github.com:norgedan/$repo.git (SSH)"; greseli=1; }
   fi
 
+  # pas265 (P7c, I20): niciun rest de lucru urmarit de git; la pas264, un .pyc a ajuns intr-un commit
+  git -C "$d" ls-files > "$W/urm10" 2>/dev/null
+  if [ ! -s "$W/urm10" ]; then problema "$repo: nu pot citi lista fisierelor urmarite de git — resturile de lucru nu s-au verificat"; greseli=1
+  else
+    grep -E -e "$REST_LUCRU" "$W/urm10" > "$W/rest10"
+    while IFS= read -r x; do problema "$repo: „$x” e un rest de lucru urmarit de git (git rm --cached, apoi commit)"; greseli=1; done < "$W/rest10"
+  fi
+
   for v in scripts/verifica.sh scripts/verifica-hub.sh; do
     [ -f "$d/$v" ] && { problema "$repo: $v inca exista — verificarea trebuie sa aiba o singura sursa"; greseli=1; }
   done
 done < "$W/repos"
+for x in scripts/__pycache__/x scripts/x.pyc; do   # pas265: scripturile Python stau doar in hub
+  git -C "$HUB" check-ignore -q --no-index "$x" || { problema "$HUBNAME: .gitignore nu refuza $x — un rest de la Python ar intra la „git add -A”"; greseli=1; }
+done
 # pas92: actiunile din workflow fixate pe commit.  O eticheta (@v6) poate fi mutata
 # pe alt cod de oricine o controleaza; un commit de 40 de caractere hexazecimale nu.
 # Workflow-urile sunt identice (mai sus), deci se citeste o data, cel din hub.

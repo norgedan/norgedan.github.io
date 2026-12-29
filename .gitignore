@@ -22,3 +22,9 @@ desktop.ini
 *.zip
 *.tar.gz
 backup/
+
+# Resturi de la Python si de la patch-uri (pas265, I20)
+__pycache__/
+*.py[co]
+*.orig
+*.rej

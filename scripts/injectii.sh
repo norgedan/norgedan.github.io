@@ -17,7 +17,11 @@
 #                             ca literele obisnuite, dar nu sunt gasite de [7], [13] si de fraze (pas221)
 #   inj_vs16 <fisier...>      "fisier:rand" pentru selectorul de variatie U+FE0F pus dupa altceva
 #                             decat un simbol sau un emoji (dupa emoji e legitim: ghidul are doua) (pas221)
+#   REST_LUCRU                un nume de fisier care e rest de lucru, nu continut (grep -E): Python, editoare,
+#                             patch-uri, jurnale de rulare (pas265, I20).  Il folosesc aplica.sh, livrare.sh si [10].
 # POSIX sh si awk; tiparele lucreaza pe octeti (LC_ALL=C), ca in restul garzii.
+
+REST_LUCRU='(^|/)__pycache__(/|$)|(^|/)nohup\.out$|\.(py[co]|orig|rej|sw[op]|bak|tmp|log)$|~$'
 
 inj_invpat() {
   : > "$1" || return 1

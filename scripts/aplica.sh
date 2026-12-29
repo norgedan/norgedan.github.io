@@ -15,6 +15,9 @@
 # frazele adresate masinilor si literele din alfabete amestecate sunt aratate (ATENTIE),
 # cu fisierul si randul din patch - de citit inainte de commit.  Un patch care schimba
 # chiar tiparele sau testele lor le contine legitim: atunci ATENTIE e de asteptat.
+# pas265 (P7b, I20): un patch care aduce un rest de lucru (__pycache__, .pyc, .bak ...) sau un binar in
+# afara de arhivele jurnalului (citiri/*.tar.gz) si de og.png se opreste, inainte sa se schimbe ceva; fisierele
+# noi si cele sterse sunt aratate separat (1d), ca un fisier strain sa nu se piarda printre celelalte.
 # Commit-ul si push-ul raman ale lui Bogdan: scriptul doar pregateste si spune ce a vazut.
 # Portabil POSIX: OpenBSD (sha256 -q) si Linux (sha256sum).
 # pas254 (C100, D4): un patch care scrie in numele omului — „bogdan” la cine a citit sau a hotarat,
@@ -73,6 +76,24 @@ if [ -s "$tm/adaugat" ]; then
 else
   echo "ok   1b. patch-ul nu adauga linii"
 fi
+# pas265: fisierele patch-ului: N nou, S sters, M schimbat; B in fata = binar
+LC_ALL=C awk '
+  function scrie() { if (f != "") print s "\t" f }
+  /^diff --git / { scrie(); f = $0; sub(/^.* "?b\//, "", f); sub(/"$/, "", f); s = "M"; next }
+  f != "" && /^new file mode / { s = "N"; next }
+  f != "" && /^deleted file mode / { s = "S"; next }
+  f != "" && (/^GIT binary patch$/ || /^Binary files /) { s = "B" s }
+  END { scrie() }' "$p" > "$tm/fis"
+[ -s "$tm/fis" ] || { echo "NU: patch-ul nu are niciun fisier („diff --git”) — nimic de aplicat"; exit 1; }
+cut -f2 "$tm/fis" | grep -E -e "$REST_LUCRU" | sed 's/^/    rest de lucru: /' > "$tm/strain"
+grep '^B' "$tm/fis" | cut -f2 | grep -v -E '^citiri/[^/]*\.tar\.gz$|^og\.png$' | sed 's/^/    binar neasteptat: /' >> "$tm/strain"
+if [ -s "$tm/strain" ]; then
+  echo "NU: patch-ul are fisiere care nu au ce cauta in repo — nimic nu s-a schimbat; spune-i lui Claude:"; cat "$tm/strain"; exit 1
+fi
+if grep -q -E '^B?[NS]' "$tm/fis"; then
+  echo "ok   1d. niciun rest de lucru; fisiere noi sau sterse, de comparat cu discutia:"
+  awk -F'\t' '$1 ~ /N$/ { print "       NOU    " $2 } $1 ~ /S$/ { print "       STERS  " $2 }' "$tm/fis"
+else echo "ok   1d. niciun rest de lucru, niciun fisier nou sau sters"; fi
 LC_ALL=C awk -F'\t' '
   function om(f, s,   c, n) { n = split(s, c, "\t")
     if (f ~ /scripts\/surse(-randuri)?\.tsv$/ && n == 6 && c[5] != "claude") return c[1] "\t" c[3] "\t" c[5] "\t" c[6]

@@ -29,6 +29,13 @@
 #   sh ...teste-garda.sh --mutatii [T..]   doar mutatiile, fara garda: care nu mai schimba nimic (pas245)
 #   VSH=mksh sh ...teste-garda.sh   verificarea rulata cu alt shell (pas64): pe
 #        Linux, mksh e din aceeasi familie (pdksh) cu ksh-ul OpenBSD
+#   sh ...teste-garda.sh --jobs N   cate teste odata (pas265); fara el: cate procesoare are masina, cel mult 4;
+#        --jobs 1 = unul dupa altul, ca inainte
+#   sh ...teste-garda.sh --intreg [T..]   fiecare test pe garda intreaga (--ci), ca inainte de pas265
+# pas265 (Z5, Viteza): un test care asteapta un mesaj (PICA, SEMNAL, DESCHIS) si isi numeste sectiunea [NN] ruleaza
+#   doar sectiunea aceea (--doar NN, probat egal cu garda intreaga de U69).  O sectiune gresita se vede: mesajul
+#   lipseste si testul iese GRESIT.  Ce trece prin tacere (TRECE, TACE, ABSENT) ramane pe garda intreaga: acolo o
+#   sectiune gresita nu s-ar vedea.  La fel contra-proba (VECHE=): gardele vechi nu au --doar.
 # Cand (hotarat de Bogdan pe 26 dec. 2026; inainte, sambata): suita completa la fiecare pas, la
 #   Bogdan, inainte de push.  La o schimbare a verificarii, la Claude: testele noi, contra-proba (VECHE=garda veche) si testele
 #   sectiunii atinse, pe ambele shell-uri.
@@ -45,6 +52,11 @@ RADACINA=$(dirname "$HUB")
 # Dureaza cateva minute, nu ore.  Pe 19 dec. suita intreaga a gasit dupa 3 ore ca T270 nu mai strica nimic
 # (pas238 rescrisese textul pe care il cauta); asta se afla acum la fiecare schimbare de cod.
 # NU inlocuieste suita: nu spune ca garda prinde mutatia, doar ca mutatia exista.
+# pas265: --lucrator DIR e doar pentru suita insasi: un lucrator care ia teste din coada DIR
+COADA=; JOBS=; INTREG=
+if [ "${1:-}" = --lucrator ]; then COADA=$2; shift 2; [ -d "$COADA" ] || { echo "teste-garda: coada $COADA lipseste; oprit" >&2; exit 2; }; fi
+if [ "${1:-}" = --jobs ]; then JOBS=${2:-}; case $JOBS in ''|*[!0-9]*|0) echo "teste-garda: --jobs cere un numar de la 1 in sus; oprit" >&2; exit 2 ;; esac; shift 2; fi
+if [ "${1:-}" = --intreg ]; then INTREG=1; shift; fi
 MUTATII=
 if [ "${1:-}" = --mutatii ]; then MUTATII=1; shift; fi
 # pas235: --veche COMMIT, la fel ca VECHE=COMMIT (forma folosita de testul U68, care nu poate da variabile)
@@ -65,7 +77,8 @@ command -v "${VSH:-sh}" > /dev/null 2>&1 || { echo "teste-garda: shell-ul cerut 
 
 T=$(mktemp -d /tmp/teste-garda.XXXXXX) || exit 1
 trap 'rm -rf "$T"' EXIT
-trap 'exit 1' INT TERM
+trap 'exit 1' INT TERM HUP
+LUCR=   # pas265: lucratorii porniti; opriti si ei la Ctrl+C
 
 # pas235 (C69): garda veche, scoasa o singura data din commit
 if [ -n "${VECHE:-}" ]; then
@@ -103,6 +116,65 @@ if [ -s "$T/semnat" ]; then
   done < "$T/semnat"
 fi
 
+# pas265: un nume de test gresit scris in comanda dadea „0 teste rulate, 0 gresite”, cu iesire 0
+grep '^[tu] [TU][0-9]' "$0" | awk '{ print $2 }' > "$T/toate"
+[ -s "$T/toate" ] || { echo "teste-garda: niciun test citit din $0; oprit" >&2; exit 2; }
+if [ -n "$ALES" ]; then
+  : > "$T/alese"
+  for a in $ALES; do
+    if grep -qx -- "$a" "$T/toate"; then echo "$a" >> "$T/alese"
+    else echo "  GRESIT   $a nu exista in suita"; gresite=$((gresite + 1)); fi
+  done
+else cp "$T/toate" "$T/alese"; fi
+
+# pas265 (Z5): mai multi lucratori, o singura coada.  Fiecare isi ia testul cu mkdir (un singur lucrator
+# reuseste) si lasa in coada iesirea si socoteala lui; un test fara socoteala = lucratorul a murit = GRESIT.
+if [ -z "$COADA" ]; then
+  [ -n "$JOBS" ] || { JOBS=$(getconf _NPROCESSORS_ONLN 2>/dev/null || sysctl -n hw.ncpuonline 2>/dev/null); case $JOBS in ''|*[!0-9]*|0) JOBS=1 ;; esac; [ "$JOBS" -le 4 ] || JOBS=4; }
+  n_t=$(sort -u "$T/alese" | wc -l | tr -d ' '); [ "$JOBS" -le "$n_t" ] || JOBS=$n_t
+  if [ "$JOBS" -gt 1 ]; then
+    mkdir "$T/coada"; i=0; t0=$(date +%s)
+    trap 'echo "  opresc: astept testele in curs, cel mult un minut"; for p in $LUCR; do kill "$p" 2>/dev/null; done; wait; exit 1' INT TERM HUP
+    while [ "$i" -lt "$JOBS" ]; do
+      sh "$0" --lucrator "$T/coada" ${INTREG:+--intreg} ${MUTATII:+--mutatii} ${VECHE:+--veche "$VECHE"} $(cat "$T/alese") &
+      LUCR="$LUCR $!"; i=$((i + 1))
+    done
+    wait
+    # martorul T00 picat: ceilalti lucratori nu mai iau teste (pas127a); mesajul l-a scris lucratorul lui
+    [ ! -e "$T/coada/OPRIT" ] || exit 1
+    for id in $(sort -u "$T/alese"); do
+      if [ -s "$T/coada/$id/n" ]; then
+        read -r a b c < "$T/coada/$id/n"
+        [ "$id" = T00 ] && [ -n "${VECHE:-}" ] && b=0   # pe garda veche, martorul doar avertizeaza (pas235)
+        rulate=$((rulate + a)); gresite=$((gresite + b)); deschise=$((deschise + c))
+      else echo "  GRESIT   $id  n-a ajuns la capat (lucratorul s-a oprit)"; gresite=$((gresite + 1)); fi
+    done
+    echo ""
+    if [ -n "$MUTATII" ]; then
+      [ "$rulate" -gt 0 ] || { echo "  GRESIT   nicio mutatie incercata"; exit 1; }
+      echo "  DOAR MUTATIILE (garda n-a rulat): $rulate schimba ceva · $gresite gresite.  NU inlocuieste suita."
+    else
+      echo "  $rulate teste rulate · $gresite cu verdict gresit · $deschise vulnerabilitati inca deschise"
+      echo "  ($JOBS teste odata, $(( ($(date +%s) - t0) / 60 )) minute)"
+    fi
+    echo ""
+    [ "$gresite" -eq 0 ]; exit
+  fi
+fi
+# un_test <t1|u1> <argumentele testului>: alege, ia din coada, ruleaza, lasa socoteala
+un_test() {
+  fel=$1; shift
+  if [ -n "$ALES" ] && ! echo " $ALES " | grep -qF " $1 "; then return 0; fi
+  if [ -z "$COADA" ]; then "$fel" "$@"; return 0; fi
+  [ ! -e "$COADA/OPRIT" ] || return 0
+  q="$COADA/$1"; mkdir "$q" 2>/dev/null || return 0
+  a0=$rulate; b0=$gresite; c0=$deschise
+  "$fel" "$@" > "$q/out" 2>&1
+  cat "$q/out"; echo "$((rulate - a0)) $((gresite - b0)) $((deschise - c0))" > "$q/n"
+}
+t() { un_test t1 "$@"; }
+u() { un_test u1 "$@"; }
+
 # rep <fisier> <expresie sed> — inlocuire pe loc, portabil (fara sed -i)
 rep() { sed -e "$2" "$1" > "$1.t" && mv "$1.t" "$1"; }
 # toate fisierele-document (din manifest), cale relativa la radacina copiei
@@ -124,9 +196,13 @@ pregateste() {
 # t <id> <PICA|TRECE|DESCHIS> <tipar asteptat in iesire> <descriere> [mod]
 # mutatia se face in functia mut_<id>, in directorul copiei; modul implicit: --ci
 # („manual” = fara argument: ce tine de clona locala, ca [11], fara retea)
-t() {
+t1() {
   id=$1; astept=$2; tip=$3; descr=$4; mod=${5:---ci}; [ "$mod" = manual ] && mod=""
-  if [ -n "$ALES" ] && ! echo " $ALES " | grep -qF " $id "; then return; fi
+  if [ "$mod" = --ci ] && [ -z "$INTREG" ] && [ -z "${VECHE:-}" ]; then   # pas265: doar sectiunea lui
+    case $astept in PICA|SEMNAL|DESCHIS)
+      sect=$(printf '%s\n' "$descr" | sed -n 's/^[^[]*\[\([0-9][0-9]*\)\].*/\1/p'); [ -n "$sect" ] && mod="--doar $sect" ;;
+    esac
+  fi
   pregateste || { echo "$id  NU POT COPIA CLONELE"; gresite=$((gresite + 1)); return; }
   ( cd "$C" && find . -type f ! -path '*/.git/*' -exec cksum {} + | sort ) > "$T/inainte"
   ( cd "$C" && "mut_$id" ) || { echo "$id  MUTATIA A ESUAT — testul nu mai corespunde site-ului"; gresite=$((gresite + 1)); return; }
@@ -178,9 +254,8 @@ t() {
 #   SEMNAL  tiparul apare;  ABSENT  tiparul nu apare, dar unealta a scris ceva
 # Martorii (fara mutatie) sunt numiti in MARTORI_U; ceilalti trec prin santinela din pas63.
 MARTORI_U=" U00 U03 U04 U09 U10 U11 U19 U20 U27 U31 U32 U34 U35 U37 U39 U41 U44 U50 U60 U68 U69 U71 U73 "
-u() {
+u1() {
   id=$1; astept=$2; tip=$3; descr=$4; cmd=$5
-  if [ -n "$ALES" ] && ! echo " $ALES " | grep -qF " $id "; then return; fi
   pregateste || { echo "$id  NU POT COPIA CLONELE"; gresite=$((gresite + 1)); return; }
   ( cd "$C" && find . -type f ! -path '*/.git/*' -exec cksum {} + | sort ) > "$T/inainte"
   if ! echo "$MARTORI_U" | grep -qF " $id "; then
@@ -1106,11 +1181,33 @@ mut_T197() { pz_instal && pz_sigil && echo '# altul decat cel citit de om' >> .n
 mut_T179() { f=norgedan.github.io/scripts/surse.tsv; awk 'NR > 1 { printf "\n" } { printf "%s", $0 }' "$f" > x && mv x "$f"; }
 mut_T119() { awk '{ print } /<\/h2>/ && !g { print "<p>Cifra 987654 doar aici.</p>"; g = 1 }' corpus/02-ce-este-omul-ro.html > x && mv x corpus/02-ce-este-omul-ro.html; }
 
+# pas265 (Z5, P7): fisierele straine si suita in paralel
+mut_T357() { mkdir -p norgedan.github.io/scripts/__pycache__ && echo x > norgedan.github.io/scripts/__pycache__/x.pyc && git -C norgedan.github.io add -f scripts/__pycache__/x.pyc; }
+mut_T358() { grep -v -e '__pycache__' -e '[*][.]py' norgedan.github.io/.gitignore > x && mv x norgedan.github.io/.gitignore; }
+mut_T359() { rm -rf opera/.git/index; mkdir opera/.git/index; mut_neutru; }
+liv_schimba() { echo "<!-- proba -->" >> corpus/index.html; }
+mut_U101() { liv_schimba; }
+mut_U102() { liv_schimba; echo x > corpus/x.pyc; }
+mut_U103() { liv_schimba; echo x > corpus/nou.txt; }
+mut_U104() { mut_neutru; }
+mut_U105() { liv_schimba; echo "/home/cla""ude/n" >> corpus/index.html; }
+mut_U106() { liv_schimba; rm corpus/robots.txt 2>/dev/null; rm corpus/LICENSE; }
+mut_U107() { printf 'diff --git a/scripts/__pycache__/x.pyc b/scripts/__pycache__/x.pyc\nnew file mode 100644\n--- /dev/null\n+++ b/scripts/__pycache__/x.pyc\n@@ -0,0 +1 @@\n+proba\n' > om.patch; }
+mut_U108() { printf 'diff --git a/nou.txt b/nou.txt\nnew file mode 100644\n--- /dev/null\n+++ b/nou.txt\n@@ -0,0 +1 @@\n+proba\n' > om.patch; }
+mut_U109() { printf 'diff --git a/poza.bin b/poza.bin\nnew file mode 100644\nindex 0000000..1111111\nGIT binary patch\nliteral 0\nHcmV?d00001\n\n' > om.patch; }
+mut_U110() { mut_neutru; }
+# un lucrator oprit la jumatatea unui test: testul lui nu are voie sa lipseasca in tacere
+mut_U111() { rep norgedan.github.io/scripts/teste-garda.sh 's/^mut_T02() {.*/mut_T02() { rm -rf "$T"; kill -9 $$; }/'; }
+# un test cu sectiunea gresita in descriere iese GRESIT, nu ok
+mut_U112() { rep norgedan.github.io/scripts/teste-garda.sh '/^t T01 /s/\[14\]/[17]/'; }
+
+[ -n "$COADA" ] || {
 echo ""
 echo "===================================================="
 if [ -n "${VECHE:-}" ]; then echo "  teste-garda.sh  ·  garda veche: codul din commitul $VECHE (contra-proba, pas235)"
 else echo "  teste-garda.sh  ·  garda de azi: $SCRIPT_DIR"; fi
 echo "===================================================="
+}
 g0=$gresite
 t T00 TRECE   "Poti face push"          "martor: copia neatinsa trece"
 # pas127a: daca martorul pica, copia neatinsa nu trece — verdictele de mai jos n-ar spune
@@ -1120,6 +1217,7 @@ if [ "$g0" -eq 0 ] && [ "$gresite" -gt 0 ] && [ -n "${VECHE:-}" ]; then
   echo "  ATENTIE: pe garda veche copia neatinsa nu trece — un PICA se citeste dupa tiparul lui, nu dupa exit"
   gresite=$((gresite - 1))
 elif [ "$gresite" -gt 0 ]; then
+  [ -z "$COADA" ] || : > "$COADA/OPRIT"
   echo ""; echo "  OPRIT: martorul T00 pica — copia neatinsa nu trece; repara asta intai (restul testelor n-ar spune nimic)"; echo ""
   exit 1
 fi
@@ -1194,9 +1292,9 @@ t T83 PICA    "og.png lipseste"         "[3] og.png sters din hub"
 t T84 PICA    "nu e PNG 1200x630"       "[3] og.png de alta marime (512x256)"
 t T49 ABSENT  "ultimul pas din hub"     "[11] jurnal scris dupa miezul noptii: pasul apare, tace" manual
 t T85 PICA    "1 Mosebok 2:7"           "[14] cuvant taiat la sfarsitul citatului (sj/sjel)"
-t T86 PICA    "caracter codat &#94;"    "[7] formulare retrasa cu entitate HTML"
-t T87 PICA    "caracter codat &#97;"    "[13] cuvant de certitudine cu entitate HTML"
-t T88 PICA    "fara ghilimele duble"    "[22] style='display:none' cu ghilimele simple"
+t T86 PICA    "caracter codat &#94;"    "[22] formulare retrasa cu entitate HTML"
+t T87 PICA    "caracter codat &#97;"    "[22] cuvant de certitudine cu entitate HTML"
+t T88 PICA    "fara ghilimele duble"    "[9] style='display:none' cu ghilimele simple"
 t T89 PICA    "fara alt atribut inainte" "[13] marcaj in alta forma, fara amprenta"
 t T90 PICA    "in interiorul marcajului" "[13] span in span"
 t T91 SEMNAL  "[a demonstrat]"          "[13] cratima discreta in cuvantul de certitudine"
@@ -1461,6 +1559,9 @@ t T351 PICA    "lipseste scripts/piloni.tsv"        "[16] santinela: registrul p
 t T352 PICA    "rand stricat (doc#ancora"          "[21] ideea unui capitol, cu locul stricat (pas259)"
 t T353 PICA    "norvegia-forsvar-2026\" marcat in NO, lipseste in RO" "[13] o afirmatie doar in NO, fara nota care spune ca e voit (pas260)"
 t T354 PICA    "citiri-texte.tsv, C98"             "[21] suma unui text citit, scrisa de mana (pas260)"
+t T357 PICA    "e un rest de lucru urmarit de git" "[10] un .pyc ajuns in git, cazul lui pas264 (pas265, I20)"
+t T358 PICA    ".gitignore nu refuza scripts/__pycache__/x" "[10] .gitignore fara resturile de la Python (pas265, I20)"
+t T359 PICA    "opera: nu pot citi lista fisierelor urmarite" "[10] lista git necitita: garda nu tace (pas265)"
 t T356 PICA    "citirea aceea nu are capitolul"   "[21] un punct deschis numeste un capitol pe care citirea nu l-a citit (pas264, K7)"
 t T355 PICA    "cuvantul „propus” nu e folosit de nimeni" "[25] un cuvant care nu e de asteptare si nu mai e folosit (pas261)"
 t T279 TACE    "martorul din jurnal"              "martorul scos (pas227, B13): un amprenta-reguli.txt vechi in jurnal nu mai e citit"
@@ -1574,7 +1675,20 @@ u U97 TRECE   "corpus3-6#cap1"                   "citire.py: o nuanta usoara ram
 u U98 ABSENT  "corpus3-6#cap1"                   "citire.py: o constatare medie ramasa deschisa il opreste (pas261)"  "citire.py --scor"
 u U99 TRECE   "tot gasit: corpus3-6#cap1"        "citire.py: punctul deschis numeste alt capitol al citirii; acesta ramane citit (pas264, K7)"  "citire.py --scor"
 u U100 ABSENT  "tot gasit: corpus3-6#cap1"        "citire.py: punctul deschis numeste chiar capitolul; el nu e „citit” (pas264, K7)"  "citire.py --scor"
+u U101 TRECE  "1 fisiere, niciunul strain"      "livrare.sh: martor — o schimbare curata, patch-ul se scrie (pas265, P7a)"  "livrare.sh corpus iesire.patch"
+u U102 PICA   "rest de lucru: x.pyc"        "livrare.sh: un rest de lucru opreste patch-ul (pas265, I20)"  "livrare.sh corpus iesire.patch x.pyc"
+u U103 PICA   "fisier nou, nenumit in comanda: nou.txt" "livrare.sh: un fisier nou nenumit il opreste (pas265, I20)"  "livrare.sh corpus iesire.patch"
+u U104 PICA   "nimic de livrat"                 "livrare.sh: zero fisiere nu inseamna ok (pas265)"  "livrare.sh corpus iesire.patch"
+u U105 PICA   "cale din mediul lui Claude"      "livrare.sh: o cale din mediul lui Claude in continut (pas265)"  "livrare.sh corpus iesire.patch"
+u U106 PICA   "fisier sters, nenumit in comanda: LICENSE" "livrare.sh: un fisier sters nenumit il opreste (pas265)"  "livrare.sh corpus iesire.patch"
+u U107 PICA   "rest de lucru: scripts/__pycache__/x.pyc" "aplica.sh: patch-ul lui pas264, cu .pyc, e oprit inainte de aplicare (pas265, I20)"  "aplica.sh corpus om.patch 5de06679079a19e45d9ac01c1dcdb2c01dc285a2e77645e7f7bc04b75cf32ae3"
+u U108 PICA   "NOU    nou.txt"                  "aplica.sh: un fisier nou e aratat separat (se opreste abia la „# raw:”) (pas265, P7b)"  "aplica.sh corpus om.patch 2cdb16b903be3f71a14e6e4b3ffe57ba3c727fb20bed5efa6382a1af126c3248"
+u U109 PICA   "binar neasteptat: poza.bin"      "aplica.sh: un binar neasteptat e oprit (pas265, P7b)"  "aplica.sh corpus om.patch fc7f9fdd8ed7e2a79786f7d2e6c2441ed4e059bd6a05e31d5ce2c33469dbcff9"
+u U110 PICA   "T999 nu exista in suita"         "teste-garda.sh: un nume de test gresit nu trece drept 0 gresite (pas265)"  "teste-garda.sh T999"
+u U111 PICA   "T02  n-a ajuns la capat"         "teste-garda.sh: un lucrator mort nu ascunde testul lui (pas265, Z5)"  "teste-garda.sh --jobs 2 T01 T02"
+u U112 PICA   "GRESIT   T01"                    "teste-garda.sh: un test cu sectiunea gresita iese GRESIT (pas265, Z5)"  "teste-garda.sh --jobs 1 T01"
 u U79 PICA    "mutatia n-a schimbat nimic"     "teste-garda.sh: --mutatii gaseste un test ramas in urma codului — cazul T270 (pas246)"  "teste-garda.sh --mutatii T270"
+[ -z "$COADA" ] || exit 0   # pas265: socoteala o face suita care l-a pornit
 echo ""
 if [ -n "$MUTATII" ]; then
   [ "$rulate" -gt 0 ] || { echo "  GRESIT   nicio mutatie incercata"; exit 1; }

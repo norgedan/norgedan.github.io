@@ -22,4 +22,4 @@ R08	regula	Greseala ne invata	G[21] U:citire.py U:teste-garda.sh om	T307 T340	vi
 R09	regula	Bogdan hotaraste	G[13] G[26] U:aplica.sh om	U86	vie	1	1893131169-217
 R10	regula	Plasele	G[10] G[22] G[24] U:injectii.sh U:pazitor.sh U:hooks/pre-push U:aplica.sh om	T263	vie	1	2622920536-228
 R11	regula	Ordinea si memoria	G[11] G[25] U:pornire.sh U:sistem.sh om	U60	vie	4	1776312053-188
-R12	regula	Livrarea	G[11] U:aplica.sh U:curatenie.sh om	U28	vie	4	1289215890-155
+R12	regula	Livrarea	G[10] G[11] U:livrare.sh U:aplica.sh U:curatenie.sh om	U28 T357 U102 U107	vie	4	1289215890-155
