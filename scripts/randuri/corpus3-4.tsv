@@ -1,6 +1,6 @@
 # corpus3-4.tsv — registrul randurilor (scripts/randuri.py); se scrie doar cu --scrie si --hotaraste
 # nr	ro	no	fel	dovada	hotarat
-prag.00	52f8e0b1f9	7a8818abef	REFLECTIE	motiv: titlul, subtitlul si introducerea; 33% e in aur-sondaj-2026-12, criza in interimat-record	pas257:claude
+prag.00	e7062bcab3	4f6a22335c	REFLECTIE	motiv: P4, text aprobat de Bogdan pe 29 dec. 2026; doar randul „Stare la”	pas265:claude
 cap1.00	fa8e22618b	54ef852cc3	TITLU	-	pas252:masina
 cap1.01	36561833ef	-	-	-	-
 cap1.02	0eb9540caa	-	-	-	-
@@ -158,10 +158,10 @@ cap5.18	9a6c9d56a1	-	-	-	-
 cap5.19	c348f2d927	-	-	-	-
 cap5.20	c8739871dc	-	INTERPRETARE	motiv: text aprobat de Bogdan pe 28 dec. 2026; judecata noastra, spusa cu „credem”	pas264:claude
 cap5.21	363551114f	-	TITLU	-	pas252:masina
-cap5.22	357201f7d3	-	-	-	-
+cap5.22	b21b06e0b5	-	INTERPRETARE	motiv: text aprobat de Bogdan pe 29 dec. 2026 (P2); judecata noastra, spusa cu „credem”	pas265:claude
 cap5.23	ae2e4639ac	-	-	-	-
 cap5.24	02ee410170	-	-	-	-
-cap5.NO	-	6190df84ad	NO	motiv: text aprobat de Bogdan pe 28 dec. 2026, citit langa RO; o caseta norvegiana in plus, voit (Oljefondet)	pas264:claude
+cap5.NO	-	2d4dc5d064	NO	motiv: text aprobat de Bogdan pe 29 dec. 2026 (P2), citit langa RO; restul neschimbat	pas265:claude
 cap6.00	ac98031392	cc81398bd1	TITLU	-	pas252:masina
 cap6.01	cf81d24c25	ba46036161	-	-	-
 cap6.02	42e5df06d8	3969adb11a	ESTIMARE	criza-cost-imm	pas264:claude
@@ -170,7 +170,7 @@ cap6.04	995c67842e	976ea10fb2	-	-	-
 cap6.05	2af5d7badb	fd9c66cd50	-	-	-
 cap6.06	34305b4abf	18d38a8211	TITLU	-	pas264:claude
 cap6.07	6d96279c06	424564294b	FAPT	inflatie-nov-2026	pas264:claude
-cap6.08	3daabf6146	8e35f71496	FAPT	pnrr-incasari-2026; motiv: ultima plata si inchiderea, dec. 2026	pas264:claude
+cap6.08	3daabf6146	ac53bfab44	FAPT	pnrr-incasari-2026; motiv: RO neschimbat, in NO numele planului (P5)	pas265:claude
 cap6.09	33fd64a476	d124fd542f	FAPT	pnrr-incasari-2026	pas264:claude
 cap6.10	3c17e425bb	eba2d3d710	TITLU	-	pas252:masina
 cap6.11	2b9dc69553	20f7028218	INTERPRETARE	motiv: doar cele „~80 de miliarde” scoase (C7, aprobat pe 28 dec. 2026); restul, text vechi, nerecitit la sursa	pas264:claude
