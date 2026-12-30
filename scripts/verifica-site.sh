@@ -73,6 +73,7 @@ case "${1:-}" in
   --push)    MOD=push; PUSH_REPO="${2:-}" ;;
   --doar-proba) MOD=doarproba ;;
   --doar)    MOD=ci; shift; DOAR="$*"
+             if [ "$DOAR" = surse ]; then MOD=surse; DOAR=0; fi   # pas266 (P9): doar partea --surse
              case "$DOAR" in ''|*[!0-9\ ]*) echo "utilizare: sh $0 --doar NN [NN...]   (numerele sectiunilor, de ex. 13 22)" >&2; exit 2 ;; esac ;;
   --cauta)   MOD=cauta; CAUTA="${2:-}" ;;
   --cifre)   MOD=cifre; CIFRE_DOC="${2:-}" ;;
@@ -519,15 +520,18 @@ if [ "$MOD" = "tablou" ]; then tablou; echo ""; exit 0; fi
 # paginile pentru celelalte.  nevoie_de spune ce alta sectiune lasa in urma ceva cerut de N;
 # --doar-proba compara fiecare --doar N cu randurile lui [N] din garda intreaga.
 # Partial se spune partial: niciodata „Poti face push”.
-nevoie_de() { case "$1" in 5) echo 4 ;; 19|21) echo 18 ;; 20) echo 13 ;; esac; }
-sectiune() { awk -v N="$1" '/^(titlu|regula) [0-9]/ { p = ($2 == N) } /^tablou$/ { p = 0 } p' "$SCRIPT_DIR/verifica-site.sh"; }
+nevoie_de() { case "$1" in 0) echo 22 ;; 5) echo 4 ;; 19|21) echo 18 ;; 20) echo 13 ;; esac; }
+# pas266: 0 = partea --surse (blocul lui MOD=surse), cu [22] inainte: de acolo vin tiparele
+sectiune() { [ "$1" = 0 ] && { awk '/^if \[ "\$MOD" = surse \]; then$/ { p = 1 } p; p && /^fi$/ { exit }' "$SCRIPT_DIR/verifica-site.sh"; return; }
+             awk -v N="$1" '/^(titlu|regula) [0-9]/ { p = ($2 == N) } /^tablou$/ { p = 0 } p' "$SCRIPT_DIR/verifica-site.sh"; }
 if [ -n "$DOAR" ]; then
   for d_n in $DOAR; do   # intai numele, ca sa nu se verifice pe jumatate
     [ -n "$(sectiune "$d_n")" ] || { echo "  NU: sectiunea [$d_n] nu exista in garda — nimic nu s-a verificat" >&2; exit 2; }
   done
   echo 2 > "$W/doar"
   for d_n in $DOAR; do for d_x in $(nevoie_de "$d_n") "$d_n"; do echo "$d_x" >> "$W/doar"; done; done
-  for d_n in $(sort -n -u "$W/doar"); do
+  SURSE="$SCRIPT_DIR/surse.tsv"
+  for d_n in $(sort -n -u "$W/doar" | awk '$1 == 0 { z = 1; next } { print } END { if (z) print 0 }'); do
     [ "$d_n" = 1 ] && continue
     sectiune "$d_n" > "$W/doar.sh"
     eval "$(cat "$W/doar.sh")"

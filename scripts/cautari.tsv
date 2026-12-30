@@ -1,0 +1,4 @@
+# cautari.tsv (pas267, Z3) — cand s-a cautat ultima data daca o afirmatie vie mai e adevarata.  Verificat de [20].
+# Altceva decat termenul din afirmatii.tsv: acela spune cand trebuie cautat; aici, ca s-a cautat, unde si ce s-a gasit.
+# Se adauga un rand la fiecare cautare; randurile vechi raman.
+# Coloane (TAB):  id  data  rezultat (NESCHIMBAT, SCHIMBAT)  cine  unde s-a cautat

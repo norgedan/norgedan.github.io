@@ -256,4 +256,39 @@ else
   [ -s "$W/r20.tp" ] || ok "termenele a $1 afirmatii si $2 evenimente: niciunul depasit de peste 14 zile"
   [ "${3:-0}" -gt 0 ] && atentie "$3 afirmatii vechi despre 2026 fara termen de reverificare (datoria, plafon $MAX_TERMEN): datorii.tsv"
 fi
+# ── pas267 (Z3): ziua cautarii ──────────────────────────────────────────────────────
+# O cifra ramasa in urma trecea cat timp termenul ei era in viitor (N11, cazul CSIS).  Termenul spune cand
+# TREBUIE cautat; cautari.tsv spune cand S-A cautat si ce s-a gasit.  O afirmatie vie (cu termen) e „la zi”
+# doar daca a fost cautata in ultimele 90 de zile.  Cele de dinainte de pas267, necautate: datoria, cu plafon.
+# Un termen nu se muta mai incolo fara o cautare din ultimele 30 de zile.
+# Limita: ca omul care a cautat a cautat bine, masina nu poate sti; de aceea se scrie si unde.
+MAX_NECAUTATE=111
+CAU="$SCRIPT_DIR/cautari.tsv"
+if [ ! -s "$CAU" ]; then problema "[20] lipseste scripts/cautari.tsv — nu se stie cand a fost cautata ultima data o afirmatie vie"
+else
+  : > "$W/r20.t0"
+  for b in HEAD origin/main; do git -C "$SCRIPT_DIR/.." show "$b:scripts/afirmatii.tsv" 2>/dev/null | grep -v '^#' | awk -F'\t' 'NF == 8 { print $1 "\t" $8 }' >> "$W/r20.t0"; done
+  awk -F'\t' -v CAU="$CAU" -v T0="$W/r20.t0" -v AZI="$AZI" -v MAX="$MAX_NECAUTATE" '
+    function zi(s,   a, y, m) { split(s, a, "-"); y = a[1] + 0; m = a[2] + 0; if (m < 3) { y--; m += 12 }
+      return 365 * y + int(y / 4) - int(y / 100) + int(y / 400) + int((153 * (m - 3) + 2) / 5) + a[3] }
+    BEGIN { while ((getline l < CAU) > 0) { if (l ~ /^#/ || l ~ /^[ \t]*$/) continue
+              n = split(l, x, "\t")
+              if (n != 5 || x[2] !~ /^20[0-9][0-9]-[01][0-9]-[0-3][0-9]$/ || x[3] !~ /^(NESCHIMBAT|SCHIMBAT)$/ || x[4] !~ /^[a-z0-9-]+$/ || split(x[5], w, " ") < 3) { print "P\tcautari.tsv, „" x[1] "”: rand stricat (id, data, NESCHIMBAT sau SCHIMBAT, cine, unde a cautat: minim 3 cuvinte)"; continue }
+              if (zi(x[2]) > zi(AZI)) print "P\tcautari.tsv, „" x[1] "”: cautata in viitor (" x[2] ")"
+              c[x[1]] = 1; if (zi(x[2]) > d[x[1]]) d[x[1]] = zi(x[2]) }
+            while ((getline l < T0) > 0) { split(l, x, "\t"); if (x[2] != "-" && (!(x[1] in t0) || x[2] < t0[x[1]])) t0[x[1]] = x[2] } }
+    { af[$1] = 1 }
+    $8 != "-" { viu++
+      if (($1 in t0) && $8 > t0[$1] && !(($1 in d) && zi(AZI) - d[$1] <= 30)) print "P\tafirmatia „" $1 "”: termenul a fost mutat de la " t0[$1] " la " $8 ", fara o cautare noua in cautari.tsv — intai se cauta, apoi se muta termenul"
+      if (!($1 in d)) lips++; else if (zi(AZI) - d[$1] <= 90) bun++; else { vechi++; print "A\t„" $1 "”: cautata ultima data acum " zi(AZI) - d[$1] " zile — nu mai e „la zi”" } }
+    END { for (i in c) if (!(i in af)) print "P\tcautari.tsv: „" i "” nu e in afirmatii.tsv"
+      if (!viu) print "P\t[20] nicio afirmatie vie citita"
+      if (lips > MAX) print "P\tafirmatiile vii fara nicio cautare scrisa au crescut: " lips ", plafonul e " MAX " (MAX_NECAUTATE) — una noua vine cu randul ei in cautari.tsv"
+      printf "S\t%d\t%d\t%d\t%d\n", viu, bun, vechi, lips }' "$W/af" > "$W/r20.ca" || exit 3
+  grep '^P	' "$W/r20.ca" | cut -f2- | LC_ALL=C sort > "$W/r20.cb"; while IFS= read -r l; do problema "$l"; done < "$W/r20.cb"
+  grep '^A	' "$W/r20.ca" | cut -f2- | LC_ALL=C sort > "$W/r20.cc"; while IFS= read -r l; do atentie "$l"; done < "$W/r20.cc"
+  set -- $(grep '^S	' "$W/r20.ca" | cut -f2-)
+  [ -s "$W/r20.cb" ] || ok "din $1 afirmatii vii, $2 sunt „la zi”: cautate in ultimele 90 de zile"
+  [ "${4:-0}" -gt 0 ] && atentie "$4 afirmatii vii fara nicio cautare scrisa (datoria, plafon $MAX_NECAUTATE; scade, nu creste): cautari.tsv"
+fi
 exit 0

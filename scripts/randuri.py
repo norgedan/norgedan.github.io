@@ -12,6 +12,21 @@
   python3 -I -B randuri.py --masina pasNNN   hotaraste ce poate dovedi masina singura: versetele din blocurile
                                              confruntate de [14] si randurile de navigare (pas253)
 
+  python3 -I -B randuri.py --de-verdict [DOC]
+                                             randurile care asteapta al doilea cititor, cu RO, NO si dovezile lor,
+                                             fara felul si fara hotararea lui Claude: cititorul nu le vede (pas266)
+  python3 -I -B randuri.py --verdict FISIER pasNNN cine
+                                             trece in verdicte.tsv raspunsurile lui (rand, ro, no, DA|NU, motiv)
+
+Din pas266 (Z1, Z4 si „credem”, aprobate de Bogdan pe 28 dec. 2026; audit-fca-pca-2026-12-28.md):
+  Z1      cine hotaraste un rand nu e singur: din pas266, orice rand hotarat de un cititor cere in verdicte.tsv
+          un DA pe acelasi text (RO si NO) de la altcineva; un NU opreste.  Fara: versetele, navigarea, masina.
+  Z4      o cifra a unei afirmatii, gasita intr-un rand nemarcat, are locul ei in copii.tsv: ACELASI (aceeasi
+          afirmatie; daca afirmatia se schimba, copia opreste push-ul) sau ALTUL (alt fapt, cu motiv).  Se cauta
+          doar cifrele care spun ceva: cu virgula, sau de la 1.000 in sus, fara ani.
+  credem  o judecata (INTERPRETARE) spune „credem” in RO si „Vi mener”/„Vi tror” in NO, sau motivul incepe cu
+          „fara credem: ...”.  Cele de dinainte sunt datoria, cu plafon (FARA_CREDEM).
+
 scripts/randuri/DOC.tsv — un rand = o propozitie, cum o numara fisa.py.  Coloane (TAB):
   nr       cap9.12; cap9.00 = titlul capitolului; prag.00 = tot textul dinaintea primului capitol (pas254); cap9.NO = textul NO intreg, cand nu se poate pune
            rand langa rand cu RO
@@ -34,7 +49,7 @@ text schimbat sa fie rehotarat, pe nume.  Paginile de prezentare nu sunt aici.
 scripts/randuri-iesite.tsv (pas254): cand un capitol ramane cu mai putine randuri, --scrie noteaza ce a iesit;
 fara motiv scris, opreste push-ul — un fapt nu dispare in tacere.
 """
-import collections, hashlib, importlib.util, os, re, sys
+import collections, hashlib, importlib.util, os, re, subprocess, sys
 sys.dont_write_bytecode = True
 
 AICI = os.path.dirname(os.path.abspath(__file__))
@@ -44,12 +59,18 @@ STATUS = os.path.join(AICI, '..', 'status-proiect.html')
 FELURI = ('FAPT', 'ESTIMARE', 'INTERPRETARE', 'CREDINTA', 'REFLECTIE', 'TITLU', 'NO', 'VERSET', 'NAVIGARE')
 NAVIGARE = re.compile(r'(⏹ Stop|🔊 Ascultă( acest capitol)?|Capitol \d+|\d+\.|Legături — citește mai departe)')
 CU_DOVADA = ('FAPT', 'ESTIMARE')
+Z1_DE_LA = 266        # pas266 (Z1): de la pasul acesta, o hotarare cere si verdictul altcuiva
+FARA_CREDEM = 108     # pas266: cate judecati vechi nu spun „credem”; poate doar sa scada
+CREDEM = (re.compile(r'\b(cred|credem|socotim|dup[ăa] noi)\b', re.I), re.compile(r'\b(vi (mener|tror)|(mener|tror) vi|etter v[åa]rt syn)\b', re.I))
+NUMAR = re.compile(r'(?<![\w:,.])\d{1,3}(?:[. ]\d{3})+(?:,\d+)?(?![\w])|(?<![\w:.,])\d+,\d+|(?<![\w:.,])\d{4,}')
 ANTET = '# %s.tsv — registrul randurilor (scripts/randuri.py); se scrie doar cu --scrie si --hotaraste\n# nr\tro\tno\tfel\tdovada\thotarat\n'
 
 s = importlib.util.spec_from_file_location('fisa', os.path.join(AICI, 'fisa.py'))
 F = importlib.util.module_from_spec(s); s.loader.exec_module(F)
 s = importlib.util.spec_from_file_location('citire', os.path.join(AICI, 'citire.py'))
 C = importlib.util.module_from_spec(s); s.loader.exec_module(C)
+
+NOTEXT = {}   # (doc, nr) -> textul NO, umplut de pagina(): pas266
 
 def cheie(ro, no):
     return hashlib.sha256(f'{ro} {no}'.encode()).hexdigest()[:12]
@@ -76,6 +97,11 @@ def pagina(doc):
     r = [('prag', 'prag.00', amp(inceput(doc, 3)), amp(inceput(doc, 4)), None, False, '', '(textul dinaintea primului capitol)')]
     for c in F.aduna(doc, '')['capitole']:
         a = c['anc']
+        for x in c['randuri']:
+            NOTEXT[doc, x['nr']] = x['no']
+        NOTEXT[doc, a + '.00'] = c['titlu_no']
+        if c['no_altfel'] is not None:
+            NOTEXT[doc, a + '.NO'] = ' '.join(c['no_altfel'])
         r.append((a, a + '.00', amp(c['titlu']), amp(c['titlu_no']), None, True, '', c['titlu']))
         for x in c['randuri']:
             r.append((a, x['nr'], amp(x['ro']), amp(x['no']), x['marc'], x['titlu'], x['sem'], x['ro']))
@@ -164,6 +190,66 @@ def dovada_buna(fel, dov, id_rand, af, sr):
         return f'e {fel}, dar afirmatia „{dov}” are eticheta {af[dov][1]} in afirmatii.tsv — eticheta se schimba in amandoua, cu --hotaraste'
     return ''
 
+def cifre_grele(t):
+    """Cifrele care spun ceva (Z4): cu virgula sau de la 1.000 in sus; anii nu."""
+    r = set()
+    for m in NUMAR.finditer(t.replace('\u00a0', ' ')):
+        x = re.sub(r'[. ]', '', m[0])
+        if ',' in x or (int(x) >= 1000 and not re.fullmatch(r'(1\d|20)\d\d', m[0])):
+            r.add(x)
+    return r
+
+def pas_nr(hot):
+    m = re.match(r'pas(\d+)', hot)
+    return int(m[1]) if m else 0
+
+def cere_verdict(fel, hot):
+    return pas_nr(hot) >= Z1_DE_LA and not hot.endswith((':masina', ':bogdan')) and fel not in ('VERSET', 'NAVIGARE')
+
+def verdicte():
+    """{(ro, no): [(verdict, cine)]} — ce au spus ceilalti cititori despre un text."""
+    d = collections.defaultdict(list)
+    for c in F.tsv(os.path.join(AICI, 'verdicte.tsv'), 7):
+        if c[3] not in ('DA', 'NU') or not re.fullmatch(r'pas\d+[a-z]?', c[4]) or not re.fullmatch(r'[a-z0-9-]+', c[5]) or (c[3] == 'NU' and len(c[6].split()) < 3):
+            raise F.Oprit(f'verdicte.tsv, „{c[0]}”: rand stricat (DA sau NU; pasNNN; cititorul; la NU motivul, minim 3 cuvinte)')
+        d[c[1], c[2]].append((c[3], c[5]))
+    return d
+
+def copiile(texte, marcate):
+    """Z4: cifrele afirmatiilor, gasite in randuri nemarcate, confruntate cu copii.tsv."""
+    rau, nr = [], collections.Counter()
+    cui = collections.defaultdict(set); are = collections.defaultdict(set)
+    for i, t in marcate:
+        for x in cifre_grele(t):
+            cui[x].add(i); are[i].add(x)
+    if not cui:
+        return ['[Z4] nicio cifra citita din afirmatiile marcate — copiile nemarcate nu s-au verificat'], nr
+    reg = {}
+    for c in F.tsv(os.path.join(AICI, 'copii.tsv'), 6):
+        nume = f'copii.tsv, „{c[0]}#{c[1]}”, {c[2]}'
+        if (c[0], c[1], c[2]) in reg:
+            rau.append(f'{nume}: de doua ori')
+        if c[3] not in ('ACELASI', 'ALTUL') or (c[3] == 'ACELASI') != (c[4] != '-') or (c[3] == 'ALTUL' and len(c[5].split()) < 3):
+            rau.append(f'{nume}: ACELASI cu id-ul afirmatiei, sau ALTUL cu „-” si motiv (minim 3 cuvinte)')
+        reg[c[0], c[1], c[2]] = c
+    vazut = set()
+    for doc, n, ro, text in texte:
+        for x in sorted(cifre_grele(text)):
+            k = (doc, ro, x); c = reg.get(k)
+            if c:
+                vazut.add(k)
+                if c[3] == 'ACELASI':
+                    nr['acelasi'] += 1
+                    if x not in are[c[4]]:
+                        rau.append(f'{doc}#{n}: spune {x} ca „{c[4]}”, dar afirmatia nu mai spune cifra asta — copia a ramas in urma: „{text[:70]}”')
+                else:
+                    nr['altul'] += 1
+            elif x in cui:
+                rau.append(f'{doc}#{n}: cifra {x} e si in afirmatia „{", ".join(sorted(cui[x]))}”, dar aici e nemarcata — acelasi fapt? marcaj sau ACELASI in copii.tsv; altul? ALTUL, cu motiv: „{text[:70]}”')
+    for k in sorted(set(reg) - vazut):
+        rau.append(f'copii.tsv: „{k[0]}#{k[1]}”, {k[2]} nu mai e in pagina — scoate randul')
+    return rau, nr
+
 def citeste():
     """Tot sistemul: pagini, registre, probleme, starile capitolelor."""
     rau, stari, nr = [], collections.OrderedDict(), collections.Counter()
@@ -173,6 +259,7 @@ def citeste():
     citate = collections.defaultdict(list)
     for c in F.tsv(os.path.join(AICI, 'surse.tsv'), 6):
         citate[c[0]].append(c[5])
+    vd = verdicte(); textele = set(); nemarcate, marcate = [], []   # pas266: Z1, Z4
     docs = documente()
     pe_disc = {f[:-4] for f in os.listdir(DIR) if f.endswith('.tsv')}
     for d in sorted(pe_disc - set(docs)):
@@ -190,7 +277,11 @@ def citeste():
         for n in sorted(vazut - {x[1] for x in pg}):
             rau.append(f'{doc}#{n}: in registru, dar nu mai e in pagina — randuri.py --scrie')
         for cap, n, ro, no, marc, titlu, sem, text in pg:
-            nume = f'{doc}#{n}'; nr['randuri'] += 1
+            nume = f'{doc}#{n}'; nr['randuri'] += 1; textele.add((ro, no))
+            if marc:
+                marcate.append((marc, text))
+            elif not n.endswith(('.NO', '.00')) and r.get(n, [''] * 4)[3] != 'VERSET':
+                nemarcate.append((doc, n, ro, text))
             st = [0, 0] if cap == 'prag' else stari.setdefault((doc, cap), [0, 0])
             st[0] += 1
             if n not in r:
@@ -235,11 +326,30 @@ def citeste():
                     rau.append(f'{nume}: e {fel}, dar afirmatia „{marc}” are eticheta {af.get(marc, ["", "?"])[1]} in afirmatii.tsv'); continue
             elif 'C' in sem and fel != 'NO' and len(dov.split()) < 4:
                 rau.append(f'{nume}: are o cifra, dar e trecut {fel} fara motiv („motiv: ...”, minim 3 cuvinte): „{text[:70]}”'); continue
+            if cere_verdict(fel, hot):   # Z1
+                q = [(a, b) for a, b in vd.get((ro, no), []) if b != hot.split(':')[1]]
+                nu = [b for a, b in q if a == 'NU']
+                if nu:
+                    rau.append(f'{nume}: „{nu[0]}” a spus NU pe textul acesta (verdicte.tsv) — textul se indreapta, nu verdictul: „{text[:70]}”'); continue
+                if not q:
+                    rau.append(f'{nume}: hotarat doar de „{hot.split(":")[1]}” — cine scrie nu hotaraste singur; al doilea cititor: --de-verdict, apoi --verdict: „{text[:70]}”'); continue
+                nr['verdicte'] += 1
+            if fel == 'INTERPRETARE' and not (CREDEM[0].search(text) and (no == '-' or CREDEM[1].search(NOTEXT.get((doc, n), '')))):
+                if not CREDEM[0].search(text) and pas_nr(hot) < Z1_DE_LA:
+                    nr['fara_credem'] += 1
+                elif pas_nr(hot) >= Z1_DE_LA and not re.match(r'motiv: f[aă]r[aă] credem: \S+ \S+ \S+', dov):
+                    rau.append(f'{nume}: judecata noastra, dar fara „credem” in RO sau „Vi mener” in NO (regula 3) — sau motiv: „fara credem: ...”: „{text[:70]}”'); continue
             nr['hotarate'] += 1; st[1] += 1
             nr['masina'] += hot.endswith(':masina')
     for (nume, text, _), l in zip(decitit, cifre([(t, d) for _, t, d in decitit])):
         if l:
             rau.append(f'{nume}: cifra {" ".join(sorted(l))} nu e in dovada randului — alta dovada, sau „; motiv: ...”: „{text[:70]}”')
+    l, n4 = copiile(nemarcate, marcate)
+    rau += l; nr.update(n4)
+    if nr['fara_credem'] > FARA_CREDEM:
+        rau.append(f'judecatile fara „credem” au crescut: {nr["fara_credem"]}, plafonul e {FARA_CREDEM} (FARA_CREDEM, in randuri.py)')
+    for k in sorted(set(vd) - textele):
+        rau.append(f'verdicte.tsv: textul {k[0]} / {k[1]} nu mai e in nicio pagina — scoate randul')
     for c in F.tsv(os.path.join(AICI, 'randuri-iesite.tsv'), 6):
         if len(c[5].split()) < 3:
             rau.append(f'{c[0]}#{c[1]}: rand sters din pagina, fara motiv in randuri-iesite.tsv (minim 3 cuvinte)')
@@ -296,6 +406,9 @@ def la_status(stari, nr, scriu):
     if len(c) == 9 and c[6] != ne:
         if scriu:
             c[6] = ne; L[v8[0]] = '\t'.join(c); scrie(cale, '\n'.join(L))
+            # pas268: 3a se scrie din tinta.tsv, deci si dupa V8 (prins de T130, T140-T142)
+            if subprocess.run([sys.executable, '-I', '-B', os.path.join(AICI, 'stare.py'), '--scrie'], stdout=subprocess.DEVNULL).returncode:
+                raise F.Oprit('stare.py --scrie a esuat dupa V8')
         else:
             rau.append(f'tinta.tsv, „V8”: acum = {c[6]}, masurat {ne} — randuri.py --scrie')
     return rau
@@ -312,6 +425,10 @@ def verifica():
     c = collections.Counter(stari.values())
     print(f'  OK       {nr["randuri"]} randuri RO si NO, fiecare cu textul din registru; {nr["hotarate"]} hotarate, fiecare FAPT si ESTIMARE dintre ele cu dovada')
     print(f'  OK       starea capitolelor, socotita: VERIFICAT {c["VERIFICAT"]}, METODA VECHE {c["METODA VECHE"]}, NEVERIFICAT {c["NEVERIFICAT"]}; statusul si V8 spun la fel')
+    print(f'  OK       copii.tsv: {nr["acelasi"]} cifre repetate nemarcat spun acelasi lucru ca afirmatia lor, {nr["altul"]} sunt alt fapt (Z4)')
+    print(f'  OK       verdicte.tsv: {nr["verdicte"]} randuri hotarate din pas{Z1_DE_LA}, fiecare cu DA de la alt cititor decat cel care a hotarat (Z1)')
+    if nr['fara_credem']:
+        print(f'  ATENTIE  {nr["fara_credem"]} judecati vechi fara „credem” (datoria, plafon {FARA_CREDEM}; scade, nu creste)')
     if nr['nehotarate']:
         print(f'  ATENTIE  {nr["nehotarate"]} randuri nehotarate, dinainte de pas252 (datoria; un text nou sau schimbat nu poate intra aici)')
 
@@ -450,6 +567,62 @@ def masina(pas):
     rau, stari, nr = citeste(); la_status(stari, nr, True)
     print('  hotarate de masina: ' + (', '.join(f'{k} {v}' for k, v in sorted(tot.items())) or 'nimic'))
 
+CUM_SE_CITESTE = """# Pentru al doilea cititor (nu stie ce s-a hotarat; nu citeste alte fisiere).  La fiecare rand: DA sau NU, cu motiv.
+# NU daca: faptul nu are dovada ori dovada il contrazice; difera o cifra, un an, un autor, un domeniu; un superlativ
+# sau un absolut nu e sustinut; faptul e depasit; o judecata nu spune „credem” / „Vi mener”; RO si NO nu spun la fel.
+# NU si daca o precizare din dovada (o margine, o rezerva, cine spune) LIPSESTE din text: pe 30 dec. 2026 doi cititori
+# au vazut lipsa si au spus totusi DA.  Un detaliu secundar neaparut in citat, dar necontrazis: DA, cu observatie.
+# Casetele „Norsk perspektiv” sunt doar in NO, cu voie (paritate-ok.txt): se judeca ce spun, nu ca lipsesc din RO.
+# Raspunsul, TAB, 5 coloane: rand (doc#nr), amprenta RO, amprenta NO, DA sau NU, motiv.
+"""
+
+
+def de_verdict(doc=None):
+    """Randurile fara al doilea cititor: text si dovezi, fara ce a hotarat Claude (cititorul ramane orb)."""
+    vd = verdicte(); sr = surse_randuri(); src = collections.defaultdict(list); n = 0
+    for c in F.tsv(os.path.join(AICI, 'surse.tsv'), 6):
+        src[c[0]].append(c)
+    for d in documente():
+        if doc not in (None, d):
+            continue
+        r = {c[0]: c for c in registru(d)}; intreg = collections.defaultdict(list)
+        for cap, nn, ro, no, marc, titlu, sem, text in pagina(d):
+            if not nn.endswith('.NO'):
+                intreg[cap].append(text)
+            c = r.get(nn)
+            if not c or c[1:3] != [ro, no] or not cere_verdict(c[3], c[5]) or any(b != c[5].split(':')[1] for _, b in vd.get((ro, no), [])):
+                continue
+            if not n:
+                print(CUM_SE_CITESTE)
+            n += 1; baza = c[4].split('; motiv: ')[0]
+            print(f'### {d}#{nn}\t{ro}\t{no}')
+            print('RO: ' + (' '.join(intreg[cap]) if nn.endswith('.NO') else text))
+            print('NO: ' + (NOTEXT.get((d, nn)) or '-'))
+            for s_ in src.get(baza, []) + sr.get(f'{d}#{ro}', []):
+                print(f'DOVADA {s_[1]} {s_[2]} {s_[5]}')
+            print()
+    print(f'# {n} randuri asteapta verdictul altui cititor', file=sys.stderr)
+
+def verdict(a):
+    if len(a) != 3 or not re.fullmatch(r'pas\d+[a-z]?', a[1]) or not re.fullmatch(r'[a-z0-9-]+', a[2]) or a[2] in ('claude', 'masina'):
+        raise F.Oprit('utilizare: randuri.py --verdict FISIER pasNNN cine   (cine: nu claude, nu masina)')
+    acum = {}
+    for d in documente():
+        for x in pagina(d):
+            acum[f'{d}#{x[1]}'] = (x[2], x[3])
+    noi = []
+    for c in F.tsv(a[0], 5):
+        if acum.get(c[0]) != (c[1], c[2]):
+            raise F.Oprit(f'{c[0]}: textul citit nu mai e cel din pagina — nimic scris')
+        if c[3] not in ('DA', 'NU'):
+            raise F.Oprit(f'{c[0]}: verdictul „{c[3]}” (DA sau NU) — nimic scris')
+        noi.append([c[0], c[1], c[2], c[3], a[1], a[2], c[4]])
+    if not noi:
+        raise F.Oprit('niciun verdict citit')
+    with open(os.path.join(AICI, 'verdicte.tsv'), 'a', encoding='utf-8') as h:
+        h.write(''.join('\t'.join(c) + '\n' for c in noi))
+    print(f'  verdicte.tsv: {len(noi)} randuri de la {a[2]}: DA {sum(c[3] == "DA" for c in noi)}, NU {sum(c[3] == "NU" for c in noi)}')
+
 def stare(doc=None):
     rau, stari, nr = citeste()
     for (d, c), v in stari.items():
@@ -466,6 +639,10 @@ def main(a):
         masina(a[1]); return 0
     if a[:1] == ['--stare'] and len(a) < 3:
         stare(*a[1:]); return 0
+    if a[:1] == ['--de-verdict'] and len(a) < 3:
+        de_verdict(*a[1:]); return 0
+    if a[:1] == ['--verdict']:
+        verdict(a[1:]); return 0
     if a[:1] == ['--hotaraste']:
         return hotaraste(a[1:])
     print(__doc__); return 2

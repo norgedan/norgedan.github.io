@@ -1,0 +1,81 @@
+# copii.tsv (pas266, Z4) — cifrele afirmatiilor repetate in randuri nemarcate.  Verificat de [26] (randuri.py).
+#   ACELASI  acelasi fapt ca afirmatia numita: cand afirmatia se schimba, garda arata copia ramasa in urma
+#   ALTUL    alt fapt, care are intamplator aceeasi cifra (motiv, minim 3 cuvinte)
+# Coloane (TAB):  document  ro (amprenta randului)  cifra  fel  afirmatia (sau -)  motiv (sau -)
+corpus-04	45fd9ca6f3	2000	ALTUL	-	ani de la Rastignire
+corpus-04	1c95c6e132	1000	ALTUL	-	raza rachetelor japoneze, in km
+corpus-04	3bfb8d59d9	2,4	ACELASI	moldova-cetatenie-2024	-
+corpus-04	3bfb8d59d9	850000	ACELASI	moldova-cetatenie-2024	-
+corpus-05	b2028b625a	2,4	ALTUL	-	miliarde de ani, varsta oxigenului
+corpus-05	d37a62679b	2,5	ALTUL	-	apa dulce a planetei, procent
+corpus-05	ceabf44f86	1500	ALTUL	-	lungimea Carpatilor, in km
+corpus-05	af552d1c61	6,6	ALTUL	-	milioane de hectare de padure
+corpus-05	8b303f7bdd	1000	ALTUL	-	greutatea morunului, in kg
+corpus-05	0b8930d63e	1,5	ALTUL	-	dioxid de carbon in Movile
+corpus-05	0b8930d63e	3,5	ALTUL	-	dioxid de carbon in Movile
+corpus-05	403222f57d	1,5	ALTUL	-	pragul de 1,5 grade, nu masuratoarea
+corpus-06	4fb11bebac	25000	ACELASI	romania-2024-csat	-
+corpus2-B	c60281e1d3	3,5	ALTUL	-	milioane de morti la Holodomor
+corpus2-C	6096362ad7	30692	ACELASI	rujeola-2024	-
+corpus2-C	6096362ad7	35212	ACELASI	rujeola-2024	-
+corpus2-C	a7d189836d	85000	ACELASI	romania-2024-csat	-
+corpus2-D	99e2956299	14000	ALTUL	-	numarul satelor din Romania
+corpus2-D	df4397d632	3,5	ALTUL	-	alt interval, dupa diferite estimari
+corpus2-D	f756f0c3f4	76,5	ACELASI	demografie-2024	-
+corpus2-D	7d659c648c	6,6	ACELASI	demografie-2024	-
+corpus2-D	59b8fc54df	3,5	ACELASI	demografie-2024	-
+corpus2-D	d506d2a458	5,8	ACELASI	sanatate-cheltuieli-2023	-
+corpus3-1	71a7cd33eb	1500	ALTUL	-	militari rusi in Transnistria
+corpus3-1	bb4cdafdc6	9700	ACELASI	cij-2009	-
+corpus3-1	33fe821276	150000	ALTUL	-	recensamantul ucrainean din 2001
+corpus3-1	ac51d4df63	1,5	ALTUL	-	tinta NATO de la Haga, nu a Romaniei
+corpus3-1	ac51d4df63	3,5	ALTUL	-	tinta NATO de la Haga, nu a Romaniei
+corpus3-1	ac51d4df63	3,7	ACELASI	aparare-ankara-2026	-
+corpus3-2	f16b5caa58	43,8	ACELASI	saxonia-anhalt-2026	-
+corpus3-2	45c5929a4d	43,8	ACELASI	saxonia-anhalt-2026	-
+corpus3-2	e068e712aa	1783	ACELASI	gaza-armistitiu	-
+corpus3-2	5772b1752d	43,8	ACELASI	saxonia-anhalt-2026	-
+corpus3-3	f16b5caa58	43,8	ACELASI	saxonia-anhalt-2026	-
+corpus3-3	dd9377b8d1	2,5	ALTUL	-	prognoza de crestere economica
+corpus3-3	36cce0e4cf	0,9	ALTUL	-	PIB-ul Germaniei in 2023
+corpus3-3	3a66406522	35000	ALTUL	-	posturi reduse la Volkswagen
+corpus3-3	3a66406522	50000	ALTUL	-	posturi reduse la Volkswagen
+corpus3-3	9764a85f23	43,8	ACELASI	saxonia-anhalt-2026	-
+corpus3-3	03c2d25247	0,9	ALTUL	-	PIB-ul Frantei in 2025
+corpus3-3	5706b19ec7	2,5	ALTUL	-	prognoza economica a Spaniei
+corpus3-3	df3f49efa9	43,8	ACELASI	saxonia-anhalt-2026	-
+corpus3-4	e14b4bfa19	33,8	ACELASI	saracie-copii-2024	-
+corpus3-4	676495d7ff	49,4	ACELASI	romania-aparare-2026	-
+corpus3-4	fd1d5b046e	2,45	ACELASI	romania-aparare-2026	-
+corpus3-4	0c8cd9ad01	7,8	ACELASI	deficit-2025	-
+corpus3-4	13031bac56	6,7	ACELASI	remitente-2024	-
+corpus3-4	5305455dfb	16,68	ACELASI	romania-aparare-2026	-
+corpus3-4	5ee47e8dbd	49,4	ACELASI	romania-aparare-2026	-
+corpus3-4	a2c3d407c5	2,45	ACELASI	romania-aparare-2026	-
+corpus3-4	ec6bf50555	2,5	ALTUL	-	costul extinderii bazei Kogalniceanu
+corpus3-4	a8f91eed4f	1000	ACELASI	sua-romania-2025	-
+corpus3-4	6c67ed8400	16,68	ACELASI	romania-aparare-2026	-
+corpus3-4	995c67842e	7,8	ACELASI	deficit-2025	-
+corpus3-4	2b9dc69553	16,68	ACELASI	romania-aparare-2026	-
+corpus3-4	3678fd2c3e	10,4	ACELASI	inflatie-nov-2026	-
+corpus3-4	3678fd2c3e	6,74	ACELASI	inflatie-nov-2026	-
+corpus3-4	4f09165b35	6,7	ACELASI	remitente-2024	-
+corpus3-4	da357c3e57	33,8	ACELASI	saracie-copii-2024	-
+corpus3-5	20c98c8e29	3000	ALTUL	-	cresterea fraudelor prin deepfake
+corpus3-5	0635a5fe19	85000	ACELASI	romania-2024-csat	-
+corpus3-5	80a0cd03da	85000	ACELASI	romania-2024-csat	-
+corpus3-5	a8c1e6e69c	3000	ALTUL	-	cresterea fraudelor prin deepfake
+corpus3-5	47faa2a45f	1,3	ALTUL	-	locuitorii Estoniei, in milioane
+limba-1	2f8725a581	1000	ALTUL	-	participanti la Marea Dictare
+limba-1	2f8725a581	2500	ALTUL	-	participanti la Marea Dictare
+limba-1	4e6b55a293	1,9	ALTUL	-	planul UE pentru Moldova
+limba-1	93f1f3b124	5,6	ALTUL	-	romani din afara granitelor
+limba-1	cea3ccd3be	450000	ALTUL	-	persoane de origine romana, SUA
+limba-1	01d6a7ec63	150000	ALTUL	-	romani si vlahi in Serbia
+limba-1	01d6a7ec63	300000	ALTUL	-	romani si vlahi in Serbia
+limba-ro-final-1	fbcca4a473	2500	ALTUL	-	ani de la Herodot incoace
+limba-ro-final-1	b82c29665b	6000	ALTUL	-	varsta limbii proto-indo-europene
+limba-ro-final-1	01d6a7ec63	150000	ALTUL	-	romani si vlahi in Serbia
+limba-ro-final-1	01d6a7ec63	300000	ALTUL	-	romani si vlahi in Serbia
+limba-ro-final-1	781088ba6f	5,6	ALTUL	-	romani din afara granitelor
+limba-ro-final-1	68a85ac68b	450000	ALTUL	-	persoane de origine romana, SUA

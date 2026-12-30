@@ -98,6 +98,7 @@ LC_ALL=C awk -F'\t' '
   function om(f, s,   c, n) { n = split(s, c, "\t")
     if (f ~ /scripts\/surse(-randuri)?\.tsv$/ && n == 6 && c[5] != "claude") return c[1] "\t" c[3] "\t" c[5] "\t" c[6]
     if (f ~ /scripts\/randuri\/[^\/]*\.tsv$/ && n == 6 && c[6] ~ /:/ && c[6] !~ /:(claude|masina)$/) return c[2] "\t" c[3] "\t" c[4] "\t" c[6]
+    if (f ~ /scripts\/verdicte\.tsv$/ && n == 7 && c[6] == "bogdan") return c[1] "\t" c[4] "\t" c[7] "\tbogdan"   # pas266
     if (f ~ /scripts\/efecte\.tsv$/ && n == 7 && c[6] == "aprobat") return c[1] "\t" c[2] "\t" c[3] "\taprobat"
     if (f ~ /scripts\/idei\.tsv$/ && c[n] == "aprobat") return c[1] "\t" c[2] "\t-\taprobat"   # pas260: ideea unui capitol
     if (f ~ /scripts\/afirmatii-subiecte\.tsv$/ && c[n] == "aprobat") return c[1] "\t" c[2] "\t" c[3] "\taprobat"
@@ -105,13 +106,27 @@ LC_ALL=C awk -F'\t' '
   /^diff --git / { d = 1; f = ""; next }
   d && /^\+\+\+ / { f = $0; sub(/^\+\+\+ (b\/)?/, "", f); next }
   d && /^--- / { next }
+  d && /^[-+][^#]/ && f ~ /scripts\/(erori|incidente|citiri|verdicte)\.tsv$/ { l = substr($0, 2)
+    ni = split(l, c, "\t"); z = f; sub(/^.*\//, "", z)
+    if (z == "incidente.tsv" && ni == 10) { l = c[1]; for (i = 2; i <= 6; i++) l = l " | " c[i]
+      if (c[4] == "Grav" && c[10] == "DESCHIS" && /^-/) gv[z ": " c[1]] = 1
+      if (c[4] == "Grav" && c[10] == "INCHIS" && /^[+]/) gn[z ": " c[1]] = "proba " c[9] }
+    gsub(/\t/, " | ", l); if (/^-/) sr[z ": " l]++; else ar[z ": " l]++ }
+  d && /^[-+][^#]/ && f ~ /scripts\/tinta\.tsv$/ { ni = split(substr($0, 2), c, "\t")
+    if (ni == 9 && /^-/ && c[9] == "Grav" && c[4] ~ /^(DESCHIS|DE_FACUT)$/) { gv["tinta.tsv: " c[1]] = 1; gn["tinta.tsv: " c[1]] = (("tinta.tsv: " c[1]) in gp) ? gp["tinta.tsv: " c[1]] : "rand scos"; if (gn["tinta.tsv: " c[1]] == "deschis") { delete gv["tinta.tsv: " c[1]]; delete gn["tinta.tsv: " c[1]] } }
+    if (ni == 9 && /^[+]/) { kt = "tinta.tsv: " c[1]; st = (c[9] == "Grav" && c[4] ~ /^(DESCHIS|DE_FACUT)$/) ? "deschis" : c[4] " | " substr(c[5], 1, 110)
+      gp[kt] = st; if (kt in gv) { if (st == "deschis") { delete gv[kt]; delete gn[kt] } else gn[kt] = st } } }
   d && /^[-+]/ { k = om(f, substr($0, 2)); if (k == "") next
     if (substr($0, 1, 1) == "-") v[f SUBSEP k]++; else { a[++n] = f SUBSEP k } }
-  END { for (i = 1; i <= n; i++) { if (v[a[i]] > 0) { v[a[i]]--; continue } split(a[i], x, SUBSEP); gsub(/\t/, " | ", x[2]); print x[1] ": " substr(x[2], 1, 150) } }' "$p" > "$tm/om"
+  # pas267 (Z2): registrele raului doar cresc; un rand scos sau schimbat, un punct Grav inchis si un incident
+  # Grav inchis se arata la fel, si trec doar cu --om
+  END { for (k in sr) if (sr[k] > ar[k]) print "STERS SAU SCHIMBAT " substr(k, 1, 170)
+        for (k in gv) if (k in gn) print "PUNCT GRAV INCHIS " k " | " gn[k]
+        for (i = 1; i <= n; i++) { if (v[a[i]] > 0) { v[a[i]]--; continue } split(a[i], x, SUBSEP); gsub(/\t/, " | ", x[2]); print x[1] ": " substr(x[2], 1, 150) } }' "$p" > "$tm/om"
 nom=$(wc -l < "$tm/om" | tr -d ' ')
 if [ "$nom" != "$om" ]; then
   if [ "$nom" -gt 0 ]; then
-    echo "NU: patch-ul scrie $nom randuri in numele omului — nimic nu s-a schimbat:"; head -n 40 "$tm/om" | sed 's/^/    /'
+    echo "NU: patch-ul scrie $nom randuri in numele omului sau atinge registrele raului — nimic nu s-a schimbat:"; head -n 40 "$tm/om" | sed 's/^/    /'
     echo "    Le-ai citit sau aprobat chiar tu? Aceeasi comanda, cu  --om $nom  la sfarsit.  Altfel spune-i lui Claude."
   else echo "NU: --om $om, dar patch-ul nu scrie nimic in numele omului"; fi
   exit 1

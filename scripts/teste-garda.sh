@@ -203,6 +203,7 @@ t1() {
       sect=$(printf '%s\n' "$descr" | sed -n 's/^[^[]*\[\([0-9][0-9]*\)\].*/\1/p'); [ -n "$sect" ] && mod="--doar $sect" ;;
     esac
   fi
+  [ "$mod" = --surse ] && [ -z "$INTREG" ] && [ -z "${VECHE:-}" ] && mod="--doar surse"   # pas266 (P9)
   pregateste || { echo "$id  NU POT COPIA CLONELE"; gresite=$((gresite + 1)); return; }
   ( cd "$C" && find . -type f ! -path '*/.git/*' -exec cksum {} + | sort ) > "$T/inainte"
   ( cd "$C" && "mut_$id" ) || { echo "$id  MUTATIA A ESUAT — testul nu mai corespunde site-ului"; gresite=$((gresite + 1)); return; }
@@ -340,13 +341,14 @@ atinge_af() { awk -F'\t' -v i="$1" 'BEGIN { OFS = "\t" } $1 == i { $7 = $7 " (re
 # pas252 ([26]): testele care schimba textul legitim aduc si registrul randurilor la zi, cu fiecare
 # rand schimbat hotarat — altfel ar pica din cauza lui [26], nu din a sectiunii pe care o incearca
 RDP=norgedan.github.io/scripts/randuri.py
+# hotararea poarta un pas dinainte de Z1 (pas266): aceste teste nu sunt despre al doilea cititor (T360, T361, T373)
 randuri_zi() {
   python3 -I -B "$RDP" --scrie > /dev/null 2>&1
   for rz in norgedan.github.io/scripts/randuri/*.tsv; do
     awk -F'\t' 'BEGIN { OFS = "\t"; while ((getline l < "norgedan.github.io/scripts/afirmatii.tsv") > 0) { split(l, x, "\t"); e[x[1]] = x[2] }
         while ((getline l < "norgedan.github.io/scripts/surse-randuri.tsv") > 0) { split(l, x, "\t"); sr[x[1]] = 1 }   # pas254 (T142): randul care are surse ramane FAPT
         doc = ARGV[1]; sub(/.*\//, "", doc); sub(/\.tsv$/, "", doc) }
-      $6 == "SCHIMBAT" { $6 = "pas999:test"; if ($1 ~ /\.NO$/) $4 = "NO"; else if ($5 != "-") $4 = e[$5]; else if ((doc "#" $2) in sr) { $4 = "FAPT"; $5 = "rand" } else { $4 = "REFLECTIE"; $5 = "motiv: rand pus de test" } } { print }' "$rz" > x && mv x "$rz"
+      $6 == "SCHIMBAT" { $6 = "pas265:test"; if ($1 ~ /\.NO$/) $4 = "NO"; else if ($5 != "-") $4 = e[$5]; else if ((doc "#" $2) in sr) { $4 = "FAPT"; $5 = "rand" } else { $4 = "REFLECTIE"; $5 = "motiv: rand pus de test" } } { print }' "$rz" > x && mv x "$rz"
   done
   python3 -I -B "$RDP" --scrie > /dev/null 2>&1; :; }
 # o clasa care doar incepe cu "verse" nu e citat biblic: nu se confrunta
@@ -445,7 +447,11 @@ mut_T66() { rep "$P6" 's/<\/style>/.decor::after{display:none}<\/style>/'; }
 # cum vin de la anthropic.com sau digi24.ro), puse in cache-surse/ in copie.
 # pas72: o adresa cu doua citate (doua afirmatii pe aceeasi pagina) primeste ambele
 # citate — cu „>” al doilea l-ar fi sters pe primul (T67 a picat asa, pe 25 oct.)
-cache_surse() { mkdir -p cache-surse
+# pas266 (P9): testele cer cateva pagini anume, nu tot registrul; in copie raman primele 3 adrese si ale lor
+surse_mici() { [ -s "$SR" ] && awk -F'\t' '/^#/ { print; next }
+  !($3 in v) && (n < 3 || $6 ~ /2,096, or 8%/ || $3 ~ /raport-creste-consumul-de-droguri|elections-hungary-triumph|pubmed\.ncbi\.nlm\.nih\.gov\/21534650|civilian-death-rate-of-83|db240513/) { v[$3] = 1; n++ }
+  $3 in v { print }' "$SR" > "$SR.t" && mv "$SR.t" "$SR"; }
+cache_surse() { surse_mici; mkdir -p cache-surse
   awk -F'\t' '!/^#/ && NF == 6 && $6 != "-" { print $3 "\t" $6 }' "$SR" | while IFS="$(printf '\t')" read -r u c; do
     k=$(printf '%s' "$u" | cksum | cut -d' ' -f1)
     printf '<html><head><script>var a="<p>";</script><!-- nota <i>x</i> --></head><body><p>%s</p><script>b()</script>%s</body></html>' "$c" "${1:-}" >> "cache-surse/$k.html"
@@ -516,7 +522,7 @@ mut_T79() { fakecurl429 mereu; }
 # -- pas80: celelalte coduri HTTP (capitalfm.co.ke si csis.org, 26 oct.: 403) -------------------
 # un „curl” care raspunde mereu cu codul dat si o pagina de eroare: mesajul trebuie sa spuna
 # codul si ce inseamna, nu doar „inaccesibila”
-fakecurlcod() { mkdir -p fakebin
+fakecurlcod() { surse_mici; mkdir -p fakebin
   cat > fakebin/curl <<FC
 #!/bin/sh
 o=; while [ \$# -gt 0 ]; do case \$1 in -o) o=\$2; shift ;; -m|-A|-w|-H|-D) shift ;; esac; shift; done
@@ -677,8 +683,8 @@ mut_T138() { rep norgedan.github.io/scripts/legaturi.sh 's|^MAN="$SCRIPT_DIR/doc
 neverificat() { awk -F'\t' -v d="$1" -v a="$2" '!($1 == d && $2 == a)' norgedan.github.io/scripts/capitole-verificate.tsv > x && mv x norgedan.github.io/scripts/capitole-verificate.tsv; }
 mut_T139() { neverificat corpus3-2 cap5
              rep norgedan.github.io/corpus3/no/2-verden-i-2026-no.html 's|Den sårede bjørnen og den reelle faren i 2026</h2>|Den sårede bjørnen og den reelle faren i 2026</h2><p>Prøve 2023.</p>|'; }
-mut_T140() { neverificat corpus3-2 cap5; rep norgedan.github.io/corpus3/ro/2-lumea-in-2026-ro.html 's|Ursul rănit și pericolul său real în 2026</h2>|Ursul rănit și pericolul său real în 2026</h2><p>Foametea din 1946–1947; Psalmul 103 (Psalmii 103:1); secolul XX; anii 1990; 43.000 de oameni.</p>|'
-             rep norgedan.github.io/corpus3/no/2-verden-i-2026-no.html 's|Den sårede bjørnen og den reelle faren i 2026</h2>|Den sårede bjørnen og den reelle faren i 2026</h2><p>Hungersnøden 1946–47; Salme 104 (Sal 104:1); 1900-tallet; 1990-årene; 43 000 mennesker.</p>|'; randuri_zi; }
+mut_T140() { neverificat corpus3-2 cap5; rep norgedan.github.io/corpus3/ro/2-lumea-in-2026-ro.html 's|Ursul rănit și pericolul său real în 2026</h2>|Ursul rănit și pericolul său real în 2026</h2><p>Foametea din 1946–1947; Psalmul 103 (Psalmii 103:1); secolul XX; anii 1990; 43.700 de oameni.</p>|'
+             rep norgedan.github.io/corpus3/no/2-verden-i-2026-no.html 's|Den sårede bjørnen og den reelle faren i 2026</h2>|Den sårede bjørnen og den reelle faren i 2026</h2><p>Hungersnøden 1946–47; Salme 104 (Sal 104:1); 1900-tallet; 1990-årene; 43 700 mennesker.</p>|'; randuri_zi; }
 # pas122b: anul scurtat se completeaza doar imediat dupa liniuta; „2026-utgaven ... 31.
 # plass” ramane 31 (in pas122 devenea 2031 — alarma falsa).  T142: totalul L8 se scrie si
 # cu sed-ul de pe OpenBSD (pas122 il citea cu „sed 's/\t//'”, extensie GNU: „din  perechi”).
@@ -948,7 +954,8 @@ mut_T269() { rep norgedan.github.io/scripts/citeste-sursa.py "s/unicodedata.norm
 mut_T270() { rep norgedan.github.io/scripts/injectii.sh 's/ || are(t, "developer mode")//'; }
 # ── pas225 (F4): regulile ca date — nivelul, precedenta, starea lui 42, lista de control ──
 TTS=norgedan.github.io/scripts/tinta.tsv
-tt_col() { awk -F'\t' -v OFS='\t' -v id="$1" -v c="$2" -v v="$3" '$1 == id { $c = v } { print }' "$TTS" > "$TTS.t" && mv "$TTS.t" "$TTS"; }
+tt_col() { awk -F'\t' -v OFS='\t' -v id="$1" -v c="$2" -v v="$3" '$1 == id { $c = v } { print }' "$TTS" > "$TTS.t" && mv "$TTS.t" "$TTS"
+  [ ! -s norgedan.github.io/scripts/stare.py ] || python3 -I -B norgedan.github.io/scripts/stare.py --scrie > /dev/null 2>&1; :; }   # pas268: 3a la zi, ca testul sa ramana despre tinta.tsv
 mut_T271() { rp_col R01 7 9; }
 mut_T272() { rp_col R10 6 trimite:R12; }
 mut_T273() { rp_col R01 6 suspendata:R12; }
@@ -1200,6 +1207,35 @@ mut_U110() { mut_neutru; }
 mut_U111() { rep norgedan.github.io/scripts/teste-garda.sh 's/^mut_T02() {.*/mut_T02() { rm -rf "$T"; kill -9 $$; }/'; }
 # un test cu sectiunea gresita in descriere iese GRESIT, nu ok
 mut_U112() { rep norgedan.github.io/scripts/teste-garda.sh '/^t T01 /s/\[14\]/[17]/'; }
+# ── pas266–pas268: auditul din 28 dec. 2026, Z1–Z4, Z6, Z7 ───────────────────────────────
+Z_S=norgedan.github.io/scripts; Z_RO=norgedan.github.io/corpus3/ro/4-romania-prima-linie-ro.html
+sterge_rand() { awk -v p="$2" 'index($0, p) == 1 && !g { g = 1; next } { print }' "$1" > "$1.t" && mv "$1.t" "$1"; }
+# un rand vechi, ca si cum Claude l-ar fi hotarat acum: z_acum <doc> <rand>;  z_spune <doc> <rand> <DA|NU>: verdictul altuia
+z_acum() { awk -v n="$2" 'BEGIN { FS = OFS = "\t" } $1 == n { $6 = "pas266:claude" } { print }' "$Z_S/randuri/$1.tsv" > x && mv x "$Z_S/randuri/$1.tsv"; }
+z_spune() { awk -v d="$1" -v n="$2" -v v="$3" -F'\t' '$1 == n { print d "#" n "\t" $2 "\t" $3 "\t" v "\tpas266\tcititor-1\tsursa nu spune asta" }' "$Z_S/randuri/$1.tsv" >> "$Z_S/verdicte.tsv"; }
+mut_T360() { z_acum corpus3-4 cap7.05; }
+mut_T361() { z_acum corpus3-4 cap7.05; z_spune corpus3-4 cap7.05 NU; }
+mut_T373() { z_acum corpus3-4 cap7.05; z_spune corpus3-4 cap7.05 DA; }
+mut_T362() { sterge_rand "$Z_S/copii.tsv" "corpus3-4	676495d7ff"; }
+# afirmatia se aduce la zi (49,4 -> 51,2), copia nemarcata ramane (N01)
+mut_T363() { for f in norgedan.github.io/corpus3/ro/3-*.html; do rep "$f" '/data-afirmatie="saracie-copii-2024"/s/33,8%/31,2%/'; done; }
+mut_T364() { n=$(awk -F'\t' '$4 == "INTERPRETARE" && $5 ~ /fara credem in text/ { print $1; exit }' "$Z_S/randuri/corpus3-2.tsv"); [ -n "$n" ] || return 1
+             z_acum corpus3-2 "$n"; z_spune corpus3-2 "$n" DA; }
+mut_T365() { printf 'pas266\tcorpus3-4\tcap7\tlipsa\tproba\t-\tnoroc\n' >> "$Z_S/erori.tsv"; }
+mut_T366() { sterge_rand "$Z_S/erori.tsv" "pas265"; }
+mut_T367() { awk 'BEGIN { FS = OFS = "\t" } $7 == "nu" { $7 = "da" } { print }' "$Z_S/citiri.tsv" > x && mv x "$Z_S/citiri.tsv"; }
+mut_T368() { sterge_rand "$Z_S/incidente.tsv" "I19	"; }
+mut_T369() { awk 'BEGIN { FS = OFS = "\t" } $1 == "I18" { $8 = 2; $9 = "T01"; $10 = "INCHIS" } { print }' "$Z_S/incidente.tsv" > x && mv x "$Z_S/incidente.tsv"; }
+mut_T370() { tt_termen fluier-paleolitic 2027-03-31; }
+tt_termen() { awk -v i="$1" -v d="$2" 'BEGIN { FS = OFS = "\t" } $1 == i { $8 = d } { print }' "$Z_S/afirmatii.tsv" > x && mv x "$Z_S/afirmatii.tsv"; }
+mut_T371() { tt_termen deficit-2025 2027-12-31; }
+mut_T372() { rep norgedan.github.io/status-proiect.html 's/^<li><strong>C112<\/strong> · <strong>Grav:/<li><strong>C112<\/strong> · <strong>Usor:/'; }
+# un patch care sterge o corectura (D11), si unul care inchide un punct Grav (D10); verdictul dat de Claude insusi
+mut_U113() { printf 'diff --git a/scripts/erori.tsv b/scripts/erori.tsv\n--- a/scripts/erori.tsv\n+++ b/scripts/erori.tsv\n@@ -1 +0,0 @@\n-pas59\tcorpus2-C\tsilicon\tcifra\tproba\t-\n' > om.patch; }
+mut_U114() { printf 'diff --git a/scripts/tinta.tsv b/scripts/tinta.tsv\n--- a/scripts/tinta.tsv\n+++ b/scripts/tinta.tsv\n@@ -1 +1 @@\n-C106\tproba\tpropriu\tDE_FACUT\t-\t-\t-\t-\tGrav\n+C106\tproba\tpropriu\tFACUT\tpas999\t-\t-\t-\t-\n' > om.patch; }
+# un verdict scris in numele lui Bogdan se opreste la aplica.sh (I21)
+mut_U116() { printf 'diff --git a/scripts/verdicte.tsv b/scripts/verdicte.tsv\n--- a/scripts/verdicte.tsv\n+++ b/scripts/verdicte.tsv\n@@ -0,0 +1 @@\n+x#y\taa\t-\tDA\tpas999\tbogdan\tproba\n' > om.patch; }
+mut_U115() { printf 'corpus3-4#cap7.05\tx\t-\tDA\t-\n' > v.tsv; }
 
 [ -n "$COADA" ] || {
 echo ""
@@ -1565,6 +1601,20 @@ t T359 PICA    "opera: nu pot citi lista fisierelor urmarite" "[10] lista git ne
 t T356 PICA    "citirea aceea nu are capitolul"   "[21] un punct deschis numeste un capitol pe care citirea nu l-a citit (pas264, K7)"
 t T355 PICA    "cuvantul „propus” nu e folosit de nimeni" "[25] un cuvant care nu e de asteptare si nu mai e folosit (pas261)"
 t T279 TACE    "martorul din jurnal"              "martorul scos (pas227, B13): un amprenta-reguli.txt vechi in jurnal nu mai e citit"
+t T360 PICA    "cine scrie nu hotaraste singur"    "[26] un rand hotarat doar de Claude (pas266, Z1; D1, D2, N03, N14)"
+t T361 PICA    "a spus NU pe textul acesta"        "[26] al doilea cititor a spus NU, iar textul a ramas (pas266, Z1)"
+t T362 PICA    "dar aici e nemarcata"              "[26] cifra unei afirmatii, repetata nemarcat si nescrisa in copii.tsv (pas266, Z4)"
+t T363 PICA    "copia a ramas in urma"             "[26] afirmatia adusa la zi, copia ei nemarcata nu (pas266, Z4; N01)"
+t T364 PICA    "fara „credem” in RO"               "[26] o judecata noua fara „credem” (pas266, Z8)"
+t T373 ABSENT  "cap7.05"                       "[26] un rand hotarat de Claude, cu DA de la alt cititor, trece (pas266, Z1)"
+t T365 PICA    "gasit de „noroc”"                  "[21] erori.tsv: o plasa necunoscuta (pas267, Z7)"
+t T366 PICA    "erori.tsv: un rand din registru a fost sters" "[21] o corectura stearsa, dintre cele neinghetate (pas267, Z2; D11)"
+t T367 PICA    "scorul cititorilor s-a schimbat"   "[21] ratarile cititorilor scrise „gasit” (pas267, Z2; N04)"
+t T368 PICA    "istoria incidentelor s-a schimbat" "[21] un incident Grav sters (pas267, Z2; N06)"
+t T369 PICA    "inchis cu un test strain"          "[21] un incident inchis cu un test care nu e al lui (pas267, Z2; D9)"
+t T370 PICA    "fara nicio cautare scrisa au crescut" "[20] o afirmatie vie noua, fara ziua cautarii (pas267, Z3)"
+t T371 PICA    "fara o cautare noua"               "[20] termenul mutat mai incolo, fara cautare (pas267, Z3; N11)"
+t T372 PICA    "status 3a nu e cea scrisa din tinta.tsv" "[25] status 3a schimbata de mana, stare.py o prinde (pas268, Z6)"
 # ── pas205: uneltele din afara garzii (index.sh, capitol.sh) ─────────────
 # pas252 (C2): martorii intreaba forma, nu cifra continutului — U00 si U03 picau din pas249 (8 marcaje -> 10)
 u U00 TRECE   "$(printf 'corpus-04\tro\t4\tisrael\t')" "index.sh: corpus-04#israel, la locul lui, cu marcajele lui"  "index.sh corpus-04"
@@ -1688,6 +1738,10 @@ u U110 PICA   "T999 nu exista in suita"         "teste-garda.sh: un nume de test
 u U111 PICA   "T02  n-a ajuns la capat"         "teste-garda.sh: un lucrator mort nu ascunde testul lui (pas265, Z5)"  "teste-garda.sh --jobs 2 T01 T02"
 u U112 PICA   "GRESIT   T01"                    "teste-garda.sh: un test cu sectiunea gresita iese GRESIT (pas265, Z5)"  "teste-garda.sh --jobs 1 T01"
 u U79 PICA    "mutatia n-a schimbat nimic"     "teste-garda.sh: --mutatii gaseste un test ramas in urma codului — cazul T270 (pas246)"  "teste-garda.sh --mutatii T270"
+u U113 PICA   "STERS SAU SCHIMBAT erori.tsv" "aplica.sh: un patch care sterge o corectura se opreste (pas267, Z2; D11)"  "aplica.sh corpus om.patch 96095eff5ae4f87898fee1d40aa6a0d1cad8b2f613cfa8d98dcef27b1a6edca0"
+u U114 PICA   "PUNCT GRAV INCHIS tinta.tsv: C106" "aplica.sh: un punct Grav bifat FACUT se arata lui Bogdan (pas267, Z2; D10)"  "aplica.sh corpus om.patch 66ef980033ef9ed84417f751f4eb4a1b69c94f8b8e8d85dd7e04116c545462c4"
+u U115 PICA   "nu claude, nu masina"        "randuri.py --verdict: Claude nu poate fi al doilea cititor al lui Claude (pas266, Z1)"  "randuri.py --verdict v.tsv pas266 claude"
+u U116 PICA   "x#y | DA | proba | bogdan"  "aplica.sh: un verdict scris in numele lui Bogdan se opreste, cu lista (pas266, I21)"  "aplica.sh corpus om.patch 6188291f5842cd49c6e04646185b48febb1b4b2e6ac23e31c5fb5601c9eb1dcd"
 [ -z "$COADA" ] || exit 0   # pas265: socoteala o face suita care l-a pornit
 echo ""
 if [ -n "$MUTATII" ]; then

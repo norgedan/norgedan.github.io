@@ -310,7 +310,14 @@ fi
 # punct din 3a (de la „<h2>3a.” pana la „<h2>3b.”) incepe cu id-ul lui, <li><strong>ID</strong>
 # sau <li><strong>ID, ID</strong>, iar fiecare id exista in tinta.tsv.  Gravitatea si ordinea
 # se citesc din tinta.tsv; eticheta din textul punctului e cea de la data lui.
+# pas268 (Z6): 3a nu se mai scrie de mana; stare.py o scrie din tinta.tsv, iar aici se compara intreaga.
 ST="$SCRIPT_DIR/../status-proiect.html"; : > "$W/r25.3a"
+sto=$(python3 -I -B "$SCRIPT_DIR/stare.py" --verifica 2>&1); str=$?
+case "$str:$sto" in
+  "0:OK "*) ok "${sto#OK }" ;;
+  *"PROBLEMA "*) problema "${sto#PROBLEMA }" ;;
+  *) problema "[25] stare.py nu a putut verifica status 3a: $sto" ;;
+esac
 if [ ! -s "$ST" ]; then echo "lipseste status-proiect.html — punctele din 3a nu se pot confrunta cu tinta.tsv" >> "$W/r25.3a"
 elif [ ! -s "$W/r25.tt.ids" ]; then echo "status 3a: tinta.tsv n-a dat niciun id — punctele din 3a nu se pot confrunta" >> "$W/r25.3a"
 else

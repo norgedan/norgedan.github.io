@@ -19,8 +19,8 @@
 #   - POSIX sh si awk, fara extensii GNU.
 lib	lib.awk	Biblioteca functiilor awk comune	5852a1ec1d5cae75ed2c5f972f5daf4fdb953314fe9d75dd71140207a78ea93a
 libsh	lib.sh	Raportorii comuni ai regulilor (ok, problema, atentie)	e082ef26a865ebd4c294bcf3698969a6bc7c2449c709d61e4d6c0e7eb01da724
-20	reguli/20-dovezi.sh	Dovezile afirmatiilor: nivelul sursei, adresa, cine a citit-o	bdb719a989867e412022b880f7544ebdaba50961cb8be1dce16b331b8d17a826
-21	reguli/21-erori.sh	Erorile gasite: tipurile, ca sa stim unde sa cautam	86914bff7d2009eb139ae587b3fc9333ea80ab66315fa56494d798e84242b207
+20	reguli/20-dovezi.sh	Dovezile afirmatiilor: nivelul sursei, adresa, cine a citit-o	3ba584d6911859ee442997b50060063cf82307c5a712ade4be33408d46850928
+21	reguli/21-erori.sh	Erorile gasite: tipurile, ca sa stim unde sa cautam	ea2a4a6d0201aadd2d39d026709a4c165f57fd23e2c99b26fd44f0f2fd24bc0b
 24	reguli/24-sigiliu.sh	Sigiliul lui Bogdan: garda pazita din afara ei	d5a564ba4d71f2d757bb3c39cdd2b06f4a0a6273e6bfe375c32a05c4d4abb01e
-25	reguli/25-sistem.sh	Sistemul se cunoaste pe sine: scripturile, ce citesc, ce scriu, cine le cheama	6939b8c4c81e3f7cfff19214846dbe03172d434119957fd244d110c39d724903
+25	reguli/25-sistem.sh	Sistemul se cunoaste pe sine: scripturile, ce citesc, ce scriu, cine le cheama	e8c0bbb2ce5927133252410ad919e6fb2550b8d268b0bf7172f006cdf6069778
 26	reguli/26-randuri.sh	Randurile: fiecare propozitie are un nume, un text cunoscut si o hotarare	b2dbfe8262cce8e4ac94e497982d9c06b0c71de872c55ff88ddc481d709eaef4

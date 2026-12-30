@@ -1,0 +1,4 @@
+# verdicte.tsv (pas266, Z1) — al doilea cititor: ce a spus altcineva despre un rand hotarat.  Verificat de [26].
+# Se scrie cu randuri.py --verdict; randurile doar se adauga (Z2).  Un NU nu se sterge: textul se indreapta.
+# Limita: cititorii de pana acum sunt tot Claude, porniti separat, fara sa vada hotararea (C112).
+# Coloane (TAB):  rand (doc#nr)  ro  no (amprentele textelor)  verdict (DA, NU)  pas  cititor  motiv (- doar la DA)

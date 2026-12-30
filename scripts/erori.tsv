@@ -1,5 +1,8 @@
 # erori.tsv — erorile de continut gasite si corectate (verifica-site.sh [21], din pas67).
-# 6 coloane, TAB:  pas  id  ancora  tip  descriere  sursa
+# 6 coloane, TAB:  pas  id  ancora  tip  descriere  sursa;  din pas266 si a saptea: gasit de:
+# plasa: garda cititor claude bogdan termen om
+#   garda: o unealta a proiectului; cititor: un cititor separat, orb; claude: la recitire sau cautand surse;
+#   termen: la reverificare sau la cautarea la zi; om: cineva din afara proiectului
 # tip: din limba.tsv, grupul „tip” (din pas257 si „lipsa”)
 # ancora: numele capitolului RO, ca in capitole-verificate.tsv (din pas128; inainte pozitia <h2>), sau -;
 #         sursa: adresa care a corectat, sau -
