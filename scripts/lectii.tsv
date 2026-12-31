@@ -72,3 +72,4 @@ E63	OM	-	MIL-STD-882E cu Change 1, 4.3.4 (textul, PDF de la Bogdan)	Soluția se 
 E64	OPRESTE	T384	proba-2026-12-30.md	Doi cititori cu același model greșesc la fel: unul dintre cei care dau verdictul are alt model decât cel care a scris.
 E65	ANUNTA	U120	pas272	O listă pentru Bogdan o scrie mașina, nu Claude din cap (la pas271, sigiliul avea 6 fișiere, eu am scris 5); iar la o schimbare de registru, întâi --mutatii, apoi suita întreagă.
 E66	OM	Q18	pas272	O frază spusă „neutru” poate presupune ce nu s-a dovedit („legătura lor cu…” când unul neagă legătura); textul propus de Claude trece pe la doi cititori ÎNAINTE de a-i cere lui Bogdan acordul, nu după.
+E67	OM	Q18	pas273	O traducere nu e mai adevărată decât originalul: înainte de a scrie NO întreg după un capitol RO neverificat, se verifică la sursă propozițiile RO vechi; altfel greșeala trece în două limbi.

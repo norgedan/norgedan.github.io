@@ -1,6 +1,6 @@
 # corpus3-1.tsv — registrul randurilor (scripts/randuri.py); se scrie doar cu --scrie si --hotaraste
 # nr	ro	no	fel	dovada	hotarat
-prag.00	9d07820c4e	3c0b92f6af	-	-	-
+prag.00	37b7500ab5	7768922ba2	REFLECTIE	motiv: titlul, subtitlul si nota despre NO; text aprobat de Bogdan pe 1 ian. 2027 (D2, P24)	pas273:claude
 cap1.00	39c5d10b79	ec714ec815	TITLU	-	pas252:masina
 cap1.01	d6a489f71d	-	-	-	-
 cap1.02	31529e3833	-	-	-	-
@@ -31,48 +31,51 @@ cap1.26	0e7f19a167	-	-	-	-
 cap1.27	ba6fcab643	-	-	-	-
 cap1.NO	-	25161bdb8a	-	-	-
 cap2.00	12a04a8f3b	c2568a4f52	TITLU	-	pas252:masina
-cap2.01	49c00807bf	-	-	-	-
-cap2.02	692d2317fb	-	-	-	-
-cap2.03	eb5af8ab99	-	-	-	-
-cap2.04	74e2890dcb	-	TITLU	-	pas252:masina
-cap2.05	1dec303715	-	-	-	-
-cap2.06	5e882d42e1	-	-	-	-
-cap2.07	84e8b7f82c	-	-	-	-
-cap2.08	8a80efe71c	-	-	-	-
-cap2.09	d500608ef7	-	TITLU	-	pas252:masina
-cap2.10	77ae6ab9e1	-	-	-	-
+cap2.01	1044553013	079b55db17	INTERPRETARE	motiv: text aprobat de Bogdan pe 1 ian. 2027 (D7)	pas273:claude
+cap2.02	c422907175	999352d9cb	INTERPRETARE	motiv: text aprobat de Bogdan pe 1 ian. 2027 (D7)	pas273:claude
+cap2.03	eb5af8ab99	eb5af8ab99	TITLU	motiv: anul e titlul randului din cronologie	pas273:claude
+cap2.04	74e2890dcb	5e85d00bb0	TITLU	motiv: titlul randului 1812 din cronologie	pas273:claude
+cap2.05	1dec303715	db006ec05d	FAPT	rand	pas273:claude
+cap2.06	5e882d42e1	63a736e468	FAPT	rand	pas273:claude
+cap2.07	84e8b7f82c	949df5faea	FAPT	rand	pas273:claude
+cap2.08	8a80efe71c	8a80efe71c	TITLU	motiv: anul e titlul randului din cronologie	pas273:claude
+cap2.09	d500608ef7	9677001497	TITLU	motiv: titlul randului 1878 din cronologie	pas273:claude
+cap2.10	77ae6ab9e1	c70a03b9b2	FAPT	rand	pas273:claude
 cap2.11	0ab41a5260	-	-	-	-
 cap2.12	0be70c56c1	-	-	-	-
-cap2.13	d0ab864a17	-	-	-	-
-cap2.14	cdd02dbdff	-	-	-	-
-cap2.15	5fa1c2fbfa	-	-	-	-
+cap2.13	d0ab864a17	d0ab864a17	TITLU	motiv: anul e titlul randului din cronologie	pas273:claude
+cap2.14	cdd02dbdff	2af760df76	TITLU	motiv: titlul randului 1940 din cronologie	pas273:claude
+cap2.15	5fa1c2fbfa	72f9b02430	FAPT	rand	pas273:claude
 cap2.16	e614d18b0b	-	-	-	-
 cap2.17	8067cc853e	-	-	-	-
 cap2.18	bd1bd57c4e	-	-	-	-
-cap2.19	5de08d3144	-	-	-	-
-cap2.20	7ae20f6968	-	TITLU	-	pas252:masina
-cap2.21	7e9113dab9	-	-	-	-
+cap2.19	5de08d3144	5de08d3144	TITLU	motiv: anul e titlul randului din cronologie	pas273:claude
+cap2.20	7ae20f6968	f53c863cb9	TITLU	motiv: titlul randului 1944-1958 din cronologie	pas273:claude
+cap2.21	7e9113dab9	2ded94182e	FAPT	rand	pas273:claude
 cap2.22	59dbeab30e	-	-	-	-
 cap2.23	bb2560d354	-	-	-	-
 cap2.24	79146c8ca3	-	-	-	-
-cap2.25	54f846fdc5	-	-	-	-
-cap2.26	9e517170d4	-	TITLU	-	pas252:masina
-cap2.27	41034cb395	-	-	-	-
-cap2.28	6565712a78	-	-	-	-
-cap2.29	6112736d93	-	-	-	-
-cap2.30	9850efe7af	-	-	-	-
-cap2.31	c01272609e	-	-	-	-
-cap2.32	9ec3506566	-	-	-	-
-cap2.33	3372605f58	-	-	-	-
-cap2.34	12fc3b3b57	-	TITLU	-	pas252:masina
-cap2.35	eaa045c2c7	-	-	-	-
+cap2.25	54f846fdc5	54f846fdc5	TITLU	motiv: anul e titlul randului din cronologie	pas273:claude
+cap2.26	9e517170d4	f702689209	TITLU	motiv: titlul randului 1945-1989 din cronologie	pas273:claude
+cap2.27	41034cb395	d1145c8b4a	FAPT	rand	pas273:claude
+cap2.28	e78cfe65cc	b437f2a5a6	ESTIMARE	pcr-membri-1944	pas273:claude
+cap2.29	eb7f22d500	75e0a9d603	FAPT	groza-alegeri-1946	pas273:claude
+cap2.30	9850efe7af	edb35a96e2	FAPT	rand	pas273:claude
+cap2.31	c01272609e	565783084d	FAPT	rand	pas273:claude
+cap2.32	9ec3506566	773b01d7bd	FAPT	rand	pas273:claude
+cap2.33	3372605f58	0b7f29d040	TITLU	motiv: anul e titlul randului din cronologie	pas273:claude
+cap2.34	12fc3b3b57	0ed90bf13a	TITLU	motiv: titlul randului 1992-prezent din cronologie	pas273:claude
+cap2.35	eaa045c2c7	1a1381c2e7	FAPT	rand	pas273:claude
 cap2.36	71a7cd33eb	-	-	-	-
-cap2.37	fc83249478	-	-	-	-
-cap2.38	6994ddefe8	-	-	-	-
-cap2.39	363551114f	-	TITLU	-	pas252:masina
-cap2.40	675d122ba7	-	-	-	-
-cap2.41	7ac3072cf5	-	-	-	-
-cap2.NO	-	c2c048163f	-	-	-
+cap2.37	9badd79a36	-	ESTIMARE	cobasna-2026	pas273:claude
+cap2.38	15dfc2080e	-	INTERPRETARE	motiv: text aprobat de Bogdan pe 1 ian. 2027 (D9)	pas273:claude
+cap2.39	741ec2cf15	-	FAPT	cedo-ilascu-2004	pas273:claude
+cap2.40	363551114f	64532bb3af	TITLU	motiv: titlul NO indreptat, aprobat de Bogdan pe 31 dec. 2026 (P19)	pas271:claude
+cap2.41	c1a3f92765	1595da5425	INTERPRETARE	motiv: fara credem: numara cele cinci randuri de deasupra, dovedite fiecare la locul lui (D10)	pas273:claude
+cap2.42	cafe25d0ca	31742d971f	REFLECTIE	motiv: introduce cele doua exemple care urmeaza	pas273:claude
+cap2.43	1241774bbd	a3713f423b	FAPT	tratat-berlin-1878	pas273:claude
+cap2.44	c845275f74	0c6f28c388	FAPT	transilvania-nord-1945	pas273:claude
+cap2.45	42afc55a53	7b26c2fddc	INTERPRETARE	motiv: text aprobat de Bogdan pe 1 ian. 2027 (D10)	pas273:claude
 cap3.00	dab36d0f9f	dd81435d89	TITLU	-	pas252:masina
 cap3.01	b61b2876d4	0d47e16940	-	-	-
 cap3.02	cee0dac5dd	99d90b07c7	-	-	-
@@ -122,20 +125,21 @@ cap4.11	7b0774db18	-	-	-	-
 cap4.12	174832c714	-	-	-	-
 cap4.13	8ea1591e5a	-	-	-	-
 cap4.14	667e75b69d	-	-	-	-
-cap4.15	1fbf308104	-	-	-	-
-cap4.16	e80fb7dab3	-	-	-	-
-cap4.17	bea5f8c457	-	-	-	-
-cap4.18	4ba2715415	-	-	-	-
-cap4.19	a639c70203	-	-	-	-
-cap4.20	bb4cdafdc6	-	-	-	-
-cap4.21	16e495fc9b	-	-	-	-
-cap4.22	8c01fc8f1e	-	-	-	-
-cap4.23	363551114f	-	TITLU	-	pas252:masina
-cap4.24	46bcb153ec	-	-	-	-
-cap4.25	3470c11e8d	-	-	-	-
-cap4.26	db0809e5e3	-	-	-	-
-cap4.27	96cbe56956	-	-	-	-
-cap4.NO	-	088dfc297c	-	-	-
+cap4.15	e11aa9462a	-	INTERPRETARE	motiv: text aprobat de Bogdan pe 1 ian. 2027 (D12)	pas273:claude
+cap4.16	11c9d458d5	-	TITLU	motiv: titlul paragrafului despre 1958	pas273:claude
+cap4.17	6e56a528c0	-	FAPT	retragere-sovietica-1958	pas273:claude
+cap4.18	b2f424f452	-	FAPT	rand	pas273:claude
+cap4.19	ba13729fcc	-	INTERPRETARE	motiv: text aprobat de Bogdan pe 1 ian. 2027 (D13)	pas273:claude
+cap4.20	ed593e168a	-	INTERPRETARE	motiv: text aprobat de Bogdan pe 1 ian. 2027 (D14)	pas273:claude
+cap4.21	b8747da7cb	-	INTERPRETARE	motiv: text aprobat de Bogdan pe 1 ian. 2027 (D14)	pas273:claude
+cap4.22	bb4cdafdc6	-	-	-	-
+cap4.23	2fdfb78b6b	-	FAPT	cij-marea-neagra-2009	pas273:claude
+cap4.24	e77b49e6ba	-	INTERPRETARE	motiv: text aprobat de Bogdan pe 1 ian. 2027 (D15)	pas273:claude
+cap4.25	363551114f	-	TITLU	-	pas252:masina
+cap4.26	ca8ce80317	-	INTERPRETARE	motiv: text aprobat de Bogdan pe 1 ian. 2027 (D16)	pas273:claude
+cap4.27	07fdbcfac8	-	INTERPRETARE	motiv: fara credem: trimite la 1940 si la dominatia sovietica, dovedite in capitolul II (D16)	pas273:claude
+cap4.28	c045ae7733	-	INTERPRETARE	motiv: text aprobat de Bogdan pe 1 ian. 2027 (D16)	pas273:claude
+cap4.NO	-	3387a59377	NO	motiv: tot capitolul scris din nou langa RO, propozitie cu propozitie (P22); text aprobat de Bogdan pe 1 ian. 2027	pas273:claude
 cap5.00	df994f9f5f	0ed50c1dff	TITLU	-	pas252:masina
 cap5.01	8b45834610	611bc7bc67	-	-	-
 cap5.02	f206752a12	c515641933	-	-	-
@@ -368,7 +372,7 @@ cap11.26	1ef10b5094	585e1da6a0	-	-	-
 cap11.27	295668ed15	67b18a1c2f	-	-	-
 cap11.28	ddb621036b	6c4fa21227	-	-	-
 cap11.29	4baeced847	e90c9a015a	-	-	-
-cap11.30	363551114f	64532bb3af	TITLU	motiv: titlul NO indreptat, aprobat de Bogdan pe 31 dec. 2026 (P19)	pas271:claude
+cap11.30	363551114f	64532bb3af	TITLU	motiv: titlul casetei de concluzie	pas273:claude
 cap11.31	bdfc4b4d34	dbf7ad59a5	-	-	-
 cap11.32	d970569459	59388e8dcd	-	-	-
 cap11.33	261666d999	dc38b568de	-	-	-
