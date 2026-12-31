@@ -1,6 +1,6 @@
 # corpus2-B.tsv — registrul randurilor (scripts/randuri.py); se scrie doar cu --scrie si --hotaraste
 # nr	ro	no	fel	dovada	hotarat
-prag.00	4f056e713b	a76812e682	-	-	-
+prag.00	4f056e713b	0927a0fdc2	REFLECTIE	motiv: inceputul paginii citit RO langa NO; nota P24, aprobata de Bogdan pe 31 dec. 2026	pas272:claude
 tabloul.00	d42a06c40a	39e1acd523	TITLU	-	pas252:masina
 tabloul.01	b9d8f573a2	-	-	-	-
 tabloul.02	e0ddc7b7dd	-	-	-	-

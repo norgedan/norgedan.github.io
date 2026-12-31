@@ -152,12 +152,9 @@ cifra	ror-acoperire-2025	25	veche	-
 cifra	ror-acoperire-2025	47.4	veche	-
 cifra	ror-acoperire-2025	95	veche	-
 cifra	rujeola-2024	23	veche	-
-cifra	saxonia-anhalt-2026	32.8	veche	-
 cifra	saxonia-anhalt-2026	42	veche	-
 cifra	securitate-informatori	650000	veche	-
 cifra	sipri-europa-2025	30	veche	-
-cifra	sondaje-afd-2026	19	veche	-
-cifra	sondaje-afd-2026	24	veche	-
 cifra	sondaje-afd-2026	38	veche	-
 cifra	sua-supradoze-2024	10	veche	-
 cifra	sua-supradoze-2024	6	veche	-
@@ -280,3 +277,5 @@ cifra	inflatie-nov-2026	38	explicata	37,87% la INS; textul spune „aproape”
 cifra	inflatie-nov-2026	7.3	explicata	7,31% la INS, rotunjit
 termen	dunare-minim-2026	-	explicata	masuratoare incheiata, din 17 august 2026
 cifra	pierderi-rusia-2026	24	explicata	data inceputului razboiului, 24 februarie 2022
+cifra	est-germania-1990	29	explicata	sursa spune 18 pana sub 30 de ani, adica 18-29
+termen	est-germania-1990	-	explicata	fapte incheiate: 1990-2023 si alegerile din septembrie 2026

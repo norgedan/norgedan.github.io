@@ -262,7 +262,7 @@ fi
 # doar daca a fost cautata in ultimele 90 de zile.  Cele de dinainte de pas267, necautate: datoria, cu plafon.
 # Un termen nu se muta mai incolo fara o cautare din ultimele 30 de zile.
 # Limita: ca omul care a cautat a cautat bine, masina nu poate sti; de aceea se scrie si unde.
-MAX_NECAUTATE=111
+MAX_NECAUTATE=108
 CAU="$SCRIPT_DIR/cautari.tsv"
 if [ ! -s "$CAU" ]; then problema "[20] lipseste scripts/cautari.tsv — nu se stie cand a fost cautata ultima data o afirmatie vie"
 else

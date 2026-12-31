@@ -15,3 +15,139 @@ corpus3-4#cap7.NO	-	00544b60ec	DA	pas271	cititor-18	Cifre, date, atribuiri și �
 corpus3-1#cap6.NO	-	d7f2842cea	DA	pas271	cititor-18	Frazele corespund; cifrele, anii, numele și rezervele „Credem” se păstrează. Nuanțe: „să reacționeze coerent” / „å reagere samlet” (coerent devine unitar); „televiziunii ruse de stat RT” / „det russiske statsmediet RT” (televiziune devine organ de presă); „vorbesc de” / „viser” (vorbesc devine arată, ceva mai tare); „eficiența ei este mai mare” / „det virker sterkere”. Observație: NO are în plus caseta „NORSK KONTEKST — PST OG MOTSTANDSKRAFT” (citate PST 2026 și un „Vi tror” despre Norvegia); am tratat-o ca echivalentă casetei „Norsk perspektiv” permise, dar numele diferă: de confirmat. Titlul „Dezinformarea rusă — armă de război invizibil” nu apare în NO.
 corpus3-1#cap9.NO	-	fb0d17612b	DA	pas271	cititor-18	Frazele corespund; cifrele și rezervele „Credem” se păstrează; caseta NORSK PERSPEKTIV în plus e permisă. Nuanțe: „reflex adaptat și justificat” / „tilpasset og forståelig” (justificat devine de înțeles, judecată mai slabă; de preferat „berettiget”); „prin modele de comportament diferite” / „gjennom andre forbilder” (modele de comportament devin alte exemple de urmat); „A construit acest loc” (Finlanda) / „Den ble bygget” (pasiv, fără agent). Titlul „Mentalitatea — cea mai grea reformă” nu apare în NO.
 corpus3-3#cap2.NO	-	3012ed66b5	DA	pas271	cititor-18	Faptele, cifrele, numele și rezervele („credem” = „tror vi”) corespund. Nuanțe: titlul „Europa de Vest — tabloul real, cu bune și rele” lipsește din NO; eticheta „Investiții în apărare” / „Forsvarsøkninger” (creșteri ale apărării); „a sugerat chiar excluderea ei din NATO” / „antydet til og med at Spania burde kastes ut” (că ar trebui dată afară). Caseta „Norsk perspektiv” în plus e permisă.
+corpus3-2#cap3.01	f49ce9b338	d5a55d3a1f	DA	pas272	cititor-17	Judecată marcată cu credem / vi mener, RO și NO spun la fel
+corpus3-2#cap3.02	0e22b77dae	7d01ef92c3	DA	pas272	cititor-17	Judecată marcată cu credem; observație: Rusia face parte și din CRINK, textul le pune ca separate
+corpus3-2#cap3.03	314e21d0de	a88c10fc88	DA	pas272	cititor-17	Judecată marcată cu credem / vi mener, RO și NO spun la fel
+corpus3-2#cap3.04	bede6e8fb4	3ae90965e6	DA	pas272	cititor-17	Judecată marcată cu credem / vi mener, RO și NO spun la fel
+corpus3-2#cap3.05	868ded2459	bef3c05927	DA	pas272	cititor-17	Judecată sau titlu, spus la fel în RO și NO
+corpus3-2#cap3.06	6ca13c4b20	1c40e174f9	DA	pas272	cititor-17	Judecată sau titlu, spus la fel în RO și NO
+corpus3-2#cap3.07	e1ae92f58e	61e73e08c6	DA	pas272	cititor-17	Cifrele AfD, locurile și 10,3/10,4 au dovadă; observație: 28,5% pentru CDU/CSU și locul al doilea nu apar în citate
+corpus3-2#cap3.08	dfde7199f4	d2aa69bebd	DA	pas272	cititor-17	Data și excluderea AfD au dovadă, cu rezerva despre șefia CDU păstrată; observație: ales în turul al doilea, coaliția cu SPD nu apare în citate
+corpus3-2#cap3.09	3b53f5b159	39136a9726	DA	pas272	cititor-17	Judecată sau titlu, spus la fel în RO și NO
+corpus3-2#cap3.10	6f4d0ecded	24383683c2	DA	pas272	cititor-17	Cifrele INSA și Forsa au dovadă, 38 = 24+14; observație: 24% la Ipsos nu apare în citat; RO are «mai adună», NO nu are nuanța
+corpus3-2#cap3.11	e5245a23ed	f0544d18f1	DA	pas272	cititor-17	Judecată sau titlu, spus la fel în RO și NO
+corpus3-2#cap3.12	2abf13aff2	25cf4c3f67	DA	pas272	cititor-17	Toate cifrele și superlativele au dovadă; RO și NO spun la fel, în altă ordine
+corpus3-2#cap3.14	9f41c4410f	372ffd9342	DA	pas272	cititor-17	Judecată marcată cu credem / vi mener, RO și NO spun la fel
+corpus3-2#cap3.15	e062df7c9c	3a6fa4ac65	DA	pas272	cititor-17	Anul, criza euro și profilul moderat sub Lucke au dovadă; RO și NO la fel
+corpus3-2#cap3.17	4005dcc35c	afe544beb9	DA	pas272	cititor-17	Blocarea provizorie și cazul suspect au dovadă; observație: mai 2025 și 26 februarie 2026 nu apar în citate; adresa beck pomenește o contestație, de verificat dacă starea e încă actuală
+corpus3-2#cap3.19	d61f154665	b1e94145a9	DA	pas272	cititor-17	Programul și promisiunea au dovadă; observație: adresa sursei spune «if elected», deci promisiune de candidat, nespusă în text
+corpus3-2#cap3.20	e1abb10d27	a0e2fc71f2	DA	pas272	cititor-17	Ambele declarații au dovadă, inclusiv «aktuell»; observație: luna noiembrie 2025 nu apare în citate
+corpus3-2#cap3.21	9a96e54c18	62f8e38df1	DA	pas272	cititor-17	Legătură de frază, la fel în RO și NO
+corpus3-2#cap3.22	8401079c2d	40f134692f	DA	pas272	cititor-17	Pedeapsa și fapta au dovadă; observație: citatele nu spun dacă sentința e definitivă
+corpus3-2#cap3.23	e954c91b16	e76e53b741	DA	pas272	cititor-17	Martor la proces și negarea au dovadă la NBC; RO și NO la fel
+corpus3-2#cap3.25	45b65b9c76	cb0ef86339	DA	pas272	cititor-17	Clasificarea, sloganul, discursul din 2021 și apărarea lui au dovadă; observație: sunt două sentințe (mai și iulie 2024), pedepse cu amendă, iar textul vorbește de una
+corpus3-2#cap3.26	70171a7803	daf3e37a5f	DA	pas272	cititor-17	Creșterea se susține față de alegeri și la Forsa 26-28; observație: între aprilie și decembrie 2026 vârful a rămas 28%
+corpus3-2#cap3.27	e73f110c1c	bcbe524037	DA	pas272	cititor-17	Judecată marcată cu credem / vi mener, RO și NO spun la fel
+corpus3-2#cap3.28	d9c56f6583	630ecd16d9	DA	pas272	cititor-17	Continuă judecata din 3.27; observație: judecată fără credem propriu
+corpus3-2#cap3.29	09c833d292	a71337dd97	DA	pas272	cititor-17	Titlu, la fel în RO și NO; observație: «adevărul incomod» e judecată fără credem în titlu
+corpus3-2#cap3.30	177d1421f2	d9341e5657	DA	pas272	cititor-17	Introducere retorică, judecata vine în 3.31 cu credem; RO și NO la fel
+corpus3-2#cap3.31	69811cd29c	7384f8274b	DA	pas272	cititor-17	Judecată marcată cu credem / vi mener, RO și NO spun la fel
+corpus3-2#cap3.32	e1a879c22d	397b1f722f	DA	pas272	cititor-17	Judecată marcată cu credem / vi mener, RO și NO spun la fel
+corpus3-2#cap3.34	58bbc218dd	78c19b87f6	DA	pas272	cititor-17	Judecată marcată cu credem / vi mener, RO și NO spun la fel
+corpus3-2#cap3.35	ab1b89b617	f3fcb1f7bb	DA	pas272	cititor-17	40%, 11% și rezerva nereprezentativ au dovadă și sunt în text; observație: luna octombrie 2023 nu apare în citat, doar anul
+corpus3-2#cap3.36	6979b74a0f	9f03ee459b	DA	pas272	cititor-17	20,8% are dovadă la 3.07, 28% în ambele sondaje; observație: compară un vot cu sondaje de la două institute, INSA și Forsa
+corpus3-2#cap3.37	045d0d7c5d	a805a53d62	DA	pas272	cititor-17	2,6% și 9,6% au dovadă la Destatis; observație: citatul despre războiul din Iran e tăiat și nu arată singur legătura de cauză
+corpus3-2#cap3.38	db00894cda	921e5bacaa	DA	pas272	cititor-17	Judecată marcată cu credem / vi mener, RO și NO spun la fel
+corpus3-2#cap3.39	f48e93bad4	4d7a4d1815	DA	pas272	cititor-17	Judecată marcată cu credem / vi mener, RO și NO spun la fel
+corpus3-2#cap3.40	51e687115f	d19b797acd	DA	pas272	cititor-17	Judecată marcată cu credem / vi mener, RO și NO spun la fel
+corpus3-2#cap3.41	b76277d24c	05a5d80a61	DA	pas272	cititor-17	Judecată marcată cu credem / vi mener, RO și NO spun la fel
+corpus3-2#cap3.42	b2872ebf74	c98badc6bd	DA	pas272	cititor-17	Judecată marcată cu credem / vi mener, RO și NO spun la fel
+corpus3-2#cap3.44	ac92de8e53	417b940169	DA	pas272	cititor-17	Atribuirea, ținta și respingerea au dovadă; spune cine acuză și cine neagă
+corpus3-2#cap3.45	b67ce43587	86f333aab9	DA	pas272	cititor-17	Continuă judecata din 3.42; observație: judecată fără credem propriu
+corpus3-2#cap3.47	8eaf039a22	91630fe5f6	DA	pas272	cititor-17	Judecată sau titlu, spus la fel în RO și NO
+corpus3-2#cap3.49	c99053dd28	0e020b8b83	DA	pas272	cititor-17	Judecată marcată cu credem; observație: rândul nu are dovadă că FPÖ, AfD și AUR sunt în opoziție la nivel național
+corpus3-2#cap3.53	9e5edef62d	bad9b06136	DA	pas272	cititor-17	Judecată marcată cu credem / vi mener, RO și NO spun la fel
+corpus3-2#cap3.54	dde87d6e1c	62ac8439e1	DA	pas272	cititor-17	Judecată sau titlu, spus la fel în RO și NO
+corpus3-2#cap3.55	810f3875e5	32a104d7a9	DA	pas272	cititor-17	Evaluare acoperită de rândul 3.54, RO și NO la fel
+corpus3-2#cap3.56	9418edcdad	bd60e4bd77	DA	pas272	cititor-17	Evaluare acoperită de rândul 3.54, RO și NO la fel
+corpus3-2#cap3.57	1cf9049c36	63c03e4005	DA	pas272	cititor-17	Evaluare acoperită de rândul 3.54, RO și NO la fel
+corpus3-2#cap3.58	cd34613f62	a495d5c809	DA	pas272	cititor-17	Evaluare acoperită de rândul 3.54, RO și NO la fel
+corpus3-2#cap3.59	3eed90e4cc	e4a65ad86c	DA	pas272	cititor-17	Evaluare acoperită de rândul 3.54, RO și NO la fel
+corpus3-2#cap3.60	b1f7bafbd9	d45081e612	DA	pas272	cititor-17	Evaluare acoperită de rândul 3.54, RO și NO la fel
+corpus3-2#cap3.61	a8d304c114	601408e426	DA	pas272	cititor-17	Evaluare acoperită de rândul 3.54, RO și NO la fel
+corpus3-2#cap3.62	1d8de7c8ae	c7c1b469e7	DA	pas272	cititor-17	Evaluare acoperită de rândul 3.54, RO și NO la fel
+corpus3-2#cap3.64	45c5929a4d	c1b23453e2	DA	pas272	cititor-17	Superlativ marcat cu credem / etter vår vurdering; cifrele se potrivesc cu 3.10 și 3.12
+corpus3-2#cap3.65	fa11a33584	74ee67e8dc	DA	pas272	cititor-17	Formulare prudentă, RO și NO la fel, fără cifre
+corpus3-2#cap3.66	a999cc25fe	5f98f68f85	DA	pas272	cititor-17	Judecată marcată cu credem; observație: cea mai populată țară din UE nu are dovadă la rând, dar e fapt cunoscut
+corpus3-2#cap3.67	5809189489	5fe33e01b6	DA	pas272	cititor-17	Concluzie spusă ca lectura noastră, RO și NO la fel
+corpus3-2#cap3.01	f49ce9b338	d5a55d3a1f	DA	pas272	cititor-18	judecată spusă cu credem, RO=NO
+corpus3-2#cap3.02	0e22b77dae	7d01ef92c3	DA	pas272	cititor-18	judecată spusă cu credem, RO=NO; CRINK nu e explicat în rândurile citite
+corpus3-2#cap3.03	314e21d0de	a88c10fc88	DA	pas272	cititor-18	judecată spusă cu credem, RO=NO
+corpus3-2#cap3.04	bede6e8fb4	3ae90965e6	DA	pas272	cititor-18	judecată spusă cu credem, coerentă cu 3.63; RO=NO
+corpus3-2#cap3.05	868ded2459	bef3c05927	DA	pas272	cititor-18	titlu de secțiune; datele sunt judecate pe rândurile următoare
+corpus3-2#cap3.06	6ca13c4b20	1c40e174f9	DA	pas272	cititor-18	etichetă cu dată, RO=NO
+corpus3-2#cap3.07	e1ae92f58e	61e73e08c6	DA	pas272	cititor-18	cifrele AfD și 2021 susținute; obs: CDU/CSU 28,5 % nu apare în niciun citat, de adăugat dovada
+corpus3-2#cap3.08	dfde7199f4	d2aa69bebd	DA	pas272	cititor-18	data și declarația Merz susținute; coaliția CDU/CSU-SPD nu apare literal în citate
+corpus3-2#cap3.09	3b53f5b159	39136a9726	DA	pas272	cititor-18	etichetă de secțiune, RO=NO
+corpus3-2#cap3.10	6f4d0ecded	24383683c2	DA	pas272	cititor-18	sondajele susținute; obs: 24 % Union la Ipsos 2025 lipsește din citat; fraza «AfD e tot pe primul loc» se repetă de două ori la rând
+corpus3-2#cap3.11	e5245a23ed	f0544d18f1	DA	pas272	cititor-18	etichetă cu dată, RO=NO
+corpus3-2#cap3.12	2abf13aff2	25cf4c3f67	DA	pas272	cititor-18	cifrele, recordul și prezența la vot susținute; RO=NO
+corpus3-2#cap3.14	9f41c4410f	372ffd9342	DA	pas272	cititor-18	titlu care spune credem, RO=NO
+corpus3-2#cap3.15	e062df7c9c	3a6fa4ac65	DA	pas272	cititor-18	fondare 2013 și profil Lucke susținute
+corpus3-2#cap3.17	4005dcc35c	afe544beb9	DA	pas272	cititor-18	blocarea și cazul suspect susținute; obs: mai 2025 și 26 februarie 2026 nu apar în textul citatelor
+corpus3-2#cap3.19	d61f154665	b1e94145a9	DA	pas272	cititor-18	programul și promisiunea Weidel susținute, data din adresa sursei
+corpus3-2#cap3.20	e1abb10d27	a0e2fc71f2	DA	pas272	cititor-18	citatul și lipsa pericolului susținute; luna noiembrie 2025 nu apare literal
+corpus3-2#cap3.21	9a96e54c18	62f8e38df1	DA	pas272	cititor-18	conjuncție de legătură, RO=NO
+corpus3-2#cap3.22	8401079c2d	40f134692f	DA	pas272	cititor-18	condamnare, pedeapsă și spionaj pentru China susținute; data din adresa sursei
+corpus3-2#cap3.23	e954c91b16	e76e53b741	DA	pas272	cititor-18	Krah martor și că nu știa, susținut de NBC
+corpus3-2#cap3.25	45b65b9c76	cb0ef86339	DA	pas272	cititor-18	clasificare, condamnare, slogan și apărarea lui susținute; obs: august 2025 nu apare literal
+corpus3-2#cap3.26	70171a7803	daf3e37a5f	DA	pas272	cititor-18	creșterea se vede din rezultate și sondaje
+corpus3-2#cap3.27	e73f110c1c	bcbe524037	DA	pas272	cititor-18	judecată spusă cu credem, RO=NO
+corpus3-2#cap3.28	d9c56f6583	630ecd16d9	DA	pas272	cititor-18	maximă de legătură fără credem; obs: judecată acoperită doar de rândul vecin
+corpus3-2#cap3.29	09c833d292	a71337dd97	DA	pas272	cititor-18	titlu; obs: «adevărul incomod» e judecată de titlu, lămurită de rândurile cu credem
+corpus3-2#cap3.30	177d1421f2	d9341e5657	DA	pas272	cititor-18	frază de introducere, urmată de credem
+corpus3-2#cap3.31	69811cd29c	7384f8274b	DA	pas272	cititor-18	judecată spusă cu credem, RO=NO
+corpus3-2#cap3.32	e1a879c22d	397b1f722f	DA	pas272	cititor-18	judecată spusă cu credem, RO=NO
+corpus3-2#cap3.34	58bbc218dd	78c19b87f6	DA	pas272	cititor-18	judecată spusă cu credem, RO=NO
+corpus3-2#cap3.35	ab1b89b617	f3fcb1f7bb	DA	pas272	cititor-18	40 % și 11 % susținute, rezerva nereprezentativ e spusă; obs: Hildesheim și octombrie 2023 nu apar literal
+corpus3-2#cap3.36	6979b74a0f	9f03ee459b	DA	pas272	cititor-18	20,8 % (dovada la 3.07) și 28 % susținute; obs: compară vot cu sondaje, dar spune limpede care e care
+corpus3-2#cap3.37	045d0d7c5d	a805a53d62	DA	pas272	cititor-18	2,6 %, 9,6 % și războiul din Iran susținute de Destatis
+corpus3-2#cap3.38	db00894cda	921e5bacaa	DA	pas272	cititor-18	judecată spusă cu credem, RO=NO
+corpus3-2#cap3.39	f48e93bad4	4d7a4d1815	DA	pas272	cititor-18	judecată spusă cu credem, RO=NO
+corpus3-2#cap3.40	51e687115f	d19b797acd	DA	pas272	cititor-18	judecată spusă cu credem, RO=NO
+corpus3-2#cap3.41	b76277d24c	05a5d80a61	DA	pas272	cititor-18	judecată cu credem; obs: comparația pune în același tipar partide foarte diferite, unele la guvernare
+corpus3-2#cap3.42	b2872ebf74	c98badc6bd	DA	pas272	cititor-18	judecată spusă cu credem, RO=NO
+corpus3-2#cap3.44	ac92de8e53	417b940169	DA	pas272	cititor-18	atribuirea oficială susținută; obs: citatele de respingere nu arată literal că vorbește ambasadorul
+corpus3-2#cap3.45	b67ce43587	86f333aab9	DA	pas272	cititor-18	raționament de legătură fără credem; obs: judecată dusă peste două rânduri de fapte de la 3.42
+corpus3-2#cap3.47	8eaf039a22	91630fe5f6	DA	pas272	cititor-18	titlu de secțiune, RO=NO
+corpus3-2#cap3.49	c99053dd28	0e020b8b83	DA	pas272	cititor-18	judecată cu credem; obs: că celelalte sunt în opoziție națională și votul Fico nu au citat
+corpus3-2#cap3.53	9e5edef62d	bad9b06136	DA	pas272	cititor-18	judecată spusă cu credem, RO=NO
+corpus3-2#cap3.54	dde87d6e1c	62ac8439e1	DA	pas272	cititor-18	titlu de secțiune, RO=NO
+corpus3-2#cap3.55	810f3875e5	32a104d7a9	DA	pas272	cititor-18	marchează limpede evaluarea, RO=NO
+corpus3-2#cap3.56	9418edcdad	bd60e4bd77	DA	pas272	cititor-18	în blocul de evaluare marcat la 3.54, RO=NO
+corpus3-2#cap3.57	1cf9049c36	63c03e4005	DA	pas272	cititor-18	în blocul de evaluare, RO=NO
+corpus3-2#cap3.58	cd34613f62	a495d5c809	DA	pas272	cititor-18	în blocul de evaluare, RO=NO
+corpus3-2#cap3.59	3eed90e4cc	e4a65ad86c	DA	pas272	cititor-18	în blocul de evaluare, RO=NO
+corpus3-2#cap3.60	b1f7bafbd9	d45081e612	DA	pas272	cititor-18	în blocul de evaluare, RO=NO
+corpus3-2#cap3.61	a8d304c114	601408e426	DA	pas272	cititor-18	în blocul de evaluare, RO=NO
+corpus3-2#cap3.62	1d8de7c8ae	c7c1b469e7	DA	pas272	cititor-18	în blocul de evaluare, RO=NO
+corpus3-2#cap3.64	45c5929a4d	c1b23453e2	DA	pas272	cititor-18	superlativ spus ca părere (credem / etter vår vurdering), cifrele coincid cu 3.10 și 3.12
+corpus3-2#cap3.65	fa11a33584	74ee67e8dc	DA	pas272	cititor-18	continuare a judecății de la 3.63; obs: previziune scurtă fără credem propriu
+corpus3-2#cap3.66	a999cc25fe	5f98f68f85	DA	pas272	cititor-18	analogie istorică spusă cu credem; obs: comparație grea, fără dovadă în capitol
+corpus3-2#cap3.67	5809189489	5fe33e01b6	DA	pas272	cititor-18	judecată la persoana întâi, RO=NO
+corpus-01#prag.00	d2185fdeba	caafb5dac8	DA	pas272	cititor-18	cuprins și subtitlu corespund; citate din ediții diferite cu voie
+corpus-02#prag.00	7f37bddee7	187ab3882d	DA	pas272	cititor-18	cuprins și subtitlu corespund, RO=NO
+corpus-03#prag.00	ea29579649	50e6a5c5eb	DA	pas272	cititor-18	corespund; obs: «cea mai veche bătălie» e superlativ de titlu fără credem
+corpus-04#prag.00	5a61736990	aae238cf33	DA	pas272	cititor-18	avertisment și cuprins corespund; obs: «Norges rolle» e capitol doar în NO
+corpus-05#prag.00	91f0b7a774	44edb998c0	DA	pas272	cititor-18	corespund; obs: «Norge og Romania» e capitol doar în NO
+corpus2-A#prag.00	b1257d907d	3ae0b996b2	DA	pas272	cititor-18	corespund; obs: NO «Det onde» pierde «moartea»; «niciun imperiu» e absolut de subtitlu
+corpus2-B#prag.00	4f056e713b	0927a0fdc2	DA	pas272	cititor-18	corespund; obs: «Norges rolle» doar în NO; «Verdens Bilde» sună nefiresc în norvegiană
+corpus3-2#cap3.13	35934cff2d	23e3f4638b	DA	pas272	cititor-18	Data, turul, voturile și guvernul minoritar sunt acoperite de dovezi; RO și NO spun la fel
+corpus3-2#cap3.16	f50a6149fd	366ac7f1ff	DA	pas272	cititor-18	Fragment de legătură; 2013 plus 12 ani dă 2025, iar suspendarea din 2026 apare în aceeași frază
+corpus3-2#cap3.18	19e142c66e	3d5bcb048c	DA	pas272	cititor-18	Cererea este dovedită; luna martie 2026 nu apare în citate, de adăugat la dovadă
+corpus3-2#cap3.33	02d269acc2	83bc89a220	DA	pas272	cititor-18	Cifrele concordă cu citatele; citatul DIW de 80 la sută este fără subiect, de completat
+corpus3-2#cap3.43	4cb80eafea	5a37d65c6f	DA	pas272	cititor-18	Fraza introductivă, atribuită Germaniei; faptul vine în fraza următoare, fără dovadă proprie în lot
+corpus3-2#cap3.48	059f1c8a8a	379aa1023b	DA	pas272	cititor-18	Judecată marcată cu credem; RO și NO spun la fel
+corpus3-2#cap3.50	20cbee1ac6	0934fbddaf	DA	pas272	cititor-18	Marcajul de judecată pentru fraza cap3.50-3.52; RO și NO concordă
+corpus3-2#cap3.51	93e6d53d87	cf50b31c22	DA	pas272	cititor-18	Data de 9 mai 2026 este dovedită de sursa oficială; RO și NO concordă
+corpus3-2#cap3.52	6e6d785d60	ad03e9a0f6	DA	pas272	cititor-18	Judecată acoperită de credem din cap3.50; referentul lui această presiune este cam slab
+corpus3-2#cap8.13	67c394b6a4	c7cc1b91b4	DA	pas272	cititor-18	Introducere corectă, fiecare cerere fiind atribuită în paranteză; vezi observația de la cap8.16
+corpus3-2#cap8.15	31762debab	e2dc13ee29	DA	pas272	cititor-18	Simplă conjuncție de legătură, identică în RO și NO
+corpus3-5#cap7.00	6b0ae70533	f3df4ebc46	DA	pas272	cititor-18	Titlu; adaosul norvegian e permis; judecata care funcționează nu are credem, corpul capitolului nu e în lot
+corpus3-2#cap3.24	9f6481b713	7fc1a576da	DA	pas272	cititor-18	Distanțarea lui Weidel e dovedită, iar Soci apare în a doua sursă; observație: luna noiembrie 2025 nu apare în citate, nu e nici contrazisă; RO și NO spun la fel.
+corpus3-2#cap3.39	f48e93bad4	3c7da0fdb3	DA	pas272	cititor-18	Judecată marcată cu Credem / Vi mener, care acoperă ambele afirmații; generalizare largă, dar prezentată ca opinie; RO și NO concordă.
+corpus3-2#cap3.46	c9418bfb69	21d02686ff	DA	pas272	cititor-18	Judecată marcată ca opinie, RO și NO concordă; observație de limbă: în NO «årsakene må løses» e nefiresc, mai bine «må tas tak i».
+corpus3-2#cap8.14	0847442940	cc229c1563	DA	pas272	cititor-18	Ambele surse confirmă cererea lui Chrupalla privind trupele aliate și armele nucleare; observație: martie 2026 nu apare în citate, nu e nici contrazis.
+corpus3-2#cap8.16	1710b2ca89	ab60fa9667	DA	pas272	cititor-18	Promisiunea Nord Stream și respingerea sancțiunilor sunt dovedite; observații: sursa despre Weidel e secundară (citează Welt) și titlul ei leagă promisiunea de alegerea sa, iar anul programului (2025) lipsește aici.
+corpus3-2#cap3.22	adce55b22b	7bdbbcaf75	DA	pas272	cititor-18	Pedeapsa, spionajul pentru China și declarația lui Krah sunt în citate; observație: biroul din Parlamentul European apare doar în adresa sursei NBC, iar septembrie 2025 doar în adresa beck-aktuell; necontrazise; RO și NO spun la fel.
+corpus3-2#cap8.13	93cc2fd363	230a6ef2ee	DA	pas272	cititor-18	Trupele și armele nucleare, Nord Stream și respingerea sancțiunilor au citate, fiecare cerere atribuită persoanei sale; observație: martie 2026 nu apare în citatele despre Chrupalla, necontrazis; RO și NO spun la fel.

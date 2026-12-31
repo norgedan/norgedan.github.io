@@ -6,11 +6,13 @@
 # si diferenta (git diff scripts/amprente.tsv) se citeste inainte de commit.
 adn-probabilitate	corpus/01-i-begynnelsen-var-ordet-no.html	3782409838-246
 adn-probabilitate	corpus/01-la-inceput-era-cuvantul-ro.html	216346084-259
-afd-bundestag-2025	norgedan.github.io/corpus3/no/2-verden-i-2026-no.html	1089055723-205
+afd-bundestag-2025	norgedan.github.io/corpus3/no/2-verden-i-2026-no.html	2955655489-205
 afd-bundestag-2025	norgedan.github.io/corpus3/ro/2-lumea-in-2026-ro.html	328220700-231
-afd-guvern-2026	norgedan.github.io/corpus3/no/2-verden-i-2026-no.html	1223045058-175
+afd-fondare-2013	norgedan.github.io/corpus3/no/2-verden-i-2026-no.html	3609289811-113
+afd-fondare-2013	norgedan.github.io/corpus3/ro/2-lumea-in-2026-ro.html	2583762192-114
+afd-guvern-2026	norgedan.github.io/corpus3/no/2-verden-i-2026-no.html	572641095-194
 afd-guvern-2026	norgedan.github.io/corpus3/no/3-europa-ved-veiskillet-no.html	1223045058-175
-afd-guvern-2026	norgedan.github.io/corpus3/ro/2-lumea-in-2026-ro.html	3556789901-176
+afd-guvern-2026	norgedan.github.io/corpus3/ro/2-lumea-in-2026-ro.html	1696698758-197
 afd-guvern-2026	norgedan.github.io/corpus3/ro/3-europa-la-rascruce-ro.html	3556789901-176
 afd-rusia-program	norgedan.github.io/corpus3/no/2-verden-i-2026-no.html	3548800544-127
 afd-rusia-program	norgedan.github.io/corpus3/ro/2-lumea-in-2026-ro.html	1536306017-149
@@ -52,8 +54,8 @@ austria-aderare-1995	norgedan.github.io/corpus3/no/3-europa-ved-veiskillet-no.ht
 austria-aderare-1995	norgedan.github.io/corpus3/ro/3-europa-la-rascruce-ro.html	1017695418-50
 bacau-2026	corpus2/no/D-romania-fullstendig-diagnose-no.html	3119111543-504
 bacau-2026	corpus2/ro/D-romania-diagnostic-complet-ro.html	244349528-553
-bfv-koeln-2026	norgedan.github.io/corpus3/no/2-verden-i-2026-no.html	919188055-275
-bfv-koeln-2026	norgedan.github.io/corpus3/ro/2-lumea-in-2026-ro.html	193792430-308
+bfv-koeln-2026	norgedan.github.io/corpus3/no/2-verden-i-2026-no.html	2266151058-298
+bfv-koeln-2026	norgedan.github.io/corpus3/ro/2-lumea-in-2026-ro.html	3093364979-330
 biolaboratoare-onu	norgedan.github.io/corpus3/no/1-romania-og-russland-no.html	53179556-141
 biolaboratoare-onu	norgedan.github.io/corpus3/ro/1-romania-si-rusia-ro.html	1706397457-195
 biserica-angliei-2024	corpus2/no/A-den-rode-traden-i-historien-no.html	873920752-191
@@ -124,8 +126,8 @@ china-wang-yi-2025	norgedan.github.io/corpus3/no/2-verden-i-2026-no.html	2844725
 china-wang-yi-2025	norgedan.github.io/corpus3/ro/2-lumea-in-2026-ro.html	2671864329-219
 chrupalla-putin-2025	norgedan.github.io/corpus3/no/2-verden-i-2026-no.html	2913582121-130
 chrupalla-putin-2025	norgedan.github.io/corpus3/ro/2-lumea-in-2026-ro.html	1129256223-140
-chrupalla-trupe-2026	norgedan.github.io/corpus3/no/2-verden-i-2026-no.html	428174035-113
-chrupalla-trupe-2026	norgedan.github.io/corpus3/ro/2-lumea-in-2026-ro.html	3752558952-116
+chrupalla-trupe-2026	norgedan.github.io/corpus3/no/2-verden-i-2026-no.html	1635584527-110
+chrupalla-trupe-2026	norgedan.github.io/corpus3/ro/2-lumea-in-2026-ro.html	2434541386-119
 cij-2009	norgedan.github.io/corpus3/no/1-romania-og-russland-no.html	1863241421-126
 cij-2009	norgedan.github.io/corpus3/ro/1-romania-si-rusia-ro.html	825815804-129
 cij-executare	norgedan.github.io/corpus3/no/2-verden-i-2026-no.html	554891738-203
@@ -136,6 +138,8 @@ cij-rusia-2022	norgedan.github.io/corpus3/no/2-verden-i-2026-no.html	338819215-1
 cij-rusia-2022	norgedan.github.io/corpus3/ro/2-lumea-in-2026-ro.html	937913160-127
 clima-2025	corpus/05-planeta-si-romania-ro.html	820620138-236
 clima-2025	corpus/05-planeten-og-romania-no.html	1242761546-226
+comune-refugiati-2025	norgedan.github.io/corpus3/no/2-verden-i-2026-no.html	482576307-262
+comune-refugiati-2025	norgedan.github.io/corpus3/ro/2-lumea-in-2026-ro.html	1266717174-250
 consonanta-tsimane	corpus/02-ce-este-omul-ro.html	1637662559-171
 consonanta-tsimane	corpus/02-hva-er-mennesket-no.html	1962046236-158
 constante-masuri	corpus/06-mennesket-og-kunstig-intelligens-no.html	3815358141-156
@@ -210,6 +214,8 @@ efpia-wait	corpus2/no/D-romania-fullstendig-diagnose-no.html	1197694057-280
 efpia-wait	corpus2/ro/D-romania-diagnostic-complet-ro.html	3142580878-303
 eichmann-stangneth	corpus/03-binele-raul-mintea-omului-ro.html	1561488906-290
 eichmann-stangneth	corpus/03-det-gode-det-onde-no.html	3116299656-235
+est-germania-1990	norgedan.github.io/corpus3/no/2-verden-i-2026-no.html	2696434101-625
+est-germania-1990	norgedan.github.io/corpus3/ro/2-lumea-in-2026-ro.html	3254807845-703
 fable-mythos-iunie	corpus2/no/C-den-usynlige-krigen-no.html	1943743351-531
 fable-mythos-iunie	corpus2/ro/C-razboiul-invizibil-ro.html	3846625761-554
 fantana-alba-victime	norgedan.github.io/corpus3/no/1-romania-og-russland-no.html	2843889832-202
@@ -291,8 +297,8 @@ heartmath-camp	corpus/02-ce-este-omul-ro.html	807887402-197
 heartmath-camp	corpus/02-hva-er-mennesket-no.html	3375728375-203
 heartmath-camp	corpus2/no/A-den-rode-traden-i-historien-no.html	1075172591-189
 heartmath-camp	corpus2/ro/A-firul-rosu-al-istoriei-ro.html	3184481208-185
-hoecke-2024	norgedan.github.io/corpus3/no/2-verden-i-2026-no.html	4060544425-232
-hoecke-2024	norgedan.github.io/corpus3/ro/2-lumea-in-2026-ro.html	87609979-287
+hoecke-2024	norgedan.github.io/corpus3/no/2-verden-i-2026-no.html	453915484-318
+hoecke-2024	norgedan.github.io/corpus3/ro/2-lumea-in-2026-ro.html	1350509942-357
 holodomor-recunoastere	corpus2/no/B-verdens-bilde-2026-no.html	1657371102-227
 holodomor-recunoastere	corpus2/ro/B-tabloul-lumii-2026-ro.html	118801812-240
 hoyle-crick	corpus/01-i-begynnelsen-var-ordet-no.html	2822072519-90
@@ -387,8 +393,8 @@ katyn-1990	norgedan.github.io/corpus3/no/1-romania-og-russland-no.html	709889082
 katyn-1990	norgedan.github.io/corpus3/ro/1-romania-si-rusia-ro.html	2453287273-285
 krah-nu-stia-2025	norgedan.github.io/corpus3/no/2-verden-i-2026-no.html	3462686410-216
 krah-nu-stia-2025	norgedan.github.io/corpus3/ro/2-lumea-in-2026-ro.html	2338224047-236
-krah-spion-2025	norgedan.github.io/corpus3/no/2-verden-i-2026-no.html	120892351-163
-krah-spion-2025	norgedan.github.io/corpus3/ro/2-lumea-in-2026-ro.html	686184265-186
+krah-spion-2025	norgedan.github.io/corpus3/no/2-verden-i-2026-no.html	2257387225-219
+krah-spion-2025	norgedan.github.io/corpus3/ro/2-lumea-in-2026-ro.html	818829635-231
 lancet-demenza-2024	corpus2/no/D-romania-fullstendig-diagnose-no.html	3529127131-175
 lancet-demenza-2024	corpus2/ro/D-romania-diagnostic-complet-ro.html	2468487582-177
 lancet-gaza-2025	corpus/04-lumea-in-care-traim-ro.html	2215344863-285
@@ -417,6 +423,8 @@ mediazona-nume	corpus2/no/B-verdens-bilde-2026-no.html	2575490263-78
 mediazona-nume	corpus2/ro/B-tabloul-lumii-2026-ro.html	3497085029-84
 meliorator-2024	norgedan.github.io/corpus3/no/1-romania-og-russland-no.html	481201654-268
 meliorator-2024	norgedan.github.io/corpus3/ro/1-romania-si-rusia-ro.html	2425901101-357
+merz-cancelar-2025	norgedan.github.io/corpus3/no/2-verden-i-2026-no.html	3344856423-171
+merz-cancelar-2025	norgedan.github.io/corpus3/ro/2-lumea-in-2026-ro.html	1092681548-146
 milgram	corpus2/no/C-den-usynlige-krigen-no.html	4125390165-286
 milgram	corpus2/ro/C-razboiul-invizibil-ro.html	435318924-308
 milgram-identificare	corpus/03-binele-raul-mintea-omului-ro.html	96270352-255
@@ -526,6 +534,8 @@ polenizare	corpus/05-planeta-si-romania-ro.html	3501076849-273
 polenizare	corpus/05-planeten-og-romania-no.html	2783627208-221
 polonia-stat-drept-2026	norgedan.github.io/corpus3/no/2-verden-i-2026-no.html	1190679642-86
 polonia-stat-drept-2026	norgedan.github.io/corpus3/ro/2-lumea-in-2026-ro.html	2518435893-98
+preturi-germania-2026	norgedan.github.io/corpus3/no/2-verden-i-2026-no.html	300418377-160
+preturi-germania-2026	norgedan.github.io/corpus3/ro/2-lumea-in-2026-ro.html	1841967112-178
 proteine-aleatorii	corpus/01-i-begynnelsen-var-ordet-no.html	238412260-610
 proteine-aleatorii	corpus/01-la-inceput-era-cuvantul-ro.html	339767909-669
 protocol-i-civili	corpus/04-lumea-in-care-traim-ro.html	4179225918-278
@@ -630,10 +640,10 @@ sipri-europa-2025	corpus/04-lumea-in-care-traim-ro.html	1983467523-220
 sipri-europa-2025	corpus/04-verden-vi-lever-i-no.html	3463483226-208
 slovacia-fico-2026	norgedan.github.io/corpus3/no/2-verden-i-2026-no.html	2844554836-53
 slovacia-fico-2026	norgedan.github.io/corpus3/ro/2-lumea-in-2026-ro.html	509524220-44
-sondaje-afd-2026	norgedan.github.io/corpus3/no/2-verden-i-2026-no.html	2583155366-371
-sondaje-afd-2026	norgedan.github.io/corpus3/ro/2-lumea-in-2026-ro.html	2579980368-421
-storm-1516-germania	norgedan.github.io/corpus3/no/2-verden-i-2026-no.html	371360649-148
-storm-1516-germania	norgedan.github.io/corpus3/ro/2-lumea-in-2026-ro.html	22625952-145
+sondaje-afd-2026	norgedan.github.io/corpus3/no/2-verden-i-2026-no.html	431954420-369
+sondaje-afd-2026	norgedan.github.io/corpus3/ro/2-lumea-in-2026-ro.html	3695159552-426
+storm-1516-germania	norgedan.github.io/corpus3/no/2-verden-i-2026-no.html	2178622888-193
+storm-1516-germania	norgedan.github.io/corpus3/ro/2-lumea-in-2026-ro.html	1186393724-185
 sturioni-interdictie	corpus/05-planeta-si-romania-ro.html	3232212904-136
 sturioni-interdictie	corpus/05-planeten-og-romania-no.html	2295814664-96
 sua-romania-2025	corpus/04-lumea-in-care-traim-ro.html	714528392-214
@@ -676,7 +686,9 @@ ucraina-limba-romana-2025	norgedan.github.io/corpus3/no/1-romania-og-russland-no
 ucraina-limba-romana-2025	norgedan.github.io/corpus3/ro/1-romania-si-rusia-ro.html	336703079-195
 ue-conditii	norgedan.github.io/corpus3/no/2-verden-i-2026-no.html	969250079-87
 ue-conditii	norgedan.github.io/corpus3/ro/2-lumea-in-2026-ro.html	3574998792-95
+ungaria-alegeri-2026	norgedan.github.io/corpus3/no/2-verden-i-2026-no.html	3138575098-48
 ungaria-alegeri-2026	norgedan.github.io/corpus3/no/3-europa-ved-veiskillet-no.html	1234370691-305
+ungaria-alegeri-2026	norgedan.github.io/corpus3/ro/2-lumea-in-2026-ro.html	4244758204-55
 ungaria-alegeri-2026	norgedan.github.io/corpus3/ro/3-europa-la-rascruce-ro.html	1765657279-376
 ungaria-deficit-2026	norgedan.github.io/corpus3/no/3-europa-ved-veiskillet-no.html	865175049-199
 ungaria-deficit-2026	norgedan.github.io/corpus3/ro/3-europa-la-rascruce-ro.html	3505046796-201
@@ -700,8 +712,8 @@ vosoughi-2018	corpus2/no/C-den-usynlige-krigen-no.html	2967185500-200
 vosoughi-2018	corpus2/ro/C-razboiul-invizibil-ro.html	1487295595-233
 wef-riscuri-2026	norgedan.github.io/corpus3/no/2-verden-i-2026-no.html	3522954380-140
 wef-riscuri-2026	norgedan.github.io/corpus3/ro/2-lumea-in-2026-ro.html	4068413542-141
-weidel-soci-2025	norgedan.github.io/corpus3/no/2-verden-i-2026-no.html	663918061-112
-weidel-soci-2025	norgedan.github.io/corpus3/ro/2-lumea-in-2026-ro.html	2879902072-111
+weidel-soci-2025	norgedan.github.io/corpus3/no/2-verden-i-2026-no.html	250484818-113
+weidel-soci-2025	norgedan.github.io/corpus3/ro/2-lumea-in-2026-ro.html	1352030917-103
 xz-utils	corpus2/no/C-den-usynlige-krigen-no.html	690145060-626
 xz-utils	corpus2/ro/C-razboiul-invizibil-ro.html	1329595611-664
 zelenski-deepfake-2022	corpus/06-mennesket-og-kunstig-intelligens-no.html	760001506-222
