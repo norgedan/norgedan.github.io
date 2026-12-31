@@ -102,7 +102,7 @@ cap3.25	54a99ef8c4	bfed816630	-	-	-
 cap3.26	b7fab0944f	98bcfe1874	-	-	-
 cap3.27	d199c861c7	673acf9c8d	-	-	-
 cap3.28	6cc55f5f3a	5ab29e8cb0	-	-	-
-cap3.29	363551114f	590e04aaad	TITLU	-	pas252:masina
+cap3.29	363551114f	64532bb3af	TITLU	motiv: titlul NO indreptat, aprobat de Bogdan pe 31 dec. 2026 (P19)	pas271:claude
 cap3.30	fa7d9e5a32	77be355330	-	-	-
 cap3.31	09bb4addb8	3b8fe8cad1	-	-	-
 cap3.32	2b1f4c5139	bb51cb3c98	-	-	-
@@ -166,7 +166,7 @@ cap5.26	0816be525f	3c18e04e67	-	-	-
 cap5.27	f13b66b71d	35d6bc0af5	ESTIMARE	rusia-buget-militar-2026	pas252:masina
 cap5.28	31c19d7cf6	815948120a	-	-	-
 cap5.29	36cadd0af5	4fb4a844c1	-	-	-
-cap5.30	363551114f	590e04aaad	TITLU	-	pas252:masina
+cap5.30	363551114f	64532bb3af	TITLU	motiv: titlul NO indreptat, aprobat de Bogdan pe 31 dec. 2026 (P19)	pas271:claude
 cap5.31	8b688a1a00	d0d5df6131	-	-	-
 cap5.32	6f8eea9906	edb38ad68c	-	-	-
 cap5.33	1cd3a5de60	1ffb4f6297	-	-	-
@@ -212,7 +212,7 @@ cap6.38	363551114f	-	TITLU	-	pas252:masina
 cap6.39	f817f5a6dd	-	-	-	-
 cap6.40	ab5b19a858	-	-	-	-
 cap6.41	567bdb690a	-	-	-	-
-cap6.NO	-	faf10a1c06	NO	motiv: text aprobat de Bogdan pe 28 dec. 2026 (T9), doar fraza TikTok; restul neschimbat	pas264:claude
+cap6.NO	-	d7f2842cea	NO	motiv: tot capitolul citit langa RO, propozitie cu propozitie; titlul indreptat, aprobat de Bogdan pe 31 dec. 2026 (P19)	pas271:claude
 cap7.00	8039935954	918fb4123d	TITLU	-	pas252:masina
 cap7.01	2409ebdef4	c88c0d3cb6	-	-	-
 cap7.02	2c988d038c	610a7d8292	-	-	-
@@ -248,7 +248,7 @@ cap7.31	47f4127619	b9d78b00da	TITLU	-	pas252:masina
 cap7.32	d94f62c4b5	3018f6d5f6	-	-	-
 cap7.33	12c47395aa	c36b68051e	-	-	-
 cap7.34	8b330bb5d5	4e9a1825c2	-	-	-
-cap7.35	363551114f	590e04aaad	TITLU	-	pas252:masina
+cap7.35	363551114f	64532bb3af	TITLU	motiv: titlul NO indreptat, aprobat de Bogdan pe 31 dec. 2026 (P19)	pas271:claude
 cap7.36	ca624af8a0	715cf4fcd9	-	-	-
 cap7.37	c9579cddbd	77891ff934	-	-	-
 cap7.38	97bd44cadf	5098d5b30f	-	-	-
@@ -279,7 +279,7 @@ cap8.23	580dd46a16	30fa87c149	-	-	-
 cap8.24	c8b599414c	c4c1c70f6a	-	-	-
 cap8.25	df72d675fe	b7ba95feb0	-	-	-
 cap8.26	708e649962	e06aeb5894	-	-	-
-cap8.27	363551114f	590e04aaad	TITLU	-	pas252:masina
+cap8.27	363551114f	64532bb3af	TITLU	motiv: titlul NO indreptat, aprobat de Bogdan pe 31 dec. 2026 (P19)	pas271:claude
 cap8.28	9274f8766e	fb462ec58c	-	-	-
 cap8.29	8f574b8531	0828f19f65	-	-	-
 cap8.30	4fbb105ce6	71ac4f5769	-	-	-
@@ -315,7 +315,7 @@ cap9.28	e61ea9e65c	-	-	-	-
 cap9.29	81ae42fdd3	-	-	-	-
 cap9.30	73a8bde96e	-	-	-	-
 cap9.31	ae18bf77ca	-	-	-	-
-cap9.NO	-	571283e9f2	-	-	-
+cap9.NO	-	fb0d17612b	NO	motiv: tot capitolul citit langa RO, propozitie cu propozitie; titlul indreptat, aprobat de Bogdan pe 31 dec. 2026 (P19)	pas271:claude
 cap10.00	1ab9c564f4	b347288e6b	TITLU	-	pas252:masina
 cap10.01	da6bb6ebb8	023c0911c0	-	-	-
 cap10.02	f6237f31c8	e40c2ebc4d	-	-	-
@@ -335,7 +335,7 @@ cap10.15	854f1beda9	0c4548a97e	-	-	-
 cap10.16	805cb5ad4b	200fc9d164	-	-	-
 cap10.17	7afc7eeae8	83fa52d076	-	-	-
 cap10.18	d4d45677d5	c6135a9145	-	-	-
-cap10.19	363551114f	590e04aaad	TITLU	-	pas252:masina
+cap10.19	363551114f	64532bb3af	TITLU	motiv: titlul NO indreptat, aprobat de Bogdan pe 31 dec. 2026 (P19)	pas271:claude
 cap10.20	486e817580	764c7d591a	-	-	-
 cap10.21	11714c7d20	248af4f27a	-	-	-
 cap11.00	dd42622100	4da97e9df3	TITLU	-	pas252:masina
@@ -368,7 +368,7 @@ cap11.26	1ef10b5094	585e1da6a0	-	-	-
 cap11.27	295668ed15	67b18a1c2f	-	-	-
 cap11.28	ddb621036b	6c4fa21227	-	-	-
 cap11.29	4baeced847	e90c9a015a	-	-	-
-cap11.30	363551114f	590e04aaad	TITLU	-	pas252:masina
+cap11.30	363551114f	64532bb3af	TITLU	motiv: titlul NO indreptat, aprobat de Bogdan pe 31 dec. 2026 (P19)	pas271:claude
 cap11.31	bdfc4b4d34	dbf7ad59a5	-	-	-
 cap11.32	d970569459	59388e8dcd	-	-	-
 cap11.33	261666d999	dc38b568de	-	-	-
