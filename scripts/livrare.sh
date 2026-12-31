@@ -39,3 +39,13 @@ git -C "$r" diff --cached -- . ':!citiri' | LC_ALL=C grep '^+' | LC_ALL=C grep '
 [ "$rau" = 0 ] || { echo "OPRIT: patch-ul nu se scrie"; exit 1; }
 { echo "Patch pentru aplica.sh"; git -C "$r" diff --cached --raw | sed 's/^/# raw: /'; echo; git -C "$r" diff --cached --binary; } > "$o" || exit 2
 echo "ok: $(wc -l < "$W/ns" | tr -d ' ') fisiere, niciunul strain; fisiere noi sau sterse, numite: ${A:-niciunul}"
+# pas272 (P25, P26): ce intra sub sigiliu o spune masina, cu tiparul paznicului insusi — nu Claude, din cap
+P=$(sed -n 's/^ *for f in \(scripts.*\); do$/\1/p' "$sd/pazitor.sh")
+[ -n "$P" ] || { echo "NU: nu gasesc in pazitor.sh ce pazeste sigiliul" >&2; rm -f "$o"; exit 2; }
+cut -f2 "$W/ns" | while IFS= read -r f; do
+  set -f; for p in $P; do case $f in $p) printf '%s\n' "$f"; break ;; esac; done; set +f
+done > "$W/sig"
+if [ -s "$W/sig" ]; then
+  echo "de sigilat: $(wc -l < "$W/sig" | tr -d ' ') fisiere, aceleasi pe care le arata pazitor.sh --sigileaza:"; sed 's/^/       /' "$W/sig"
+  echo "inainte de suita intreaga: sh scripts/teste-garda.sh --mutatii"
+else echo "de sigilat: niciun fisier"; fi
