@@ -79,6 +79,7 @@ def tablou():
     t['nehotarate'] = neh
     p = [c for c in reg('tinta.tsv', 9) if c[3] in ('DE_FACUT', 'DESCHIS')]
     t['deschise'] = len(p); t['grave'] = sum(c[8] == 'Grav' for c in p)
+    t['unite'] = sum(c[3] == 'UNIT' for c in reg('tinta.tsv', 9))   # pas270: munca adevarata; „deschise” scade si doar prin unire
     t['incidente'] = sum(c[9] == 'DESCHIS' for c in reg('incidente.tsv', 10))
     cau = {c[0] for c in reg('cautari.tsv', 5, True)}
     t['necautate'] = sum(c[7] != '-' and c[0] not in cau for c in reg('afirmatii.tsv', 8))
@@ -187,6 +188,23 @@ def verifica():
             m = re.search(r'proba: ([^;]+)', c[4])
             if not m or not all(exista(x, i) for x in m[1].split()):
                 rau.append(f'tinta.tsv, „{c[0]}”: FACUT fara „proba: ” cu teste sau unelte care exista (T.., U.., U:script) — facut inseamna dovedit')
+    # pas270 (P17): un punct UNIT ramane deschis, sub capul lui; capul nu se inchide inaintea lor si nu e mai usor
+    O = {'Grav': 3, 'Mediu': 2, 'Usor': 1}; pe = {c[0]: c for c in ti}; sub = collections.defaultdict(set)
+    for c in ti:
+        if c[3] == 'UNIT':
+            m = re.match(r'in ([A-Z]\d+);', c[4]); h = pe.get(m[1]) if m else None
+            if not h or h[3] not in ('DE_FACUT', 'DESCHIS'):
+                rau.append(f'tinta.tsv, „{c[0]}”: UNIT cere in nota „in C..;”, un punct inca deschis — altfel se pierde'); continue
+            sub[h[0]].add(c[0])
+            if O.get(h[8], 0) < O.get(c[8], 9):
+                rau.append(f'tinta.tsv, „{h[0]}”: mai usor decat „{c[0]}”, pe care il cuprinde')
+    for c in ti:
+        m = re.match(r'cuprinde: ([^;]+);', c[4])
+        for x in m[1].split() if m else ():
+            if x not in pe or (x not in sub[c[0]] and pe[x][3] not in ('FACUT', 'ACCEPTAT')):
+                rau.append(f'tinta.tsv, „{c[0]}”: cuprinde „{x}”, care nu mai e nici sub el, nici inchis')
+    if sub:
+        ok.append(f'tinta.tsv: {sum(map(len, sub.values()))} puncte unite sub {len(sub)}, fiecare cu locul lui')
     # capul unghiului: regulile 1, 7 si 8 pe nivelul 0, iar textul lui, primul in context
     nv = {c[0]: c[6] for c in reg('reguli-proiect.tsv', 8)}
     ctx = re.sub(r'\s+', ' ', open(os.path.join(HUB, DOC[0]), encoding='utf-8').read()); a0 = ctx.find('CAPUL UNGHIULUI')

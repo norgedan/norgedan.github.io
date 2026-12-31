@@ -38,6 +38,7 @@ stare	SCRIS	hotarat si scris in reguli; nimic altceva de facut	tinta.tsv:4
 stare	SE_APLICA	regula de lucru, nu se termina	tinta.tsv:4
 stare	FACUT	dovedit, cu pasul numit	tinta.tsv:4
 stare	ACCEPTAT	ramane asa, cu motiv scris	tinta.tsv:4
+stare	UNIT	inca deschis, dar lucrat sub punctul numit in nota („in C..”)	tinta.tsv:4
 verdict	GASIT	citatul e pe pagina citita	citate.tsv:3
 verdict	NEGASIT	pagina citita, citatul nu e	citate.tsv:3
 verdict	NECITIT	pagina nu s-a putut citi	citate.tsv:3

@@ -971,7 +971,7 @@ mut_T276() { tt_col F11 4 FACUT; }
 mut_T277() { rm "$TTS"; }
 mut_T278() { tt_col A1 4 FACUT; tt_col A1 5 -; }
 # ── pas234a (G1 si auditul regulilor, 9 dec.): gravitatea, cifrele V, ACCEPTAT, amprenta regulilor ──
-mut_T280() { tt_col B3 9 -; }
+mut_T280() { tt_col C122 9 -; }
 mut_T281() { tt_col V1 7 multe; }
 mut_T282() { tt_col F11 4 FACUT; tt_col F11 5 pas999; tt_col V1 4 SCRIS; tt_col V1 7 9; }   # V1 nu mai e deschis: ramane doar cifra peste tinta
 mut_T283() { tt_col C40 5 -; }
@@ -980,8 +980,8 @@ mut_T284() { rep "$CXT" 's/^11\. /11. Mai /'; }
 mut_T285() { rp_col R05 8 abc; }
 # pas234b (B20): status 3a e o fereastra spre tinta.tsv — fiecare punct incepe cu id-ul lui de acolo
 STS=norgedan.github.io/status-proiect.html
-mut_T286() { rep "$STS" 's/^<li><strong>B11<\/strong> · /<li>/'; }
-mut_T287() { rep "$STS" 's/^<li><strong>B11<\/strong>/<li><strong>B99<\/strong>/'; }
+mut_T286() { rep "$STS" 's/^<li><strong>C124<\/strong> · /<li>/'; }
+mut_T287() { rep "$STS" 's/^<li><strong>C124<\/strong>/<li><strong>B99<\/strong>/'; }
 mut_T288() { tt_col B4 3 oameni; }   # pasul „om” e ingaduit (pas234b, B11); orice alt cuvant ramane PROBLEMA
 # pas237 (C73): citirea in lot — fiecare plasa stricata, proba proprie a cititorului ([22]) o prinde
 mut_T289() { rep norgedan.github.io/scripts/citeste-sursa.py 's/return raw, html\.unescape(/return raw, str(/'; }
@@ -1235,7 +1235,7 @@ mut_T369() { awk 'BEGIN { FS = OFS = "\t" } $1 == "I18" { $8 = 2; $9 = "T01"; $1
 mut_T370() { tt_termen fluier-paleolitic 2027-03-31; }
 tt_termen() { awk -v i="$1" -v d="$2" 'BEGIN { FS = OFS = "\t" } $1 == i { $8 = d } { print }' "$Z_S/afirmatii.tsv" > x && mv x "$Z_S/afirmatii.tsv"; }
 mut_T371() { tt_termen deficit-2025 2027-12-31; }
-mut_T372() { rep norgedan.github.io/status-proiect.html 's/^<li><strong>C112<\/strong> · <strong>Grav:/<li><strong>C112<\/strong> · <strong>Usor:/'; }
+mut_T372() { rep norgedan.github.io/status-proiect.html 's/^<li><strong>C123<\/strong> · <strong>Grav:/<li><strong>C123<\/strong> · <strong>Usor:/'; }
 # un patch care sterge o corectura (D11), si unul care inchide un punct Grav (D10); verdictul dat de Claude insusi
 mut_U113() { printf 'diff --git a/scripts/erori.tsv b/scripts/erori.tsv\n--- a/scripts/erori.tsv\n+++ b/scripts/erori.tsv\n@@ -1 +0,0 @@\n-pas59\tcorpus2-C\tsilicon\tcifra\tproba\t-\n' > om.patch; }
 mut_U114() { printf 'diff --git a/scripts/tinta.tsv b/scripts/tinta.tsv\n--- a/scripts/tinta.tsv\n+++ b/scripts/tinta.tsv\n@@ -1 +1 @@\n-C106\tproba\tpropriu\tDE_FACUT\t-\t-\t-\t-\tGrav\n+C106\tproba\tpropriu\tFACUT\tpas999\t-\t-\t-\t-\n' > om.patch; }
@@ -1262,7 +1262,10 @@ mut_T386() { printf 'corpus3-4#cap7.05\tx\ty\tDA\tpas269\tcititor-99\t-\n' >> "$
 mut_T387() { printf 'deficit-2025\t2026-12-31\tNESCHIMBAT\tclaude\tproba in trei cuvinte\n' >> "$Z_S/cautari.tsv"; }
 mut_T388() { awk 'BEGIN { FS = OFS = "\t" } $1 == "R08" { $7 = 4 } { print }' "$Z_S/reguli-proiect.tsv" > x && mv x "$Z_S/reguli-proiect.tsv"; }
 mut_T389() { awk 'BEGIN { FS = OFS = "\t" } $1 == "cititor-17" { $3 = "alt-model" } { print }' "$Z_S/cititori.tsv" > x && mv x "$Z_S/cititori.tsv"; }
+mut_T390() { tt_col C113 5 "nota fara cap"; }
+mut_T391() { tt_col C123 4 FACUT; tt_col C123 5 "proba: T01"; tt_col C123 9 -; }
 mut_U117() { echo x > x.martor; }
+mut_U119() { printf 'diff --git a/scripts/tinta.tsv b/scripts/tinta.tsv\n--- a/scripts/tinta.tsv\n+++ b/scripts/tinta.tsv\n@@ -1 +1 @@\n-C112\tproba\tpropriu\tUNIT\tin C123; proba\t-\t-\t-\tGrav\n+C112\tproba\tpropriu\tFACUT\tpas999\t-\t-\t-\t-\n' > om.patch; }   # pas270: un punct UNIT e inca deschis
 mut_U118() { printf 'diff --git a/scripts/iesite.tsv b/scripts/iesite.tsv\n--- a/scripts/iesite.tsv\n+++ b/scripts/iesite.tsv\n@@ -0,0 +1 @@\n+tinta.tsv\tC113\tpas999\tproba de scos punctul\n' > om.patch; }
 
 [ -n "$COADA" ] || {
@@ -1548,7 +1551,7 @@ t T275 PICA    "tinta.tsv, „A1”: DE_FACUT fara pas" "[25] lista de control: 
 t T276 PICA    "tinta.tsv: F11 e FACUT, dar raman deschise" "[25] lista de control: auditul de inchidere bifat cu puncte inca deschise (pas225)"
 t T277 PICA    "lipseste scripts/tinta.tsv"        "[25] lista de control lipsa — santinela (pas225)"
 t T278 PICA    "tinta.tsv, „A1”: FACUT fara pasul numit" "[25] lista de control: FACUT fara dovada pasului (pas225)"
-t T280 PICA    "„B3”: deschis fara gravitate"     "[25] lista de control: un punct deschis fara gravitate (pas234a, regula 11)"
+t T280 PICA    "„C122”: deschis fara gravitate"     "[25] lista de control: un punct deschis fara gravitate (pas234a, regula 11)"
 t T281 PICA    "„V1”: acum = „multe”"              "[25] lista de control: o cifra a coerentei care nu e cifra (pas234a)"
 t T282 PICA    "F11 e FACUT, dar cifrele coerentei nu sunt la tinta: V1" "[25] lista de control: F11 bifat cu V1 peste tinta (pas234a, regula veche 43)"
 t T283 PICA    "„C40”: ACCEPTAT fara motiv"        "[25] lista de control: ACCEPTAT fara motiv scris (pas234a)"
@@ -1658,6 +1661,8 @@ t T385 PICA    "reguli-vechi.tsv s-a schimbat"     "[25] o lectie veche trimisa 
 t T386 PICA    "nu se stie ce model a citit"       "[25] un cititor fara model scris (pas269, P18)"
 t T387 PICA    "tabloul nu mai e cel de la inchidere" "[25] cifrele fisei nu mai sunt cele masurate (pas269, P14)"
 t T388 PICA    "nu mai sta deasupra"               "[25] regula 8 coborata din capul unghiului (pas269, P13)"
+t T390 PICA    "altfel se pierde"                  "[25] un punct unit, fara locul lui (pas270, P17)"
+t T391 PICA    "altfel se pierde"                  "[25] un cap inchis inaintea punctelor din el (pas270, P17)"
 t T389 PICA    "ce s-a scris atunci ramane"        "[25] modelul unui cititor rescris (pas269, P18)"
 # ── pas205: uneltele din afara garzii (index.sh, capitol.sh) ─────────────
 # pas252 (C2): martorii intreaba forma, nu cifra continutului — U00 si U03 picau din pas249 (8 marcaje -> 10)
@@ -1787,6 +1792,7 @@ u U114 PICA   "PUNCT GRAV INCHIS tinta.tsv: C106" "aplica.sh: un punct Grav bifa
 u U115 PICA   "nu claude, nu masina"        "randuri.py --verdict: Claude nu poate fi al doilea cititor al lui Claude (pas266, Z1)"  "randuri.py --verdict v.tsv pas266 claude"
 u U116 PICA   "x#y | DA | proba | bogdan"  "aplica.sh: un verdict scris in numele lui Bogdan se opreste, cu lista (pas266, I21)"  "aplica.sh corpus om.patch 6188291f5842cd49c6e04646185b48febb1b4b2e6ac23e31c5fb5601c9eb1dcd"
 u U117 PICA   "se scrie nume, semn, cifra"  "pas.py --inceput: o tinta care nu se poate masura e refuzata (pas269, P14)"  "pas.py --inceput pas998 C113 mai-bine motiv"
+u U119 PICA   "PUNCT GRAV INCHIS tinta.tsv: C112" "aplica.sh: un punct Grav unit, bifat FACUT, se arata lui Bogdan (pas270, P17)"  "aplica.sh corpus om.patch d19d7e0777d37ad9c4236eee66ce47659fb8508735b48d9737abe33fece64262"
 u U118 PICA   "IESIT DIN REGISTRU"          "aplica.sh: un punct scos din registru se arata lui Bogdan (pas269, P16)"  "aplica.sh corpus om.patch 49170a1bd214cacdc4f53814f75d95235e68c4b2be7c58a4574ed2146a636700"
 [ -z "$COADA" ] || exit 0   # pas265: socoteala o face suita care l-a pornit
 echo ""

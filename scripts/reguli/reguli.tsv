@@ -22,5 +22,5 @@ libsh	lib.sh	Raportorii comuni ai regulilor (ok, problema, atentie)	e082ef26a865
 20	reguli/20-dovezi.sh	Dovezile afirmatiilor: nivelul sursei, adresa, cine a citit-o	3ba584d6911859ee442997b50060063cf82307c5a712ade4be33408d46850928
 21	reguli/21-erori.sh	Erorile gasite: tipurile, ca sa stim unde sa cautam	ea2a4a6d0201aadd2d39d026709a4c165f57fd23e2c99b26fd44f0f2fd24bc0b
 24	reguli/24-sigiliu.sh	Sigiliul lui Bogdan: garda pazita din afara ei	d5a564ba4d71f2d757bb3c39cdd2b06f4a0a6273e6bfe375c32a05c4d4abb01e
-25	reguli/25-sistem.sh	Sistemul se cunoaste pe sine: scripturile, ce citesc, ce scriu, cine le cheama	fac6eea7d298e02c04bf1fc8e93471ff8091002d7fa57ebe65a3111bdbbc0c0d
+25	reguli/25-sistem.sh	Sistemul se cunoaste pe sine: scripturile, ce citesc, ce scriu, cine le cheama	a161be0d7ee336f160d970e0c99b29f4ff512dd855a8e3dc3dc210d998003de6
 26	reguli/26-randuri.sh	Randurile: fiecare propozitie are un nume, un text cunoscut si o hotarare	b2dbfe8262cce8e4ac94e497982d9c06b0c71de872c55ff88ddc481d709eaef4

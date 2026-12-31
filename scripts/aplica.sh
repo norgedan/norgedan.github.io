@@ -115,8 +115,8 @@ LC_ALL=C awk -F'\t' '
       if (c[4] == "Grav" && c[10] == "INCHIS" && /^[+]/) gn[z ": " c[1]] = "proba " c[9] }
     gsub(/\t/, " | ", l); if (/^-/) sr[z ": " l]++; else ar[z ": " l]++ }
   d && /^[-+][^#]/ && f ~ /scripts\/tinta\.tsv$/ { ni = split(substr($0, 2), c, "\t")
-    if (ni == 9 && /^-/ && c[9] == "Grav" && c[4] ~ /^(DESCHIS|DE_FACUT)$/) { gv["tinta.tsv: " c[1]] = 1; gn["tinta.tsv: " c[1]] = (("tinta.tsv: " c[1]) in gp) ? gp["tinta.tsv: " c[1]] : "rand scos"; if (gn["tinta.tsv: " c[1]] == "deschis") { delete gv["tinta.tsv: " c[1]]; delete gn["tinta.tsv: " c[1]] } }
-    if (ni == 9 && /^[+]/) { kt = "tinta.tsv: " c[1]; st = (c[9] == "Grav" && c[4] ~ /^(DESCHIS|DE_FACUT)$/) ? "deschis" : c[4] " | " substr(c[5], 1, 110)
+    if (ni == 9 && /^-/ && c[9] == "Grav" && c[4] ~ /^(DESCHIS|DE_FACUT|UNIT)$/) { gv["tinta.tsv: " c[1]] = 1; gn["tinta.tsv: " c[1]] = (("tinta.tsv: " c[1]) in gp) ? gp["tinta.tsv: " c[1]] : "rand scos"; if (gn["tinta.tsv: " c[1]] == "deschis") { delete gv["tinta.tsv: " c[1]]; delete gn["tinta.tsv: " c[1]] } }
+    if (ni == 9 && /^[+]/) { kt = "tinta.tsv: " c[1]; st = (c[9] == "Grav" && c[4] ~ /^(DESCHIS|DE_FACUT|UNIT)$/) ? "deschis" : c[4] " | " substr(c[5], 1, 110)
       gp[kt] = st; if (kt in gv) { if (st == "deschis") { delete gv[kt]; delete gn[kt] } else gn[kt] = st } } }
   d && /^[-+]/ { k = om(f, substr($0, 2)); if (k == "") next
     if (substr($0, 1, 1) == "-") v[f SUBSEP k]++; else { a[++n] = f SUBSEP k } }

@@ -280,7 +280,7 @@ else
       are[$1] = 1; print $1 > (P ".ids")
       if ($1 !~ /^(A[0-9]+|B[0-9]+|C[0-9]+|V[0-9]+|F11)$/) print "tinta.tsv: id-ul „" $1 "” nu are forma A1, B1, C1, V1 sau F11" > P
       if ($3 !~ /^(F[1-9]|F1[01]|propriu|capitol|om|-)$/) print "tinta.tsv, „" $1 "”: pas = „" $3 "” (F1-F11, propriu, capitol, om sau -)" > P
-      if ($4 !~ /^(SCRIS|DE_FACUT|FACUT|SE_APLICA|DESCHIS|ACCEPTAT)$/) { print "tinta.tsv, „" $1 "”: stare = „" $4 "” (SCRIS, DE_FACUT, FACUT, SE_APLICA, DESCHIS, ACCEPTAT)" > P; next }
+      if ($4 !~ /^(SCRIS|DE_FACUT|FACUT|SE_APLICA|DESCHIS|ACCEPTAT|UNIT)$/) { print "tinta.tsv, „" $1 "”: stare = „" $4 "” (SCRIS, DE_FACUT, FACUT, SE_APLICA, DESCHIS, ACCEPTAT, UNIT)" > P; next }
       st[$4]++
       if ($4 == "DE_FACUT" && $3 == "-") print "tinta.tsv, „" $1 "”: DE_FACUT fara pas — fiecare punct deschis are pasul lui" > P
       if ($4 == "FACUT" && $5 !~ /pas[0-9]+/) print "tinta.tsv, „" $1 "”: FACUT fara pasul numit in nota (pasNNN) — facut inseamna dovedit" > P
@@ -293,7 +293,7 @@ else
         if ($1 ~ /^V([1-6]|1[01])$/ && $4 != "ACCEPTAT" && $7 ~ /^[0-9]/ && $8 ~ /^[0-9]/ && peste($7, $8)) vp = vp " " $1 " (acum " $7 ", tinta " $8 ")"
       } else if ($6 != "-" || $7 != "-" || $8 != "-") print "tinta.tsv, „" $1 "”: pornire, acum si tinta doar la randurile V (aici pune -)" > P
       if ($1 == "F11") f11 = $4
-      if ($4 == "DE_FACUT" || $4 == "DESCHIS") desc = desc " " $1 }
+      if ($4 == "DE_FACUT" || $4 == "DESCHIS" || ($4 == "UNIT" && $1 != "F11")) desc = desc " " $1 }
     END { if (n == 0) { print "tinta.tsv nu are niciun punct" > P; exit }
           if (!("F11" in are)) print "tinta.tsv: lipseste randul F11 (auditul de inchidere)" > P
           for (i = 1; i <= 11; i++) if (i != 7 && i != 8 && i != 9 && !(("V" i) in are)) print "tinta.tsv: lipseste randul V" i " (cifra coerentei, conditie a lui F11)" > P
