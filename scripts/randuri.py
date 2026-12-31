@@ -215,6 +215,13 @@ def verdicte():
         d[c[1], c[2]].append((c[3], c[5]))
     return d
 
+def alt_model():
+    """Cititorii care dau alt fel de ochi decat cel care scrie (pas269, P11 si P18): om, sau alt model decat „claude”."""
+    c = {x[0]: x for x in F.tsv(os.path.join(AICI, 'cititori.tsv'), 4)}
+    if 'claude' not in c:
+        raise F.Oprit('cititori.tsv: lipseste „claude” — nu se stie cu ce model se scrie')
+    return {k for k, x in c.items() if x[1] == 'om' or (x[2] != c['claude'][2] and not x[2].startswith('acelasi model'))}
+
 def copiile(texte, marcate):
     """Z4: cifrele afirmatiilor, gasite in randuri nemarcate, confruntate cu copii.tsv."""
     rau, nr = [], collections.Counter()
@@ -259,7 +266,7 @@ def citeste():
     citate = collections.defaultdict(list)
     for c in F.tsv(os.path.join(AICI, 'surse.tsv'), 6):
         citate[c[0]].append(c[5])
-    vd = verdicte(); textele = set(); nemarcate, marcate = [], []   # pas266: Z1, Z4
+    vd = verdicte(); altii = alt_model(); textele = set(); nemarcate, marcate = [], []   # pas266: Z1, Z4
     docs = documente()
     pe_disc = {f[:-4] for f in os.listdir(DIR) if f.endswith('.tsv')}
     for d in sorted(pe_disc - set(docs)):
@@ -333,6 +340,8 @@ def citeste():
                     rau.append(f'{nume}: „{nu[0]}” a spus NU pe textul acesta (verdicte.tsv) — textul se indreapta, nu verdictul: „{text[:70]}”'); continue
                 if not q:
                     rau.append(f'{nume}: hotarat doar de „{hot.split(":")[1]}” — cine scrie nu hotaraste singur; al doilea cititor: --de-verdict, apoi --verdict: „{text[:70]}”'); continue
+                if pas_nr(hot) >= 269 and not any(a == 'DA' and b in altii for a, b in q):
+                    rau.append(f'{nume}: DA doar de la cititori cu acelasi model ca cel care scrie — cere si unul cu alt model sau un om (cititori.tsv, regula 6): „{text[:70]}”'); continue
                 nr['verdicte'] += 1
             if fel == 'INTERPRETARE' and not (CREDEM[0].search(text) and (no == '-' or CREDEM[1].search(NOTEXT.get((doc, n), '')))):
                 if not CREDEM[0].search(text) and pas_nr(hot) < Z1_DE_LA:
@@ -349,7 +358,7 @@ def citeste():
     if nr['fara_credem'] > FARA_CREDEM:
         rau.append(f'judecatile fara „credem” au crescut: {nr["fara_credem"]}, plafonul e {FARA_CREDEM} (FARA_CREDEM, in randuri.py)')
     for k in sorted(set(vd) - textele):
-        rau.append(f'verdicte.tsv: textul {k[0]} / {k[1]} nu mai e in nicio pagina — scoate randul')
+        nr['verdicte_vechi'] += 1   # pas269: textul s-a indreptat; verdictul ramane (registrul doar creste)
     for c in F.tsv(os.path.join(AICI, 'randuri-iesite.tsv'), 6):
         if len(c[5].split()) < 3:
             rau.append(f'{c[0]}#{c[1]}: rand sters din pagina, fara motiv in randuri-iesite.tsv (minim 3 cuvinte)')

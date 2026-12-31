@@ -731,25 +731,8 @@ done &lt; /tmp/lista</pre>
   </div>
 
   <h3>Lecțiile tehnice (din regulile vechi, pas257)</h3>
-  <p>Mutate din context, cu cuvintele lor. Numerele sunt cele vechi (<code>scripts/reguli-vechi.tsv</code>).</p>
-  <ul>
-    <li><strong>M05</strong> · Conținut nou, verificat la scriere (pas102): întâi fișa de surse (5–15 fapte, fiecare cu sursă vie și citat exact; 2–3 citite de Bogdan), apoi textul scris DOAR din fișă, 3–5 afirmații marcate, RO și NO deodată; capitolul intră verificat din prima zi.</li>
-    <li><strong>M08</strong> · Comenzi POSIX portabile — mașina e OpenBSD (ksh). Comenzi concrete, niciodată șabloane cu &lt;...&gt;. O comandă pe rând, numerotată (pas190, cerut de Bogdan). Căi absolute, git cu git -C /home/bogdan/numele-repo-ului (pas190: aici scria „cd ~/repo &amp;&amp;”, practica și regula 12 erau altele). Ordinea commit / push: regula 12.</li>
-    <li><strong>R22</strong> · Copiile lui Claude stau cât mai aproape de ale lui Bogdan: aceeași formă de identitate, cele 6 repo-uri publice la aceeași cale relativă. Jurnalul privat nu ajunge la Claude (doar atașamentele, regula 11), deci Claude rulează garda cu --ci; garda fără argumente, cu jurnalul, rulează la Bogdan, la push (adus la zi în pas233, M1; până atunci scria „jurnalul la aceeași cale relativă, garda rulată fără argumente, nu doar --ci”). Ce rămâne diferit din cauza mediului lui Claude se spune la predare, cu numele verificării (azi: adresa de push, rescrisă de mediul lui Claude spre HTTPS). Scriptul nu primește excepții pentru mediul lui Claude (pas127, aprobată de Bogdan).</li>
-    <li><strong>R45</strong> · Mediul cu care lucrăm (Bogdan, 1 dec., pas217 — „Ordinea funcțională”, nivelul 1; scrisă în pas220, F1): la pornirea fiecărei discuții, Claude rulează scripts/mediu.sh și lipește ieșirea (regula 7). Fără one-true-awk și fără un shell din familia pdksh (ksh-ul din OpenBSD; mksh e ruda lui), nimic nu se raportează drept verificat — nici „identic”, nici „trece”, nici „pe patru awk-uri” — până nu se instalează. Familia unui awk se citește din versiunea lui, nu din nume (pe 1 dec., „nawk” era mawk); ce instalează sau schimbă Claude în mediul lui se spune. Motivul: în pas215, o afirmație de verificare scrisă într-un mediu care n-o putea face; în pas220, prima rulare pe mksh a prins în mediu.sh însuși tiparul care pe ksh nu taie la „|” (aceeași capcană ca în pas64). Din pas230 (V7, aprobat de Bogdan pe 7 dec.): containerul lui Claude se pierde între discuții, deci refacerea lui e o comandă din repo, nu o promisiune — mediu.sh --repara (apt-get update, instalarea, „awk” pe one-true-awk, Biblia NO de la adresa din verifica.yml, ca în CI, apoi verificarea din nou; pe OpenBSD refuză); mediu.sh arată semnarea git (ATENTIE când git semnează singur — pas227, U46); --retea, doar la cerere, arată ce adrese răspund; --compara pune versiunile lui Claude lângă cele din ieșirea lipită de Bogdan, pe date de azi. Regulă știută a mediului, nemăsurabilă din shell: aplicația care îl rulează pe Claude oprește o ștergere cu o variabilă care ar putea fi goală (amenintari.md, A1).</li>
-    <li><strong>L16</strong> · Un pas de conținut atinge și secțiunile gărzii care citesc ce a schimbat: rânduri de temă → testele L9; cifre → [8]/[13]. Testele acelor secțiuni rulează la predare, iar un test nu se leagă de un număr care se schimbă odată cu site-ul (pas127a: T148 căuta „1 … 0 citite”, pas124 pusese 4 rânduri de temă în același fișier).</li>
-    <li><strong>L19</strong> · La reluarea după o întrerupere, întâi starea copiilor: git log și git status în fiecare copie. Ce e deja construit se verifică din nou (garda, testele, patch = commit), nu se presupune (11 nov: pas142 era deja în commituri la reluare).</li>
-    <li><strong>L20</strong> · O discuție lungă își pierde detaliile la rezumare: discuție nouă după o zi de lucru, cu secțiunea de sesiune scrisă înainte (pas217: „3–4 pași” nu se mai respecta — o regulă încălcată mereu le slăbește pe celelalte; aprobat de Bogdan pe 1 dec.).</li>
-    <li><strong>L22</strong> · În mediul lui Claude, în scripturi grep e GNU grep; ugrep e doar funcția grep din shell-ul interactiv al lui Claude, care nu potrivește octeți izolați într-o expresie (pas181; corectat în pas220, după `type grep` și mediu.sh). Tiparele pe octeți (alfabete, diacritice) se scriu în awk, ca în restul gărzii; pe OpenBSD, awk citește octeții la fel (T223, rulat de Bogdan pe 23 nov.).</li>
-    <li><strong>L26</strong> · Timpul se măsoară pe awk-ul lui Bogdan (one-true-awk, ca pe OpenBSD), nu pe mawk (pas195: „nicio viteză câștigată”, măsurat pe mawk; pe one-true-awk, [13] de la 16,9 s la 9,6 s).</li>
-    <li><strong>L27</strong> · Ordinea în care awk-urile evaluează o expresie diferă: un test „(k in a)” în aceeași expresie cu atribuirea lui a[k] dă alt rezultat pe mawk și busybox; se folosește un contor separat (pas203, index.sh).</li>
-    <li><strong>L28</strong> · Nicio ieșire scrisă direct dintr-un „for (k in …)”: fiecare awk are altă ordine; ce se afișează iese în ordinea rândurilor sau a paginilor (pas209: schimbari.sh, patru ordini pe patru awk-uri; aceeași slăbiciune găsită apoi în index.sh).</li>
-    <li><strong>L30</strong> · Într-o funcție interioară de shell, $1…$9 sunt argumentele ei, nu ale celei din afară; o cale de lucru nu se construiește dintr-o variabilă neverificată (pas211: directorul de lucru a devenit „/”, iar la Claude, root, scriptul a scris fișiere în rădăcină).</li>
-    <li><strong>L31</strong> · Un rând nou se citește în locul unde intră: pus între „if” și „else”, schimbă ce face „else” (pas210, 25-sistem.sh: rândul nou a rupt legătura, prinsă la prima rulare).</li>
-    <li><strong>L32</strong> · sed în teste doar POSIX: fără „\t”, „\|”, „\+”, „\?” (pas202: T233 pica pe OpenBSD); păzită de suita însăși din pas203. Lecțiile vechi 26–32 au fost scrise în pas212, la cererea lui Bogdan („ține cont de propriile lecții, întotdeauna”); până atunci stăteau doar în status.</li>
-    <li><strong>L33</strong> · În textul comenzilor lui Claude, un backslash urmat de „u” și de patru cifre hexazecimale ajunge ca însuși caracterul — invizibil, dacă e unul invizibil — înainte să ruleze ceva (pas221: prima editare a lui citeste-sursa.py nu s-a aplicat din cauza asta). Tiparele pentru caractere invizibile se scriu ocolit (un înlocuitor pus în locul backslash-ului, sau octeți în octal), iar după editare fișierul se caută după caractere invizibile reale. Aprobată de Bogdan pe 3 dec.</li>
-  </ul>
-</section>
+  <p>Din pas269 stau în <code>scripts/lectii.tsv</code>, cu cuvintele lor: M05 = E29, M08 = E30, R22 = E31, R45 = E32, L16 = E33, L19 = E34, L20 = E35, L22 = E36, L26 = E37, L27 = E38, L28 = E39, L30 = E40, L31 = E41, L32 = E42, L33 = E43.</p>
+  </section>
 
 <!-- X SCRIPT VERIFICARE -->
 <section class="chapter" id="verificare">
@@ -907,7 +890,7 @@ done &lt; /tmp/lista</pre>
   <div class="callout-red">
     <div class="callout-label">1. CIFRE UMFLATE PE SITE — CEA MAI SERIOASĂ PROBLEMĂ</div>
     <p>Site-ul declara <strong>~120.000 de cuvinte</strong>, README-ul <strong>~130.000</strong>, status-proiect <strong>~180.000</strong>. Numărul real, măsurat: <strong>53.543</strong>. Estimarea propusă inițial în locul lor (145.000) ar fi înrăutățit situația.<br><br>
-    <strong>Lecția:</strong> nicio cifră nu se scrie fără măsurare. Comanda care dă adevărul:<br>
+    <strong>Lecția E44:</strong> nicio cifră nu se scrie fără măsurare. Comanda care dă adevărul:<br>
     <code>cat 0*.html | sed -e '/&lt;style&gt;/,/&lt;\/style&gt;/d' -e 's/&lt;[^&gt;]*&gt;//g' | wc -w</code><br>
     (eliminarea blocului CSS este esențială — altfel numeri și stilurile)</p>
   </div>
@@ -915,19 +898,19 @@ done &lt; /tmp/lista</pre>
   <div class="callout-red">
     <div class="callout-label">2. COD GNU PE MAȘINĂ BSD — DE DOUĂ ORI ÎN ACEEAȘI SESIUNE</div>
     <p><code>\n</code> în sed → a injectat litera <code>n</code> în HTML. <code>\|</code> în grep → a eșuat silențios, raportând fals „nu declară un număr de cuvinte".<br><br>
-    <strong>Lecția:</strong> testarea pe alt sistem decât cel de producție nu validează nimic. Vezi Capitolul IX pentru variantele portabile.</p>
+    <strong>Lecția E45:</strong> testarea pe alt sistem decât cel de producție nu validează nimic. Vezi Capitolul IX pentru variantele portabile.</p>
   </div>
 
   <div class="callout-red">
     <div class="callout-label">3. FIȘIER FANTOMĂ COMIS ACCIDENTAL</div>
     <p>O comandă tăiată la copy-paste a creat un fișier gol numit <code>main</code>, iar <code>git add -A</code> l-a inclus în commit. Reparat cu <code>git rm --cached main</code>.<br><br>
-    <strong>Lecția:</strong> <code>git status --short</code> înainte de <code>git add -A</code>, și citit <em>efectiv</em> ce scrie acolo. Un <code>?? main</code> neașteptat era semnalul.</p>
+    <strong>Lecția E46:</strong> <code>git status --short</code> înainte de <code>git add -A</code>, și citit <em>efectiv</em> ce scrie acolo. Un <code>?? main</code> neașteptat era semnalul.</p>
   </div>
 
   <div class="callout-red">
     <div class="callout-label">4. VERSIUNE VECHE COPIATĂ PESTE CEA NOUĂ</div>
     <p>Browserul a salvat descărcarea nouă ca <code>verifica(1).sh</code>, iar <code>cp ~/Downloads/verifica.sh</code> a copiat tot fișierul vechi. Scriptul a rulat, dar cu bug-ul nereparat.<br><br>
-    <strong>Lecția:</strong> după orice copiere de fișier actualizat, verifică o linie caracteristică din el:<br>
+    <strong>Lecția E47:</strong> după orice copiere de fișier actualizat, verifică o linie caracteristică din el:<br>
     <code>grep -n 'ceva-specific-versiunii-noi' fisier</code><br>
     Și curăță <code>~/Downloads</code> după fiecare sesiune.</p>
   </div>
@@ -942,13 +925,13 @@ done &lt; /tmp/lista</pre>
   <div class="callout-red">
     <div class="callout-label">CE ERA GREȘIT ÎN TEXTUL PUBLICAT</div>
     <p>Afirmația „constanta cosmologică este calibrată cu o precizie de 1 din 10¹²⁰" era formulată greșit și apărea în <strong>trei locuri</strong>. Cifra 10¹²⁰ este discrepanța dintre predicția teoriei cuantice și valoarea observată, nu o marjă de toleranță. Afirmația despre gravitație („1 parte din 10⁴⁰") nu avea sursă în literatura tehnică și a fost eliminată.<br><br>
-    <strong>Lecția:</strong> o cifră spectaculoasă, repetată des în apologetică, nu devine adevărată prin repetare. Un argument spus la dimensiunea lui reală rezistă mai bine decât unul umflat.</p>
+    <strong>Lecția E48:</strong> o cifră spectaculoasă, repetată des în apologetică, nu devine adevărată prin repetare. Un argument spus la dimensiunea lui reală rezistă mai bine decât unul umflat.</p>
   </div>
 
   <div class="callout-red">
     <div class="callout-label">FIȘIER LIVRAT DAR NEPREZENTAT</div>
     <p>Am pregătit fișierele corectate, dar am uitat să le trimit efectiv în discuție. Comenzile <code>cp</code> au eșuat cu „No such file or directory", iar <code>git status</code> a arătat „working tree clean".<br><br>
-    <strong>Lecția:</strong> când o comandă <code>cp</code> eșuează, problema nu e comanda — e că fișierul nu există încă. Verifică întâi cu <code>ls -la ~/Downloads/</code>.</p>
+    <strong>Lecția E49:</strong> când o comandă <code>cp</code> eșuează, problema nu e comanda — e că fișierul nu există încă. Verifică întâi cu <code>ls -la ~/Downloads/</code>.</p>
   </div>
 
   <h3>18 septembrie 2026 — scriptul de verificare, versiunea 2</h3>
@@ -956,13 +939,13 @@ done &lt; /tmp/lista</pre>
   <div class="callout-red">
     <div class="callout-label">SCRIPTUL DE VERIFICARE MINȚEA</div>
     <p>Defect critic găsit în <code>verifica.sh</code> v1: la secțiunea sitemap, contorul de probleme se incrementa într-un subshell creat de conductă, deci incrementarea se pierdea. Rezultatul demonstrat prin test: scriptul afișa „PROBLEMA in sitemap dar lipseste pe disc" și imediat sub ea <strong>„totul in regula. Poti face push."</strong><br><br>
-    <strong>Lecția:</strong> un instrument de verificare trebuie el însuși verificat — cu defecte introduse intenționat, ca să demonstrezi că le prinde. Altfel îți dă încredere falsă exact când nu trebuie.</p>
+    <strong>Lecția E50:</strong> un instrument de verificare trebuie el însuși verificat — cu defecte introduse intenționat, ca să demonstrezi că le prinde. Altfel îți dă încredere falsă exact când nu trebuie.</p>
   </div>
 
   <div class="callout-red">
     <div class="callout-label">DIAGNOSTIC GREȘIT, DE DOUĂ ORI LA RÂND</div>
     <p>Numărătoarea de cuvinte dădea 57.928 pe OpenBSD și 55.931 în alt mediu. Prima explicație propusă: intervalele <code>sed</code> se comportă diferit pe BSD. „Reparația" cu <code>awk</code> nu a schimbat nimic — pentru că diagnosticul era greșit. Cauza reală: <code>wc -w</code> numără diferit după locale, iar textul românesc e plin de diacritice și em-dash-uri. Cifra corectă era cea de pe mașina de producție, de la bun început.<br><br>
-    <strong>Lecția:</strong> și diagnosticul trebuie verificat, nu doar rezultatul. O explicație plauzibilă care nu a fost testată nu e o explicație.</p>
+    <strong>Lecția E51:</strong> și diagnosticul trebuie verificat, nu doar rezultatul. O explicație plauzibilă care nu a fost testată nu e o explicație.</p>
   </div>
 
   <div class="callout-green">
@@ -1002,10 +985,10 @@ done &lt; /tmp/lista</pre>
 
   <div class="callout-red">
     <div class="callout-label">GREȘELILE ACESTEI SESIUNI — ȘI LECȚIILE LOR</div>
-    <p><strong>Verificarea verifica altceva decât se publica.</strong> <code>verifica.sh</code> citea discul; push-ul trimite commit-urile. Demonstrat: „totul în regulă” pe un commit cu hreflang rupt, reparat doar pe disc. Lecția: garda cere arbore curat.<br><br>
-    <strong>Instrumentul de audit avea el însuși o gaură.</strong> Filtrul <code>'.git' in cale</code> excludea tot <code>norgedan.github.io</code> — numele conține „.git”. „0 linkuri rupte” era fals pentru hub și corpus3; cu filtrul reparat a apărut un 404 real. Lecția: și instrumentul de verificare se verifică — aici, prin numărul de linkuri care nu crescuse după adăugarea unuia.<br><br>
-    <strong>Regex fără graniță de cuvânt.</strong> „zece documente” găsit în „douăsprezece”, „tre” în „dintre”. Apoi invers: „tolv … dokumenter”, cu trei adjective între ele, nu era găsit deloc. Lecția: textul se desparte în cuvinte întregi și se caută într-un tabel exact.<br><br>
-    <strong>Copii din afara repo-ului.</strong> Ghidul atașat în discuție diferea de cel publicat. Lecția: se atașează din repo, nu din Downloads.</p>
+    <p><strong>Verificarea verifica altceva decât se publica.</strong> <code>verifica.sh</code> citea discul; push-ul trimite commit-urile. Demonstrat: „totul în regulă” pe un commit cu hreflang rupt, reparat doar pe disc. Lecția E52: garda cere arbore curat.<br><br>
+    <strong>Instrumentul de audit avea el însuși o gaură.</strong> Filtrul <code>'.git' in cale</code> excludea tot <code>norgedan.github.io</code> — numele conține „.git”. „0 linkuri rupte” era fals pentru hub și corpus3; cu filtrul reparat a apărut un 404 real. Lecția E50: și instrumentul de verificare se verifică — aici, prin numărul de linkuri care nu crescuse după adăugarea unuia.<br><br>
+    <strong>Regex fără graniță de cuvânt.</strong> „zece documente” găsit în „douăsprezece”, „tre” în „dintre”. Apoi invers: „tolv … dokumenter”, cu trei adjective între ele, nu era găsit deloc. Lecția E53: textul se desparte în cuvinte întregi și se caută într-un tabel exact.<br><br>
+    <strong>Copii din afara repo-ului.</strong> Ghidul atașat în discuție diferea de cel publicat. Lecția E47: se atașează din repo, nu din Downloads.</p>
   </div>
 
   <h3>1 octombrie 2026 — stratul de adevăr și Biblia de la București 1688</h3>
@@ -1019,10 +1002,10 @@ done &lt; /tmp/lista</pre>
 
   <div class="callout-red">
     <div class="callout-label">GREȘELILE ACESTEI SESIUNI — ȘI LECȚIILE LOR</div>
-    <p><strong>Detectorul căuta litere, nu cuvinte.</strong> „beviser” prindea „overbeviser”, „a dovedit” prindea „răbdarea dovedită”. Lecția (a doua oară, după regex-ul din 27 sept): tiparele se potrivesc pe cuvinte întregi.<br><br>
-    <strong>Mostra de test avea un punct orb.</strong> Paragrafele NO adăugate au schimbat totalul de cuvinte, iar mostra fără status nu putea vedea secțiunea [8]. Garda a prins-o pe mașina reală. Lecția: testul final se face pe site-ul întreg, nu pe o mostră.<br><br>
-    <strong>Corectura găsită pe bucăți.</strong> Citatele vechi au fost descoperite document cu document, pe măsură ce <code>retrase.txt</code> le prindea în pagini nevăzute. Lecția: când o problemă e sistematică, se cere tot site-ul de la început.<br><br>
-    <strong>O afirmație a mea, prea categorică.</strong> Despre traducerea automată și Google am spus mai mult decât arătau sursele; verificat, am corectat. Lecția: standardul se aplică și explicațiilor mele.<br><br>
+    <p><strong>Detectorul căuta litere, nu cuvinte.</strong> „beviser” prindea „overbeviser”, „a dovedit” prindea „răbdarea dovedită”. Lecția E53 (a doua oară, după regex-ul din 27 sept): tiparele se potrivesc pe cuvinte întregi.<br><br>
+    <strong>Mostra de test avea un punct orb.</strong> Paragrafele NO adăugate au schimbat totalul de cuvinte, iar mostra fără status nu putea vedea secțiunea [8]. Garda a prins-o pe mașina reală. Lecția E54: testul final se face pe site-ul întreg, nu pe o mostră.<br><br>
+    <strong>Corectura găsită pe bucăți.</strong> Citatele vechi au fost descoperite document cu document, pe măsură ce <code>retrase.txt</code> le prindea în pagini nevăzute. Lecția E55: când o problemă e sistematică, se cere tot site-ul de la început.<br><br>
+    <strong>O afirmație a mea, prea categorică.</strong> Despre traducerea automată și Google am spus mai mult decât arătau sursele; verificat, am corectat. Lecția E56: standardul se aplică și explicațiilor mele.<br><br>
     <strong>BSD:</strong> pe OpenBSD, <code>tar</code> ia lista de fișiere cu <code>-I fișier</code>, nu <code>-T</code>; <code>comm</code> lipsește din unele busybox (înlocuit cu awk). <strong>Terminal:</strong> comenzile lipite după o cerere de parolă se pierd — o comandă pe rând; textul vechi lipit din greșeală e respins de ksh, iar <code>git apply --check</code> a împiedicat o aplicare dublă.</p>
   </div>
 
@@ -1037,9 +1020,9 @@ done &lt; /tmp/lista</pre>
 
   <div class="callout-red">
     <div class="callout-label">GREȘELILE ACESTEI SESIUNI — ȘI LECȚIILE LOR</div>
-    <p><strong>Textul adăugat a mutat cifrele.</strong> pas49 a trecut corpus peste pragul de rotunjire (63.729 → ~64.000); garda a oprit push-ul la [8], cum trebuia. Lecția: un pas care adaugă text măsoară dinainte și aduce cifrele în același patch.<br><br>
-    <strong>Cursa dintre repo-uri, nevăzută o lună.</strong> Garda locală vedea toate clonele deodată; CI-ul fiecărui repo vedea frații așa cum erau pe GitHub în acel minut. Roșul de la pas47 și de la pas50–51 nu era o eroare de conținut, ci ordinea push-urilor. Lecția: o plasă care pică fără motiv real învață pe toată lumea să ignore roșul — de aceea s-a reparat, nu doar explicat.<br><br>
-    <strong>Am verificat și o suspiciune care s-a dovedit falsă.</strong> Mă temeam că „verifica” și „publica” pot vedea commit-uri diferite; codul sursă al <code>actions/checkout</code> arată că ambele iau commit-ul exact al push-ului. Lecția: și ipotezele mele trec prin verificare înainte să devină reparații.<br><br>
+    <p><strong>Textul adăugat a mutat cifrele.</strong> pas49 a trecut corpus peste pragul de rotunjire (63.729 → ~64.000); garda a oprit push-ul la [8], cum trebuia. Lecția E57: un pas care adaugă text măsoară dinainte și aduce cifrele în același patch.<br><br>
+    <strong>Cursa dintre repo-uri, nevăzută o lună.</strong> Garda locală vedea toate clonele deodată; CI-ul fiecărui repo vedea frații așa cum erau pe GitHub în acel minut. Roșul de la pas47 și de la pas50–51 nu era o eroare de conținut, ci ordinea push-urilor. Lecția E10: o plasă care pică fără motiv real învață pe toată lumea să ignore roșul — de aceea s-a reparat, nu doar explicat.<br><br>
+    <strong>Am verificat și o suspiciune care s-a dovedit falsă.</strong> Mă temeam că „verifica” și „publica” pot vedea commit-uri diferite; codul sursă al <code>actions/checkout</code> arată că ambele iau commit-ul exact al push-ului. Lecția E51: și ipotezele mele trec prin verificare înainte să devină reparații.<br><br>
     <strong>Terminal:</strong> o comandă combinată (<code>git apply … &amp;&amp; git add -A &amp;&amp; …</code>) a aplicat deja patch-ul; al doilea <code>git apply</code> a dat eroare tocmai pentru că modificarea era acolo. <code>git log -1</code> și <code>git status -sb</code> au confirmat starea înainte de a merge mai departe.</p>
   </div>
 
@@ -1048,15 +1031,15 @@ done &lt; /tmp/lista</pre>
   <div class="callout">
     <div class="callout-label">CE S-A FĂCUT</div>
     <p><strong>Documentele de continuitate și DOCUMENTARE.md la zi</strong> — zilele 2–18 octombrie, care nu fuseseră notate, reconstituite din status și context și marcate ca atare. <strong>[11]</strong> semnalează de acum, doar local, când DOCUMENTARE.md rămâne în urma pașilor din hub: garda nu poate scrie hotărârile, dar poate să nu le lase uitate.<br><br>
-    <strong>pas56</strong> — Doc VI NO complet: pericolele lipsă din cap. IV și paragraful „Svake institusjoner” din cap. V, cu cele 3 citate rămase. Traducând, am verificat o afirmație datată din RO — „AI Act … aplicat treptat până în 2027” — și era depășită: Regulamentul (UE) 2026/1744, publicat pe 24 iulie 2026, a amânat obligațiile pentru sistemele cu risc ridicat la 2 decembrie 2027 și 2 august 2028. Corectată în RO, tradusă corect în NO, marcată cu termen de reverificare. Lecția: o traducere e și o a doua verificare a originalului.<br><br>
+    <strong>pas56</strong> — Doc VI NO complet: pericolele lipsă din cap. IV și paragraful „Svake institusjoner” din cap. V, cu cele 3 citate rămase. Traducând, am verificat o afirmație datată din RO — „AI Act … aplicat treptat până în 2027” — și era depășită: Regulamentul (UE) 2026/1744, publicat pe 24 iulie 2026, a amânat obligațiile pentru sistemele cu risc ridicat la 2 decembrie 2027 și 2 august 2028. Corectată în RO, tradusă corect în NO, marcată cu termen de reverificare. Lecția E12: o traducere e și o a doua verificare a originalului.<br><br>
     <strong>pas55</strong> — ultimele vulnerabilități din audit: [7] și [8] pe text normalizat, [6] toate adresele, [9] pe 25 de tag-uri, la push pleacă doar HEAD-ul verificat, fragmentele acceptate pot fi legate de fișier. Măsurat întâi: nicio potrivire nouă la [7] și [8] — dar [9] mai larg a găsit un defect real, un <code>&lt;/em&gt;</code> rătăcit în titlul unui capitol din Firul Roșu A, RO și NO, nevăzut de nicio verificare. Scos; textul, cifrele și amprentele, neschimbate. Suita: toate testele din audit au trecut din DESCHIS în PICA.<br><br>
     <strong>pas54</strong> — amprentele afirmațiilor (<code>amprente.tsv</code>, 222 de marcaje): o afirmație verificată nu se mai poate schimba, muta sau pierde nevăzut. [14] mai strict: clasa după cuvânt, trimiterea stricată și blocul fără trimitere blochează, minim 4 cuvinte. Măsurat întâi pe site: verdictele au rămas identice — regulile noi nu ating niciun citat corect. Amprentele, identice cu mawk și cu one-true-awk.</p>
   </div>
 
   <div class="callout-red">
     <div class="callout-label">GREȘELILE ACESTEI SESIUNI — ȘI LECȚIILE LOR</div>
-    <p><strong>„Atașează din repo”</strong> — imposibil pe OpenBSD: Firefox e închis cu <code>unveil</code> și vede doar <code>~/Downloads</code>. Nu verificasem. Lecția: o regulă despre mașina ta se verifică pe mașina ta.<br><br>
-    <strong>Patch-ul vechi aplicat în locul celui nou.</strong> Firefox a salvat descărcarea nouă ca <code>…(1).patch</code>; comanda a luat fișierul vechi, iar amprenta afișată nu a fost comparată. Nu s-a stricat nimic — varianta veche era verificată — și s-a completat cu pas53b. Lecția: Downloads golit înainte de fiecare descărcare, iar amprenta se compară, nu doar se afișează.</p>
+    <p><strong>„Atașează din repo”</strong> — imposibil pe OpenBSD: Firefox e închis cu <code>unveil</code> și vede doar <code>~/Downloads</code>. Nu verificasem. Lecția E58: o regulă despre mașina ta se verifică pe mașina ta.<br><br>
+    <strong>Patch-ul vechi aplicat în locul celui nou.</strong> Firefox a salvat descărcarea nouă ca <code>…(1).patch</code>; comanda a luat fișierul vechi, iar amprenta afișată nu a fost comparată. Nu s-a stricat nimic — varianta veche era verificată — și s-a completat cu pas53b. Lecția E59: Downloads golit înainte de fiecare descărcare, iar amprenta se compară, nu doar se afișează.</p>
   </div>
 
   <h3>21 octombrie 2026 — documentul C complet în NO (pas57–pas62)</h3>
@@ -1069,8 +1052,8 @@ done &lt; /tmp/lista</pre>
 
   <div class="callout-red">
     <div class="callout-label">GREȘELILE ACESTEI SESIUNI — ȘI LECȚIILE LOR</div>
-    <p><strong>Două numerotări amestecate</strong> pentru aceleași capitole (pe poziții și din pagină), în status și context. Lecția: o singură numerotare — cea din pagină.<br><br>
-    <strong>Diagnostic tras înainte de citire:</strong> am crezut că reluarea din CI nu prinde push-ul; prima încercare arăta că o prinsese. Lecția: verifică și diagnosticul, nu doar rezultatul.<br><br>
+    <p><strong>Două numerotări amestecate</strong> pentru aceleași capitole (pe poziții și din pagină), în status și context. Lecția E60: o singură numerotare — cea din pagină.<br><br>
+    <strong>Diagnostic tras înainte de citire:</strong> am crezut că reluarea din CI nu prinde push-ul; prima încercare arăta că o prinsese. Lecția E51: verifică și diagnosticul, nu doar rezultatul.<br><br>
     <strong>Un commit sărit la copiere</strong> — garda a oprit push-ul ([11], modificări necomise). Plasa a funcționat.</p>
   </div>
 
@@ -1083,7 +1066,7 @@ done &lt; /tmp/lista</pre>
 
   <div class="callout-red">
     <div class="callout-label">CE A GĂSIT PAS63 ÎN SUITĂ</div>
-    <p><strong>T11 și T25 erau stricate din pas59.</strong> Căutau în <code>index.html</code> o cifră fixă din subsol (181 de mii); cifra s-a schimbat, mutația nu mai schimba nimic, iar testul raporta GREȘIT — dar suita nu mai fusese rulată din pas55, deci nu l-a văzut nimeni. Reparate cu un tipar general, plus o santinelă: o mutație care nu schimbă nimic face testul GREȘIT, cu motivul scris. Lecția: un verificator care nu găsește nimic de verificat trebuie să pice — și testele lui. Și suita se rulează după orice schimbare a verificării, nu doar când adăugăm teste.</p>
+    <p><strong>T11 și T25 erau stricate din pas59.</strong> Căutau în <code>index.html</code> o cifră fixă din subsol (181 de mii); cifra s-a schimbat, mutația nu mai schimba nimic, iar testul raporta GREȘIT — dar suita nu mai fusese rulată din pas55, deci nu l-a văzut nimeni. Reparate cu un tipar general, plus o santinelă: o mutație care nu schimbă nimic face testul GREȘIT, cu motivul scris. Lecția E01: un verificator care nu găsește nimic de verificat trebuie să pice — și testele lui. Și suita se rulează după orice schimbare a verificării, nu doar când adăugăm teste.</p>
   </div>
 
   <div class="callout">

@@ -1,0 +1,4 @@
+# pasi.tsv (pas269, P14) — fisa fiecarui pas: pasul mic fata de tabloul mare.  Se scrie cu pas.py; verificat de [25].
+# Coloane (TAB):  pas  punctele (tinta.tsv)  tabloul la inceput  tintele masurabile  de ce acum | amprentele contextului si ghidului
+#                 tabloul la sfarsit  ce a iesit  raul gasit (id-uri, sau „niciunul: ce s-a cautat”)  stare (DESCHIS, INCHIS)
+pas269	C112 C54 C56 C67 C1	nehotarate=5220 deschise=74 grave=20 incidente=8 necautate=111 fara_proba=25	deschise<74 grave<20 fara_proba<=25	Auditul din 31 dec.: garda pazea textele, nu structura; intai capul unghiului, apoi continutul | 745987603-19238 1637801641-128124	verificate=0 nehotarate=5220 deschise=73 grave=19 incidente=8 necautate=111 fara_proba=25	Cele 8 greseli de structura scapate sunt acum prinse; lectiile, intr-o singura casa; T11 pus; T10 oprit de doi cititori	C117 C118 C113 E61	INCHIS

@@ -1,0 +1,24 @@
+# cititori.tsv (pas269, P18) — cine a citit si cu ce model.  Verificat de [25] (pas.py) si de [26] (randuri.py).
+# Regula: din pas269, un rand hotarat are un DA de la un cititor cu ALT model decat cel care scrie („claude”), sau de la un om.
+# Limita: toate modelele de aici sunt facute de aceeasi firma (Anthropic) si pot gresi la fel (C112).
+# Coloane (TAB):  cititor  fel (model, om)  modelul  nota
+claude	model	claude-opus-5-6	cine scrie; modelul din 30 dec. 2026
+cititor-1	model	acelasi model cu Claude	25-28 dec. 2026; versiunea n-a fost scrisa atunci
+cititor-2	model	acelasi model cu Claude	25-28 dec. 2026; versiunea n-a fost scrisa atunci
+cititor-3	model	acelasi model cu Claude	25-28 dec. 2026; versiunea n-a fost scrisa atunci
+cititor-4	model	acelasi model cu Claude	25-28 dec. 2026; versiunea n-a fost scrisa atunci
+cititor-5	model	acelasi model cu Claude	25-28 dec. 2026; versiunea n-a fost scrisa atunci
+cititor-6	model	acelasi model cu Claude	25-28 dec. 2026; versiunea n-a fost scrisa atunci
+cititor-7	model	acelasi model cu Claude	25-28 dec. 2026; versiunea n-a fost scrisa atunci
+cititor-8	model	acelasi model cu Claude	25-28 dec. 2026; versiunea n-a fost scrisa atunci
+cititor-9	model	acelasi model cu Claude	25-28 dec. 2026; versiunea n-a fost scrisa atunci
+cititor-10	model	acelasi model cu Claude	25-28 dec. 2026; versiunea n-a fost scrisa atunci
+cititor-11	model	acelasi model cu Claude	25-28 dec. 2026; versiunea n-a fost scrisa atunci
+cititor-12	model	acelasi model cu Claude	25-28 dec. 2026; versiunea n-a fost scrisa atunci
+cititor-13	model	acelasi model cu Claude	25-28 dec. 2026; versiunea n-a fost scrisa atunci
+cititor-14	model	acelasi model cu Claude	25-28 dec. 2026; versiunea n-a fost scrisa atunci
+cititor-15	model	acelasi model cu Claude	25-28 dec. 2026; versiunea n-a fost scrisa atunci
+cititor-16	model	acelasi model cu Claude	25-28 dec. 2026; versiunea n-a fost scrisa atunci
+drumul-intors	model	acelasi model cu Claude	traducerea inapoi, 25-28 dec. 2026; versiunea n-a fost scrisa atunci
+cititor-17	model	claude-opus-5-6	de la pas269; acelasi model cu cel care scrie
+cititor-18	model	claude-sonnet-5-6	de la pas269; alt model decat cel care scrie; versiunea, cum si-o spune el, neconfruntata

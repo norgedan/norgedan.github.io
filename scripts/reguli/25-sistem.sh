@@ -229,7 +229,7 @@ else
       if ($3 == "masina" && $4 != "suita") { k = split($4, x, " "); for (i = 1; i <= k; i++) if (!(x[i] in loc)) print "reguli-vechi.tsv, „" $1 "”: " x[i] " nu e o sectiune a garzii" } }
     END { if (n != 86) print "reguli-vechi.tsv: " n + 0 " randuri in loc de 86 — o regula veche nu dispare in tacere" }' >> "$W/r25.l"
   # (2) un script sau statusul care spune „regula N” vorbeste despre regulile de azi; altfel scrie „regula veche N”
-  ( cd "$SCRIPT_DIR" && for f in *.sh *.awk *.py reguli/*.sh hooks/* ../status-proiect.html; do [ -f "$f" ] || continue
+  ( cd "$SCRIPT_DIR" && for f in *.sh *.awk *.py reguli/*.sh hooks/* ../status-proiect.html ../context-sesiune.html ../ghid-github-norgedan.html; do [ -f "$f" ] || continue
       awk -v F="$f" -v M="$(wc -l < "$W/r25.ctx" | tr -d ' ')" '
         { t = $0; if (t ~ /^regula [0-9]+$/ || t ~ /^(t|u) [TU][0-9]/) next   # chemarea unei reguli mutate; testele citeaza iesirea
           while (match(t, /([Rr]egul(a|ii|ile)|[Ll]ec[^ ]*i(a|ei|ile)) [0-9]+/)) {
@@ -306,6 +306,15 @@ if [ -s "$W/r25.tt" ]; then sort -u "$W/r25.tt" | while IFS= read -r l; do probl
 else read -r tn tf td ts ta tq tc gg gm gu < "$W/r25.tt.n"
   ok "tinta.tsv: $tn puncte in lista de control — FACUT $tf, DE_FACUT $td, SCRIS $ts, SE_APLICA $ta, DESCHIS $tq, ACCEPTAT $tc; deschise dupa gravitate: Grav $gg, Mediu $gm, Usor $gu; fiecare punct deschis are pasul si gravitatea lui, cifrele V sunt cifre"
 fi
+# pas269 (P14-P16, P18): fisa pasului, casa lectiilor si registrele structurii, care nu mai scad pe tacute (pas.py).
+# Auditul din 31 dec. 2026: 8 din 10 greseli puse in structura treceau.
+python3 -I -B "$SCRIPT_DIR/pas.py" --verifica > "$W/r25.pas" 2>&1
+if [ "$(tail -n 1 "$W/r25.pas")" = "  GATA" ]; then
+  sed '$d' "$W/r25.pas" | while IFS= read -r l; do
+    case "$l" in "  PROBLEMA "*) problema "${l#  PROBLEMA }" ;; "  OK       "*) ok "${l#  OK       }" ;; "  ATENTIE  "*) atentie "${l#  ATENTIE  }" ;; esac
+  done
+elif grep -q '^  PROBLEMA ' "$W/r25.pas"; then grep '^  PROBLEMA ' "$W/r25.pas" | while IFS= read -r l; do problema "${l#  PROBLEMA }"; done
+else problema "[25] pas.py nu a putut verifica structura: $(tail -n 1 "$W/r25.pas")"; fi
 # pas234b (B20, 10 dec.): status 3a e o fereastra spre tinta.tsv, nu o a doua lista: fiecare
 # punct din 3a (de la „<h2>3a.” pana la „<h2>3b.”) incepe cu id-ul lui, <li><strong>ID</strong>
 # sau <li><strong>ID, ID</strong>, iar fiecare id exista in tinta.tsv.  Gravitatea si ordinea

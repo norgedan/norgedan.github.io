@@ -2,3 +2,4 @@
 # Altceva decat termenul din afirmatii.tsv: acela spune cand trebuie cautat; aici, ca s-a cautat, unde si ce s-a gasit.
 # Se adauga un rand la fiecare cautare; randurile vechi raman.
 # Coloane (TAB):  id  data  rezultat (NESCHIMBAT, SCHIMBAT)  cine  unde s-a cautat
+frp-aur-guvernare	2026-12-31	NESCHIMBAT	claude	cautat daca AUR a intrat la guvernare: BURSA 21 oct., AGERPRES 17 sep. 2026

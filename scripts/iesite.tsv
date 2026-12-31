@@ -1,0 +1,3 @@
+# iesite.tsv (pas269, P16) — ce a iesit din registre, cu motiv.  Fara rand aici, un punct, o lectie, o intrebare,
+# un test sau un cititor disparut opreste push-ul ([25], pas.py).  Fiecare rand nou i se arata lui Bogdan (aplica.sh).
+# Coloane (TAB):  registru  id  pas  motiv (unde a ajuns sau de ce nu mai e)

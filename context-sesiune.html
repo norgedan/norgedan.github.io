@@ -37,7 +37,7 @@ footer{margin-top:3.5rem;padding-top:1.4rem;border-top:1px solid var(--border);c
 <div class="wrap">
 
 <h1>Context de sesiune</h1>
-<p class="sub">De lipit la începutul fiecărei discuții noi · proiectul Norgedan · regulile la zi după pas268, 30 decembrie 2026 (starea curentă: status-proiect.html)</p>
+<p class="sub">De lipit la începutul fiecărei discuții noi · proiectul Norgedan · regulile la zi după pas269, 31 decembrie 2026 (starea curentă: status-proiect.html)</p>
 
 <h2>Textul de copiat</h2>
 
@@ -45,6 +45,12 @@ footer{margin-top:3.5rem;padding-top:1.4rem;border-top:1px solid var(--border);c
   <p class="eticheta">Selectează tot blocul și copiază-l</p>
 <pre>Claude, continuăm proiectul Norgedan. Atașez ghidul, documentul de status
 și DOCUMENTARE.md. Restul detaliilor sunt în context-sesiune.html, sub acest bloc.
+
+CAPUL UNGHIULUI (Bogdan, 31 dec. 2026) — regulile 1, 7 și 8 stau deasupra tuturor:
+  Căutăm răul înainte să crească și alegem soluția cea mai potrivită, probată.
+  Ne verificăm permanent, la început și la sfârșit: pasul mic față de tabloul mare.
+La început: python3 -I -B /home/bogdan/norgedan.github.io/scripts/pas.py --tablou, apoi --inceput. La sfârșit: --sfarsit. Fără fișa închisă
+(scripts/pasi.tsv), garda [25] oprește push-ul. Lecțiile: scripts/lectii.tsv, singura lor casă.
 
 REGULILE — cele 12 (pas257, aprobate de Bogdan pe 25 dec. 2026; au luat locul celor 86):
  1. Adevărul întâi. Scriem adevărul complet, nu cel convenabil. Orice regulă care împiedică
@@ -64,9 +70,11 @@ REGULILE — cele 12 (pas257, aprobate de Bogdan pe 25 dec. 2026; au luat locul 
  6. Cititul. Un capitol e verificat după doi cititori independenți. Ei primesc și faptele
     din registru, caută ce s-a schimbat de la scriere și sunt măsurați cu greșeli puse
     dinadins.
- 7. Dovedit, nu declarat. Ce spunem că am verificat are ieșirea lipită. O verificare există
+ 7. Dovedit, nu declarat. Ne verificăm permanent, la început și la sfârșit: pasul mic față de
+    tabloul mare, structura cu ea însăși, conținutul cu el însuși și una cu cealaltă. Ce spunem că am verificat are ieșirea lipită. O verificare există
     doar dacă prinde greșeala pusă dinadins.
- 8. Greșeala ne învață. Orice greșeală primește fel, cauză și probă. A doua de același fel
+ 8. Greșeala ne învață. Căutăm răul înainte să crească și alegem soluția cea mai potrivită,
+    probată. Orice greșeală primește fel, cauză și probă. A doua de același fel
     cere o întrebare nouă la citit sau o verificare de mașină. Ce nu mai prinde nimic se
     propune la scos.
  9. Bogdan hotărăște. Nimic nu intră în textul site-ului fără aprobarea lui. Propunerile vin
@@ -84,15 +92,15 @@ o servesc. Garda [25] cere și invers: fiecare secțiune și fiecare script să 
 CUVINTELE NOASTRE: scripts/limba.tsv — etichetele, gravitatea, felurile de greșeli, aprobările, cu înțelesul
 lor. Registrele folosesc doar cuvintele de acolo; [25] le confruntă.
 REGULILE VECHI: scripts/reguli-vechi.tsv spune unde a mers fiecare din cele 86; textul lor întreg e în jurnal,
-reguli-86-text-2026-12-25.md. Un text vechi care spune „regula 39” se citește de acolo.
+reguli-86-text-2026-12-25.md. Un text vechi care spune „regula veche 39” se citește de acolo.
 „AUDIT CAP-COADĂ” (comanda scurtă a lui Bogdan) înseamnă: toate straturile (conținut, registre, scripturi,
 teste, reguli, mediul lui Claude și al lui Bogdan); greșeli puse dinadins, numărate cele care trec; ce
 declarăm față de ce măsurăm; standarde militare citite la sursă; vulnerabilitățile după gravitate, apoi
 soluții în cel mult patru pași; nimic nu se schimbă până la aprobare.
 UNDE STAU CELELALTE (o singură casă pentru fiecare):
 - Cine aplică fiecare regulă, ca date verificate de gardă ([25]): scripts/reguli-proiect.tsv
-  (pas215); tabelul de mai sus îl spune în cuvinte și se schimbă odată cu el.
-- Cifrele, pașii făcuți și ce urmează: status-proiect.html.
+  (pas215); coloana „aplica”.
+- Cifrele și ce urmează: status-proiect.html. Pașii făcuți: jurnalul, DOCUMENTARE §9; fișele lor: scripts/pasi.tsv.
 - Ce verifică garda, secțiune cu secțiune: ghid-github-norgedan.html, „Trei piese, o singură
   sursă”. Repo-urile: norgedan.github.io (hub) · corpus · corpus2 · opera · limba ·
   limba-ro-final, plus norgedan-jurnal (privat, DOCUMENTARE.md), toate în /home/bogdan.
@@ -106,17 +114,17 @@ UNDE STAU CELELALTE (o singură casă pentru fiecare):
 
 <ul>
   <li><code>status-proiect.html</code> — ce ESTE acum: repo-uri, tablou, punctele slabe (3a), pașii următori (3b), comenzile (https://norgedan.github.io/status-proiect.html); istoricul pașilor stă în jurnal (DOCUMENTARE §9, cu arhiva lui), din pas223</li>
-  <li><code>ghid-github-norgedan.html</code> — CUM și DE CE: proceduri, secțiunile gărzii (singura lor descriere), lecțiile BSD/POSIX (https://norgedan.github.io/ghid-github-norgedan.html)</li>
+  <li><code>ghid-github-norgedan.html</code> — CUM și DE CE: proceduri, secțiunile gărzii (singura lor descriere); lecțiile stau în <code>scripts/lectii.tsv</code> (https://norgedan.github.io/ghid-github-norgedan.html)</li>
   <li><code>DOCUMENTARE.md</code> — din repo-ul privat <code>norgedan-jurnal</code>; nu se publică nicăieri. Garda semnalează, doar local, când jurnalul rămâne în urma pașilor din hub. Din el (și din fișele atașate) își reface Claude copia jurnalului într-o discuție nouă. Până în pas227 se atașa și <code>amprenta-reguli.txt</code>, martorul regulilor; scos (B13): sigiliul acoperă tot ce acoperea el.</li>
-  <li>Rândurile cu arborii celor 7 repo-uri și starea sigiliului (comenzile de mai jos, lipite în discuție): Claude clonează singur cele 6 repo-uri publice de pe GitHub și compară arborele fiecăruia cu rândul tău — același arbore înseamnă exact aceleași fișiere (regula 22).</li>
-  <li>Textele Bibliei (<code>~/biblii/b1688.txt</code>, <code>~/biblii/Norsk-1930.json</code>) — numai dacă se lucrează pe citate. Biblia 1688 nu există în mediul lui Claude: o regulă nouă din [14] se confirmă pe mașina lui Bogdan, înainte de commit.</li>
+  <li>Rândurile cu arborii celor 7 repo-uri și starea sigiliului (comenzile de mai jos, lipite în discuție): Claude clonează singur cele 6 repo-uri publice de pe GitHub și compară arborele fiecăruia cu rândul tău — același arbore înseamnă exact aceleași fișiere (regula veche 22).</li>
+  <li>Textele Bibliei (<code>~/biblii/b1688.txt</code>, <code>~/biblii/Norsk-1930.json</code>) — numai dacă se lucrează pe citate. Biblia 1688 (PDF) se atașează doar atunci; o regulă nouă din [14] se confirmă și pe mașina lui Bogdan.</li>
 </ul>
 
 <div class="nota">
   <p class="eticheta">Cum se atașează pe OpenBSD</p>
-  <p>Firefox e închis cu <code>unveil</code>: din directorul tău vede doar <code>~/Downloads</code> și <code>/tmp</code>. De aceea atașamentele stau într-un singur folder din Downloads, golit întâi (regula 35; din 3 dec., pas220 — înainte, <code>/home/bogdan/atasamente</code>, pe care browserul nu-l vedea). Comenzile, una câte una:</p>
+  <p>Firefox e închis cu <code>unveil</code>: din directorul tău vede doar <code>~/Downloads</code> și <code>/tmp</code>. De aceea atașamentele stau într-un singur folder din Downloads, golit întâi (regula veche 35; din 3 dec., pas220 — înainte, <code>/home/bogdan/atasamente</code>, pe care browserul nu-l vedea). Comenzile, una câte una:</p>
 <pre class="cmd">sh /home/bogdan/norgedan.github.io/scripts/pornire.sh amenintari.md audit-coerenta-2026-12-07.md</pre>
-  <p>Din pas231, o singură comandă (regula 35): după <code>pornire.sh</code> vin numele fișierelor de lucru cerute (DOCUMENTARE.md vine mereu). Scriptul verifică întâi tot ce poate opri și abia apoi golește folderul, șterge copiile vechi ale proiectului din rădăcina Downloads, scrie <code>stare.txt</code> cu ora rulării și suma fiecărui fișier, copiază și compară. Se atașează fișierele din <code>Downloads/atasamente</code> și se lipește toată ieșirea; „PORNIRE OK” înseamnă: fetch reușit, pazitor 0, fiecare copie egală cu repo-ul. După atașare:</p>
+  <p>Din pas231, o singură comandă (regula veche 35): după <code>pornire.sh</code> vin numele fișierelor de lucru cerute (DOCUMENTARE.md vine mereu). Scriptul verifică întâi tot ce poate opri și abia apoi golește folderul, șterge copiile vechi ale proiectului din rădăcina Downloads, scrie <code>stare.txt</code> cu ora rulării și suma fiecărui fișier, copiază și compară. Se atașează fișierele din <code>Downloads/atasamente</code> și se lipește toată ieșirea; „PORNIRE OK” înseamnă: fetch reușit, pazitor 0, fiecare copie egală cu repo-ul. După atașare:</p>
 <pre class="cmd">rm -f /home/bogdan/Downloads/atasamente/*</pre>
   <p>Status și ghidul se pot da și ca link (sunt publice, cu noindex).</p>
 </div>
@@ -127,26 +135,26 @@ UNDE STAU CELELALTE (o singură casă pentru fiecare):
 <p>Descrierea fiecărei secțiuni stă într-un singur loc, ca să nu rămână în urmă în trei pagini: <a href="https://norgedan.github.io/ghid-github-norgedan.html">ghid-github-norgedan.html</a>, „Trei piese, o singură sursă” (pas126).</p>
 
 <h3>Comenzile</h3>
-<pre class="cmd">sh ~/norgedan.github.io/scripts/verifica-site.sh              # manual, fără rețea
-sh ~/norgedan.github.io/scripts/verifica-site.sh --github     # plus paginile GitHub
-sh ~/norgedan.github.io/scripts/verifica-site.sh --tablou     # doar tabloul
-sh ~/norgedan.github.io/scripts/verifica-site.sh --amprente   # după (re)verificarea unei afirmații
-sh ~/norgedan.github.io/scripts/verifica-site.sh --capitole   # după (re)verificarea unui capitol
-sh ~/norgedan.github.io/scripts/verifica-site.sh --surse      # citatele din surse.tsv recitite în pagina lor (rețea)
-sh ~/norgedan.github.io/scripts/teste-garda.sh                # suita completă (la fiecare pas, pe ksh la Bogdan)
-sh ~/norgedan.github.io/scripts/teste-garda.sh T85 T90        # doar testele numite
-sh ~/norgedan.github.io/scripts/legaturi.sh                  # legăturile, temele, cifrele RO-NO (L1–L10), lista completă
-sh ~/norgedan.github.io/scripts/legaturi.sh --scrie          # rescrie teme.html din subiecte.tsv (temele)
-sh ~/norgedan.github.io/scripts/dovezi.sh --scrie            # rescrie dovezi.html din registre (pas130)
-sh ~/norgedan.github.io/scripts/tablou.sh                    # tabloul: de făcut, actul însuși, subiectele vii/adormite, datoria (pas163)
-sh ~/norgedan.github.io/scripts/tablou.sh --proba            # verifică tabloul pe registre mici, cu rezultat știut
-sh ~/norgedan.github.io/scripts/verifica-site.sh --curatenie # sâmbăta: ce e de curățat — doar listează (pas132)
-sh ~/norgedan.github.io/scripts/verifica-site.sh --reguli    # după o schimbare VOITĂ în scripts/reguli/ sau lib.awk: amprentele din reguli.tsv (pas139; martorul din jurnal scos în pas227)
-sh ~/norgedan.github.io/scripts/pazitor.sh --instaleaza      # DOAR Bogdan, după ce a citit cu less paznicul schimbat de un patch (pas143); apoi --sigileaza
-sh ~/.norgedan/pazitor.sh --sigileaza                        # DOAR Bogdan, după un patch care atinge scripturile gărzii: arată ce s-a schimbat, cere „da”, rescrie sigiliul (pas141); fără el, push-ul e oprit
-sh ~/norgedan.github.io/scripts/verifica-site.sh --mostra    # sâmbăta: 4 dovezi citite doar de Claude, fără citat — le citește Bogdan (pas134)
-sh ~/norgedan.github.io/scripts/verifica-site.sh --mostra 4 --citat  # după: citatele lui Claude, ca să compari
-sh ~/norgedan.github.io/scripts/verifica-site.sh --confirma &lt;id&gt; '&lt;url&gt;'  # sursa susține: rândul lui Bogdan în surse.tsv + dovezi.html</pre>
+<pre class="cmd">sh /home/bogdan/norgedan.github.io/scripts/verifica-site.sh              # manual, fără rețea
+sh /home/bogdan/norgedan.github.io/scripts/verifica-site.sh --github     # plus paginile GitHub
+sh /home/bogdan/norgedan.github.io/scripts/verifica-site.sh --tablou     # doar tabloul
+sh /home/bogdan/norgedan.github.io/scripts/verifica-site.sh --amprente   # după (re)verificarea unei afirmații
+sh /home/bogdan/norgedan.github.io/scripts/verifica-site.sh --capitole   # după (re)verificarea unui capitol
+sh /home/bogdan/norgedan.github.io/scripts/verifica-site.sh --surse      # citatele din surse.tsv recitite în pagina lor (rețea)
+sh /home/bogdan/norgedan.github.io/scripts/teste-garda.sh                # suita completă (la fiecare pas, pe ksh la Bogdan)
+sh /home/bogdan/norgedan.github.io/scripts/teste-garda.sh T85 T90        # doar testele numite
+sh /home/bogdan/norgedan.github.io/scripts/legaturi.sh                  # legăturile, temele, cifrele RO-NO (L1–L10), lista completă
+sh /home/bogdan/norgedan.github.io/scripts/legaturi.sh --scrie          # rescrie teme.html din subiecte.tsv (temele)
+sh /home/bogdan/norgedan.github.io/scripts/dovezi.sh --scrie            # rescrie dovezi.html din registre (pas130)
+sh /home/bogdan/norgedan.github.io/scripts/tablou.sh                    # tabloul: de făcut, actul însuși, subiectele vii/adormite, datoria (pas163)
+sh /home/bogdan/norgedan.github.io/scripts/tablou.sh --proba            # verifică tabloul pe registre mici, cu rezultat știut
+sh /home/bogdan/norgedan.github.io/scripts/verifica-site.sh --curatenie # sâmbăta: ce e de curățat — doar listează (pas132)
+sh /home/bogdan/norgedan.github.io/scripts/verifica-site.sh --reguli    # după o schimbare VOITĂ în scripts/reguli/ sau lib.awk: amprentele din reguli.tsv (pas139; martorul din jurnal scos în pas227)
+sh /home/bogdan/norgedan.github.io/scripts/pazitor.sh --instaleaza      # DOAR Bogdan, după ce a citit cu less paznicul schimbat de un patch (pas143); apoi --sigileaza
+sh /home/bogdan/.norgedan/pazitor.sh --sigileaza                        # DOAR Bogdan, după un patch care atinge scripturile gărzii: arată ce s-a schimbat, cere „da”, rescrie sigiliul (pas141); fără el, push-ul e oprit
+sh /home/bogdan/norgedan.github.io/scripts/verifica-site.sh --mostra    # sâmbăta: 4 dovezi citite doar de Claude, fără citat — le citește Bogdan (pas134)
+sh /home/bogdan/norgedan.github.io/scripts/verifica-site.sh --mostra 4 --citat  # după: citatele lui Claude, ca să compari
+sh /home/bogdan/norgedan.github.io/scripts/verifica-site.sh --confirma &lt;id&gt; '&lt;url&gt;'  # sursa susține: rândul lui Bogdan în surse.tsv + dovezi.html</pre>
 <p>Verdictele suitei: <strong>PICA</strong> (trebuie să blocheze, din motivul corect), <strong>TRECE</strong>, <strong>SEMNAL</strong> (atenționarea trebuie să apară), <strong>TACE</strong>, <strong>ABSENT</strong>, <strong>DESCHIS</strong> (vulnerabilitate cunoscută — azi niciuna). Contra-proba: <code>VECHE=&lt;commit&gt; sh …/teste-garda.sh T…</code> — tot codul gărzii (<code>scripts/*.sh</code>, <code>*.awk</code>, <code>*.py</code>, <code>scripts/reguli/</code>) luat din acel commit, datele de azi; testele noi trebuie să iasă GREȘIT (pas235, C69: <code>SCRIPT=</code>, care schimba doar <code>verifica-site.sh</code>, a fost scos). Testele <code>--surse</code> sunt cele lente (așteaptă limitele de timp), mai ales pe <code>mksh</code>.</p>
 
 <h2>Istoria</h2>
@@ -156,76 +164,33 @@ sh ~/norgedan.github.io/scripts/verifica-site.sh --confirma &lt;id&gt; '&lt;url&
 <p>În <a href="https://norgedan.github.io/status-proiect.html">status-proiect.html</a>, „Pașii următori” — o singură casă pentru plan (pas126; aici rămăsese planul din 2 noiembrie, cu pas103–pas106, făcuți de mult).</p>
 
 <h2>Termene</h2>
-<ul>
-  <li><strong>Din 19 octombrie 2026</strong> (anunțul GitHub din rularea de pe 10 nov.; aici scria „până pe 19 noiembrie”): <code>ubuntu-latest</code> trece treptat la Ubuntu 26 în CI; pe 10 nov., verde. Dacă CI devine roșu fără altă cauză: diferență de mediu, se investighează.</li>
-  <li><strong>Termenele de reverificare</strong> din <code>afirmatii.tsv</code> (coloana „reverifica”): primele sunt 30 noiembrie 2026 (trump-dmitriev-2026), 1 decembrie 2026 (afganistan-opiu, iran-razboi-2026) și 15 decembrie 2026 (alegeri-sua-2026); [13] le semnalează singură când trec (pas126: aici scria „15 ianuarie 2027”, rămas în urmă).</li>
-  <li><strong>Săptămânal, din pas92:</strong> versiunile celor patru acțiuni din <code>verifica.yml</code>, cu <code>git ls-remote</code>.</li>
-  <li><strong>60 de zile fără activitate în hub:</strong> GitHub dezactivează rularea zilnică; reactivare: Actions → verifica-site → Enable workflow.</li>
-</ul>
+<p>Stau în registre, nu aici (pas269: lista de mână rămăsese în urmă): termenele afirmațiilor în <code>afirmatii.tsv</code>, căutarea lor în <code>cautari.tsv</code>, ale evenimentelor în <code>evenimente.tsv</code>; garda le semnalează singură ([13], [20]). Săptămânal: versiunile acțiunilor din <code>verifica.yml</code>, cu <code>git ls-remote</code>. La 60 de zile fără activitate în hub, GitHub oprește rularea zilnică: Actions → verifica-site → Enable workflow.</p>
 
 <h2>Rutina de sesiune</h2>
 
-<p><strong>La început:</strong> starea tuturor clonelor față de GitHub — fiecare linie trebuie să fie <code>## main...origin/main</code>; apoi jurnalul; apoi cheia în agent.</p>
-<pre class="cmd">for r in norgedan.github.io corpus corpus2 opera limba limba-ro-final; do git -C ~/$r fetch -q origin; echo "$r $(git -C ~/$r status -sb | head -1)"; done
-cd ~/norgedan-jurnal &amp;&amp; git fetch -q origin &amp;&amp; git status -sb | head -1
+<p><strong>La început:</strong> tabloul (<code>python3 -I -B /home/bogdan/norgedan.github.io/scripts/pas.py --tablou</code>), pe care Claude îl compară cu fișa pasului; starea tuturor clonelor față de GitHub — fiecare linie trebuie să fie <code>## main...origin/main</code>; apoi jurnalul; apoi cheia în agent.</p>
+<pre class="cmd">for r in norgedan.github.io corpus corpus2 opera limba limba-ro-final; do git -C /home/bogdan/$r fetch -q origin; echo "$r $(git -C /home/bogdan/$r status -sb | head -1)"; done
+cd /home/bogdan/norgedan-jurnal &amp;&amp; git fetch -q origin &amp;&amp; git status -sb | head -1
 ssh-add -t 8h /home/bogdan/.ssh/id_ed25519_github</pre>
 
 <p><strong>Cheia SSH:</strong> agentul ține cheia doar pentru terminalul (sesiunea) în care a fost adăugată. Dacă push-ul cere parola, <code>ssh-add -l</code> arată ce chei are agentul: cheia de GitHub e <code>SHA256:65tFH/…</code> („norgedan openbsd”), nu cealaltă. După un restart, se adaugă din nou.</p>
 
-<p><strong>Înainte de fiecare descărcare:</strong> Downloads golit de patch-urile vechi — altfel Firefox salvează <code>…(1).patch</code>, iar comanda ia fișierul vechi:</p>
-<pre class="cmd">rm /home/bogdan/Downloads/pas*.patch</pre>
+<p><strong>Înainte de fiecare descărcare:</strong> niciun patch vechi în Downloads (cele aplicate se șterg pe nume, la urmă, regula 12) — altfel Firefox salvează <code>…(1).patch</code>, iar comanda ia fișierul vechi. Amprenta oprește oricum un fișier greșit.</p>
 <p>Aplicarea, din pas102, cu un singur script (amprenta, arborele curat, <code>--check</code>, aplicarea, <code>--raw</code> comparat cu antetul patch-ului); commit-ul și push-ul rămân de mână:</p>
-<pre class="cmd">sh ~/norgedan.github.io/scripts/aplica.sh ~/norgedan.github.io /home/bogdan/Downloads/pasNN-hub.patch AMPRENTA</pre>
+<pre class="cmd">sh /home/bogdan/norgedan.github.io/scripts/aplica.sh /home/bogdan/norgedan.github.io /home/bogdan/Downloads/pasNN-hub.patch AMPRENTA</pre>
 
 <p><strong>La fiecare patch:</strong> amprenta <code>sha256</code> se <em>compară</em> cu cea din discuție. <code>git status --short</code> trebuie să fie gol înainte de <code>git apply</code>: dacă nu e, te oprești și spui (pe 29 oct, pas90 fusese deja aplicat; <code>--raw</code> identic a arătat că rezultatul era totuși corect — dar regula rămâne). <code>git apply</code> o singură dată. <code>git diff --cached --raw</code> comparat cu hash-urile din discuție înainte de commit: hash-urile sunt amprentele conținutului, deci identice înseamnă exact același text.</p>
 
 <p><strong>La push:</strong> verificarea rulează singură, local și apoi pe GitHub. Un pas pe mai multe repo-uri: întâi commit în toate, apoi push-urile unul după altul. Dacă push-ul e blocat, citește liniile <code>PROBLEMA</code> și repară cauza — nu ocoli garda.</p>
 
 <p><strong>Suita gărzii:</strong> completă la fiecare pas, pe ksh la Bogdan, înainte de push (hotărât de el pe 26 dec. 2026) — o plasă nefolosită se strică în tăcere. La un pas care atinge garda: testele noi, contra-proba și testele secțiunii atinse, pe ambele shell-uri (pas102).</p>
-<p><strong>La sfârșit:</strong> golește Downloads.</p>
+<p><strong>La sfârșit:</strong> fișa pasului închisă (<code>pas.py --sfarsit</code>, o face Claude) și patch-urile șterse, pe nume (regula 12).</p>
 
-<div class="alerta">
-  <p class="eticheta">Lecțiile — despre gardă și teste</p>
-  <ul>
-    <li>Un verificator care nu găsește nimic de verificat trebuie să pice, nu să tacă.</li>
-    <li>Un test care trece și pe varianta bună, și pe cea greșită e un test stricat: de aici contra-proba pe versiunea veche a gărzii, la fiecare test nou.</li>
-    <li>Tiparul pe care îl caută un test nu are voie să apară și în raportul curat (T60 căuta „caracter invizibil”, care apare și în rândul OK).</li>
-    <li>O mutație pe care santinela nu o vede (o schimbare doar în <code>.git</code>) face testul să pară stricat; un fișier-martor o face vizibilă (T93). Garda rulată în suită primește stdin din <code>/dev/null</code>, altfel la <code>--push</code> așteaptă la nesfârșit.</li>
-    <li>Un audit serios se face prin experiment: greșeala introdusă intenționat, garda rulată, apoi controlul — aceeași greșeală în forma obișnuită trebuie prinsă. Ce e doar citit în cod se spune ca atare, „netestat încă”.</li>
-    <li>O regulă mai strictă poate lovi date pe care nu le vezi: Biblia 1688 stă doar la Bogdan. O regulă nouă din [14] se confirmă acolo înainte de commit — iar dacă scapă, garda de la push o prinde.</li>
-    <li>O plasă nouă se fixează pe ce rula deja (pas92: aceleași versiuni, doar pe commit) — schimbarea de comportament e un pas separat.</li>
-    <li>Un mesaj de eroare bun numește cauza (cuvântul care nu se potrivește, ce scrie ediția), nu doar locul.</li>
-    <li>Pe OpenBSD contează numărul de procese: o buclă de <code>grep</code> pe tipar și pe pagină înseamnă minute.</li>
-    <li>O plasă care pică fără motiv real învață pe toată lumea să ignore roșul — se repară, nu doar se explică.</li>
-    <li>Regulile noi se măsoară întâi pe site, iar ieșirea gărzii vechi și a celei noi se compară pe site-ul curat (diff gol = nicio alarmă falsă).</li>
-  </ul>
-</div>
-
-<div class="alerta">
-  <p class="eticheta">Lecțiile — despre conținut și surse</p>
-  <ul>
-    <li>O traducere e și o a doua verificare a originalului: AI Act, Transnistria, încrederea interpersonală au fost găsite la traducere sau la verificarea dinaintea ei.</li>
-    <li>O afirmație poate fi exact opusul datelor: „România are una dintre cele mai scăzute încrederi interpersonale din UE” — Eurostat 2024 o pune pe primul loc.</li>
-    <li>Un text care apără adevărul despre o crimă nu poate micșora alta (Transnistria numită „fapt parțial adevărat”).</li>
-    <li>Cifrele fără sursă se înlocuiesc cu ce se știe, inclusiv cu incertitudinea („44 după sovietici, circa 3.000 după martori, fără consens”), nu cu altă cifră sigură.</li>
-    <li>O sursă cu surse anonime se atribuie („potrivit RBC, care a citat surse anonime”), nu se dă drept fapt.</li>
-    <li>Superlativele („cel mai”, „singurul”, „fără precedent”) sunt locul unde stau cele mai multe erori.</li>
-    <li>O eroare de traducere poate schimba sensul cu totul („silită” tradus „voldtatt”): NO se citește, nu doar se numără.</li>
-    <li>O traducere prinde o eroare când cealaltă limbă are altă convenție: engl. <em>trillion</em> = 10<sup>12</sup> = rom. „bilion”; „trilion” era greșit în RO și corect în NO („billion”), din aceeași sursă.</li>
-    <li>Înainte de a declara o cifră „fără sursă”, se caută în registre: pe 30 oct Claude a propus scoaterea cifrei CAS, deja verificată în pas75, fiindcă nu putea deschide pagina.</li>
-    <li>Un citat se citește cu fraza de după (pas135): Crick, „aproape un miracol”, adaugă îndată că asta nu înseamnă că viața n-ar fi putut apărea prin chimie obișnuită — fără fraza aceea, citatul spunea mai mult decât a spus el.</li>
-    <li>Un autor citat pentru un argument nu e aliatul concluziei noastre: se spune ce susține el (Goff respinge teismul tradițional), iar argumentul nostru se marchează „credem”.</li>
-    <li>Un citat „citit” printr-un instrument care rezumă pagina poate să nu existe (pas97, OCCRP): de aceea textul brut și confruntarea mecanică.</li>
-    <li>O corectură făcută într-un capitol nu ajunge singură în celelalte locuri unde apare același fapt (pas101, Ziobro): <code>--cauta</code> înainte de corectură.</li>
-    <li>Sursele mor: 3 din 9 pagini citite de Bogdan pe 2 nov. erau moarte. Ce e mort iese din registru; faptul se confirmă sau se infirmă pe altă cale (pas120).</li>
-    <li>Unealta crește mai ușor decât conținutul, pentru că e măsurabilă: din pas63 până în pas101, 15 pași doar pentru gardă și niciun text nou. De aceea, din pas102, garda a fost înghețată; în pas118 înghețarea a blocat o îmbunătățire (teme.html a rămas noindex, scriptul de legături separat), așa că din pas119 garda e versionată, iar contorul [structură]/[conținut] din jurnal păstrează avertismentul.</li>
-    <li>O regulă ocolită în loc să fie discutată e o vulnerabilitate a standardului (pas118): Claude a construit pe lângă „garda înghețată” fără să propună schimbarea ei.</li>
-    <li>O sursă care refuză descărcarea automată (403) se citește altfel, iar citatul ei rămâne „-” — niciodată copiat dintr-un rezumat.</li>
-  </ul>
-</div>
+<h2>Lecțiile</h2>
+<p>Stau într-o singură casă, <code>scripts/lectii.tsv</code> (pas269): fiecare cu proba ei sau cu „OM”, dacă n-o verifică nicio mașină. La început și la sfârșit le numără <code>scripts/pas.py</code>.</p>
 
 <footer>
-  Document intern · norgedan · actualizat 23 noiembrie 2026, după pas183 (pas184)
+  Document intern · norgedan · la zi: vezi antetul
 </footer>
 
 </div>

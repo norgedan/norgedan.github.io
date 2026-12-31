@@ -2,3 +2,7 @@
 # Se scrie cu randuri.py --verdict; randurile doar se adauga (Z2).  Un NU nu se sterge: textul se indreapta.
 # Limita: cititorii de pana acum sunt tot Claude, porniti separat, fara sa vada hotararea (C112).
 # Coloane (TAB):  rand (doc#nr)  ro  no (amprentele textelor)  verdict (DA, NU)  pas  cititor  motiv (- doar la DA)
+corpus3-4#cap7.NO	-	38b2efad26	DA	pas269	cititor-17	NO spune la fel ca RO în fiecare propoziție, caseta e susținută; observații: «skjult» e puțin mai tare decât «netransparentă»; «KAPITTELS» corect «KAPITLETS»; luna octombrie 2013 nu apare în citate, necontrazisă
+corpus3-4#cap7.NO	-	38b2efad26	DA	pas269	cititor-18	NO spune ca RO; caseta sustinuta. Obs.: titlul capitolului din RO lipseste in textul NO primit; „oktober 2013” nu apare in niciun citat; „KAPITTELS” probabil „KAPITTELETS”.
+corpus3-4#cap7.13	86838d2b9d	-	NU	pas269	cititor-17	PNL: dovada spune doar ca n-a angajat campanii pentru alt candidat; textul (T10) spunea „nu a sustinut niciodata”
+corpus3-4#cap7.13	86838d2b9d	-	NU	pas269	cititor-18	T10 pierde rezerva „ca partid” si largeste la „nu a sustinut niciodata alt candidat”

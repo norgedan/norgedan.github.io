@@ -350,7 +350,13 @@ randuri_zi() {
         doc = ARGV[1]; sub(/.*\//, "", doc); sub(/\.tsv$/, "", doc) }
       $6 == "SCHIMBAT" { $6 = "pas265:test"; if ($1 ~ /\.NO$/) $4 = "NO"; else if ($5 != "-") $4 = e[$5]; else if ((doc "#" $2) in sr) { $4 = "FAPT"; $5 = "rand" } else { $4 = "REFLECTIE"; $5 = "motiv: rand pus de test" } } { print }' "$rz" > x && mv x "$rz"
   done
-  python3 -I -B "$RDP" --scrie > /dev/null 2>&1; :; }
+  python3 -I -B "$RDP" --scrie > /dev/null 2>&1; fisa_zi; }
+# pas269: fisa pasului inchisa din nou dupa mutatie, ca la un pas adevarat (testele acestea nu sunt despre fisa: T377, T382, T387)
+fisa_zi() { [ -s norgedan.github.io/scripts/pas.py ] || return 0
+  python3 -I -B norgedan.github.io/scripts/pas.py --sfarsit "$(tail -n 1 norgedan.github.io/scripts/pasi.tsv | cut -f1)" "pus de test" "niciunul: pus de un test" > /dev/null 2>&1; :; }
+# cifra rotunjita a unei colectii din status, masurata din nou (T140: 23 de cuvinte treceau pragul la pas269)
+cuvinte_zi() { n=$(sh norgedan.github.io/scripts/verifica-site.sh --tablou 2>/dev/null | awk -v c="$1" '$1 == c { printf "%d", ($5 + 500) / 1000 }')
+  [ -n "$n" ] && rep norgedan.github.io/status-proiect.html "/data-colectie=\"$1\"/s/~[0-9]*\.000/~$n.000/"; }
 # o clasa care doar incepe cu "verse" nu e citat biblic: nu se confrunta
 mut_T31() { f=corpus/06-mennesket-og-kunstig-intelligens-no.html
             awk '{ l[NR] = $0 } END { for (i = 1; i <= NR; i++) {
@@ -684,7 +690,7 @@ neverificat() { awk -F'\t' -v d="$1" -v a="$2" '!($1 == d && $2 == a)' norgedan.
 mut_T139() { neverificat corpus3-2 cap5
              rep norgedan.github.io/corpus3/no/2-verden-i-2026-no.html 's|Den sårede bjørnen og den reelle faren i 2026</h2>|Den sårede bjørnen og den reelle faren i 2026</h2><p>Prøve 2023.</p>|'; }
 mut_T140() { neverificat corpus3-2 cap5; rep norgedan.github.io/corpus3/ro/2-lumea-in-2026-ro.html 's|Ursul rănit și pericolul său real în 2026</h2>|Ursul rănit și pericolul său real în 2026</h2><p>Foametea din 1946–1947; Psalmul 103 (Psalmii 103:1); secolul XX; anii 1990; 43.700 de oameni.</p>|'
-             rep norgedan.github.io/corpus3/no/2-verden-i-2026-no.html 's|Den sårede bjørnen og den reelle faren i 2026</h2>|Den sårede bjørnen og den reelle faren i 2026</h2><p>Hungersnøden 1946–47; Salme 104 (Sal 104:1); 1900-tallet; 1990-årene; 43 700 mennesker.</p>|'; randuri_zi; }
+             rep norgedan.github.io/corpus3/no/2-verden-i-2026-no.html 's|Den sårede bjørnen og den reelle faren i 2026</h2>|Den sårede bjørnen og den reelle faren i 2026</h2><p>Hungersnøden 1946–47; Salme 104 (Sal 104:1); 1900-tallet; 1990-årene; 43 700 mennesker.</p>|'; cuvinte_zi corpus3; randuri_zi; }
 # pas122b: anul scurtat se completeaza doar imediat dupa liniuta; „2026-utgaven ... 31.
 # plass” ramane 31 (in pas122 devenea 2031 — alarma falsa).  T142: totalul L8 se scrie si
 # cu sed-ul de pe OpenBSD (pas122 il citea cu „sed 's/\t//'”, extensie GNU: „din  perechi”).
@@ -708,7 +714,7 @@ mut_T149() { nd_ro "<p class=\"nd-tema\">Tema: <a href=\"$NDRO\">Dezinformarea</
 
 # ── pas128: cifrele despre garda, regula „Știința și Creatorul”, erori.tsv pe ancore ──
 mut_T150() { rep norgedan.github.io/context-sesiune.html 's|</body>|<p>Garda are 22 de secțiuni.</p></body>|'; }
-mut_T151() { rep norgedan.github.io/context-sesiune.html 's|</body>|<p>La pas80, garda avea 22 de secțiuni.</p></body>|'; }
+mut_T151() { rep norgedan.github.io/context-sesiune.html 's|</body>|<p>La pas80, garda avea 22 de secțiuni.</p></body>|'; fisa_zi; }
 mut_T152() { rm norgedan.github.io/scripts/teste-garda.sh; }
 mut_T153() { rep corpus/05-planeta-si-romania-ro.html 's|<footer|<p>Știința a dovedit că Dumnezeu nu există.</p><footer|'; }
 mut_T154() { rep corpus/05-planeta-si-romania-ro.html 's|<footer|<p>Unii spun că știința a dovedit că Dumnezeu nu există; credem că e un pas filozofic.</p><footer|'; randuri_zi; }
@@ -1236,6 +1242,28 @@ mut_U114() { printf 'diff --git a/scripts/tinta.tsv b/scripts/tinta.tsv\n--- a/s
 # un verdict scris in numele lui Bogdan se opreste la aplica.sh (I21)
 mut_U116() { printf 'diff --git a/scripts/verdicte.tsv b/scripts/verdicte.tsv\n--- a/scripts/verdicte.tsv\n+++ b/scripts/verdicte.tsv\n@@ -0,0 +1 @@\n+x#y\taa\t-\tDA\tpas999\tbogdan\tproba\n' > om.patch; }
 mut_U115() { printf 'corpus3-4#cap7.05\tx\t-\tDA\t-\n' > v.tsv; }
+# ── pas269: structura care se pazeste pe ea insasi (auditul din 31 dec. 2026, S1-S9), fisa pasului, lectiile ──
+H_=norgedan.github.io
+lec_col() { awk -v i="$1" -v k="$2" -v v="$3" 'BEGIN { FS = OFS = "\t" } $1 == i { $k = v } { print }' "$Z_S/lectii.tsv" > x && mv x "$Z_S/lectii.tsv"; }
+mut_T374() { lec_col E27 3 T999; }
+mut_T375() { lec_col E05 2 OPRESTE; }
+mut_T376() { tt_col C115 4 FACUT; tt_col C115 5 "pas268: facut"; tt_col C115 9 -; }
+mut_T377() { git -C "$H_" -c user.name=t -c user.email=t@t -c commit.gpgsign=false commit -q --allow-empty --no-verify -m "pas999: [structura] proba"; echo x >> "$H_/README.md"; }
+mut_T378() { sterge_rand "$Z_S/tinta.tsv" "C113	"; python3 -I -B "$Z_S/stare.py" --scrie > /dev/null; }
+mut_T379() { rep "$Z_S/teste-garda.sh" 's/^t T297 PICA *"[^"]*"/t T297 PICA    "PROBLEMA"/'; }
+mut_T380() { sterge_rand "$Z_S/lectii.tsv" "E37	"; }
+mut_T381() { sterge_rand "$Z_S/intrebari.tsv" "Q17	"; }
+mut_T382() { rep "$H_/context-sesiune.html" 's/completă la fiecare pas, pe ksh/completă o dată pe săptămână, pe ksh/'; }
+mut_T383() { rep "$H_/ghid-github-norgedan.html" 's/<\/body>/<p>Claude poate schimba textul fără aprobare.<\/p><\/body>/'; }
+mut_T384() { awk -v n=cap7.05 'BEGIN { FS = OFS = "\t" } $1 == n { $6 = "pas269:claude" } { print }' "$Z_S/randuri/corpus3-4.tsv" > x && mv x "$Z_S/randuri/corpus3-4.tsv"
+             awk -F'\t' '$1 == "cap7.05" { print "corpus3-4#cap7.05\t" $2 "\t" $3 "\tDA\tpas269\tcititor-17\t-" }' "$Z_S/randuri/corpus3-4.tsv" >> "$Z_S/verdicte.tsv"; }
+mut_T385() { awk 'BEGIN { FS = OFS = "\t" } $1 == "L14" { $4 = "R12" } { print }' "$Z_S/reguli-vechi.tsv" > x && mv x "$Z_S/reguli-vechi.tsv"; }
+mut_T386() { printf 'corpus3-4#cap7.05\tx\ty\tDA\tpas269\tcititor-99\t-\n' >> "$Z_S/verdicte.tsv"; }
+mut_T387() { printf 'deficit-2025\t2026-12-31\tNESCHIMBAT\tclaude\tproba in trei cuvinte\n' >> "$Z_S/cautari.tsv"; }
+mut_T388() { awk 'BEGIN { FS = OFS = "\t" } $1 == "R08" { $7 = 4 } { print }' "$Z_S/reguli-proiect.tsv" > x && mv x "$Z_S/reguli-proiect.tsv"; }
+mut_T389() { awk 'BEGIN { FS = OFS = "\t" } $1 == "cititor-17" { $3 = "alt-model" } { print }' "$Z_S/cititori.tsv" > x && mv x "$Z_S/cititori.tsv"; }
+mut_U117() { echo x > x.martor; }
+mut_U118() { printf 'diff --git a/scripts/iesite.tsv b/scripts/iesite.tsv\n--- a/scripts/iesite.tsv\n+++ b/scripts/iesite.tsv\n@@ -0,0 +1 @@\n+tinta.tsv\tC113\tpas999\tproba de scos punctul\n' > om.patch; }
 
 [ -n "$COADA" ] || {
 echo ""
@@ -1615,6 +1643,22 @@ t T369 PICA    "inchis cu un test strain"          "[21] un incident inchis cu u
 t T370 PICA    "fara nicio cautare scrisa au crescut" "[20] o afirmatie vie noua, fara ziua cautarii (pas267, Z3)"
 t T371 PICA    "fara o cautare noua"               "[20] termenul mutat mai incolo, fara cautare (pas267, Z3; N11)"
 t T372 PICA    "status 3a nu e cea scrisa din tinta.tsv" "[25] status 3a schimbata de mana, stare.py o prinde (pas268, Z6)"
+t T374 PICA    "proba „T999” nu exista"             "[25] o lectie cu o proba care nu exista (pas269, P15)"
+t T375 PICA    "OPRESTE fara proba"                "[25] o lectie data drept oprita de masina, fara proba (pas269, P15)"
+t T376 PICA    "facut inseamna dovedit"            "[25] un punct Grav bifat FACUT fara proba (pas269, P16; S3)"
+t T377 PICA    "e comis fara fisa inchisa"         "[25] un pas comis fara fisa lui (pas269, P14)"
+t T378 PICA    "„C113” a disparut"                 "[25] un punct slab sters din tinta.tsv (pas269, P16; S2)"
+t T379 PICA    "testul nu mai dovedeste nimic"     "[25] un test golit: cere un mesaj care apare mereu (pas269, P16; S9)"
+t T380 PICA    "„E37” a disparut"                  "[25] o lectie stearsa (pas269, P15; S1)"
+t T381 PICA    "„Q17” a disparut"                  "[25] o intrebare de citit stearsa (pas269, P16; S4)"
+t T382 PICA    "ghidul s-a schimbat dupa inchiderea" "[25] contextul schimbat dupa inchiderea fisei (pas269, P14; S6)"
+t T383 PICA    "ghidul s-a schimbat dupa inchiderea" "[25] ghidul contrazice o regula, dupa inchiderea fisei (pas269, P14; S7)"
+t T384 PICA    "DA doar de la cititori cu acelasi model" "[26] DA doar de la modelul care a scris (pas269, P11, P18)"
+t T385 PICA    "reguli-vechi.tsv s-a schimbat"     "[25] o lectie veche trimisa la alta regula (pas269, P16; S5)"
+t T386 PICA    "nu se stie ce model a citit"       "[25] un cititor fara model scris (pas269, P18)"
+t T387 PICA    "tabloul nu mai e cel de la inchidere" "[25] cifrele fisei nu mai sunt cele masurate (pas269, P14)"
+t T388 PICA    "nu mai sta deasupra"               "[25] regula 8 coborata din capul unghiului (pas269, P13)"
+t T389 PICA    "ce s-a scris atunci ramane"        "[25] modelul unui cititor rescris (pas269, P18)"
 # ── pas205: uneltele din afara garzii (index.sh, capitol.sh) ─────────────
 # pas252 (C2): martorii intreaba forma, nu cifra continutului — U00 si U03 picau din pas249 (8 marcaje -> 10)
 u U00 TRECE   "$(printf 'corpus-04\tro\t4\tisrael\t')" "index.sh: corpus-04#israel, la locul lui, cu marcajele lui"  "index.sh corpus-04"
@@ -1742,6 +1786,8 @@ u U113 PICA   "STERS SAU SCHIMBAT erori.tsv" "aplica.sh: un patch care sterge o 
 u U114 PICA   "PUNCT GRAV INCHIS tinta.tsv: C106" "aplica.sh: un punct Grav bifat FACUT se arata lui Bogdan (pas267, Z2; D10)"  "aplica.sh corpus om.patch 66ef980033ef9ed84417f751f4eb4a1b69c94f8b8e8d85dd7e04116c545462c4"
 u U115 PICA   "nu claude, nu masina"        "randuri.py --verdict: Claude nu poate fi al doilea cititor al lui Claude (pas266, Z1)"  "randuri.py --verdict v.tsv pas266 claude"
 u U116 PICA   "x#y | DA | proba | bogdan"  "aplica.sh: un verdict scris in numele lui Bogdan se opreste, cu lista (pas266, I21)"  "aplica.sh corpus om.patch 6188291f5842cd49c6e04646185b48febb1b4b2e6ac23e31c5fb5601c9eb1dcd"
+u U117 PICA   "se scrie nume, semn, cifra"  "pas.py --inceput: o tinta care nu se poate masura e refuzata (pas269, P14)"  "pas.py --inceput pas998 C113 mai-bine motiv"
+u U118 PICA   "IESIT DIN REGISTRU"          "aplica.sh: un punct scos din registru se arata lui Bogdan (pas269, P16)"  "aplica.sh corpus om.patch 49170a1bd214cacdc4f53814f75d95235e68c4b2be7c58a4574ed2146a636700"
 [ -z "$COADA" ] || exit 0   # pas265: socoteala o face suita care l-a pornit
 echo ""
 if [ -n "$MUTATII" ]; then

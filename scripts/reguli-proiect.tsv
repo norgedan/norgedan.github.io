@@ -17,9 +17,9 @@ R03	regula	Fapt sau judecata	G[13] G[16] U:marcaje.awk om	T153	vie	2	354150157-3
 R04	regula	Timpul	G[3] G[13] G[20] U:eveniment.sh U:schimbari.sh om	T332 T333	vie	2	1920095658-169
 R05	regula	Un fapt, un singur adevar	G[4] G[7] G[13] G[15] G[23] G[26] U:legaturi.sh U:harta.awk U:capitole.awk U:texte.sh U:subiect.sh U:index.sh om	T315	vie	3	948607832-162
 R06	regula	Cititul	G[18] G[19] G[26] U:citire.py U:fisa.py U:randuri.py U:textcap.awk U:risc.awk U:capitol.sh U:document.sh om	T338 T339	vie	2	3110276575-189
-R07	regula	Dovedit, nu declarat	G[1] G[2] G[5] G[6] G[8] G[9] G[12] G[17] G[25] U:verifica-site.sh U:teste-garda.sh U:mediu.sh U:dovezi.sh U:lib.sh U:lib.awk om	T313 T316	vie	1	3434059938-138
-R08	regula	Greseala ne invata	G[21] U:citire.py U:teste-garda.sh om	T307 T340	vie	4	80864407-206
+R07	regula	Dovedit, nu declarat	G[1] G[2] G[5] G[6] G[8] G[9] G[12] G[17] G[25] U:verifica-site.sh U:teste-garda.sh U:mediu.sh U:dovezi.sh U:lib.sh U:lib.awk U:pas.py om	T313 T316 T376 T377	vie	0	3538199353-303
+R08	regula	Greseala ne invata	G[21] U:citire.py U:teste-garda.sh U:pas.py om	T307 T340 T374 T375	vie	0	2974896088-293
 R09	regula	Bogdan hotaraste	G[13] G[26] U:aplica.sh om	U86	vie	1	1893131169-217
 R10	regula	Plasele	G[10] G[22] G[24] U:injectii.sh U:pazitor.sh U:hooks/pre-push U:aplica.sh om	T263	vie	1	2622920536-228
-R11	regula	Ordinea si memoria	G[11] G[25] U:pornire.sh U:sistem.sh U:stare.py om	U60	vie	4	1776312053-188
+R11	regula	Ordinea si memoria	G[11] G[25] U:pornire.sh U:sistem.sh U:stare.py om	U60 T377	vie	4	1776312053-188
 R12	regula	Livrarea	G[10] G[11] U:livrare.sh U:aplica.sh U:curatenie.sh om	U28 T357 U102 U107	vie	4	1289215890-155
