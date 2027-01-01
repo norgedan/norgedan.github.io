@@ -279,3 +279,37 @@ corpus3-1#cap4.09	888e12c11a	-	DA	pas274	cititor-18	Independența și nordul Dob
 corpus3-1#cap2.11	22ffdbdf11	-	DA	pas274	cititor-18	Dovezile susțin independența recunoscută, nordul Dobrogei și cedarea sudului Basarabiei; observație: tratatul lega recunoașterea de condiții, lucru absent din citatul dat și din rând.
 corpus3-1#cap2.35	988f9eb3b5	-	DA	pas274	cititor-18	Intervalul, temeiul din 1992 și lipsa consimțământului au dovadă; observație: cifra este o estimare fără autor și an în text, mai sigur cu «se estimează».
 corpus3-4#prag.00	20b1459950	bef17429fe	DA	pas274	cititor-18	Recordul interimatului este dovedit și RO cu NO corespund; observație: procentul AUR nu are dovadă în acest rând, iar «fungerende regjering» poate fi citit ambiguu.
+corpus3-1#cap2.09	f084862448	745648058d	DA	pas275	cititor-17	Titlu cu același sens în RO și NO; faptele lui sunt dovedite la cap2.10 și cap2.11, norvegiana e corectă.
+corpus3-1#cap2.10	f715b30f36	730742b122	DA	pas275	cititor-17	Pierderile de la Grivița și telegrama Marelui Duce sunt în dovezi; observație: NO zice øverstkommanderende (comandant suprem), RO doar comandantul rus, fără diferență de fapt.
+corpus3-1#cap2.11	22ffdbdf11	32bffc87bd	DA	pas275	cititor-17	Tratatul de la Berlin susține independența și Basarabia, sursa secundară Dobrogea; observație: recunoașterea era condiționată (art. 43-45), detaliu de fond nespus, dar necontrazis.
+corpus3-1#cap2.12	2265d67d26	c2c323c5d2	DA	pas275	cititor-17	Rezumat fidel al tratatului, RO și NO spun la fel; observație: compensația cu nordul Dobrogei e spusă la cap2.11, nu aici.
+corpus3-1#cap4.04	537f1bf6e6	-	DA	pas275	cititor-17	Neratificarea japoneză și nerecunoașterea de către Moscova sunt dovedite, iar NO din notă spune la fel; observație: tratatele de pace (Saint-Germain, Trianon, Neuilly) sunt fapt cunoscut, dar fără citat propriu aici.
+corpus3-1#cap4.02	cf16d8c249	-	DA	pas275	cititor-17	Judecată marcată cu „Credem”, nuanțată cu „de regulă”; NO spune același lucru, iar concluzia capitolului recunoaște eșecurile.
+corpus3-1#cap4.08	b90ef480c3	-	DA	pas275	cititor-17	Dovada susține pierderile grele de la Grivița, în a treia bătălie de la Plevna; lupta alături de Rusia este fapt bine cunoscut; NO la fel. Observație: independența e recunoscută abia în 1878, la Berlin.
+corpus3-1#cap4.11	0c4fe17554	-	DA	pas275	cititor-17	Judecată marcată cu „Credem”, sprijinită pe pierderea sudului Basarabiei; „høy pris” redă firesc „preț greu”.
+corpus3-1#cap4.13	d8c5ed8301	-	DA	pas275	cititor-17	Judecată marcată cu „Credem”; rezerva despre recunoașterea incompletă a Basarabiei este prezentă și susținută de notă; NO spune la fel.
+corpus3-1#cap4.06	12af3a1026	-	DA	pas275	cititor-17	Aderarea la NATO și UE e dovedită, judecata despre contrabalans spune „credem”, iar varianta NO din notă are același sens.
+corpus3-1#cap4.12	68c337b4b2	-	DA	pas275	cititor-17	Dovada arată unirea Basarabiei în aprilie 1918 și războiul civil rus; observație: revoluția și unirile din noiembrie-decembrie nu sunt în citat, dar sunt bine cunoscute și necontrazise.
+corpus3-1#cap4.NO	-	51d34bc5f5	DA	pas275	cititor-17	NO spune același lucru ca RO, cu aceleași cifre, date și rezerve; observații: „delvis selvstendighet” e mai puțin exact decât „delvis autonomi”, „til dels samtidig” e ușor diferit de „uneori simultan”, iar recunoașterea independenței vine în 1878, nu în 1877.
+corpus3-5#cap7.00	da7e09e261	ee5ddc718e	DA	pas275	cititor-17	Titlul RO și cel NO spun exact același lucru, fără superlativ sau absolut, iar norvegiana este corectă.
+corpus3-5#prag.00	be4205e024	104af4b3fc	DA	pas275	cititor-17	Același sens în RO și NO: 8 capitole enumerate în ambele, 2024–2025, septembrie 2026, judecata marcată „credem”/„vi mener”; mențiunea că textul NO e mai scurt e confirmată de notă. Observații: cuprinsul NO omite „de ce funcționează” (II), iar „den nye fronten” înseamnă „noul front”, nu chiar „noua frontieră” (mai exact „den nye grensen”); norvegiana e corectă.
+corpus3-5#cap6.00	9e53f7ee7b	5381a9cab3	DA	pas275	cititor-17	Titlurile spun același lucru: „nu ajunge” = „ikke er nok”, judecata e marcată „credem”/„vi mener”, iar norvegiana e corectă. Observație: nota nu aduce dovadă despre efectul prebunkingului, dar titlul nu exagerează și nu e contrazis.
+corpus3-1#cap2.09	f084862448	745648058d	DA	pas275	cititor-18	Titlu fără dovadă proprie; cesiunea sudului Basarabiei e dovedită la rândul cap2.11; RO și NO spun la fel.
+corpus3-1#cap2.10	f715b30f36	730742b122	DA	pas275	cititor-18	Grivița și telegrama Marelui Duce au dovadă; citatul nu arată conținutul telegramei, detaliu bine cunoscut și necontrazis.
+corpus3-1#cap2.11	22ffdbdf11	32bffc87bd	DA	pas275	cititor-18	Tratatul de la Berlin susține faptele; observație: recunoașterea era legată și de condiția din art. 44, nemenționată în text.
+corpus3-1#cap2.12	2265d67d26	c2c323c5d2	DA	pas275	cititor-18	Sinteză susținută de tratat, RO și NO concordă; Dobrogea primită în schimb apare la rândul precedent.
+corpus3-1#cap4.04	537f1bf6e6	-	DA	pas275	cititor-18	Recunoașterea, semnatarii, neintrarea în vigoare și refuzul Moscovei sunt susținute; fraza NO din notă corespunde.
+corpus3-1#cap4.02	cf16d8c249	-	DA	pas275	cititor-18	Judecată marcată cu «Credem», limitată prin «de regulă»; NO din context spune la fel.
+corpus3-1#cap4.08	b90ef480c3	-	DA	pas275	cititor-18	Plevna și pierderile grele sunt dovedite; alianța cu Rusia e fapt cunoscut, necontrazis, deși absentă din citate.
+corpus3-1#cap4.11	0c4fe17554	-	DA	pas275	cititor-18	Judecată marcată cu «Credem»; NO «Vi mener» spune exact același lucru.
+corpus3-1#cap4.13	d8c5ed8301	-	DA	pas275	cititor-18	Judecată marcată, cu rezerva despre Basarabia păstrată; RO și NO corespund.
+corpus3-1#cap4.06	12af3a1026	-	DA	pas275	cititor-18	Aderările sunt dovedite, iar judecata este marcată cu „credem”; citatul NATO nu numește România.
+corpus3-1#cap4.12	68c337b4b2	-	DA	pas275	cititor-18	Fapt de fond bine cunoscut; dovezile acoperă slab revoluția și doar unirea Basarabiei.
+corpus3-1#cap4.NO	-	51d34bc5f5	DA	pas275	cititor-18	RO și NO spun același lucru, judecățile sunt marcate; observație la atribuirea mărturiei din 1958.
+corpus3-5#cap7.00	da7e09e261	ee5ddc718e	DA	pas275	cititor-18	Titlu de capitol, fără afirmație de fapt; RO și NO coincid.
+corpus3-5#prag.00	be4205e024	104af4b3fc	DA	pas275	cititor-18	Conținut și cifre concordă; NO adaugă doar observația corectă că textul norvegian e mai scurt.
+corpus3-5#cap6.00	9e53f7ee7b	5381a9cab3	DA	pas275	cititor-18	Titlurile spun la fel, judecata e marcată prin credem și mener.
+corpus3-5#prag.00	02661bd669	fe137d5c2c	DA	pas275	cititor-17	Aceleași date în ambele limbi (8 capitole, 2024–2025, septembrie 2026), judecata despre cenzură e marcată „credem”/„vi mener”, iar nota despre textul NO mai scurt e confirmată. Observații: în cuprinsul NO lipsește „de ce funcționează” (cap. II); „den nye fronten” înseamnă „noul front”, nu chiar „noua frontieră”; majusculele din „Våpen, Psykologi, Forsvar” nu urmează norma norvegiană.
+corpus3-5#cap7.00	545e236186	ad63312a07	DA	pas275	cititor-17	Titlul spune exact același lucru în ambele limbi, fără cifre sau absoluturi; norvegiana este corectă.
+corpus3-5#prag.00	02661bd669	fe137d5c2c	DA	pas275	cititor-18	Titlurile, cifrele, anii și rezervele coincid; nota NO că textul e mai scurt e confirmată de notă.
+corpus3-5#cap7.00	545e236186	ad63312a07	DA	pas275	cititor-18	Titlul NO redă exact titlul românesc, în bokmål corect.

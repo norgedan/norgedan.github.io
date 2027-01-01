@@ -58,13 +58,13 @@ Toate servite sub https://norgedan.github.io/ · LICENSE CC BY 4.0, .gitignore, 
 <tr data-colectie="opera"><td>Voci care nu mor <code>opera</code></td><td>1</td><td>~6.000</td></tr>
 <tr data-colectie="limba"><td>Limba sfasiata <code>limba</code></td><td>1</td><td>~9.000</td></tr>
 <tr data-colectie="limba-ro-final"><td>Limba care nu vrea sa moara <code>limba-ro-final</code></td><td>1</td><td>~13.000</td></tr>
-<tr data-colectie="TOTAL"><td><strong>TOTAL</strong></td><td>19</td><td>~219.000</td></tr>
+<tr data-colectie="TOTAL"><td><strong>TOTAL</strong></td><td>19</td><td>~220.000</td></tr>
 </table>
 Cuvintele sunt rotunjite la mie; documentele sunt exacte. <code>scripts/verifica-site.sh</code> sectiunea [8] compara fiecare rand cu masuratoarea si blocheaza push-ul daca statusul ramane in urma.<br>
 Cifra exacta, la cuvant: <code>sh ~/norgedan.github.io/scripts/verifica-site.sh --tablou</code></div>
 
 <h2>1c. Starea conținutului — socotită de mașină</h2>
-<p id="stare-socotita">7.067 rânduri: 1.914 hotărâte (din ele 1.402 de mașină: titluri, afirmații marcate, versete, navigare), 5.153 nehotărâte. 197 capitole: 1 verificate rând cu rând, 51 după metoda veche, 145 neverificate. 318 de afirmații marcate.</p>
+<p id="stare-socotita">7.066 rânduri: 1.921 hotărâte (din ele 1.401 de mașină: titluri, afirmații marcate, versete, navigare), 5.145 nehotărâte. 197 capitole: 1 verificate rând cu rând, 51 după metoda veche, 145 neverificate. 318 de afirmații marcate.</p>
 <p>Scrisă de <code>scripts/randuri.py --scrie</code> din registrul rândurilor și verificată de garda [26]; nu se scrie de mână. „După metoda veche”: capitolul a fost declarat verificat înainte de pas252; devine „verificat rând cu rând” când fiecare propoziție a lui e hotărâtă. Pe capitole: <code>python3 -I -B scripts/randuri.py --stare</code></p>
 
 <h2>3a. Puncte deschise — scrise din scripts/tinta.tsv, dupa gravitate</h2>
@@ -132,7 +132,7 @@ Fiecare linie trebuie sa fie <code>## main...origin/main</code>, fara <code>[beh
 Textul de lipit e in <strong>context-sesiune.html</strong> (https://norgedan.github.io/context-sesiune.html); istoria sesiunilor: jurnalul (DOCUMENTARE §9 si arhiva lui). Se ataseaza: acest status + ghidul (https://norgedan.github.io/ghid-github-norgedan.html) + <strong>DOCUMENTARE.md</strong> din repo-ul privat <code>norgedan-jurnal</code> + randurile cu arborii repo-urilor (comenzile sunt in context-sesiune.html) + PDF-ul Bibliei 1688 daca se lucreaza pe texte.</div>
 
 <footer>
-<p style="margin-top:.3rem">Proiect: 19 documente · ~219.000 de cuvinte · 6 repo-uri · verificare automata la fiecare push, din oricare repo</p>
+<p style="margin-top:.3rem">Proiect: 19 documente · ~220.000 de cuvinte · 6 repo-uri · verificare automata la fiecare push, din oricare repo</p>
 <p style="margin-top:.3rem">Citate biblice RO: Biblia de la Bucuresti 1688 (blocurile de citat confruntate integral pe 1 oct; proza — in curs) · NO: Bibelen 1930, Det Norske Bibelselskap (aleasa pe 17 oct; toate blocurile de citat NO aliniate pe 18 oct si verificate automat de [14]; proza — in curs)</p>
 </footer>
 </div>

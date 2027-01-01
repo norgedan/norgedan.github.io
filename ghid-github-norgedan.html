@@ -226,6 +226,8 @@ footer a{color:var(--accent2);text-decoration:none;}
 <span class="cmd">cd ~/norgedan.github.io</span>
 <span class="cmd">git add fisier-modificat.html</span>
 <span class="cmd">git commit -m "Descriere scurtă a ce ai schimbat"</span>
+<span class="comment"># Cheia, o singură dată pe zi: parola nu mai e cerută la fiecare push (8 ore)</span>
+<span class="cmd">ssh-add -t 8h ~/.ssh/id_ed25519_github</span>
 <span class="cmd">git push origin main</span></pre>
 
 </section>

@@ -48,6 +48,11 @@ Limite, spuse: masina nu stie daca o fraza e adevarata sau daca NO are acelasi i
 text schimbat sa fie rehotarat, pe nume.  Paginile de prezentare nu sunt aici.
 scripts/randuri-iesite.tsv (pas254): cand un capitol ramane cu mai putine randuri, --scrie noteaza ce a iesit;
 fara motiv scris, opreste push-ul — un fapt nu dispare in tacere.
+scripts/scrieri.tsv (pas275, P36): indreptari de scriere aprobate de Bogdan, cuvant cu cuvant (KAPITTELS -> KAPITLETS).
+Un rand al carui text difera de cel din registru DOAR prin aceste cuvinte isi pastreaza starea: nehotarat ramane
+nehotarat, hotarat ramane hotarat.  Altfel, o litera redeschidea un capitol NO intreg si il impingea sa fie trecut
+„hotarat” fara sa fi fost citit.  Cuvantul vechi nu mai are voie in nicio pagina a limbii lui.  Limita: un rand din
+pas266 incoace cere oricum verdict pe textul nou; un cuvant cu alt inceput, cu cifre sau mai multe cuvinte nu trec.
 """
 import collections, hashlib, importlib.util, os, re, subprocess, sys
 sys.dont_write_bytecode = True
@@ -145,6 +150,42 @@ def scrie(cale, t):
 
 def scrie_registru(doc, rr):
     scrie(os.path.join(DIR, doc + '.tsv'), ANTET % doc + ''.join('\t'.join(x) + '\n' for x in rr))
+
+def scrieri():
+    """scrieri.tsv -> ({limba: [(vechi, nou)]}, probleme): doar un cuvant, doar litere, acelasi inceput, aprobat de om."""
+    d, rau = {'ro': [], 'no': []}, []
+    for c in F.tsv(os.path.join(AICI, 'scrieri.tsv'), 6):
+        lb, v, n, pas, motiv, cine = c
+        de = f'scrieri.tsv, „{v} -> {n}”'
+        if lb not in d:
+            rau.append(f'{de}: limba „{lb}” nu e ro sau no')
+        elif not (re.fullmatch(r'[^\W\d_]+', v) and re.fullmatch(r'[^\W\d_]+', n)):
+            rau.append(f'{de}: se scrie un singur cuvant, doar cu litere — altceva schimba textul, nu scrierea')
+        elif v == n or min(len(v), len(n)) < 5 or v[:3].lower() != n[:3].lower() or abs(len(v) - len(n)) > 2:
+            rau.append(f'{de}: nu e o indreptare de scriere (acelasi inceput, minim 5 litere, cel mult 2 in plus sau in minus)')
+        elif cine != 'bogdan':
+            rau.append(f'{de}: o indreptare de scriere o aproba Bogdan, nu „{cine}”')
+        elif not re.fullmatch(r'pas\d+', pas) or len(motiv.split()) < 3:
+            rau.append(f'{de}: lipsesc pasul sau motivul (minim 3 cuvinte)')
+        elif any(n == a or v == b for l in d.values() for a, b in l):
+            rau.append(f'{de}: cuvantul se intoarce la unul vechi — doua indreptari se contrazic')
+        else:
+            d[lb].append((v, n))
+    return d, rau
+
+def inapoi(t, perechi):
+    """Textul de dinaintea indreptarilor de scriere."""
+    for v, n in perechi:
+        t = re.sub(rf'\b{n}\b', v, t)
+    return t
+
+def dinainte(doc, n, text, sd):
+    """(amprenta RO, amprenta NO) inainte de indreptarile de scriere."""
+    if n == 'prag.00':
+        a, b = inceput(doc, 3), inceput(doc, 4)
+    else:
+        a, b = '-' if n.endswith('.NO') else text, NOTEXT.get((doc, n), '-')
+    return tuple('-' if not t or t == '-' else amp(inapoi(t, l)) for t, l in ((a, sd['ro']), (b, sd['no'])))
 
 def pornire():
     k, v = set(), set()
@@ -267,6 +308,7 @@ def citeste():
     for c in F.tsv(os.path.join(AICI, 'surse.tsv'), 6):
         citate[c[0]].append(c[5])
     vd = verdicte(); altii = alt_model(); textele = set(); nemarcate, marcate = [], []   # pas266: Z1, Z4
+    sd, l = scrieri(); rau += l   # pas275
     docs = documente()
     pe_disc = {f[:-4] for f in os.listdir(DIR) if f.endswith('.tsv')}
     for d in sorted(pe_disc - set(docs)):
@@ -289,6 +331,10 @@ def citeste():
                 marcate.append((marc, text))
             elif not n.endswith(('.NO', '.00')) and r.get(n, [''] * 4)[3] != 'VERSET':
                 nemarcate.append((doc, n, ro, text))
+            for lb, t in (('ro', inceput(doc, 3) if n == 'prag.00' else text), ('no', inceput(doc, 4) if n == 'prag.00' else NOTEXT.get((doc, n)) or '')):
+                for v, nou in sd[lb]:
+                    if re.search(rf'\b{v}\b', t):
+                        rau.append(f'{nume}: „{v}” e inca in pagina — scrieri.tsv spune „{nou}”')
             st = [0, 0] if cap == 'prag' else stari.setdefault((doc, cap), [0, 0])
             st[0] += 1
             if n not in r:
@@ -301,7 +347,7 @@ def citeste():
                 rau.append(f'{nume}: schimbat, inca nehotarat — ce e (fapt, estimare, interpretare...) si ce dovada are; --hotaraste: „{text[:70]}”'); continue
             if hot == '-':
                 nr['nehotarate'] += 1
-                if cheie(ro, no) not in k0:
+                if cheie(ro, no) not in k0 and cheie(*dinainte(doc, n, text, sd)) not in k0:
                     rau.append(f'{nume}: trecut nehotarat („-”), dar textul acesta nu era in pagina la pas252 — un text nou se hotaraste')
                 if fel != '-':
                     rau.append(f'{nume}: are fel ({fel}), dar nicio hotarare')
@@ -442,7 +488,10 @@ def verifica():
         print(f'  ATENTIE  {nr["nehotarate"]} randuri nehotarate, dinainte de pas252 (datoria; un text nou sau schimbat nu poate intra aici)')
 
 def la_zi():
-    sch = sco = 0
+    sch = sco = scr = 0
+    sd, l = scrieri()
+    if l:
+        raise F.Oprit(l[0])
     for doc in documente():
         cale = os.path.join(DIR, doc + '.tsv')
         if not os.path.exists(cale):
@@ -455,6 +504,12 @@ def la_zi():
             l = vechi[ro, no]
             # intai randul cu acelasi nume, apoi primul cu acelasi text (randurile de dupa o inserare se muta)
             v = next((c for c in l if c[0] == n), l[0] if l else None)
+            if not v:   # pas275 (P36): acelasi text, cu o indreptare de scriere aprobata — starea ramane
+                l = vechi[dinainte(doc, n, text, sd)]
+                v = next((c for c in l if c[0] == n), None)
+                if v:
+                    l.remove(v); nou.append([n, ro, no] + v[3:]); scr += 1
+                    print(f'  scriere:  {doc}#{n}  doar cuvinte din scrieri.tsv; starea ramane ({v[5]})'); continue
             if v:
                 l.remove(v); nou.append([n] + v[1:])
             else:
@@ -472,7 +527,7 @@ def la_zi():
             scrie_registru(doc, nou)
     rau, stari, nr = citeste()
     la_status(stari, nr, True)
-    print(f'  registrele la zi: {sch} randuri schimbate sau noi (de hotarat), {sco} iesite.  Citeste diferenta: git diff scripts/randuri')
+    print(f'  registrele la zi: {sch} randuri schimbate sau noi (de hotarat), {scr} doar cu scrierea indreptata, {sco} iesite.  Citeste diferenta: git diff scripts/randuri')
 
 def hotaraste(a):
     if len(a) not in (3, 4) or not re.fullmatch(r'pas\d+[a-z]?', a[-2]) or not re.fullmatch(r'[a-z]+', a[-1]) or a[-1] == 'masina':

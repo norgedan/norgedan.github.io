@@ -1278,6 +1278,13 @@ mut_T396() { rep $ZW '/cron:/d'; }
 mut_T397() { rep $ZW 's|^  pages: read.*|  pages: write|'; }
 mut_T398() { rep $ZW 's|\(actions/checkout@[0-9a-f]\{7\}\)[0-9a-f]* # v7.0.1|\1 # v7.0.1|'; }
 mut_T399() { rep norgedan.github.io/scripts/citire.py "s/print(f'{d}#{c}')/pass/"; }
+SCR=norgedan.github.io/scripts/scrieri.tsv
+mut_T400() { printf 'ro\tpierde\tpierdut\tpas275\tproba de schimbare a sensului\tclaude\n' >> $SCR; }
+mut_T401() { printf 'no\tUkraina\tRussland\tpas275\tproba de schimbare a sensului\tbogdan\n' >> $SCR; }
+mut_T402() { rep norgedan.github.io/corpus3/no/5-desinformasjon-no.html '1,/Estland/s/Estland/Estonia/'; }
+mut_T403() { rep norgedan.github.io/corpus3/no/5-desinformasjon-no.html 's/KAPITLETS KONKLUSJON/KAPITLETS KORTE KONKLUSJON/'; }
+mut_U123() { printf 'diff --git a/scripts/scrieri.tsv b/scripts/scrieri.tsv\n--- a/scripts/scrieri.tsv\n+++ b/scripts/scrieri.tsv\n@@ -0,0 +1 @@\n+ro\tpierde\tpierdut\tpas999\tproba de scriere schimbata\tbogdan\n' > om.patch; }
+mut_U124() { rep norgedan.github.io/scripts/mediu.sh 's/then z="NECITIT"/then z="la zi"/'; }
 mut_U121() { rep norgedan.github.io/scripts/pornire.sh 's/case "$rasp" in da) e_in_jurnal "$f" || continue ;;/case "$rasp" in da) ;;/'; }
 mut_U122() { rep norgedan.github.io/scripts/pornire.sh 's/ tot) ;; \*) break ;;/ tot) ;; *) ;;/'; }
 mut_U120() { printf '\n# pas272\n' >> "norgedan.github.io/scripts/reguli/reguli.tsv"; printf '\n# pas272\n' >> "norgedan.github.io/scripts/aplica.sh"; printf '\n# pas272\n' >> "norgedan.github.io/scripts/tinta.tsv"; }
@@ -1816,6 +1823,12 @@ t T396 PICA    "fara „schedule” cu o rulare pe zi" "[10] zilnic.yml fara pro
 t T397 PICA    "publica sau are drept de scriere" "[10] rularea zilnica primeste drept de scriere (pas274)"
 t T398 PICA    "zilnic.yml, randul"               "[10] actiune nefixata in zilnic.yml (pas274)"
 t T399 PICA    "doua masuri ale aceluiasi lucru"  "[26] numarul capitolelor neverificate, altul decat in [18] (pas274, P31)"
+t T400 PICA    "o aproba Bogdan, nu"              "[26] scrieri.tsv: o pereche neaprobata de Bogdan (pas275, P36)"
+t T401 PICA    "nu e o indreptare de scriere"     "[26] scrieri.tsv: o pereche care schimba sensul, nu scrierea (pas275, P36)"
+t T402 PICA    "e inca in pagina"                 "[26] un cuvant indreptat s-a intors in pagina (pas275, P36)"
+t T403 PICA    "nu mai e cel din registru"        "[26] un text schimbat in plus fata de cuvantul indreptat (pas275, P36)"
+u U123 PICA   "SCRIERE | pierde -> pierdut" "aplica.sh: o indreptare de scriere se arata lui Bogdan (pas275, P36)"  "aplica.sh corpus om.patch b5178b5ed171da261ef9f20d4e6e0ef3ab876f321d9eea901e9e8d6e131ee269"
+u U124 PICA    "verificari au picat"              "mediu.sh --retea: o actiune necitita trecuta drept la zi — proba proprie o prinde (pas275, P39)"  "mediu.sh --proba"
 u U121 PICA    "verificari au picat"              "pornire.sh: „da” sterge si un pdf care nu e in jurnal — proba proprie il prinde (pas274, P35)"  "pornire.sh --proba"
 u U122 PICA    "verificari au picat"              "pornire.sh: fara raspuns, sterge tot — proba proprie il prinde (pas274, P34)"  "pornire.sh --proba"
 u U120 TRECE  "  scripts/reguli/reguli.tsv" "livrare.sh: ce intra sub sigiliu, si reguli.tsv (pas272, P26)"  "livrare.sh norgedan.github.io iesire.patch"

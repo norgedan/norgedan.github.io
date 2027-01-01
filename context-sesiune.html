@@ -164,7 +164,7 @@ sh /home/bogdan/norgedan.github.io/scripts/verifica-site.sh --confirma &lt;id&gt
 <p>În <a href="https://norgedan.github.io/status-proiect.html">status-proiect.html</a>, „Pașii următori” — o singură casă pentru plan (pas126; aici rămăsese planul din 2 noiembrie, cu pas103–pas106, făcuți de mult).</p>
 
 <h2>Termene</h2>
-<p>Stau în registre, nu aici (pas269: lista de mână rămăsese în urmă): termenele afirmațiilor în <code>afirmatii.tsv</code>, căutarea lor în <code>cautari.tsv</code>, ale evenimentelor în <code>evenimente.tsv</code>; garda le semnalează singură ([13], [20]). Săptămânal: versiunile acțiunilor din <code>verifica.yml</code>, cu <code>git ls-remote</code>. La 60 de zile fără activitate în hub, GitHub oprește rularea zilnică: Actions → verifica-site → Enable workflow.</p>
+<p>Stau în registre, nu aici (pas269: lista de mână rămăsese în urmă): termenele afirmațiilor în <code>afirmatii.tsv</code>, căutarea lor în <code>cautari.tsv</code>, ale evenimentelor în <code>evenimente.tsv</code>; garda le semnalează singură ([13], [20]). La fiecare pornire: versiunile acțiunilor GitHub, cu <code>mediu.sh --retea</code> (pas275). La 60 de zile fără activitate în hub, GitHub oprește rularea zilnică: Actions → zilnic → Enable workflow.</p>
 
 <h2>Rutina de sesiune</h2>
 
@@ -176,7 +176,7 @@ ssh-add -t 8h /home/bogdan/.ssh/id_ed25519_github</pre>
 <p><strong>Cheia SSH:</strong> agentul ține cheia doar pentru terminalul (sesiunea) în care a fost adăugată. Dacă push-ul cere parola, <code>ssh-add -l</code> arată ce chei are agentul: cheia de GitHub e <code>SHA256:65tFH/…</code> („norgedan openbsd”), nu cealaltă. După un restart, se adaugă din nou.</p>
 
 <p><strong>Înainte de fiecare descărcare:</strong> niciun patch vechi în Downloads (cele aplicate se șterg pe nume, la urmă, regula 12) — altfel Firefox salvează <code>…(1).patch</code>, iar comanda ia fișierul vechi. Amprenta oprește oricum un fișier greșit.</p>
-<p>Aplicarea, din pas102, cu un singur script (amprenta, arborele curat, <code>--check</code>, aplicarea, <code>--raw</code> comparat cu antetul patch-ului); commit-ul și push-ul rămân de mână:</p>
+<p>Aplicarea, din pas102, cu un singur script (amprenta, arborele curat, <code>--check</code>, aplicarea, <code>--raw</code> comparat cu antetul patch-ului); commit-ul și push-ul rămân de mână, iar înaintea push-urilor se pune cheia în agent, o dată (<code>ssh-add -t 8h</code>, mai sus):</p>
 <pre class="cmd">sh /home/bogdan/norgedan.github.io/scripts/aplica.sh /home/bogdan/norgedan.github.io /home/bogdan/Downloads/pasNN-hub.patch AMPRENTA</pre>
 
 <p><strong>La fiecare patch:</strong> amprenta <code>sha256</code> se <em>compară</em> cu cea din discuție. <code>git status --short</code> trebuie să fie gol înainte de <code>git apply</code>: dacă nu e, te oprești și spui (pe 29 oct, pas90 fusese deja aplicat; <code>--raw</code> identic a arătat că rezultatul era totuși corect — dar regula rămâne). <code>git apply</code> o singură dată. <code>git diff --cached --raw</code> comparat cu hash-urile din discuție înainte de commit: hash-urile sunt amprentele conținutului, deci identice înseamnă exact același text.</p>

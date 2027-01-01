@@ -13,7 +13,10 @@
 #                                         (Norsk-1930.json, de la adresa din verifica.yml, ca in CI); apoi
 #                                         verificarea din nou — verdictul il da ea, nu repararea
 #   sh /home/bogdan/norgedan.github.io/scripts/mediu.sh --retea  (pas230) ce adrese raspund; fara verdict,
-#                                         doar la cerere (pe OpenBSD nu iese singur in retea)
+#                                         doar la cerere (pe OpenBSD nu iese singur in retea); din pas275
+#                                         (P39) si actiunile GitHub din workflow-uri: versiunea noastra langa
+#                                         ultima publicata („NOU”).  Claude il ruleaza la fiecare pornire;
+#                                         nu schimba nimic: o versiune noua se propune, se citeste, se fixeaza
 #   sh /home/bogdan/norgedan.github.io/scripts/mediu.sh --compara FISIER  (pas230) versiunile de aici
 #                                         langa cele din iesirea lipita de Bogdan (date de azi, nu
 #                                         o cifra scrisa in cod); fara verdict
@@ -110,6 +113,7 @@ if [ "$1" = "--proba" ]; then
   falsd obsd apt-get "echo \"apt-get \$*\" >> $P/jurnal"
   dir git; falsd git git 'case "$*" in *commit.gpgsign*) echo true ;; *gpg.format*) echo ssh ;; *) echo "git version 2.43.0" ;; esac'
   dir ret; falsd ret curl "case \"\$*\" in *http*) echo \"curl \$*\" >> $P/jurnal; printf 200 ;; *) echo 'curl 8.5.0' ;; esac"
+  falsd ret git 'case "$*" in *ls-remote*actions/checkout*) for t in v9.0.0 v99.0.9 v99.0.10 v99; do printf "aa\trefs/tags/%s\n" "$t"; done ;; *ls-remote*) exit 128 ;; *) echo "git version 2.43.0" ;; esac'
   dir c; fals c/awk 'echo "awk version 20240728"'; dir vid
   printf '%s\n' '== mediu.sh: mediul cu care lucram (regula 7)' \
     '  awk            /usr/bin/awk -> familia one-true-awk   (awk version 20250116 )' \
@@ -173,6 +177,8 @@ if [ "$1" = "--proba" ]; then
   caz_r "--repara pe OpenBSD: refuza, nu atinge nimic"        obsd --repara 2 "aici nu se schimba nimic" -
   caz_r "semnarea git: commit.gpgsign=true spus ca ATENTIE"   git  ""       0 "ATENTIE git semneaza singur" -
   caz_r "--retea: adresele de care depinde lucrul"            ret  --retea  0 "https://github.com" "curl *https://github.com;curl *https://raw.githubusercontent.com;"
+  caz_r "--retea: o versiune noua a unei actiuni e spusa (P39)" ret --retea  0 "NOU: v99.0.10" "curl *"
+  caz_r "--retea: o actiune care nu s-a putut citi nu e „la zi”" ret --retea 0 "NECITIT" "curl *"
   caz_r "fara --retea: nicio iesire in retea"                 ret  ""       0 "MEDIU OK" -
   caz_r "--compara: versiunea awk de aici langa a lui Bogdan" vid  "--compara $P/bogdan.txt" 0 \
     "awk        awk version 20240728                     awk version 20250116                     DIFERA" - "$P/c/awk"
@@ -217,6 +223,16 @@ if [ "$1" = "--retea" ] && [ $# -eq 1 ]; then
     fi
     printf '  %-34s %s\n' "$u" "$c"
   done
+  # pas275 (P39): pe 1 ian. 2027 checkout era la 6.1.0, desi 7.0.1 iesise; nu o spunea nimeni
+  echo "-- actiunile GitHub (workflow-uri): a noastra, ultima"
+  na=0
+  for x in $(cat "$MEDIU_HUB"/.github/workflows/*.yml 2>/dev/null | sed -n 's/^.*uses: *\([^@ ]*\)@[0-9a-f]* *# *\(v[0-9.]*\).*$/\1=\2/p' | sort -u); do
+    na=$((na + 1)); a=${x%%=*}; v=${x#*=}
+    u=$(git ls-remote --tags "https://github.com/$a" 2>/dev/null | sed -n 's/^.*refs\/tags\/\(v[0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\)$/\1/p' | sed 's/^v//' | sort -t. -k1,1n -k2,2n -k3,3n | tail -1)
+    if [ -z "$u" ]; then z="NECITIT"; elif [ "v$u" = "$v" ]; then z="la zi"; else z="NOU: v$u"; fi
+    printf '  %-34s %-10s %s\n' "$a" "$v" "$z"
+  done
+  [ "$na" -gt 0 ] || echo "  NICIO actiune citita din workflow-uri (santinela)"
   exit 0
 fi
 

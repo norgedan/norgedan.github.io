@@ -1,0 +1,5 @@
+# scrieri.tsv — indreptari de scriere (pas275, P36; regula in antetul lui randuri.py): un cuvant gresit scris -> cuvantul corect.
+# Un rand care difera doar prin aceste cuvinte isi pastreaza starea; cuvantul vechi nu mai are voie in pagini.
+# limba	vechi	nou	pas	motiv	aprobat
+no	KAPITTELS	KAPITLETS	pas275	genitivul articulat: kapitlets	bogdan
+no	Estonia	Estland	pas275	numele tarii in norvegiana	bogdan

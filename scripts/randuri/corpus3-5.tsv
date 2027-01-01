@@ -1,6 +1,6 @@
 # corpus3-5.tsv — registrul randurilor (scripts/randuri.py); se scrie doar cu --scrie si --hotaraste
 # nr	ro	no	fel	dovada	hotarat
-prag.00	6a25e57231	5f31b60688	REFLECTIE	motiv: subtitlul (D5) si nota despre NO (P24), aprobate de Bogdan	pas273:claude
+prag.00	02661bd669	fe137d5c2c	REFLECTIE	motiv: subtitlul (D5), nota despre NO (P24) si titlul cap. VII in cuprins, facut neutru dupa cititori (pas275)	pas275:claude
 cap1.00	feff8deb44	c8259a4d9a	TITLU	-	pas252:masina
 cap1.01	0bd521ade1	f4b697f6ba	-	-	-
 cap1.02	8642531041	43abd0b86f	-	-	-
@@ -97,7 +97,7 @@ cap3.24	69b0232006	-	-	-	-
 cap3.25	e6cb711731	-	-	-	-
 cap3.26	a0030c9f1a	-	-	-	-
 cap3.27	4d01d3353c	-	-	-	-
-cap3.NO	-	b969120b36	-	-	-
+cap3.NO	-	0fe7d6e17c	-	-	-
 cap4.00	17c9cc5827	6cd8b807d8	TITLU	-	pas252:masina
 cap4.01	b3f6164649	cf3c7a5902	-	-	-
 cap4.02	5675c64a63	e3c9b67467	-	-	-
@@ -150,8 +150,8 @@ cap5.24	363551114f	-	TITLU	-	pas252:masina
 cap5.25	6a943e1167	-	-	-	-
 cap5.26	9bd0485c9a	-	-	-	-
 cap5.27	cd8b408f70	-	-	-	-
-cap5.NO	-	4e579dbeb9	-	-	-
-cap6.00	07cc1c7910	e5d250b3c5	TITLU	-	pas252:masina
+cap5.NO	-	7ff7f0fb46	-	-	-
+cap6.00	9e53f7ee7b	5381a9cab3	TITLU	motiv: titlul capitolului, facut judecata marcata cu credem, dupa cititori (pas275)	pas275:claude
 cap6.01	405aa7ee9c	-	-	-	-
 cap6.02	cce24e2ca7	-	-	-	-
 cap6.03	1609a53f88	-	TITLU	-	pas252:masina
@@ -183,8 +183,8 @@ cap6.28	363551114f	-	TITLU	-	pas252:masina
 cap6.29	53713813c3	-	-	-	-
 cap6.30	8cd11c58ad	-	-	-	-
 cap6.31	2e005d0eb1	-	-	-	-
-cap6.NO	-	3170b31460	-	-	-
-cap7.00	6b0ae70533	f3df4ebc46	TITLU	motiv: Suedia scoasa din titlu, nu apare in capitol; aprobat de Bogdan pe 31 dec. 2026 (B8)	pas272:claude
+cap6.NO	-	afa1ed2822	-	-	-
+cap7.00	545e236186	ad63312a07	TITLU	motiv: titlul capitolului, facut neutru dupa cititori; sectiunea norvegiana ramane (pas275)	pas275:claude
 cap7.01	bf9564c7b9	-	-	-	-
 cap7.02	5330a00098	-	-	-	-
 cap7.03	b0a45cadd2	-	-	-	-
@@ -213,7 +213,7 @@ cap7.25	363551114f	-	TITLU	-	pas252:masina
 cap7.26	e7eced2491	-	-	-	-
 cap7.27	7ac9f4ad15	-	-	-	-
 cap7.28	ce234c35ba	-	-	-	-
-cap7.NO	-	a75142f533	-	-	-
+cap7.NO	-	28fa1c38b8	-	-	-
 cap8.00	31c6df9a0d	0e746ab68f	TITLU	-	pas252:masina
 cap8.01	5d375924e2	744565d25a	-	-	-
 cap8.02	294bf8823e	037fde798d	-	-	-
@@ -299,4 +299,4 @@ concluzie.22	3c54306887	-	NAVIGARE	-	pas253:masina
 concluzie.23	773a913d5d	-	-	-	-
 concluzie.24	8f4caa0c1f	-	-	-	-
 concluzie.25	fe3ad607fa	-	-	-	-
-concluzie.NO	-	be1cc44c47	-	-	-
+concluzie.NO	-	e45469ec83	-	-	-

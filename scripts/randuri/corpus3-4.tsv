@@ -100,7 +100,7 @@ cap3.15	96f21f51cf	-	-	-	-
 cap3.16	363551114f	-	TITLU	-	pas252:masina
 cap3.17	40c41a94f8	-	-	-	-
 cap3.18	1649ff71b4	-	-	-	-
-cap3.NO	-	a1c0845341	-	-	-
+cap3.NO	-	1161c6c698	-	-	-
 cap4.00	1dabca511f	936f8e3c38	TITLU	-	pas252:masina
 cap4.01	34c7a24d06	877d97bb15	-	-	-
 cap4.02	00f25551ad	07e04b325e	-	-	-
@@ -161,7 +161,7 @@ cap5.21	363551114f	-	TITLU	-	pas252:masina
 cap5.22	b21b06e0b5	-	INTERPRETARE	motiv: text aprobat de Bogdan pe 29 dec. 2026 (P2); judecata noastra, spusa cu „credem”	pas265:claude
 cap5.23	ae2e4639ac	-	-	-	-
 cap5.24	02ee410170	-	-	-	-
-cap5.NO	-	2d4dc5d064	NO	motiv: text aprobat de Bogdan pe 29 dec. 2026 (P2), citit langa RO; restul neschimbat	pas265:claude
+cap5.NO	-	75d063c4c1	NO	motiv: text aprobat de Bogdan pe 29 dec. 2026 (P2), citit langa RO; restul neschimbat	pas265:claude
 cap6.00	ac98031392	cc81398bd1	TITLU	-	pas252:masina
 cap6.01	cf81d24c25	ba46036161	-	-	-
 cap6.02	42e5df06d8	3969adb11a	ESTIMARE	criza-cost-imm	pas264:claude
@@ -223,7 +223,7 @@ cap8.10	ccd292e62f	-	-	-	-
 cap8.11	363551114f	-	TITLU	-	pas252:masina
 cap8.12	86449dddbf	-	-	-	-
 cap8.13	14105b6b5a	-	-	-	-
-cap8.NO	-	c8de5931c9	-	-	-
+cap8.NO	-	eb6a082082	-	-	-
 cap9.00	7d3bc6cf29	ef2dd0d117	TITLU	-	pas252:masina
 cap9.01	077584be11	c137592c77	-	-	-
 cap9.02	3215f15b9d	0ad8b9d485	-	-	-
@@ -276,7 +276,7 @@ cap10.29	99d0a89dd0	-	-	-	-
 cap10.30	3a5d84055f	-	-	-	-
 cap10.31	ed31353e83	-	-	-	-
 cap10.32	57aab0cf4c	-	-	-	-
-cap10.NO	-	9b5dbf76b3	-	-	-
+cap10.NO	-	d459f3abff	-	-	-
 concluzie.00	e3714c055b	536267ce2a	TITLU	-	pas252:masina
 concluzie.01	1b88c780cd	27c120aabd	-	-	-
 concluzie.02	9c62b5a058	e2c0932687	-	-	-

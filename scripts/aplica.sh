@@ -100,6 +100,7 @@ LC_ALL=C awk -F'\t' '
     if (f ~ /scripts\/randuri\/[^\/]*\.tsv$/ && n == 6 && c[6] ~ /:/ && c[6] !~ /:(claude|masina)$/) return c[2] "\t" c[3] "\t" c[4] "\t" c[6]
     if (f ~ /scripts\/verdicte\.tsv$/ && n == 7 && c[6] == "bogdan") return c[1] "\t" c[4] "\t" c[7] "\tbogdan"   # pas266
     if (f ~ /scripts\/efecte\.tsv$/ && n == 7 && c[6] == "aprobat") return c[1] "\t" c[2] "\t" c[3] "\taprobat"
+    if (f ~ /scripts\/scrieri\.tsv$/ && n == 6 && c[6] == "bogdan") return "SCRIERE\t" c[2] " -> " c[3] "\t" c[5] "\tbogdan"   # pas275
     if (f ~ /scripts\/iesite\.tsv$/ && n == 4) return "IESIT DIN REGISTRU\t" c[1] "\t" c[2] "\t" c[4]   # pas269
     if (f ~ /scripts\/cititori\.tsv$/ && n == 4 && c[2] == "om") return "CITITOR OM\t" c[1] "\t" c[3] "\t" c[4]
     if (f ~ /scripts\/idei\.tsv$/ && c[n] == "aprobat") return c[1] "\t" c[2] "\t-\taprobat"   # pas260: ideea unui capitol

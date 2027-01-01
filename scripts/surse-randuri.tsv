@@ -1,8 +1,12 @@
 # surse-randuri.tsv (pas252) — sursele randurilor hotarate FAPT sau ESTIMARE care nu sunt afirmatii marcate.
 # Il scrie doar randuri.py --hotaraste; verificat de [26].  Forma lui surse.tsv, 6 coloane (TAB):
 #   id  nivel  url  accesat  cine  citat        id = DOC#amprenta textului RO (vezi scripts/randuri/DOC.tsv)
+corpus3-1#12af3a1026	P	https://www.nato.int/cps/en/natohq/news_20926.htm	2027-01-01	claude	«formally became members of NATO by depositing their instruments of accession with the United States Government»
+corpus3-1#12af3a1026	P	https://european-union.europa.eu/principles-countries-history/eu-countries/romania_en	2027-01-01	claude	«EU Member State: since 1 January 2007»
 corpus3-1#1dec303715	S	https://resolve.cambridge.org/core/journals/nationalities-papers/article/kishinev-the-character-and-development-of-a-tsarist-frontier-town/4B56DFE6E6292F0137D70354AF8D054F	2027-01-01	claude	«At the Treaty of Bucharest in 1812, Russia annexed the eastern half of Moldavia»
 corpus3-1#1dec303715	S	https://ceeol.com/search/article-detail?id=723963	2027-01-01	claude	«knew and acknowledged that the majority of population from Bessarabia»
+corpus3-1#2265d67d26	P	https://sourcebooks.fordham.edu/mod/1878berlin.asp	2027-01-01	claude	«The High Contracting Parties recognize the independence of Romania»
+corpus3-1#2265d67d26	P	https://sourcebooks.fordham.edu/mod/1878berlin.asp	2027-01-01	claude	«The Principality of Romania restores to His Majesty the Emperor of Russia that portion of the Bessarabian territory»
 corpus3-1#22ffdbdf11	P	https://sourcebooks.fordham.edu/mod/1878berlin.asp	2027-01-01	claude	«The High Contracting Parties recognize the independence of Romania»
 corpus3-1#22ffdbdf11	P	https://sourcebooks.fordham.edu/mod/1878berlin.asp	2027-01-01	claude	«The Principality of Romania restores to His Majesty the Emperor of Russia that portion of the Bessarabian territory»
 corpus3-1#22ffdbdf11	S	https://dents.ktu.edu.tr/dosyalar/karendergi_39191.pdf	2027-01-01	claude	«Northern Dobruja lands to Romania for its aid in the war»
@@ -10,6 +14,9 @@ corpus3-1#29d92cf61e	P	https://avalon.law.yale.edu/20th_century/addsepro.asp	202
 corpus3-1#29d92cf61e	P	https://avalon.law.yale.edu/20th_century/addsepro.asp	2027-01-01	claude	«This protocol shall be treated by both parties as strictly secret»
 corpus3-1#41034cb395	S	https://www.digi24.ro/amphtml/fara-categorie/30-de-ani-de-la-revolutia-din-1989-metodele-prin-care-securitatea-raspandea-teroare-in-randul-romanilor-1234076	2027-01-01	claude	«Comunismul a fost impus românilor de ocupaţia sovietică dintre 1944 şi 1958»
 corpus3-1#41034cb395	S	https://www.rri.ro/en/features-and-reports/the-history-show/70-years-since-the-rigged-elections-of-1946-id129743.html	2027-01-01	claude	«On November 19th, 1946, Romania had its elections stolen in a massively rigged voting process»
+corpus3-1#537f1bf6e6	P	https://history.state.gov/historicaldocuments/frus1933v02/d479	2027-01-01	claude	«in securing formal treaty recognition by the principal European powers»
+corpus3-1#537f1bf6e6	S	https://aos.ro/wp-content/anale/IVol4Nr2Art.5.pdf	2027-01-01	claude	«The main cause has been the opposition of the Japanese Empire to ratify this act»
+corpus3-1#537f1bf6e6	S	https://dspace.chmnu.edu.ua/jspui/bitstream/123456789/2022/1/%d0%a1%d0%bd%d1%96%d0%b3%d0%b8%d1%80%20%d0%9c..pdf	2027-01-01	claude	«preserved the consisted position of the non-recognition of Bessarabia as a part of Romania»
 corpus3-1#5e882d42e1	S	https://resolve.cambridge.org/core/journals/nationalities-papers/article/kishinev-the-character-and-development-of-a-tsarist-frontier-town/4B56DFE6E6292F0137D70354AF8D054F	2027-01-01	claude	«At the Treaty of Bucharest in 1812, Russia annexed the eastern half of Moldavia»
 corpus3-1#5e882d42e1	S	https://www.diacronia.ro/indexing/details/A19931/pdf	2027-01-01	claude	«was annexed to Tsarist Russia»
 corpus3-1#5fa1c2fbfa	S	https://repository.utm.md/handle/5014/10930	2027-01-01	claude	«La 26 iunie 1940, la ora 22:00, Comisarul poporului pentru afaceri externe al URSS, V. Molotov, i-a prezentat ambasadorului României la Moscova, Gheorghe Davidescu, un ultimatum»
@@ -19,12 +26,8 @@ corpus3-1#5fa1c2fbfa	S	https://newsweek.ro/istorie/acum-86-de-ani-rusia-a-furat-
 corpus3-1#5fa1c2fbfa	P	https://avalon.law.yale.edu/20th_century/ns155.asp	2027-01-01	claude	«we can only advise the Rumanian Government to yield to the Soviet Government's demand»
 corpus3-1#5fa1c2fbfa	P	https://avalon.law.yale.edu/20th_century/addsepro.asp	2027-01-01	claude	«the boundary of their respective spheres of influence in Eastern Europe»
 corpus3-1#5fa1c2fbfa	P	https://avalon.law.yale.edu/20th_century/addsepro.asp	2027-01-01	claude	«This protocol shall be treated by both parties as strictly secret»
-corpus3-1#77ae6ab9e1	S	https://adevarul.ro/stiri-locale/suceava/batalia-de-la-plevna-lupta-decisiva-pentru-1732454.html	2027-01-01	claude	«i-a transmis printr-o telegramă arhiducele Nicolae domnitorului Carol»
-corpus3-1#77ae6ab9e1	S	https://journals.unibuc.ro/index.php/sofc/article/view/1104/1236	2027-01-01	claude	«which demanded a heavy blood sacrifice from Romanian»
-corpus3-1#77ae6ab9e1	S	https://journals.unibuc.ro/index.php/sofc/article/view/1104/1236	2027-01-01	claude	«As a large-scale confrontation decisive for the outcome of the war»
-corpus3-1#77ae6ab9e1	P	https://sourcebooks.fordham.edu/mod/1878berlin.asp	2027-01-01	claude	«The High Contracting Parties recognize the independence of Romania»
-corpus3-1#77ae6ab9e1	P	https://sourcebooks.fordham.edu/mod/1878berlin.asp	2027-01-01	claude	«The Principality of Romania restores to His Majesty the Emperor of Russia that portion of the Bessarabian territory»
-corpus3-1#77ae6ab9e1	S	https://dents.ktu.edu.tr/dosyalar/karendergi_39191.pdf	2027-01-01	claude	«Northern Dobruja lands to Romania for its aid in the war»
+corpus3-1#68c337b4b2	P	https://history.state.gov/historicaldocuments/frus1918Russiav02/d616	2027-01-01	claude	«for their betrayal of Russia at Brest Litovsk, for civil war»
+corpus3-1#68c337b4b2	P	https://history.state.gov/historicaldocuments/frus1918Russiav02/ch5subch1	2027-01-01	claude	«Union of Bessarabia with Rumania, April 9, 1918»
 corpus3-1#7e9113dab9	S	https://www.ohioacademyofhistory.org/wp-content/uploads/2013/04/Boia.pdf	2027-01-01	claude	«as late as the summer of 1958, 14 years after their entrance»
 corpus3-1#7e9113dab9	S	https://www.digi24.ro/amphtml/fara-categorie/30-de-ani-de-la-revolutia-din-1989-metodele-prin-care-securitatea-raspandea-teroare-in-randul-romanilor-1234076	2027-01-01	claude	«Comunismul a fost impus românilor de ocupaţia sovietică dintre 1944 şi 1958»
 corpus3-1#81f31fb8d0	S	https://www.wilsoncenter.org/sites/default/files/media/documents/publication/OP%20%2011.pdf	2027-01-01	claude	«a total of sixteen Sovroms were established»
@@ -48,6 +51,9 @@ corpus3-1#9ec3506566	S	https://adevarul.ro/stil-de-viata/magazin/metodele-horror
 corpus3-1#9ec3506566	S	https://wilsoncenter.org/article/inside-the-securitate-archives	2027-01-01	claude	«as a Soviet-style secret political police»
 corpus3-1#b2f424f452	S	https://evz.ro/hrusciov-retraga-armata-rosie.html	2027-01-01	claude	«Acordul de repatriere a militarilor sovietici staţionaţi în România a fost semnat la 24 mai 1958»
 corpus3-1#b2f424f452	S	https://www.ohioacademyofhistory.org/wp-content/uploads/2013/04/Boia.pdf	2027-01-01	claude	«On 25 July 1958, the last of the 35,000 Soviet troops left Romania»
+corpus3-1#b90ef480c3	S	https://journals.unibuc.ro/index.php/sofc/article/view/1104/1236	2027-01-01	claude	«the battle for the capture of the Grivitsa redoubts, which demanded a heavy blood sacrifice from Romanian»
+corpus3-1#b90ef480c3	S	https://journals.unibuc.ro/index.php/sofc/article/view/1104/1236	2027-01-01	claude	«a key moment of the Third Battle of Plevna (August 30/September 11, 1877)»
+corpus3-1#b90ef480c3	P	https://sourcebooks.fordham.edu/mod/1878berlin.asp	2027-01-01	claude	«The High Contracting Parties recognize the independence of Romania»
 corpus3-1#c01272609e	S	https://evz.ro/moartea-erou-doua-razboaie-mondiale.html	2027-01-01	claude	«a murit în penitenciarul de la Râmnicul Sărat, la 5 februarie 1963, exact la 10 ani după Iuliu Maniu»
 corpus3-1#c01272609e	S	https://www.rri.ro/en?p=131592	2027-01-01	claude	«He later died because of the detention conditions»
 corpus3-1#eaa045c2c7	P	https://ks.echr.coe.int/documents/d/echr-ks/clin_july_2004_eng	2027-01-01	claude	«A further agreement providing for the withdrawal of Russian troops was signed in 1994 but was never ratified by the Russian Federation»
@@ -55,6 +61,8 @@ corpus3-1#eaa045c2c7	P	https://ks.echr.coe.int/documents/d/echr-ks/clin_july_200
 corpus3-1#eaa045c2c7	P	https://documents.un.org/doc/undoc/ltd/n18/181/38/pdf/n1818138.pdf	2027-01-01	claude	«without its consent, violates its sovereignty and territorial integrity»
 corpus3-1#eaa045c2c7	S	https://sceeus.se/en/publications/transnistrias-reintegration-with-moldova-glass-half-full-or-half-empty/	2027-01-01	claude	«between 1,200 and 1,500 men»
 corpus3-1#eaa045c2c7	S	https://carnegieendowment.org/research/2022/08/transdniestria-moldova-and-russias-war-in-ukraine	2027-01-01	claude	«The presence of Russian peacekeepers is authorized under the cease-fire agreement of 1992.»
+corpus3-1#f715b30f36	S	https://journals.unibuc.ro/index.php/sofc/article/view/1104/1236	2027-01-01	claude	«the battle for the capture of the Grivitsa redoubts, which demanded a heavy blood sacrifice from Romanian»
+corpus3-1#f715b30f36	S	https://adevarul.ro/stiri-locale/suceava/batalia-de-la-plevna-lupta-decisiva-pentru-1732454.html	2027-01-01	claude	«i-a transmis printr-o telegramă arhiducele Nicolae domnitorului Carol»
 corpus3-2#052bfb40f0	P	https://www.hrw.org/news/2024/07/17/october-7-crimes-against-humanity-war-crimes-hamas-led-groups	2026-12-19	claude	«Hamas-led armed groups committed numerous war crimes and crimes against humanity against civilians during the October 7 assault on southern Israel»
 corpus3-2#0b41028676	P	https://reports.weforum.org/docs/WEF_Global_Risks_Report_2026.pdf	2026-12-19	claude	«We find that 50% of leaders and experts surveyed anticipate either a turbulent or stormy outlook over the next two years, growing to 57% over the next 10 years with only 1% anticipating a calm outlook across each time horizon.»
 corpus3-2#0b41028676	P	https://reports.weforum.org/docs/WEF_Global_Risks_Report_2026.pdf	2026-12-19	claude	«Geoeconomic confrontation has emerged as the most severe risk over the next two years»
