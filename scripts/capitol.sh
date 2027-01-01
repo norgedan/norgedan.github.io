@@ -110,6 +110,7 @@ ultima() {  # ultima <repo> <cale> <ancora> <eticheta>
   done < "$U/log"
   echo "neschimbat in istoria git a fisierului"
 }
+python3 -I -B "$SCRIPT_DIR/citire.py" --cititi > "$W/cititi" || { echo "capitol.sh: citire.py --cititi n-a raspuns — oprit" >&2; exit 2; }
 { printf 'RO\t%s\n' "$(ultima "$REPO" "$CRO" "$ANC" ro)"
   [ -n "$NANC" ] && printf 'NO\t%s\n' "$(ultima "$REPO" "$CNO" "$NANC" no)"
   [ -n "$(git -C "$RADACINA/$REPO" status --porcelain -- "$CRO" "$CNO")" ] && printf 'NECOMIS\t-\n'
@@ -117,7 +118,7 @@ ultima() {  # ultima <repo> <cale> <ancora> <eticheta>
 
 awk -F'\t' -v doc="$DOC" -v anc="$ANC" -v rpos="$RPOS" -v npos="$NPOS" \
     -v AF="$SCRIPT_DIR/afirmatii.tsv" -v SR="$SCRIPT_DIR/surse.tsv" -v AS="$SCRIPT_DIR/afirmatii-subiecte.tsv" \
-    -v CV="$SCRIPT_DIR/capitole-verificate.tsv" -v CS="$SCRIPT_DIR/capitole-subiecte.tsv" \
+    -v CV="$SCRIPT_DIR/capitole-verificate.tsv" -v CD="$W/cititi" -v CS="$SCRIPT_DIR/capitole-subiecte.tsv" \
     -v SB="$SCRIPT_DIR/subiecte.tsv" -v FF="$W/f" -v CA="$W/capall" -v LK="$W/lnk" -v NO="$W/no" \
     -v RK="$W/risc" -v L8="$W/l8" -v ER="$SCRIPT_DIR/erori.tsv" -v UL="$W/ultima" -v azi="$AZI" '
 BEGIN {
@@ -126,6 +127,7 @@ BEGIN {
   while ((getline l < AS) > 0) { if (l ~ /^#/) continue; split(l, c, "\t"); asp[c[1]] = c[2] }
   while ((getline l < SB) > 0) { if (l ~ /^#/) continue; split(l, c, "\t"); sbt[c[1]] = c[2]; if (c[4] != "-") casa[c[4]] = casa[c[4]] " " c[1] }
   while ((getline l < CV) > 0) { if (l ~ /^#/) continue; split(l, c, "\t"); if (c[1] == doc && c[2] == anc) { vpas = c[4]; vdata = c[5]; vnota = c[8] } }
+  while ((getline l < CD) > 0) if (l == doc "#" anc && vpas == "") { vpas = "citit de doi cititori"; vdata = "citiri.tsv"; vnota = "toate greselile puse, gasite" }   # pas274
   while ((getline l < CS) > 0) { if (l ~ /^#/) continue; split(l, c, "\t"); if (c[1] == doc && c[2] == anc) { spr = c[3]; ssec = c[4]; scum = c[5] } }
   while ((getline l < FF) > 0) { split(l, c, "\t"); pdoc[c[5]] = c[1] }
   while ((getline l < CA) > 0) { split(l, c, "\t"); can[c[1] "\t" c[3]] = c[4]; cap[c[1] "\t" c[4]] = c[3] }

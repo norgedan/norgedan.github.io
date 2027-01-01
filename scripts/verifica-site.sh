@@ -520,7 +520,7 @@ if [ "$MOD" = "tablou" ]; then tablou; echo ""; exit 0; fi
 # paginile pentru celelalte.  nevoie_de spune ce alta sectiune lasa in urma ceva cerut de N;
 # --doar-proba compara fiecare --doar N cu randurile lui [N] din garda intreaga.
 # Partial se spune partial: niciodata „Poti face push”.
-nevoie_de() { case "$1" in 0) echo 22 ;; 5) echo 4 ;; 19|21) echo 18 ;; 20) echo 13 ;; esac; }
+nevoie_de() { case "$1" in 0) echo 22 ;; 5) echo 4 ;; 19|21) echo 18 ;; 20) echo 13 ;; 26) echo 18 ;; esac; }
 # pas266: 0 = partea --surse (blocul lui MOD=surse), cu [22] inainte: de acolo vin tiparele
 sectiune() { [ "$1" = 0 ] && { awk '/^if \[ "\$MOD" = surse \]; then$/ { p = 1 } p; p && /^fi$/ { exit }' "$SCRIPT_DIR/verifica-site.sh"; return; }
              awk -v N="$1" '/^(titlu|regula) [0-9]/ { p = ($2 == N) } /^tablou$/ { p = 0 } p' "$SCRIPT_DIR/verifica-site.sh"; }
@@ -1108,6 +1108,7 @@ titlu 10 "ADN-ul fiecarui repo: fisiere de baza si garda pre-push"
 
 REF_HOOK="$HUB/scripts/hooks/pre-push"
 REF_WF="$HUB/.github/workflows/verifica.yml"
+ZIL_WF="$HUB/.github/workflows/zilnic.yml"
 ref_wf=""; [ -f "$REF_WF" ] && ref_wf=$(cksum < "$REF_WF")
 REF_LIC="$HUB/LICENSE"
 ref_lic=""; [ -f "$REF_LIC" ] && ref_lic=$(cksum < "$REF_LIC")
@@ -1158,6 +1159,16 @@ while read -r repo; do
   elif [ "$(cksum < "$d/.github/workflows/verifica.yml")" != "$ref_wf" ]; then
     problema "$repo: workflow-ul CI difera de cel din hub (trebuie identice)"; greseli=1
   fi
+  # pas274 (P32): GitHub opreste un workflow programat dupa 60 de zile fara activitate in repo - cu tot
+  # cu rularea la push si cu publicarea.  Programul sta doar in zilnic.yml, doar in hub.
+  for x in "$d"/.github/workflows/*; do
+    [ -f "$x" ] || continue
+    b=${x##*/}
+    case "$repo/$b" in */verifica.yml|"$HUBNAME/zilnic.yml") ;; *) problema "$repo: .github/workflows/$b nu e cunoscut (doar verifica.yml, iar in hub si zilnic.yml)"; greseli=1 ;; esac
+    if [ "$b" != zilnic.yml ] && grep -qE '^[[:space:]]*["'"'"']?schedule["'"'"']?[[:space:]]*:' "$x"; then
+      problema "$repo: $b are „schedule” — dupa 60 de zile fara activitate, GitHub l-ar opri cu totul, si la push; programul sta doar in zilnic.yml, in hub"; greseli=1
+    fi
+  done
 
 
   h="$d/scripts/hooks/pre-push"
@@ -1206,10 +1217,11 @@ for x in scripts/__pycache__/x scripts/x.pyc; do   # pas265: scripturile Python 
 done
 # pas92: actiunile din workflow fixate pe commit.  O eticheta (@v6) poate fi mutata
 # pe alt cod de oricine o controleaza; un commit de 40 de caractere hexazecimale nu.
-# Workflow-urile sunt identice (mai sus), deci se citeste o data, cel din hub.
+# Workflow-urile sunt identice (mai sus), deci se citeste o data, cel din hub, si zilnic.yml (pas274).
 # Versiunea se scrie in comentariu (# v6.1.0), ca un om sa stie ce ruleaza.
 # Santinela: un workflow in care nu se citeste niciun „uses:” = PROBLEMA.
-if [ -f "$REF_WF" ]; then
+for x10 in "$REF_WF" "$ZIL_WF"; do
+  [ -f "$x10" ] || continue
   awk '
     { l = $0; sub(/^[[:space:]]*-?[[:space:]]*/, "", l) }
     l !~ /^uses:/ { next }
@@ -1221,13 +1233,24 @@ if [ -f "$REF_WF" ]; then
         print "P\trandul " NR ": \"" v "\" nu e fixat pe commit (40 de caractere hexazecimale dupa @)"
       else if (c !~ /^v[0-9]/)
         print "A\trandul " NR ": \"" v "\" fixat, dar fara versiunea in comentariu (# vX.Y.Z)" }
-    END { if (n + 0 == 0) print "P\tniciun \"uses:\" citit — santinela" ; else print "N\t" n }' "$REF_WF" > "$W/uses10"
+    END { if (n + 0 == 0) print "P\tniciun \"uses:\" citit — santinela" ; else print "N\t" n }' "$x10" > "$W/uses10u"
+  cat "$W/uses10u" >> "$W/uses10"
   while IFS="$(printf '\t')" read -r k m; do
     case "$k" in
-      P) problema "verifica.yml, $m"; greseli=1 ;;
-      A) atentie "verifica.yml, $m" ;;
+      P) problema "${x10##*/}, $m"; greseli=1 ;;
+      A) atentie "${x10##*/}, $m" ;;
     esac
-  done < "$W/uses10"
+  done < "$W/uses10u"
+done
+# pas274 (P32): verificarea zilnica exista, e programata, nu publica si face exact pasii celei de la push
+pasi10() { awk '/^ *# >>> pasii comuni/ { f = 1; a++; next } /^ *# <<< pasii comuni/ { f = 0; z++; next } f { n++; print } END { if (a != 1 || z != 1 || n < 10) print "STRICAT " FILENAME }' "$1"; }
+if [ ! -f "$ZIL_WF" ]; then problema "$HUBNAME: nu are .github/workflows/zilnic.yml — nimeni nu mai verifica site-ul zilnic"; greseli=1
+elif [ -f "$REF_WF" ]; then
+  grep -qE '^    - cron: "[0-9]+ [0-9]+ \* \* \*"$' "$ZIL_WF" && grep -q '^  schedule:$' "$ZIL_WF" || { problema "zilnic.yml: fara „schedule” cu o rulare pe zi — nimeni nu mai verifica site-ul zilnic"; greseli=1; }
+  grep -qE 'deploy-pages|: write' "$ZIL_WF" && { problema "zilnic.yml: publica sau are drept de scriere — rularea zilnica doar verifica"; greseli=1; }
+  pasi10 "$REF_WF" > "$W/pasi10a"; pasi10 "$ZIL_WF" > "$W/pasi10b"
+  if grep -q '^STRICAT' "$W/pasi10a" "$W/pasi10b"; then problema "verifica.yml sau zilnic.yml: nu gasesc pasii comuni (intre „>>>” si „<<<”) — nu s-au comparat"; greseli=1
+  elif ! cmp -s "$W/pasi10a" "$W/pasi10b"; then problema "zilnic.yml nu face aceiasi pasi ca verifica.yml — pasii comuni difera"; greseli=1; fi
 fi
 if [ "$MOD" != ci ]; then
   ch=$(git config --global --get credential.helper 2>/dev/null)
@@ -1253,7 +1276,7 @@ else
   rg_m="registrul insusi, pazit de sigiliu ([24])"
 fi
 [ "$rg_g" -eq 0 ] && ok "regulile mutate si biblioteca: $rg_n fisiere, fiecare cu amprenta din reguli.tsv; $rg_m"
-[ "$greseli" -eq 0 ] && ok "toate repo-urile au fisierele de baza si aceeasi garda activa; $(awk -F'\t' '$1 == "N" { print $2 }' "$W/uses10" 2>/dev/null) actiuni in workflow, toate fixate pe commit"
+[ "$greseli" -eq 0 ] && ok "toate repo-urile au fisierele de baza si aceeasi garda activa; $(awk -F'\t' '$1 == "N" { s += $2 } END { print s + 0 }' "$W/uses10" 2>/dev/null) actiuni in workflow-uri, toate fixate pe commit"
 
 # ════════════════════════════════════════════════════════════════════
 titlu 11 "Starea git: ce verific e ce se publica"
@@ -2375,6 +2398,12 @@ awk -F'\t' '$2 == "ro" { print $1 "\t" $3 "\t" $4 }' "$W/capa" > "$W/capanc"
 # capvp: randurile registrului cu ancora tradusa in pozitia RO (pentru datorie si [19])
 awk -F'\t' 'BEGIN { OFS = "\t" } FILENAME == ARGV[1] { ap[$1 "\t" $3] = $2; next }
   (($1 "\t" $2) in ap) { $2 = ap[$1 "\t" $2]; print }' "$W/capanc" "$W/capv" > "$W/capvp"
+# pas274 (P31): si capitolele VERIFICAT dupa metoda de azi (doi cititori masurati, citiri.tsv), nu doar cele
+# din registrul vechi — altfel [19] punea primul la risc un capitol pe care [26] il socotea VERIFICAT
+: > "$W/capcit"
+if python3 -I -B "$SCRIPT_DIR/citire.py" --cititi > "$W/capcit" 2> "$W/capcit.e"; then
+  awk -F'\t' 'BEGIN { OFS = "\t" } FILENAME == ARGV[1] { ap[$1 "#" $3] = $1 OFS $2; next } ($1 in ap) { print ap[$1], "-", "citit de doi" }' "$W/capanc" "$W/capcit" >> "$W/capvp"
+fi
 
 if [ "$MOD" = capitole ]; then
   if [ ! -f "$CAPV" ]; then echo "  lipseste $CAPV"; exit 1; fi
@@ -2461,6 +2490,8 @@ else
           printf "%d %d\n", N, N + A
           for (i = 1; i <= k; i++) { d = id[i]; if (nev[d] > 0) printf "             %s: %d din %d\n", d, nev[d], tot[d] } }
   ' "$W/capm" > "$W/capdat"
+  [ -s "$W/capcit.e" ] && problema "capitolele citite de doi cititori nu s-au putut afla (citire.py --cititi): $(tail -n 1 "$W/capcit.e")"
+  if [ -s "$W/capdat" ]; then head -1 "$W/capdat" | cut -d' ' -f1; else echo 0; fi > "$W/cap18n"   # [26] il compara cu starea socotita
   if [ -s "$W/capdat" ]; then
     set -- $(head -1 "$W/capdat")
     atentie "$1 din $2 capitole fara verificare intreaga inregistrata (datoria; afirmatiile marcate sunt verificate separat, in [13]):"

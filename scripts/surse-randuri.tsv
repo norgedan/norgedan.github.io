@@ -3,6 +3,11 @@
 #   id  nivel  url  accesat  cine  citat        id = DOC#amprenta textului RO (vezi scripts/randuri/DOC.tsv)
 corpus3-1#1dec303715	S	https://resolve.cambridge.org/core/journals/nationalities-papers/article/kishinev-the-character-and-development-of-a-tsarist-frontier-town/4B56DFE6E6292F0137D70354AF8D054F	2027-01-01	claude	«At the Treaty of Bucharest in 1812, Russia annexed the eastern half of Moldavia»
 corpus3-1#1dec303715	S	https://ceeol.com/search/article-detail?id=723963	2027-01-01	claude	«knew and acknowledged that the majority of population from Bessarabia»
+corpus3-1#22ffdbdf11	P	https://sourcebooks.fordham.edu/mod/1878berlin.asp	2027-01-01	claude	«The High Contracting Parties recognize the independence of Romania»
+corpus3-1#22ffdbdf11	P	https://sourcebooks.fordham.edu/mod/1878berlin.asp	2027-01-01	claude	«The Principality of Romania restores to His Majesty the Emperor of Russia that portion of the Bessarabian territory»
+corpus3-1#22ffdbdf11	S	https://dents.ktu.edu.tr/dosyalar/karendergi_39191.pdf	2027-01-01	claude	«Northern Dobruja lands to Romania for its aid in the war»
+corpus3-1#29d92cf61e	P	https://avalon.law.yale.edu/20th_century/addsepro.asp	2027-01-01	claude	«the boundary of their respective spheres of influence in Eastern Europe»
+corpus3-1#29d92cf61e	P	https://avalon.law.yale.edu/20th_century/addsepro.asp	2027-01-01	claude	«This protocol shall be treated by both parties as strictly secret»
 corpus3-1#41034cb395	S	https://www.digi24.ro/amphtml/fara-categorie/30-de-ani-de-la-revolutia-din-1989-metodele-prin-care-securitatea-raspandea-teroare-in-randul-romanilor-1234076	2027-01-01	claude	«Comunismul a fost impus românilor de ocupaţia sovietică dintre 1944 şi 1958»
 corpus3-1#41034cb395	S	https://www.rri.ro/en/features-and-reports/the-history-show/70-years-since-the-rigged-elections-of-1946-id129743.html	2027-01-01	claude	«On November 19th, 1946, Romania had its elections stolen in a massively rigged voting process»
 corpus3-1#5e882d42e1	S	https://resolve.cambridge.org/core/journals/nationalities-papers/article/kishinev-the-character-and-development-of-a-tsarist-frontier-town/4B56DFE6E6292F0137D70354AF8D054F	2027-01-01	claude	«At the Treaty of Bucharest in 1812, Russia annexed the eastern half of Moldavia»
@@ -22,19 +27,23 @@ corpus3-1#77ae6ab9e1	P	https://sourcebooks.fordham.edu/mod/1878berlin.asp	2027-0
 corpus3-1#77ae6ab9e1	S	https://dents.ktu.edu.tr/dosyalar/karendergi_39191.pdf	2027-01-01	claude	«Northern Dobruja lands to Romania for its aid in the war»
 corpus3-1#7e9113dab9	S	https://www.ohioacademyofhistory.org/wp-content/uploads/2013/04/Boia.pdf	2027-01-01	claude	«as late as the summer of 1958, 14 years after their entrance»
 corpus3-1#7e9113dab9	S	https://www.digi24.ro/amphtml/fara-categorie/30-de-ani-de-la-revolutia-din-1989-metodele-prin-care-securitatea-raspandea-teroare-in-randul-romanilor-1234076	2027-01-01	claude	«Comunismul a fost impus românilor de ocupaţia sovietică dintre 1944 şi 1958»
-corpus3-1#7e9113dab9	S	https://www.wilsoncenter.org/sites/default/files/media/documents/publication/OP%20%2011.pdf	2027-01-01	claude	«a total of sixteen Sovroms were established»
-corpus3-1#7e9113dab9	S	https://www.rri.ro/en?p=127649	2027-01-01	claude	«The Soviets were very cunning in finding ways to plunder Romania’s economy»
-corpus3-1#7e9113dab9	S	https://www.rri.ro/en?p=127649	2027-01-01	claude	«We make the investments and you take the benefits»
-corpus3-1#7e9113dab9	S	https://www.betekinto.hu/sites/default/files/betekinto-szamok/2023_04_banu.pdf	2027-01-01	claude	«determine the details for establishing joint ventures in the fields of oil, banking, and naval and air transport»
-corpus3-1#7e9113dab9	S	https://www.betekinto.hu/sites/default/files/betekinto-szamok/2023_04_banu.pdf	2027-01-01	claude	«exploiting, industrializing and commercializing wood»
+corpus3-1#81f31fb8d0	S	https://www.wilsoncenter.org/sites/default/files/media/documents/publication/OP%20%2011.pdf	2027-01-01	claude	«a total of sixteen Sovroms were established»
+corpus3-1#81f31fb8d0	S	https://www.betekinto.hu/sites/default/files/betekinto-szamok/2023_04_banu.pdf	2027-01-01	claude	«determine the details for establishing joint ventures in the fields of oil, banking, and naval and air transport»
+corpus3-1#81f31fb8d0	S	https://www.betekinto.hu/sites/default/files/betekinto-szamok/2023_04_banu.pdf	2027-01-01	claude	«exploiting, industrializing and commercializing wood»
+corpus3-1#81f31fb8d0	S	https://www.rri.ro/en?p=127649	2027-01-01	claude	«We make the investments and you take the benefits»
 corpus3-1#84e8b7f82c	S	https://www.rri.ro/en?p=130173	2027-01-01	claude	«In 1818, the Bessarabian autonomy experiment was initiated»
 corpus3-1#84e8b7f82c	S	https://www.rri.ro/en?p=130173	2027-01-01	claude	«after the abolishment of the region’s autonomy in 1828, when Bessarabia was increasingly regarded as an area for colonisation, a place to bring foreign settlers»
 corpus3-1#84e8b7f82c	S	https://webbut.unitbv.ro/index.php/Series_VIII/article/download/3898/3069	2027-01-01	claude	«he inaugurated a policy of Russification through administration, schools and»
 corpus3-1#84e8b7f82c	S	https://webbut.unitbv.ro/index.php/Series_VIII/article/download/3898/3069	2027-01-01	claude	«most of the indigenous nobility that was part of»
 corpus3-1#84e8b7f82c	S	https://www.diacronia.ro/indexing/details/A19931/pdf	2027-01-01	claude	«nian language was removed from the official institutions»
 corpus3-1#84e8b7f82c	S	https://pressto.amu.edu.pl/index.php/bp/article/download/19029/20913/	2027-01-01	claude	«introduced Russian as the only official language there»
+corpus3-1#888e12c11a	P	https://sourcebooks.fordham.edu/mod/1878berlin.asp	2027-01-01	claude	«The High Contracting Parties recognize the independence of Romania»
+corpus3-1#888e12c11a	S	https://dents.ktu.edu.tr/dosyalar/karendergi_39191.pdf	2027-01-01	claude	«Northern Dobruja lands to Romania for its aid in the war»
 corpus3-1#9850efe7af	S	https://www.digi24.ro/stiri/actualitate/30-decembrie-1947-proclamarea-republicii-cum-a-fost-fortat-regele-mihai-sa-abdice-1056725	2027-01-01	claude	«Regele Mihai a fost forțat de comuniști să abdice la 30 decembrie 1947»
 corpus3-1#9850efe7af	S	https://country-studies.com/romania/elimination-of-opposition-parties.html	2027-01-01	claude	«threatened him with a government strike and possible civil war unless he abdicated»
+corpus3-1#988f9eb3b5	S	https://sceeus.se/en/publications/transnistrias-reintegration-with-moldova-glass-half-full-or-half-empty/	2027-01-01	claude	«between 1,200 and 1,500 men»
+corpus3-1#988f9eb3b5	S	https://carnegieendowment.org/research/2022/08/transdniestria-moldova-and-russias-war-in-ukraine	2027-01-01	claude	«The presence of Russian peacekeepers is authorized under the cease-fire agreement of 1992.»
+corpus3-1#988f9eb3b5	P	https://documents.un.org/doc/undoc/ltd/n18/181/38/pdf/n1818138.pdf	2027-01-01	claude	«without its consent, violates its sovereignty and territorial integrity»
 corpus3-1#9ec3506566	S	https://adevarul.ro/stil-de-viata/magazin/metodele-horror-ale-securitatii-tortura-2505822.html	2027-01-01	claude	«au înființat după model sovietic, o poliție politică»
 corpus3-1#9ec3506566	S	https://wilsoncenter.org/article/inside-the-securitate-archives	2027-01-01	claude	«as a Soviet-style secret political police»
 corpus3-1#b2f424f452	S	https://evz.ro/hrusciov-retraga-armata-rosie.html	2027-01-01	claude	«Acordul de repatriere a militarilor sovietici staţionaţi în România a fost semnat la 24 mai 1958»

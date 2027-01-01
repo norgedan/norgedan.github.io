@@ -16,6 +16,10 @@
 #   0. verifica intai tot ce poate opri (numele cerute, repo-urile, pazitorul) — daca ceva lipseste,
 #      se opreste INAINTE sa stearga ceva;
 #   1. goleste Downloads/atasamente;
+#   1b. (pas274, P34, P35; aprobat de Bogdan pe 1 ian. 2027) Downloads/pdf si Downloads/capturi: arata fiecare
+#      fisier, cu „in jurnal” daca suma lui sta in norgedan-jurnal/citiri/pdf-sume.tsv, si intreaba:
+#      „da” = sterge doar ce e in jurnal; „tot” = sterge tot ce a aratat; orice altceva = nu sterge nimic.
+#      Un PDF folosit ca dovada intra intai in jurnal (il pune Claude, cu suma lui), abia apoi se sterge;
 #   2. sterge din radacina Downloads doar copiile fisierelor proiectului: numele fisierelor din
 #      radacina jurnalului (fara README*, LICENSE*), plus context-sesiune.html, status-proiect.html,
 #      ghid-github-norgedan.html si stare.txt — spune fiecare fisier sters; altceva nu atinge;
@@ -39,6 +43,7 @@ J="$RAD/norgedan-jurnal"
 H="$RAD/norgedan.github.io"
 STARE="$RAD/stare.txt"
 AT="$DOWN/atasamente"
+SUME="$J/citiri/pdf-sume.tsv"
 
 # suma in forma lui OpenBSD (sha256); pe Linux, din sha256sum, in aceeasi forma
 suma() {
@@ -56,7 +61,7 @@ if [ "$1" = "--proba" ]; then
   trap 'rm -rf "$P"' EXIT HUP INT TERM
   G="git -c commit.gpgsign=false -c user.name=proba -c user.email=proba@example.invalid"
   pregateste() {
-    rm -rf "$P/rad" "$P/down" "$P/origini"; mkdir -p "$P/rad" "$P/down/atasamente" "$P/origini"
+    rm -rf "$P/rad" "$P/down" "$P/origini"; mkdir -p "$P/rad" "$P/down/atasamente" "$P/origini"; : > "$P/raspuns"
     for r in norgedan.github.io norgedan-jurnal; do
       git init -q --bare "$P/origini/$r.git"
       git init -q "$P/rad/$r"
@@ -71,6 +76,11 @@ if [ "$1" = "--proba" ]; then
       $G -C "$P/rad/$r" push -q origin HEAD:main 2>/dev/null; git -C "$P/rad/$r" branch -q -M main
       git -C "$P/rad/$r" fetch -q origin; git -C "$P/rad/$r" branch -q -u origin/main main
     done
+    mkdir -p "$P/down/pdf" "$P/down/capturi/al meu"
+    echo "dovada pastrata" > "$P/down/pdf/Hotarare 32.pdf"; echo "dovada nepastrata" > "$P/down/pdf/nou.pdf"
+    echo "captura" > "$P/down/capturi/Screenshot 1.png"; echo "al lui Bogdan" > "$P/down/capturi/al meu/x.png"
+    mkdir -p "$P/rad/norgedan-jurnal/citiri"
+    printf '%s\tHotarare 32.pdf\tx.tar.gz\n' "$(sumah "$P/down/pdf/Hotarare 32.pdf")" > "$P/rad/norgedan-jurnal/citiri/pdf-sume.tsv"
     echo "de ieri" > "$P/down/atasamente/vechi.txt"
     echo "DOCUMENTARE de ieri" > "$P/down/DOCUMENTARE.md"
     echo "context de ieri" > "$P/down/context-sesiune.html"
@@ -85,7 +95,7 @@ if [ "$1" = "--proba" ]; then
     ps=$1; pf=$2; shift 2
     if [ "$pf" = - ]; then pp=$PATH; else pp="$pf:$PATH"; fi
     o=$(PATH="$pp" PORNIRE_RAD="$P/rad" PORNIRE_DOWN="$P/down" PORNIRE_PAZITOR="${PAZT-$P/paz.sh}" \
-        PORNIRE_REPOS="norgedan.github.io norgedan-jurnal" $ps "$0" "$@" 2>&1); e=$?
+        PORNIRE_REPOS="norgedan.github.io norgedan-jurnal" $ps "$0" "$@" 2>&1 < "$P/raspuns"); e=$?
   }
   rau=0; nr=0
   PSH="sh"
@@ -110,6 +120,14 @@ if [ "$1" = "--proba" ]; then
       'grep -q "^SHA256 (.*norgedan-jurnal/amenintari.md) = " "$P/rad/stare.txt" && grep -q "^SHA256 (.*norgedan-jurnal/DOCUMENTARE.md) = " "$P/rad/stare.txt"'
     verdict "stare.txt: repo-urile cu status fata de GitHub si pazitor: 0" \
       'grep -q "^== norgedan-jurnal " "$P/rad/stare.txt" && grep -q "^## main...origin/main" "$P/rad/stare.txt" && grep -q "^pazitor: 0$" "$P/rad/stare.txt"'
+    verdict "pdf si capturi, fara raspuns: nimic sters, lista aratata" \
+      '[ -e "$P/down/pdf/Hotarare 32.pdf" ] && [ -e "$P/down/pdf/nou.pdf" ] && [ -e "$P/down/capturi/Screenshot 1.png" ] && printf "%s\n" "$o" | grep -q "in jurnal  .*Hotarare 32.pdf" && printf "%s\n" "$o" | grep -q "NU e in jurnal  .*nou.pdf"'
+    pregateste; echo da > "$P/raspuns"; ruleaza "$s" -
+    verdict "pdf, „da”: pleaca doar ce e in jurnal" \
+      '[ "$e" -eq 0 ] && [ ! -e "$P/down/pdf/Hotarare 32.pdf" ] && [ -e "$P/down/pdf/nou.pdf" ] && [ -e "$P/down/capturi/Screenshot 1.png" ]'
+    pregateste; echo tot > "$P/raspuns"; ruleaza "$s" -
+    verdict "pdf si capturi, „tot”: folderele golite, subfolderul neatins" \
+      '[ "$e" -eq 0 ] && [ ! -e "$P/down/pdf/Hotarare 32.pdf" ] && [ ! -e "$P/down/pdf/nou.pdf" ] && [ ! -e "$P/down/capturi/Screenshot 1.png" ] && [ -e "$P/down/capturi/al meu/x.png" ]'
 
     pregateste; ruleaza "$s" - nuexista.md
     verdict "nume inexistent: oprit, nimic sters inainte" \
@@ -155,6 +173,26 @@ done
 # 1. folderul golit
 mkdir -p "$AT" || oprit "nu pot face $AT"
 rm -f "$AT"/*
+
+# 1b. pdf-urile si capturile: intai lista, apoi intrebarea; fara raspuns nu se sterge nimic
+mkdir -p "$DOWN/pdf" "$DOWN/capturi" || oprit "nu pot face $DOWN/pdf si $DOWN/capturi"
+e_in_jurnal() { [ -s "$SUME" ] && grep -q "^$(sumah "$1")$(printf '\t')" "$SUME"; }
+np=0
+for f in "$DOWN/pdf"/* "$DOWN/capturi"/*; do
+  [ -f "$f" ] || continue
+  [ "$np" -eq 0 ] && echo "-- in Downloads/pdf si Downloads/capturi:"
+  np=$((np + 1))
+  if e_in_jurnal "$f"; then echo "  in jurnal  ${f#"$DOWN"/}"; else echo "  NU e in jurnal  ${f#"$DOWN"/}"; fi
+done
+if [ "$np" -gt 0 ]; then
+  echo "Sterg? „da” = doar ce e in jurnal; „tot” = toate cele $np; Enter = nimic"
+  rasp=""; read -r rasp || true
+  for f in "$DOWN/pdf"/* "$DOWN/capturi"/*; do
+    [ -f "$f" ] || continue
+    case "$rasp" in da) e_in_jurnal "$f" || continue ;; tot) ;; *) break ;; esac
+    rm -f "$f" && echo "  sters: ${f#"$DOWN"/}"
+  done
+fi
 
 # 2. copiile vechi ale proiectului din radacina Downloads
 for f in "$J"/* "$H/context-sesiune.html" "$H/status-proiect.html" "$H/ghid-github-norgedan.html" "$STARE"; do

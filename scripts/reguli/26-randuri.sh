@@ -24,5 +24,8 @@ if [ ! -s "$P" ]; then problema "lipseste scripts/randuri/pornire.txt — nu se 
 if command -v sha256 > /dev/null 2>&1; then a=$(sha256 -q "$P"); else a=$(sha256sum "$P" | cut -d' ' -f1); fi
 [ "$a" = "$PORNIRE_SHA" ] || problema "scripts/randuri/pornire.txt s-a schimbat — lista de pornire e inghetata (un text nou se hotaraste, nu se trece la datoria veche)"
 if python3 -I -B "$SCRIPT_DIR/randuri.py" --verifica > "$W/r26.o" 2> "$W/r26.e" && [ -s "$W/r26.o" ]; then cat "$W/r26.o"
+  # pas274 (P31): [18] si [26] numara aceleasi capitole neverificate (cand [18] a rulat)
+  n18=$(cat "$W/cap18n" 2>/dev/null); n26=$(sed -n 's/^  OK .*NEVERIFICAT \([0-9][0-9]*\);.*/\1/p' "$W/r26.o")
+  if [ -n "$n18" ] && [ -n "$n26" ] && [ "$n18" != "$n26" ]; then problema "capitole neverificate: $n18 dupa [18], $n26 dupa [26] — doua masuri ale aceluiasi lucru (un capitol citit de doi, cu randuri nehotarate?)"; fi
 else problema "randurile nu s-au putut verifica: $(tail -n 1 "$W/r26.e")"; fi
 exit 0

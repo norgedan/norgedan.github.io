@@ -600,7 +600,7 @@ mut_T102() { wf 's|actions/deploy-pages@[0-9a-f]* # v5.0.1|actions/deploy-pages@
 # commit scurt (7 caractere): tot nefixat
 mut_T103() { wf 's|actions/configure-pages@\([0-9a-f]\{7\}\)[0-9a-f]* # v6.0.0|actions/configure-pages@\1 # v6.0.0|'; }
 # eticheta intre ghilimele: aceeasi regula
-mut_T104() { wf 's|uses: actions/upload-pages-artifact@[0-9a-f]* # v5.0.0|uses: "actions/upload-pages-artifact@v5"|'; }
+mut_T104() { wf 's|uses: actions/upload-pages-artifact@[0-9a-f]* # v5.0.1|uses: "actions/upload-pages-artifact@v5"|'; }
 # fixat, dar fara versiunea in comentariu: semnalat
 mut_T105() { wf 's|\(actions/deploy-pages@[0-9a-f]*\) # v5.0.1|\1|'; }
 # santinela: niciun „uses:” citit
@@ -1266,6 +1266,20 @@ mut_T389() { awk 'BEGIN { FS = OFS = "\t" } $1 == "cititor-17" { $3 = "alt-model
 mut_T390() { tt_col C113 5 "nota fara cap"; }
 mut_T391() { tt_col C123 4 FACUT; tt_col C123 5 "proba: T01"; tt_col C123 9 -; }
 mut_U117() { echo x > x.martor; }
+# -- pas274: programul zilnic doar in hub ([10]), aceeasi numaratoare in [18] si [26], pdf-urile (pornire.sh)
+ZW=norgedan.github.io/.github/workflows/zilnic.yml
+mut_T392() { wf 's|^  workflow_dispatch:|  schedule:\
+    - cron: "17 5 * * *"\
+  workflow_dispatch:|'; }
+mut_T393() { rm $ZW; }
+mut_T394() { cp $ZW opera/.github/workflows/zilnic.yml; }
+mut_T395() { rep $ZW 's|sleep 120|sleep 12|'; }
+mut_T396() { rep $ZW '/cron:/d'; }
+mut_T397() { rep $ZW 's|^  pages: read.*|  pages: write|'; }
+mut_T398() { rep $ZW 's|\(actions/checkout@[0-9a-f]\{7\}\)[0-9a-f]* # v7.0.1|\1 # v7.0.1|'; }
+mut_T399() { rep norgedan.github.io/scripts/citire.py "s/print(f'{d}#{c}')/pass/"; }
+mut_U121() { rep norgedan.github.io/scripts/pornire.sh 's/case "$rasp" in da) e_in_jurnal "$f" || continue ;;/case "$rasp" in da) ;;/'; }
+mut_U122() { rep norgedan.github.io/scripts/pornire.sh 's/ tot) ;; \*) break ;;/ tot) ;; *) ;;/'; }
 mut_U120() { printf '\n# pas272\n' >> "norgedan.github.io/scripts/reguli/reguli.tsv"; printf '\n# pas272\n' >> "norgedan.github.io/scripts/aplica.sh"; printf '\n# pas272\n' >> "norgedan.github.io/scripts/tinta.tsv"; }
 mut_U119() { printf 'diff --git a/scripts/tinta.tsv b/scripts/tinta.tsv\n--- a/scripts/tinta.tsv\n+++ b/scripts/tinta.tsv\n@@ -1 +1 @@\n-C112\tproba\tpropriu\tUNIT\tin C123; proba\t-\t-\t-\tGrav\n+C112\tproba\tpropriu\tFACUT\tpas999\t-\t-\t-\t-\n' > om.patch; }   # pas270: un punct UNIT e inca deschis
 mut_U118() { printf 'diff --git a/scripts/iesite.tsv b/scripts/iesite.tsv\n--- a/scripts/iesite.tsv\n+++ b/scripts/iesite.tsv\n@@ -0,0 +1 @@\n+tinta.tsv\tC113\tpas999\tproba de scos punctul\n' > om.patch; }
@@ -1794,6 +1808,16 @@ u U114 PICA   "PUNCT GRAV INCHIS tinta.tsv: C106" "aplica.sh: un punct Grav bifa
 u U115 PICA   "nu claude, nu masina"        "randuri.py --verdict: Claude nu poate fi al doilea cititor al lui Claude (pas266, Z1)"  "randuri.py --verdict v.tsv pas266 claude"
 u U116 PICA   "x#y | DA | proba | bogdan"  "aplica.sh: un verdict scris in numele lui Bogdan se opreste, cu lista (pas266, I21)"  "aplica.sh corpus om.patch 6188291f5842cd49c6e04646185b48febb1b4b2e6ac23e31c5fb5601c9eb1dcd"
 u U117 PICA   "se scrie nume, semn, cifra"  "pas.py --inceput: o tinta care nu se poate masura e refuzata (pas269, P14)"  "pas.py --inceput pas998 C113 mai-bine motiv"
+t T392 PICA    "are „schedule”"                    "[10] programul zilnic inapoi in verifica.yml — GitHub ar opri si push-ul dupa 60 de zile (pas274, P32)"
+t T393 PICA    "nu are .github/workflows/zilnic.yml" "[10] verificarea zilnica a disparut (pas274)"
+t T394 PICA    "zilnic.yml nu e cunoscut"         "[10] programul zilnic pus si in alt repo (pas274)"
+t T395 PICA    "nu face aceiasi pasi ca verifica.yml" "[10] pasii comuni difera (pas274)"
+t T396 PICA    "fara „schedule” cu o rulare pe zi" "[10] zilnic.yml fara program (pas274)"
+t T397 PICA    "publica sau are drept de scriere" "[10] rularea zilnica primeste drept de scriere (pas274)"
+t T398 PICA    "zilnic.yml, randul"               "[10] actiune nefixata in zilnic.yml (pas274)"
+t T399 PICA    "doua masuri ale aceluiasi lucru"  "[26] numarul capitolelor neverificate, altul decat in [18] (pas274, P31)"
+u U121 PICA    "verificari au picat"              "pornire.sh: „da” sterge si un pdf care nu e in jurnal — proba proprie il prinde (pas274, P35)"  "pornire.sh --proba"
+u U122 PICA    "verificari au picat"              "pornire.sh: fara raspuns, sterge tot — proba proprie il prinde (pas274, P34)"  "pornire.sh --proba"
 u U120 TRECE  "  scripts/reguli/reguli.tsv" "livrare.sh: ce intra sub sigiliu, si reguli.tsv (pas272, P26)"  "livrare.sh norgedan.github.io iesire.patch"
 u U119 PICA   "PUNCT GRAV INCHIS tinta.tsv: C112" "aplica.sh: un punct Grav unit, bifat FACUT, se arata lui Bogdan (pas270, P17)"  "aplica.sh corpus om.patch d19d7e0777d37ad9c4236eee66ce47659fb8508735b48d9737abe33fece64262"
 u U118 PICA   "IESIT DIN REGISTRU"          "aplica.sh: un punct scos din registru se arata lui Bogdan (pas269, P16)"  "aplica.sh corpus om.patch 49170a1bd214cacdc4f53814f75d95235e68c4b2be7c58a4574ed2146a636700"

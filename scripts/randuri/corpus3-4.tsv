@@ -1,6 +1,6 @@
 # corpus3-4.tsv — registrul randurilor (scripts/randuri.py); se scrie doar cu --scrie si --hotaraste
 # nr	ro	no	fel	dovada	hotarat
-prag.00	e7062bcab3	4f6a22335c	REFLECTIE	motiv: P4, text aprobat de Bogdan pe 29 dec. 2026; doar randul „Stare la”	pas265:claude
+prag.00	20b1459950	bef17429fe	REFLECTIE	motiv: subtitlul (D4, P27) si nota despre NO (P24), aprobate de Bogdan; premierul si guvernul interimar cel mai longeviv: afirmatia interimat-record	pas274:claude
 cap1.00	fa8e22618b	54ef852cc3	TITLU	-	pas252:masina
 cap1.01	36561833ef	-	-	-	-
 cap1.02	0eb9540caa	-	-	-	-

@@ -7,6 +7,7 @@
   python3 -I -B citire.py --inscrie Cnn DOC ANCORA[,ANCORA]     textul de acum al capitolelor e cel citit la Cnn (pas260);
         se ruleaza inainte de a pune greselile, pe paginile din care se face foaia
   python3 -I -B citire.py --scor       pe feluri de greseli: puse, gasite, ratate de toti; ce se pune data viitoare
+  python3 -I -B citire.py --cititi     capitolele citite intreg de doi cititori masurati, DOC#ancora (pas274; garda, [18] si [19])
   python3 -I -B citire.py --verifica   ce ruleaza garda, [21]: OK / PROBLEMA / ATENTIE
 
 Greselile puse dinadins le pune cine pregateste citirea, intr-o copie, din felurile scoase in fata de --scor.
@@ -179,6 +180,9 @@ def main(a):
             print('  OK       ' + bun)
     elif a == ['--scor']:
         scor()
+    elif a == ['--cititi']:
+        for d, c in sorted(cititi()):
+            print(f'{d}#{c}')
     elif len(a) == 4 and a[0] == '--inscrie' and re.fullmatch(r'C\d\d', a[1]):
         inscrie(a[1], a[2], a[3].split(','))
     elif len(a) == 4 and a[0] == '--foaie':
