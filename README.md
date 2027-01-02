@@ -12,7 +12,7 @@ Documente în română și norvegiană. Fiecare document există în ambele limb
 - **[Limba care nu vrea să moară](https://norgedan.github.io/limba-ro-final/)** — Originile latine și supraviețuirea limbii române
 
 Standard editorial: *Adevărul complet, nu cel convenabil.*
-Toate afirmațiile factuale sunt verificabile din surse publice.
+Afirmațiile marcate cu ↗ au sursa la vedere. Celelalte se verifică pe rând; starea verificării e publică.
 
 ## Licență · Lisens
 

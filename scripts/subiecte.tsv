@@ -40,7 +40,7 @@ china	China	Kina	corpus3-2#cap6	China|Chinei|Beijing|Xi Jinping|chinez
 rusia-imperiala	Logica imperială a Rusiei	Russlands imperielle logikk	corpus3-1#cap1	[Ii]mperial[a-z]* rus|[Ii]mperiul [Rr]us|[Ii]mperiului [Rr]us|țarist|[Ii]mperiu[a-z]* sovietic|Kremlin
 sanatate	Sănătate, medicină și droguri	Helse, medisin og rusmidler	corpus2-D	sănăt|Sănătat|[Mm]edical|spital|[Dd]rog[uia]|opioid|fentanil
 inima	Inima — organ și centru al omului	Hjertet — organ og menneskets sentrum	corpus-02#minte-inima	[Ii]nim(a|ă|ii|ile|ilor)[^a-z]|[Ii]nimi
-gaza-israel	Israel și Gaza	Israel og Gaza	-	Gaza|Hamas|[Pp]alestinian|Netanyahu|[Ii]sraelian|Cisiordani|Hezbollah
+gaza-israel	Israel și Gaza	Israel og Gaza	corpus-04#israel	Gaza|Hamas|[Pp]alestinian|Netanyahu|[Ii]sraelian|Cisiordani|Hezbollah
 iran	Iranul	Iran	-	Iran|[Ii]ranian|Teheran|Ormuz|Hormuz|Khamenei
 sua-trump	Statele Unite sub Trump	USA under Trump	-	Trump|Casa Albă|Witkoff|Dmitriev|Vance
 rusia	Rusia de azi	Russland i dag	-	Rusi[ae]|Rusiei|Putin|Kremlin|Moscov|rusesc|rusească|rușii|rușilor

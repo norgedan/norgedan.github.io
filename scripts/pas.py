@@ -4,7 +4,7 @@
 Capul unghiului (regulile 7 si 8): cautam raul inainte sa creasca si ne verificam la inceput si la sfarsit,
 pasul mic fata de tabloul mare.  Fisa sta in pasi.tsv:
 
-  python3 -I -B pas.py --tablou                                  unde suntem, din registre (nu scrie nimic)
+  python3 -I -B pas.py --tablou                                  unde suntem, din registre, cu termenele din 30 de zile (nu scrie nimic)
   python3 -I -B pas.py --inceput pasNNN "PUNCTE" "TINTE" "DE CE" deschide fisa: punctele din tinta.tsv pe care le
                                                                 rezolva, tinte masurabile („nehotarate<5220”), motivul ordinii
   python3 -I -B pas.py --sfarsit pasNNN "CE A IESIT" "RAUL"      o inchide: masoara din nou; raul gasit = id-uri care
@@ -152,11 +152,25 @@ def verifica():
     ies = {(c[0], c[1]) for c in reg('iesite.tsv', 4, True) if len(c[3].split()) >= 3 or rau.append(f'iesite.tsv, „{c[1]}”: motivul lipseste (minim 3 cuvinte)')}
     acum = {'tinta.tsv': puncte, 'lectii.tsv': set(lid), 'intrebari.tsv': q, 'teste-garda.sh': set(teste),
             'pasi.tsv': {c[0] for c in reg('pasi.tsv', 9)}, 'cititori.tsv': {c[0] for c in reg('cititori.tsv', 4)}}
+    # pas276 (P48): listele care linistesc garda.  Proba din 2 ian. 2027: un tipar sters din retrase.txt, o exceptie
+    # de un cuvant si un capitol scos din registrul subiectelor treceau fara niciun semn.
+    def linii(t, tot=True):
+        return {(l if tot else l.split('\t')[0]) for l in t.split('\n') if l.strip() and l[0] != '#'}
+    LISTE = {'certitudini.txt': True, 'certitudini-ok.txt': True, 'retrase.txt': True, 'domenii-primare.tsv': False, 'capitole-subiecte.tsv': None}
+    def cheile(f, t):
+        return {'#'.join(l.split('\t')[:2]) for l in t.split('\n') if l.strip() and l[0] != '#'} if LISTE[f] is None else linii(t, LISTE[f])
+    for f in LISTE:
+        acum[f] = cheile(f, text(f))
+        if not acum[f]:
+            rau.append(f'{f}: nicio linie citita — lista e goala')
+    for x in sorted(acum['certitudini-ok.txt']):
+        if len(x.split('\t')[-1].split()) < 3:
+            rau.append(f'certitudini-ok.txt: „{x}” — o exceptie are cel putin 3 cuvinte; una mai scurta ar linisti tot site-ul')
     baze = 0
     for f, are in acum.items():
         for b in ('HEAD', 'origin/main'):
             v = scoate_baza(b, f); baze += bool(v)
-            vechi = set(re.findall(r'^[tu] ([TU]\d+) ', v, re.M)) if f.endswith('.sh') else {l.split('\t')[0] for l in v.split('\n') if l.strip() and l[0] != '#'}
+            vechi = set(re.findall(r'^[tu] ([TU]\d+) ', v, re.M)) if f.endswith('.sh') else cheile(f, v) if f in LISTE else {l.split('\t')[0] for l in v.split('\n') if l.strip() and l[0] != '#'}
             for x in sorted(vechi - are):
                 if (f, x) not in ies:
                     rau.append(f'{f}: „{x}” a disparut — nimic nu iese pe tacute: iesite.tsv, cu motiv')
@@ -177,7 +191,7 @@ def verifica():
         if x in acum.get(f, ()):
             rau.append(f'iesite.tsv: „{x}” e inca in {f}')
     if baze:
-        ok.append('puncte, lectii, intrebari, teste, fise, cititori: nimic disparut fata de ultimul commit si de ce e publicat')
+        ok.append('puncte, lectii, intrebari, teste, fise, cititori si cele 5 liste care linistesc garda: nimic disparut fata de ultimul commit si de ce e publicat')
     else:
         at.append('fara istoria git nu se poate vedea daca a disparut ceva din registre')
     if suma('scripts/reguli-vechi.tsv') != VECHI:
@@ -301,6 +315,12 @@ def main(a):
         for c in reg('tinta.tsv', 9):
             if c[3] in ('DE_FACUT', 'DESCHIS') and c[8] == 'Grav':
                 print(f'    Grav {c[0]}: {c[1][:95]}')
+        # pas276 (P57): termenele din 30 de zile; garda vorbeste doar dupa ce un termen a trecut
+        r = subprocess.run(['sh', os.path.join(AICI, 'tablou.sh')], capture_output=True)
+        z = r.stdout.decode('utf-8', 'replace').split('\n[2] ')[0].split('\n[1] ')
+        if r.returncode or len(z) != 2:
+            raise Oprit('tablou.sh nu a raspuns: termenele nu se cunosc')
+        print('  TERMENE, depasite si in urmatoarele 30 de zile (tablou.sh):'); print('\n'.join('  ' + l for l in z[1].split('\n')[1:] if l.strip()))
         return 0
     if a == ['--verifica']:
         rau, ok, at = verifica()

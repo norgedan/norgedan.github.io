@@ -313,3 +313,37 @@ corpus3-5#prag.00	02661bd669	fe137d5c2c	DA	pas275	cititor-17	Aceleași date în 
 corpus3-5#cap7.00	545e236186	ad63312a07	DA	pas275	cititor-17	Titlul spune exact același lucru în ambele limbi, fără cifre sau absoluturi; norvegiana este corectă.
 corpus3-5#prag.00	02661bd669	fe137d5c2c	DA	pas275	cititor-18	Titlurile, cifrele, anii și rezervele coincid; nota NO că textul e mai scurt e confirmată de notă.
 corpus3-5#cap7.00	545e236186	ad63312a07	DA	pas275	cititor-18	Titlul NO redă exact titlul românesc, în bokmål corect.
+corpus-03#binele.40	7c58eb9058	97c2873336	DA	pas276	cititor-17	Cifrele 219 și 9 din 10 și cele trei țări sunt în dovadă; camerele de supraveghere, revista și anul nu apar în citat, dar nu sunt contrazise.
+corpus3-1#cap2.05	1dec303715	b56d781c4e	DA	pas276	cititor-17	Anexarea prin Tratatul de la București și majoritatea românească au dovadă; observație: „opprinnelig del” (parte originară) e puțin diferit de „parte constitutivă”.
+corpus3-1#cap2.10	f715b30f36	def7a1eddd	DA	pas276	cititor-17	Pierderile de la Grivița și telegrama marelui duce Nicolae au dovadă; observație: NO spune „øverstkommanderende” (comandant suprem), RO doar „comandantul rus”.
+corpus3-1#cap2.22	f234c085c6	210a326604	DA	pas276	cititor-17	Jefuirea prin Sovrom e susținută de Radio România Internațional, judecata despre folos are „credem” / „mener vi”, iar RO și NO spun la fel.
+corpus3-1#cap4.15	8428618132	-	DA	pas276	cititor-17	Mărturia e atribuită lui Apostol cu anul 1995, iar datele de 17 și 23 aprilie 1958 sunt în dovadă; cererea a ridicat-o Bodnăraș, detaliu necontrazis.
+corpus3-1#cap4.NO	-	2cb6c2a740	DA	pas276	cititor-17	NO redă toate faptele, cifrele, anii și rezervele „credem” din RO; caseta norvegiană e permisă, iar titlul stă în alt rând.
+corpus3-2#cap7.04	24066da459	-	DA	pas276	cititor-17	Cei cinci membri permanenți și dreptul de veto sunt confirmați de Carta ONU și de paginile ONU citate.
+corpus3-4#cap2.29	ec488845cf	70e785f256	DA	pas276	cititor-17	Fitch (31 iulie) și Moody's (7 august) au menținut ratingul cu perspectivă negativă, sub guvern interimar; titlul se potrivește cu rândurile de sub el și NO spune la fel.
+corpus3-5#prag.00	02661bd669	879dcf0a11	NU	pas276	cititor-17	În cuprins, la capitolul II, RO spune „Psihologia vulnerabilității — de ce funcționează”, iar NO doar „Psykologien bak sårbarheten”: „de ce funcționează” lipsește, iar nota nu acoperă această lipsă.
+corpus3-5#cap5.00	b085b87fff	0afd813336	DA	pas276	cititor-17	Titlul se potrivește cu textul de sub el și NO spune la fel; observație: „grensen” e un calc după „frontieră”, sună mai mult a limită decât a front nou.
+prez-hub#bloc.133	793142c115	-	DA	pas276	cititor-17	Titlu norvegian corect și clar, care corespunde temei documentului 5: armă, psihologie, apărare.
+prez-corpus3#bloc.022	3a0eba9d4a	-	DA	pas276	cititor-17	Starea publică a verificării și legăturile ↗ sunt confirmate de notă; observație: documentele dau doar luna (Septembrie 2026), nu o zi exactă.
+prez-corpus3#bloc.026	d4773e2cc5	-	DA	pas276	cititor-17	Afirmațiile cu ↗ au legătură la sursă, potrivit notei, iar caracterul educativ e declarat în documente.
+prez-subsol#bloc.135	faed944ad2	-	DA	pas276	cititor-17	Nota confirmă legăturile la sursă și pagina publică de stare; textul nu pretinde că restul e deja verificat.
+prez-subsol#bloc.138	fc9efd2194	-	DA	pas276	cititor-17	Textul norvegian e corect și spune că restul se controlează pe rând, cu stare publică, cum confirmă nota.
+corpus3-5#prag.00	02661bd669	ea607b162b	DA	pas276	cititor-17	RO și NO spun la fel: titlu, rezumat, 8 capitole (I–VIII numărate), 2024–2025, septembrie 2026; judecățile despre cenzură au „credem” / „vi mener”; fraza că textul norvegian e mai scurt e permisă doar în NO. Observații: „documentat” / „dokumentert” (cap. IV) nu are dovadă în acest fișier, se judecă la rândurile capitolului; „den nye grensen” e calc după „noua frontieră”, mai firesc „den nye fronten”, sensul rămâne.
+corpus-03#binele.40	7c58eb9058	97c2873336	DA	pas276	cititor-18	Cifrele, țările, numărul de conflicte și „de obicei mai mulți” corespund dovezii; NO spune la fel.
+corpus3-1#cap2.05	1dec303715	b56d781c4e	DA	pas276	cititor-18	Anexarea și majoritatea românească sunt susținute. Observație: „opprinnelig del” redă slab „parte constitutivă”. (La citirea dinainte a spus NU: dovada era tăiată; a fost întregită, textul e același.)
+corpus3-1#cap2.10	f715b30f36	def7a1eddd	DA	pas276	cititor-18	Telegrama și pierderile de la Grivița sunt dovedite. Observație: sursa scrie „arhiducele”, textul „Marele Duce”. (La citirea dinainte a spus NU: dovada era tăiată; a fost întregită, textul e același.)
+corpus3-1#cap2.22	f234c085c6	210a326604	DA	pas276	cititor-18	Judecata este marcată cu „credem” și susținută de NOTA despre Sovrom; NO corespunde. (La citirea dinainte a spus NU: dovada era tăiată; a fost întregită, textul e același.)
+corpus3-1#cap4.15	8428618132	-	DA	pas276	cititor-18	Datele și atribuirea către Apostol se potrivesc. Observație: momentul de după tratat apare explicit doar la Boia. (La citirea dinainte a spus NU: dovada era tăiată; a fost întregită, textul e același.)
+corpus3-1#cap4.NO	-	2cb6c2a740	DA	pas276	cititor-18	Norvegiana redă fidel textul românesc; caseta despre Norvegia este permisă și prudent formulată.
+corpus3-2#cap7.04	24066da459	-	DA	pas276	cititor-18	Cei cinci membri permanenți cu veto sunt confirmați de Carta și paginile ONU. (La citirea dinainte a spus NU: dovada era tăiată; a fost întregită, textul e același.)
+corpus3-4#cap2.29	ec488845cf	70e785f256	DA	pas276	cititor-18	NOTA confirmă menținerea ratingurilor în august și guvernul interimar; NO spune la fel.
+corpus3-5#prag.00	02661bd669	137c7ae8e7	NU	pas276	cititor-18	La cuprins III „cum este organizat” devine în NO doar „organisert”: formulare trunchiată, sensul „cum” se pierde.
+corpus3-5#cap5.00	b085b87fff	0afd813336	DA	pas276	cititor-18	Titlul se potrivește cu textul de sub el. Observație: „den nye grensen” poate fi citit drept „limita”.
+prez-hub#bloc.133	793142c115	-	DA	pas276	cititor-18	Titlul norvegian corespunde exact subtitlului documentului despre dezinformare.
+prez-corpus3#bloc.022	3a0eba9d4a	-	DA	pas276	cititor-18	NOTA confirmă starea publică a verificării și data scrisă în fiecare document.
+prez-corpus3#bloc.026	d4773e2cc5	-	DA	pas276	cititor-18	Afirmația despre semnul ↗ corespunde NOTEI. Observație: cardul nu pomenește afirmațiile încă neverificate.
+prez-subsol#bloc.135	faed944ad2	-	DA	pas276	cititor-18	Corespunde NOTEI: surse legate la ↗ și stare a verificării publică.
+prez-subsol#bloc.138	fc9efd2194	-	DA	pas276	cititor-18	Textul norvegian spune corect ce confirmă NOTA despre surse și verificare.
+corpus3-5#prag.00	02661bd669	45fb75d7c2	NU	pas276	cititor-18	RO spune „Sistemul rusesc de dezinformare”, dar NO doar „Det russiske systemet”: lipsește precizarea „de dezinformare”, deci cele două nu spun la fel (propunere: „Det russiske desinformasjonssystemet”).
+corpus3-5#prag.00	02661bd669	ea607b162b	DA	pas276	cititor-18	RO și NO spun la fel; cuprinsul, cifrele și anii concordă, iar fraza despre textul norvegian mai scurt este permisă doar în NO; observație: „noua frontieră” și „documentat” sunt formulări de titlu, fără dovadă în acest rând.
+prez-corpus3#bloc.026	a150a3c762	-	NU	pas276	cititor-18	absolutul „fără propagandă de nicio natură” nu este susținut de nimic

@@ -37,7 +37,7 @@ footer{margin-top:3.5rem;padding-top:1.4rem;border-top:1px solid var(--border);c
 <div class="wrap">
 
 <h1>Context de sesiune</h1>
-<p class="sub">De lipit la începutul fiecărei discuții noi · proiectul Norgedan · regulile la zi după pas269, 31 decembrie 2026 (starea curentă: status-proiect.html)</p>
+<p class="sub">De lipit la începutul fiecărei discuții noi · proiectul Norgedan · regulile la zi după pas276, 2 ianuarie 2027 (starea curentă: status-proiect.html)</p>
 
 <h2>Textul de copiat</h2>
 
@@ -164,7 +164,7 @@ sh /home/bogdan/norgedan.github.io/scripts/verifica-site.sh --confirma &lt;id&gt
 <p>În <a href="https://norgedan.github.io/status-proiect.html">status-proiect.html</a>, „Pașii următori” — o singură casă pentru plan (pas126; aici rămăsese planul din 2 noiembrie, cu pas103–pas106, făcuți de mult).</p>
 
 <h2>Termene</h2>
-<p>Stau în registre, nu aici (pas269: lista de mână rămăsese în urmă): termenele afirmațiilor în <code>afirmatii.tsv</code>, căutarea lor în <code>cautari.tsv</code>, ale evenimentelor în <code>evenimente.tsv</code>; garda le semnalează singură ([13], [20]). La fiecare pornire: versiunile acțiunilor GitHub, cu <code>mediu.sh --retea</code> (pas275). La 60 de zile fără activitate în hub, GitHub oprește rularea zilnică: Actions → zilnic → Enable workflow.</p>
+<p>Stau în registre, nu aici (pas269: lista de mână rămăsese în urmă): termenele afirmațiilor în <code>afirmatii.tsv</code>, căutarea lor în <code>cautari.tsv</code>, ale evenimentelor în <code>evenimente.tsv</code>; garda le semnalează singură ([13], [20]), iar <code>pas.py --tablou</code> le arată la fiecare început, pe cele depășite și pe cele din următoarele 30 de zile (pas276, P57). La fiecare pornire: versiunile acțiunilor GitHub, cu <code>mediu.sh --retea</code> (pas275). La 60 de zile fără activitate în hub, GitHub oprește rularea zilnică: Actions → zilnic → Enable workflow.</p>
 
 <h2>Rutina de sesiune</h2>
 
@@ -184,6 +184,11 @@ ssh-add -t 8h /home/bogdan/.ssh/id_ed25519_github</pre>
 <p><strong>La push:</strong> verificarea rulează singură, local și apoi pe GitHub. Un pas pe mai multe repo-uri: întâi commit în toate, apoi push-urile unul după altul. Dacă push-ul e blocat, citește liniile <code>PROBLEMA</code> și repară cauza — nu ocoli garda.</p>
 
 <p><strong>Suita gărzii:</strong> completă la fiecare pas, pe ksh la Bogdan, înainte de push (hotărât de el pe 26 dec. 2026) — o plasă nefolosită se strică în tăcere. La un pas care atinge garda: testele noi, contra-proba și testele secțiunii atinse, pe ambele shell-uri (pas102).</p>
+<p><strong>Ritmul (pas276, P50):</strong> din trei pași, doi sunt de conținut, iar un pas de conținut duce cel puțin un capitol până la VERIFICAT. Structura se schimbă doar pentru o vulnerabilitate gravă sau pentru o greșeală găsită în conținut. Garda [11] numără etichetele din jurnal și anunță când ritmul se rupe.</p>
+
+<p><strong>Cititorii (pas276, P52):</strong> foaia o scrie <code>randuri.py --de-verdict</code>, cu rândurile vecine, ca un titlu să fie judecat după ce scrie sub el. Foaia merge la cititori înainte ca textul să-i fie propus lui Bogdan. Fiecare cititor citește foaia întreagă, dovada și limba: munca nu se împarte (proba din 2 ian. 2027: împărțită, unul a găsit 10 din 13 greșeli puse, celălalt 4; întreagă, fiecare 13). Un NU se scrie în <code>verdicte.tsv</code> și după ce textul s-a îndreptat.</p>
+
+<p><strong>Ce se vede de acum (pas276):</strong> listele de excepții, tipare retrase, domenii și capitole nu mai pierd un rând în tăcere (P48); paginile de prezentare și subsolurile sunt în registrul rândurilor, <code>prez-*.tsv</code> (P49); în pagini trec doar <code>asculta.js</code>, cu amprenta lui, și scripturile citite, de pe lista albă din [22] (P56, P58).</p>
 <p><strong>La sfârșit:</strong> fișa pasului închisă (<code>pas.py --sfarsit</code>, o face Claude) și patch-urile șterse, pe nume (regula 12).</p>
 
 <h2>Lecțiile</h2>

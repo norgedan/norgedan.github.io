@@ -35,12 +35,12 @@ cap2.01	1044553013	079b55db17	INTERPRETARE	motiv: text aprobat de Bogdan pe 1 ia
 cap2.02	c422907175	999352d9cb	INTERPRETARE	motiv: text aprobat de Bogdan pe 1 ian. 2027 (D7)	pas273:claude
 cap2.03	eb5af8ab99	eb5af8ab99	TITLU	motiv: anul e titlul randului din cronologie	pas273:claude
 cap2.04	77df9c62fc	5e85d00bb0	TITLU	motiv: titlul randului 1812 din cronologie; scrierea „anexare”	pas274:claude
-cap2.05	1dec303715	db006ec05d	FAPT	rand	pas273:claude
+cap2.05	1dec303715	b56d781c4e	FAPT	rand	pas273:claude
 cap2.06	5e882d42e1	63a736e468	FAPT	rand	pas273:claude
 cap2.07	84e8b7f82c	949df5faea	FAPT	rand	pas273:claude
 cap2.08	8a80efe71c	8a80efe71c	TITLU	motiv: anul e titlul randului din cronologie	pas273:claude
 cap2.09	f084862448	745648058d	TITLU	motiv: titlul randului 1878 din cronologie	pas275:claude
-cap2.10	f715b30f36	730742b122	FAPT	rand	pas275:claude
+cap2.10	f715b30f36	def7a1eddd	FAPT	rand	pas276:claude
 cap2.11	22ffdbdf11	32bffc87bd	FAPT	rand	pas275:claude
 cap2.12	2265d67d26	c2c323c5d2	FAPT	rand	pas275:claude
 cap2.13	d0ab864a17	d0ab864a17	TITLU	motiv: anul e titlul randului din cronologie	pas273:claude
@@ -52,7 +52,7 @@ cap2.18	bd1bd57c4e	-	-	-	-
 cap2.19	5de08d3144	5de08d3144	TITLU	motiv: anul e titlul randului din cronologie	pas273:claude
 cap2.20	7ae20f6968	f53c863cb9	TITLU	motiv: titlul randului 1944-1958 din cronologie	pas273:claude
 cap2.21	7e9113dab9	c2e5d98943	FAPT	rand	pas274:claude
-cap2.22	e71ef4ce0c	210a326604	INTERPRETARE	motiv: text aprobat de Bogdan pe 1 ian. 2027 (P27, P28); Wilson Center OP 11 si Radio Romania International, citate la randul urmator	pas274:claude
+cap2.22	f234c085c6	210a326604	INTERPRETARE	motiv: text aprobat de Bogdan pe 1 ian. 2027 (P27, P28); Wilson Center OP 11 si Radio Romania International, citate la randul urmator	pas274:claude
 cap2.23	81f31fb8d0	9947fd9d2f	FAPT	rand	pas274:claude
 cap2.24	54f846fdc5	54f846fdc5	TITLU	motiv: anul e titlul randului din cronologie	pas273:claude
 cap2.25	9e517170d4	f702689209	TITLU	motiv: titlul randului 1945-1989 din cronologie	pas273:claude
@@ -124,7 +124,7 @@ cap4.11	0c4fe17554	-	INTERPRETARE	motiv: parere a autorilor, marcata cu credem; 
 cap4.12	68c337b4b2	-	FAPT	rand	pas275:claude
 cap4.13	d8c5ed8301	-	INTERPRETARE	motiv: parere a autorilor, marcata cu credem; formulare ceruta de cititori la pas275, aratata lui Bogdan la livrare	pas275:claude
 cap4.14	11c9d458d5	-	TITLU	motiv: titlul paragrafului despre 1958	pas273:claude
-cap4.15	6e56a528c0	-	FAPT	retragere-sovietica-1958	pas273:claude
+cap4.15	8428618132	-	FAPT	retragere-sovietica-1958	pas276:claude
 cap4.16	b2f424f452	-	FAPT	rand	pas273:claude
 cap4.17	ba13729fcc	-	INTERPRETARE	motiv: text aprobat de Bogdan pe 1 ian. 2027 (D13)	pas273:claude
 cap4.18	ed593e168a	-	INTERPRETARE	motiv: text aprobat de Bogdan pe 1 ian. 2027 (D14)	pas273:claude
@@ -136,7 +136,7 @@ cap4.23	363551114f	-	TITLU	-	pas252:masina
 cap4.24	ca8ce80317	-	INTERPRETARE	motiv: text aprobat de Bogdan pe 1 ian. 2027 (D16)	pas273:claude
 cap4.25	07fdbcfac8	-	INTERPRETARE	motiv: fara credem: trimite la 1940 si la dominatia sovietica, dovedite in capitolul II (D16)	pas273:claude
 cap4.26	c045ae7733	-	INTERPRETARE	motiv: text aprobat de Bogdan pe 1 ian. 2027 (D16)	pas273:claude
-cap4.NO	-	51d34bc5f5	NO	motiv: propozitiile despre 1877 si 1918 (P37) si trei judecati trecute sub Vi mener, dupa cititori; restul neschimbat de la pas273	pas275:claude
+cap4.NO	-	2cb6c2a740	NO	motiv: propozitiile despre 1877 si 1918 (P37) si trei judecati trecute sub Vi mener, dupa cititori; restul neschimbat de la pas273	pas276:claude
 cap5.00	df994f9f5f	0ed50c1dff	TITLU	-	pas252:masina
 cap5.01	8b45834610	611bc7bc67	-	-	-
 cap5.02	f206752a12	c515641933	-	-	-
@@ -323,7 +323,7 @@ cap10.02	f6237f31c8	e40c2ebc4d	-	-	-
 cap10.03	4e41740a2c	4851f3002c	TITLU	-	pas252:masina
 cap10.04	a6ab131189	a3e3a80a22	-	-	-
 cap10.05	140f3822ad	ba9cdee24d	-	-	-
-cap10.06	1b4ab6f017	9dfddd79fb	-	-	-
+cap10.06	d52437778f	9dfddd79fb	-	-	-
 cap10.07	616e6a9155	57694a3282	-	-	-
 cap10.08	7ca4602037	912a2027bd	-	-	-
 cap10.09	362b7c1b5b	73a49566dd	-	-	-
@@ -382,7 +382,7 @@ concluzie.05	ae9aeca565	4948b133d8	-	-	-
 concluzie.06	07f921df52	c9bd123fae	-	-	-
 concluzie.07	063778d983	6148e493ec	-	-	-
 concluzie.08	5658673859	6a852d9122	-	-	-
-concluzie.09	78132dfd23	4845adb16d	-	-	-
+concluzie.09	ec055d07ad	4845adb16d	-	-	-
 concluzie.10	3411769707	f5341a9f94	-	-	-
 concluzie.11	2bf543fe8c	5da38947bb	-	-	-
 concluzie.12	da33871558	-	-	-	-

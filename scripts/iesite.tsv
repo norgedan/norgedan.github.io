@@ -1,3 +1,31 @@
 # iesite.tsv (pas269, P16) — ce a iesit din registre, cu motiv.  Fara rand aici, un punct, o lectie, o intrebare,
 # un test sau un cititor disparut opreste push-ul ([25], pas.py).  Fiecare rand nou i se arata lui Bogdan (aplica.sh).
 # Coloane (TAB):  registru  id  pas  motiv (unde a ajuns sau de ce nu mai e)
+teste-garda.sh	U09	pas276	proba lui document.sh, scos la P54
+teste-garda.sh	U10	pas276	proba lui document.sh, scos la P54
+teste-garda.sh	U11	pas276	proba lui document.sh, scos la P54
+teste-garda.sh	U12	pas276	proba lui document.sh, scos la P54
+teste-garda.sh	U13	pas276	proba lui document.sh, scos la P54
+teste-garda.sh	U14	pas276	proba lui document.sh, scos la P54
+teste-garda.sh	U15	pas276	proba lui document.sh, scos la P54
+teste-garda.sh	U16	pas276	proba lui document.sh, scos la P54
+teste-garda.sh	U17	pas276	proba lui document.sh, scos la P54
+teste-garda.sh	U18	pas276	proba lui document.sh, scos la P54
+teste-garda.sh	U19	pas276	proba lui schimbari.sh, scos la P54
+teste-garda.sh	U20	pas276	proba lui schimbari.sh, scos la P54
+teste-garda.sh	U21	pas276	proba lui schimbari.sh, scos la P54
+teste-garda.sh	U22	pas276	proba lui schimbari.sh, scos la P54
+teste-garda.sh	U23	pas276	proba lui schimbari.sh, scos la P54
+teste-garda.sh	U24	pas276	proba lui schimbari.sh, scos la P54
+teste-garda.sh	U25	pas276	proba lui schimbari.sh, scos la P54
+teste-garda.sh	U26	pas276	proba lui schimbari.sh, scos la P54
+teste-garda.sh	U46	pas276	proba lui schimbari.sh, scos la P54
+certitudini-ok.txt	Kievul a confirmat că oficiali americani	pas276	textul nu mai e in nicio pagina (P54)
+certitudini-ok.txt	Teheranul nu a confirmat	pas276	textul nu mai e in nicio pagina (P54)
+certitudini-ok.txt	Alegerile din 2024 au confirmat traiectoria europeană	pas276	textul nu mai e in nicio pagina (P54)
+certitudini-ok.txt	Moody's bekrefter også ratingen	pas276	textul nu mai e in nicio pagina (P54)
+certitudini-ok.txt	România a demonstrat, prin generația care a protestat	pas276	textul nu mai e in nicio pagina (P54)
+certitudini-ok.txt	Adevărul este singurul punct de plecare corect	pas276	textul nu mai e in nicio pagina (P54)
+certitudini-ok.txt	Sannheten er det eneste korrekte utgangspunktet	pas276	textul nu mai e in nicio pagina (P54)
+certitudini-ok.txt	Nysgjerrighet er det eneste verktøyet som trengs	pas276	textul nu mai e in nicio pagina (P54)
+certitudini-ok.txt	Moody's confirmă și el ratingul	pas276	textul nu mai e in nicio pagina (P54)

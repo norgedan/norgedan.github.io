@@ -70,7 +70,7 @@ if [ "$PROBA" = 1 ]; then
   ok_ "s3 doar capitole"                           "s3                       doar capitole"
   ok_ "afirmatii pe subiect: s1 are 2, ambele principal" "2 (2 pr, 0 sec)"
   ok_ "datoria: 1 din 2 randuri provizoriu"        "capitole-subiecte.tsv: 1 din 2 randuri inca „provizoriu”"
-  ok_ "datoria: 1 din 2 capitole verificate"       "capitole verificate intreg: 1 din 2"
+  ok_ "datoria: 1 din 2 capitole verificate"       "capitole trecute in capitole-verificate.tsv, si dupa metoda veche: 1 din 2"
   ok_ "propus: 1 din 3"                            "afirmatii cu subiectul inca „propus”: 1 din 3"
   if [ "$rau" = 0 ]; then echo "PROBA: toate verificarile au trecut"; exit 0; fi
   echo "PROBA: ceva nu merge"; exit 1
@@ -81,7 +81,9 @@ for f in subiecte.tsv afirmatii.tsv afirmatii-subiecte.tsv surse.tsv evenimente.
 done
 echo "$AZI" | grep -q '^[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]$' || { echo "tablou.sh: ziua „$AZI” nu e AAAA-LL-ZZ" >&2; exit 2; }
 
-awk -F'\t' -v azi="$AZI" -v dir="$D" "$LIB_AWK"'
+# pas276 (P58): „verificat” are un singur inteles, cel socotit de randuri.py si scris in status
+STARE=$([ "$D" = "$SCRIPT_DIR" ] && sed -n 's/.*<p id="stare-socotita">.* capitole: \(.*neverificate\)\..*/\1/p' "$SCRIPT_DIR/../status-proiect.html")
+awk -F'\t' -v azi="$AZI" -v dir="$D" -v stare="$STARE" "$LIB_AWK"'
   function zi(s,   y, m, d, a) {   # zile de la o origine fixa (algoritmul civil, fara mktime)
     if (s !~ /^[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]$/) return -1
     y = substr(s, 1, 4) + 0; m = substr(s, 6, 2) + 0; d = substr(s, 9, 2) + 0
@@ -152,7 +154,8 @@ awk -F'\t' -v azi="$AZI" -v dir="$D" "$LIB_AWK"'
     print ""; print "[4] Datoria, cu progresul ei"
     nf = 0; nom = 0; for (i = 1; i <= na; i++) { a = ord[i]; if (!(a in are)) nf++; if (a in om) nom++ }
     printf "  capitole-subiecte.tsv: %d din %d randuri inca „provizoriu”\n", nprov, ncap
-    printf "  capitole verificate intreg: %d din %d\n", nver, ncap
+    printf "  capitole trecute in capitole-verificate.tsv, si dupa metoda veche: %d din %d\n", nver, ncap
+    if (stare != "") printf "  starea de azi, ca in garda [26]: %s\n", stare
     printf "  afirmatii cu subiectul inca „propus”: %d din %d\n", npr, nt
     printf "  afirmatii fara dovezi in surse.tsv: %d din %d\n", nf, na
     printf "  afirmatii cu cel putin o dovada citita de un om: %d din %d\n", nom, na

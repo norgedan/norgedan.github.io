@@ -1,6 +1,6 @@
 # corpus3-5.tsv — registrul randurilor (scripts/randuri.py); se scrie doar cu --scrie si --hotaraste
 # nr	ro	no	fel	dovada	hotarat
-prag.00	02661bd669	fe137d5c2c	REFLECTIE	motiv: subtitlul (D5), nota despre NO (P24) si titlul cap. VII in cuprins, facut neutru dupa cititori (pas275)	pas275:claude
+prag.00	02661bd669	ea607b162b	REFLECTIE	motiv: subtitlul (D5), nota despre NO (P24) si titlul cap. VII in cuprins, facut neutru dupa cititori (pas275)	pas276:claude
 cap1.00	feff8deb44	c8259a4d9a	TITLU	-	pas252:masina
 cap1.01	0bd521ade1	f4b697f6ba	-	-	-
 cap1.02	8642531041	43abd0b86f	-	-	-
@@ -13,9 +13,9 @@ cap1.08	b6b52c0e41	b6b52c0e41	-	-	-
 cap1.09	174897a885	d8762cbb2a	-	-	-
 cap1.10	20c98c8e29	20c98c8e29	-	-	-
 cap1.11	a733179b0b	3688e0d411	-	-	-
-cap1.12	0635a5fe19	0635a5fe19	-	-	-
+cap1.12	0635a5fe19	fb5fe3ecb6	-	-	-
 cap1.13	de59d67642	3a7a8737b4	-	-	-
-cap1.14	3658d14f1d	3658d14f1d	-	-	-
+cap1.14	3658d14f1d	6b6fb39f28	-	-	-
 cap1.15	868d05babc	03ce4e17e0	-	-	-
 cap1.16	03a42de5c7	03a42de5c7	-	-	-
 cap1.17	d125ac254e	8fcd18965e	TITLU	-	pas252:masina
@@ -122,13 +122,13 @@ cap4.20	363551114f	64532bb3af	TITLU	motiv: titlul NO indreptat, aprobat de Bogda
 cap4.21	d35c92e148	3659cac5ad	-	-	-
 cap4.22	9b69365cf3	30ed876796	-	-	-
 cap4.23	987cb9e783	2aa9ffdabe	-	-	-
-cap5.00	b085b87fff	b6ddba3b7e	TITLU	-	pas252:masina
+cap5.00	b085b87fff	0afd813336	TITLU	motiv: titlul capitolului; NO spune acum „grensen”, ca RO (P44)	pas276:claude
 cap5.01	97ef5caa79	-	-	-	-
 cap5.02	2042c7516e	-	-	-	-
 cap5.03	bd21f8c1c7	-	-	-	-
 cap5.04	a305aafdf5	-	TITLU	-	pas252:masina
 cap5.05	4386335e86	-	-	-	-
-cap5.06	871eba3539	-	-	-	-
+cap5.06	cf0bfb5f0a	-	-	-	-
 cap5.07	dcbec03301	-	-	-	-
 cap5.08	d5f762e575	-	-	-	-
 cap5.09	f69076ba78	-	-	-	-
@@ -150,7 +150,7 @@ cap5.24	363551114f	-	TITLU	-	pas252:masina
 cap5.25	6a943e1167	-	-	-	-
 cap5.26	9bd0485c9a	-	-	-	-
 cap5.27	cd8b408f70	-	-	-	-
-cap5.NO	-	7ff7f0fb46	-	-	-
+cap5.NO	-	67ae77f28b	-	-	-
 cap6.00	9e53f7ee7b	5381a9cab3	TITLU	motiv: titlul capitolului, facut judecata marcata cu credem, dupa cititori (pas275)	pas275:claude
 cap6.01	405aa7ee9c	-	-	-	-
 cap6.02	cce24e2ca7	-	-	-	-

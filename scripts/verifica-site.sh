@@ -1349,20 +1349,14 @@ if [ "$MOD" != ci ] && [ "$MOD" != tablou ]; then
     elif [ -n "$hs" ] && ! grep -q -w -- "$hs" "$JURNAL/DOCUMENTARE.md"; then
       atentie "DOCUMENTARE.md a ramas in urma: ultimul pas din hub ($hs) nu apare in jurnal (ultima intrare: $jd) — de adus la zi in norgedan-jurnal"
     fi
-    # pas215 (regula veche 42, alternanta): contorul pazit de masina.  Eticheta fiecarui pas din
-    # jurnal („pasNNN [structura]”, „pasNNN [continut]”, „[dovezi + continut]”...); un pas e
-    # de continut daca eticheta lui contine „con”.  Ultimii doi pasi, amandoi de structura:
-    # urmeaza un capitol.  Sub doua randuri cu eticheta, tace (nu are ce numara).
-    # doar eticheta de la inceputul randului (in text pot fi pomeniti si alti pasi)
-    al=$(grep -E '^\| 20[0-9][0-9]-[01][0-9]-[0-3][0-9]' "$JURNAL/DOCUMENTARE.md" | sed -n 's/^| [^|]*| \(pas[0-9][0-9]*[a-z]* \[[^]]*\]\).*/\1/p' | tail -n 2)
-    # pas225 (F4, punctul A9): regula ca data — starea regulii vechi 42 se citeste din registru; cat
-    # timp e „suspendata:R43” (intai structura), contorul nu cere un capitol.
-    r42=$(awk -F'\t' '$1 == "R42" { print $5 }' "$HUB/scripts/reguli-vechi.tsv" 2>/dev/null)   # pas257: regula e in arhiva
-    case "$r42" in
-      suspendata:*) ok "regula veche 42 (alternanta) e suspendata de ${r42#suspendata:}, amandoua in arhiva (reguli-vechi.tsv): contorul nu cere un capitol"; al="" ;;
-    esac
-    if [ "$(printf '%s\n' "$al" | grep -c '\[')" -eq 2 ] && ! printf '%s\n' "$al" | grep -q '\[[^]]*con'; then
-      atentie "regula veche 42 (alternanta): ultimii doi pasi din jurnal sunt de structura ($(printf '%s\n' "$al" | cut -d' ' -f1 | tr '\n' ' ' | sed 's/ $//')) — urmeaza un capitol"
+    # pas276 (P50, aprobat de Bogdan pe 2 ian. 2027; ia locul regulii vechi 42): din trei pasi, cel putin doi
+    # sunt de continut.  Eticheta de la inceputul randului din jurnal („pasNNN [structura]”, „pasNNN [continut]”);
+    # un pas e de continut daca eticheta contine „con”.  In text pot fi pomeniti si alti pasi: nu se numara.
+    # Se numara de la primul pas de dupa pas276; sub trei pasi, tace.
+    al=$(grep -E '^\| 20[0-9][0-9]-[01][0-9]-[0-3][0-9]' "$JURNAL/DOCUMENTARE.md" | sed -n 's/^| [^|]*| \(pas[0-9][0-9]*[a-z]* \[[^]]*\]\).*/\1/p' |
+      awk '{ n = $1; gsub(/[^0-9]/, "", n); if (n + 0 > 276) print }' | tail -n 3)
+    if [ "$(printf '%s\n' "$al" | grep -c '\[')" -eq 3 ] && [ "$(printf '%s\n' "$al" | grep -c '\[[^]]*con')" -lt 2 ]; then
+      atentie "doi pasi de continut la unul de structura: ultimii trei ($(printf '%s\n' "$al" | cut -d' ' -f1 | tr '\n' ' ' | sed 's/ $//')) nu se tin de ritm — urmeaza un capitol intreg"
     fi
     if [ -d "$JURNAL/.git" ]; then
       [ -n "$(git -C "$JURNAL" status --porcelain)" ] && atentie "norgedan-jurnal: modificari necomise"
@@ -2316,6 +2310,10 @@ VOCE="$RADACINA/norgedan.github.io/asculta.js"
 if [ ! -f "$VOCE" ]; then
   problema "lipseste norgedan.github.io/asculta.js — niciun document nu se poate asculta"
 else
+  # pas276 (P56, P58): golit sau schimbat, asculta.js trecea; ruleaza in toate documentele.  O schimbare voita:
+  # codul citit, apoi amprenta de aici, sub sigiliu.  Limita: nu se aude daca vocea merge pe un telefon anume.
+  ASCULTA_SHA=ef4c5e6de05a20186600b44b6c913deb057191b83e20252fc204c8393ac23b69
+  [ "$(sha_fis "$VOCE")" = "$ASCULTA_SHA" ] || problema "asculta.js nu mai e cel citit (ASCULTA_SHA, in [17]) — ruleaza in toate paginile: se citeste codul, apoi se scrie amprenta noua"
   : > "$W/voce"
   while IFS="$TAB" read -r id col repo cro cno tro tno; do
     for f in "$repo/$cro" "$repo/$cno"; do
@@ -2708,10 +2706,45 @@ while IFS= read -r f; do
     | sed 's/{.*//' | grep -v -e '::before' -e '::after' \
     | while IFS= read -r sel; do echo "$rel: regula CSS care ascunde:$sel"; done >> "$W/a22"
 done < "$W/html"
+# pas276 (P56): ce cod ruleaza in pagina.  Pana azi, un <script> strain, un <iframe> si un asculta.js
+# schimbat treceau (proba din 2 ian. 2027).  Lista alba sta AICI, sub sigiliul lui Bogdan:
+#   - /asculta.js, cu amprenta ASCULTA_SHA (o verifica [17]), scris exact <script src="/asculta.js" defer>;
+#   - scripturile mici scrise in pagina la limba, limba-ro-final si opera: doar cu amprentele de mai jos;
+#   - atributele on...: doar butoanele vocii, vorbeste(...) si opreste();
+#   - niciun iframe, object, embed, frame, base, form, nicio foaie de stil din afara, niciun meta http-equiv.
+# Limita: se vede codul paginii, nu ce face el; o amprenta noua inseamna ca cineva a citit codul.
+SCRIPTURI_SHA="f3128e19b70064cf 2ec0e0eb21818f4b 253f7b74edce0b17 e601b2698d314a03"
+if command -v python3 > /dev/null 2>&1; then
+  python3 -I -B - "$RADACINA" "$W/html" $SCRIPTURI_SHA > "$W/cod22p" 2> "$W/cod22e" <<'PY'
+import hashlib, os, re, sys
+rad, lista, bune = sys.argv[1], sys.argv[2], set(sys.argv[3:])
+n = 0
+for f in open(lista, encoding='utf-8').read().split('\n'):
+    if not f: continue
+    t = re.sub(r'<!--(?:-?>|.*?--!?>)', '', open(f, encoding='utf-8').read(), flags=re.S); rel = os.path.relpath(f, rad); n += 1
+    for m in re.finditer(r'<script\b([^>]*)>(.*?)(?:</script\s*>|\Z)', t, re.S | re.I):
+        if m[1] == ' src="/asculta.js" defer' and not m[2].strip(): continue
+        if not m[1].strip() and hashlib.sha256(m[2].encode()).hexdigest()[:16] in bune: continue
+        print(f'{rel}: <script{m[1][:60]}> — nu e pe lista alba (doar /asculta.js si scripturile cu amprenta din [22])')
+    fara = re.sub(r'<(script|style)\b.*?</\1\s*>', '', t, flags=re.S | re.I)
+    for m in re.finditer(r'<(iframe|object|embed|frame|frameset|base|form|applet|portal)\b', fara, re.I):
+        print(f'{rel}: <{m[1].lower()}> — site-ul nu aduce nimic din afara si nu cere date')
+    for m in re.finditer(r'<(link|meta|svg|math)\b([^>]*)>', fara, re.I):
+        a = m[2].lower()
+        if (m[1].lower() == 'link' and re.search(r'rel\s*=\s*["\']?[^"\'>]*(stylesheet|import|preload|prefetch|preconnect|prerender)', a)) or (m[1].lower() == 'meta' and 'http-equiv' in a):
+            print(f'{rel}: <{m[1].lower()}{m[2][:60]}> — aduce sau schimba ceva in afara paginii')
+    for m in re.finditer(r'<[a-z][^>]*?\s(on[a-z]+)\s*=\s*("[^"]*"|\'[^\']*\'|[^\s>]+)', fara, re.I):
+        if m[1].lower() != 'onclick' or not re.fullmatch(r'"(vorbeste\(\'[\w-]+\',\s*\'[\w-]+\'\)|opreste\(\))"', m[2]):
+            print(f'{rel}: {m[1]}={m[2][:50]} — cod intr-un atribut, in afara butoanelor vocii')
+print(f'GATA {n}')
+PY
+  if ! tail -n 1 "$W/cod22p" | grep -q '^GATA [1-9]'; then echo "lista alba a scripturilor nu s-a putut verifica: $(tail -n 1 "$W/cod22e")" >> "$W/p22"
+  else grep -v '^GATA ' "$W/cod22p" >> "$W/p22"; fi
+else echo "  (lista alba a scripturilor sarita: python3 lipseste)"; fi
 if [ -s "$W/p22" ]; then
   while IFS= read -r l; do problema "$l"; done < "$W/p22"
 else
-  ok "$(wc -l < "$W/fis22" | tr -d ' ') fisiere de text si $(wc -l < "$W/cod22" | tr -d ' ') de cod citite: niciun caracter invizibil, niciun element ascuns, niciun alfabet amestecat"
+  ok "$(wc -l < "$W/fis22" | tr -d ' ') fisiere de text si $(wc -l < "$W/cod22" | tr -d ' ') de cod citite: niciun caracter invizibil, niciun element ascuns, niciun alfabet amestecat, niciun script in afara listei albe"
 fi
 # pas182: cele doua liste de fraze — scripts/injectii.sh (garda, aplica.sh) si INJ din
 # citeste-sursa.py (cititorul de surse) — trec prin aceeasi proba (inj_proba) si trebuie sa

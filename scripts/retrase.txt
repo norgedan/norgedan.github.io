@@ -393,3 +393,12 @@ a doua cea mai mică din UE (Eurostat)
 den nest laveste i EU
 media UE (3,3‰
 de la 9,4 cu zece ani înainte
+
+# 2 ian 2027 (pas276, P47): promitea mai mult decat e verificat — 35 din 53 de capitole din Corpus III nu au
+# verificarea intreaga.
+Toate afirmațiile factuale sunt verificabile
+Alle faktapåstander er verifiserbare
+Toate datele verificabile din surse publice
+# (pas276, P41): a existat un guvern interimar
+Vara fără guvern
+Sommer uten regjering

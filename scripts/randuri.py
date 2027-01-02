@@ -45,16 +45,18 @@ Starea unui capitol nu se scrie nicaieri, se socoteste:
   METODA VECHE   trecut verificat in capitole-verificate.tsv inainte de pas252 (lista in pornire.txt)
   NEVERIFICAT    restul
 Limite, spuse: masina nu stie daca o fraza e adevarata sau daca NO are acelasi inteles; cere doar ca orice
-text schimbat sa fie rehotarat, pe nume.  Paginile de prezentare nu sunt aici.
+text schimbat sa fie rehotarat, pe nume.  Din pas276 sunt aici si paginile de prezentare
+(prez-*.tsv): cele patru index-uri si README-urile, un rand = un bloc de text (bloc.NNN).
 scripts/randuri-iesite.tsv (pas254): cand un capitol ramane cu mai putine randuri, --scrie noteaza ce a iesit;
 fara motiv scris, opreste push-ul — un fapt nu dispare in tacere.
 scripts/scrieri.tsv (pas275, P36): indreptari de scriere aprobate de Bogdan, cuvant cu cuvant (KAPITTELS -> KAPITLETS).
 Un rand al carui text difera de cel din registru DOAR prin aceste cuvinte isi pastreaza starea: nehotarat ramane
 nehotarat, hotarat ramane hotarat.  Altfel, o litera redeschidea un capitol NO intreg si il impingea sa fie trecut
-„hotarat” fara sa fi fost citit.  Cuvantul vechi nu mai are voie in nicio pagina a limbii lui.  Limita: un rand din
-pas266 incoace cere oricum verdict pe textul nou; un cuvant cu alt inceput, cu cifre sau mai multe cuvinte nu trec.
+„hotarat” fara sa fi fost citit.  Cuvantul vechi nu mai are voie in nicio pagina a limbii lui.  Un cuvant cu alt inceput
+sau mai multe cuvinte nu trec.  Din pas276 (P53): „nume: ...” = acelasi nume propriu, o singura forma (Bukarest -> București);
+„mii: ...” = aceeasi cifra, alt semn la mii (35.000 -> 35 000).
 """
-import collections, hashlib, importlib.util, os, re, subprocess, sys
+import collections, hashlib, importlib.util, os, re, subprocess, sys, unicodedata
 sys.dont_write_bytecode = True
 
 AICI = os.path.dirname(os.path.abspath(__file__))
@@ -83,8 +85,43 @@ def cheie(ro, no):
 def amp(t):
     return F.amprenta(t) if t else '-'
 
+# pas276 (P49): paginile de prezentare.  Pana azi erau in afara registrului: „130+ zile fara guvern” a stat acolo,
+# iar o declaratie falsa pusa de proba in index.html trecea.  Un rand = un bloc de text, plus titlul si descrierea.
+PREZ = collections.OrderedDict([('prez-hub', ['norgedan.github.io/index.html']), ('prez-corpus3', ['norgedan.github.io/corpus3/index.html']),
+                                ('prez-corpus', ['corpus/index.html']), ('prez-corpus2', ['corpus2/index.html']),
+                                ('prez-subsol', []),   # subsolurile celor 38 de documente: nu sunt in niciun capitol
+                                ('prez-readme', [r + '/README.md' for r in ('norgedan.github.io', 'corpus', 'corpus2', 'opera', 'limba', 'limba-ro-final')])])
+BLOC = 'p li ul ol h1 h2 h3 h4 h5 h6 div section header footer nav main td tr table br button article aside'.replace(' ', '|')
+CUVINTE = re.compile(r'(~|peste |over )?\d{1,3}(?:[. \u00a0]\d{3})+(?= (?:de )?(?:cuvinte|ord)\b)')   # le masoara [8]
+
 def documente():
-    return [c[0] for c in F.tsv(os.path.join(AICI, 'documente.tsv'), 7)]
+    return [c[0] for c in F.tsv(os.path.join(AICI, 'documente.tsv'), 7)] + list(PREZ)
+
+def prezentare(doc):
+    """Blocurile de text ale unei pagini de prezentare; cifra de cuvinte, masurata de [8], e pusa deoparte."""
+    r = []
+    for c in F.tsv(os.path.join(AICI, 'documente.tsv'), 7) if doc == 'prez-subsol' else ():
+        for f in c[3:5]:
+            with open(os.path.join(AICI, '..', '..', c[2], f), encoding='utf-8') as h:
+                t = h.read()
+            i = t.rfind('<footer')
+            r += re.split(r'\x01|\u00b7', re.sub(r'<[^>]+>', '', re.sub(rf'</?(?:{BLOC})\b[^>]*>', '\x01', t[i:]))) if i > 0 else []
+    for f in PREZ[doc]:
+        with open(os.path.join(AICI, '..', '..', f), encoding='utf-8') as h:
+            t = h.read()
+        if f.endswith('.md'):
+            r += [x.strip() for x in t.split('\n')]
+        else:
+            t = re.sub(r'<!--.*?-->|<(script|style)\b.*?</\1>', ' ', t, flags=re.S)
+            r += re.findall(r'<title>(.*?)</title>', t, re.S) + re.findall(r'<meta (?:name="description"|property="og:(?:title|description)") content="([^"]*)"', t)
+            b = re.sub(rf'</?(?:{BLOC})\b[^>]*>', '\x01', t[t.find('<body'):])
+            r += re.sub(r'<[^>]+>', '', b).split('\x01')
+    r = [F.curat(F.html.unescape(x)) for x in r]
+    r = [CUVINTE.sub(lambda m: (m[1] or '') + 'N', x) for x in r if len(re.findall(r'\w+', x)) > 2 or re.search(r'\d\S* \w', x)]
+    r = list(dict.fromkeys(r))   # etichetele de una-doua cuvinte („RO”, „Citește”) si repetarile nu se numara
+    if len(r) < 10:
+        raise F.Oprit(f'{doc}: doar {len(r)} blocuri citite — citirea paginii de prezentare s-a stricat')
+    return r
 
 def inceput(doc, col):
     """Textul dinaintea primului <h2>: titlul, subtitlul, introducerea (pas254) — un singur rand pe limba."""
@@ -99,6 +136,8 @@ def inceput(doc, col):
 
 def pagina(doc):
     """Randurile de acum ale documentului: [(cap, nr, ro, no, marcaj, titlu, semne, text)]."""
+    if doc in PREZ:
+        return [('prag', f'bloc.{i:03}', amp(x), '-', None, False, 'C' if re.search(r'\d', x) else '', x) for i, x in enumerate(prezentare(doc), 1)]
     r = [('prag', 'prag.00', amp(inceput(doc, 3)), amp(inceput(doc, 4)), None, False, '', '(textul dinaintea primului capitol)')]
     for c in F.aduna(doc, '')['capitole']:
         a = c['anc']
@@ -116,6 +155,8 @@ def pagina(doc):
 
 def versete(doc):
     """Textul RO din blocurile de verset (aceleasi clase ca in [14]), fara spatii."""
+    if doc in PREZ:
+        return ''
     m = [c for c in F.tsv(os.path.join(AICI, 'documente.tsv'), 7) if c[0] == doc][0]
     with open(os.path.join(AICI, '..', '..', m[2], m[3]), encoding='utf-8') as h:
         t = h.read()
@@ -151,6 +192,11 @@ def scrie(cale, t):
 def scrie_registru(doc, rr):
     scrie(os.path.join(DIR, doc + '.tsv'), ANTET % doc + ''.join('\t'.join(x) + '\n' for x in rr))
 
+def schelet(x):
+    """Consoanele unui nume, fara semne: Bukarest si București au acelasi schelet (bcrst), Budapest (bdpst) nu (pas276, T413)."""
+    x = ''.join(c for c in unicodedata.normalize('NFD', x.lower()) if not unicodedata.combining(c))
+    return re.sub(r'[aeiouyj\u00e6\u00f8]', '', x.replace('k', 'c'))
+
 def scrieri():
     """scrieri.tsv -> ({limba: [(vechi, nou)]}, probleme): doar un cuvant, doar litere, acelasi inceput, aprobat de om."""
     d, rau = {'ro': [], 'no': []}, []
@@ -159,6 +205,20 @@ def scrieri():
         de = f'scrieri.tsv, „{v} -> {n}”'
         if lb not in d:
             rau.append(f'{de}: limba „{lb}” nu e ro sau no')
+        elif motiv.startswith('nume: '):   # pas276 (P53): acelasi nume propriu, o singura forma
+            if not all(re.fullmatch(r'[A-ZȘȚĂÂÎÆØÅ][^\W\d_]{3,}', x) for x in (v, n)) or v == n or schelet(v) != schelet(n):
+                rau.append(f'{de}: „nume:” cere doua forme ale aceluiasi nume propriu: un cuvant, aceleasi consoane, in aceeasi ordine')
+            elif cine != 'bogdan' or len(motiv.split()) < 4:
+                rau.append(f'{de}: un nume il aproba Bogdan, cu motiv (minim 3 cuvinte dupa „nume:”)')
+            else:
+                d[lb].append((v, n))
+        elif motiv.startswith('mii: '):    # pas276 (P53): aceeasi cifra, alt semn la mii
+            if not re.fullmatch(r'\d{1,3}(?:[. ]\d{3})+', v) or not re.fullmatch(r'\d{1,3}(?:[. ]\d{3})+', n) or v == n or re.sub(r'[. ]', '', v) != re.sub(r'[. ]', '', n):
+                rau.append(f'{de}: „mii:” cere aceeasi cifra, scrisa cu alt semn la mii')
+            elif cine != 'bogdan' or len(motiv.split()) < 4:
+                rau.append(f'{de}: o scriere a cifrelor o aproba Bogdan, cu motiv (minim 3 cuvinte dupa „mii:”)')
+            else:
+                d[lb].append((v, n))
         elif not (re.fullmatch(r'[^\W\d_]+', v) and re.fullmatch(r'[^\W\d_]+', n)):
             rau.append(f'{de}: se scrie un singur cuvant, doar cu litere — altceva schimba textul, nu scrierea')
         elif v == n or min(len(v), len(n)) < 5 or v[:3].lower() != n[:3].lower() or abs(len(v) - len(n)) > 2:
@@ -167,25 +227,45 @@ def scrieri():
             rau.append(f'{de}: o indreptare de scriere o aproba Bogdan, nu „{cine}”')
         elif not re.fullmatch(r'pas\d+', pas) or len(motiv.split()) < 3:
             rau.append(f'{de}: lipsesc pasul sau motivul (minim 3 cuvinte)')
-        elif any(n == a or v == b for l in d.values() for a, b in l):
-            rau.append(f'{de}: cuvantul se intoarce la unul vechi — doua indreptari se contrazic')
         else:
             d[lb].append((v, n))
+    for l in d.values():
+        for v, n in l:
+            if any(n == a for a, b in l):
+                rau.append(f'scrieri.tsv, „{v} -> {n}”: cuvantul se intoarce la unul vechi — doua indreptari se contrazic')
     return d, rau
 
 def inapoi(t, perechi):
-    """Textul de dinaintea indreptarilor de scriere."""
-    for v, n in perechi:
-        t = re.sub(rf'\b{n}\b', v, t)
-    return t
+    """Textele posibile dinaintea indreptarilor de scriere.  Pas276: un text putea avea deja forma buna in alt loc
+    („București” si „Bucuresti” in acelasi capitol), deci fiecare aparitie a formei noi se incearca pe rand."""
+    import itertools
+    loc = []
+    for n in dict.fromkeys(b for _, b in perechi):
+        alt = [n] + [a for a, b in perechi if b == n]
+        loc += [(m.start(), m.end(), alt) for m in re.finditer(rf'(?<![\w.]){re.escape(n)}(?!\w)', t)]
+    loc.sort(); nr = 1
+    for x in loc:
+        nr *= len(x[2])
+    if nr > 20000:   # prea multe: doar inlocuirea tuturor, ca la pas275
+        for v, n in perechi:
+            t = re.sub(rf'\b{re.escape(n)}\b', v, t)
+        return [t]
+    r = []
+    for alese in itertools.product(*[x[2][::-1] for x in loc]):
+        o, k = [], 0
+        for (a, b, _), w in zip(loc, alese):
+            o += [t[k:a], w]; k = b
+        r.append(''.join(o) + t[k:])
+    return r
 
 def dinainte(doc, n, text, sd):
-    """(amprenta RO, amprenta NO) inainte de indreptarile de scriere."""
+    """[(amprenta RO, amprenta NO)] inainte de indreptarile de scriere: toate variantele."""
     if n == 'prag.00':
         a, b = inceput(doc, 3), inceput(doc, 4)
     else:
         a, b = '-' if n.endswith('.NO') else text, NOTEXT.get((doc, n), '-')
-    return tuple('-' if not t or t == '-' else amp(inapoi(t, l)) for t, l in ((a, sd['ro']), (b, sd['no'])))
+    x, y = (['-'] if not t or t == '-' else [amp(z) for z in inapoi(t, l)] for t, l in ((a, sd['ro']), (b, sd['no'])))
+    return [(i, j) for i in x for j in y]
 
 def pornire():
     k, v = set(), set()
@@ -333,7 +413,7 @@ def citeste():
                 nemarcate.append((doc, n, ro, text))
             for lb, t in (('ro', inceput(doc, 3) if n == 'prag.00' else text), ('no', inceput(doc, 4) if n == 'prag.00' else NOTEXT.get((doc, n)) or '')):
                 for v, nou in sd[lb]:
-                    if re.search(rf'\b{v}\b', t):
+                    if re.search(rf'(?<![\w.]){re.escape(v)}(?!\w)', t):
                         rau.append(f'{nume}: „{v}” e inca in pagina — scrieri.tsv spune „{nou}”')
             st = [0, 0] if cap == 'prag' else stari.setdefault((doc, cap), [0, 0])
             st[0] += 1
@@ -347,7 +427,7 @@ def citeste():
                 rau.append(f'{nume}: schimbat, inca nehotarat — ce e (fapt, estimare, interpretare...) si ce dovada are; --hotaraste: „{text[:70]}”'); continue
             if hot == '-':
                 nr['nehotarate'] += 1
-                if cheie(ro, no) not in k0 and cheie(*dinainte(doc, n, text, sd)) not in k0:
+                if cheie(ro, no) not in k0 and not any(cheie(*x) in k0 for x in dinainte(doc, n, text, sd)):
                     rau.append(f'{nume}: trecut nehotarat („-”), dar textul acesta nu era in pagina la pas252 — un text nou se hotaraste')
                 if fel != '-':
                     rau.append(f'{nume}: are fel ({fel}), dar nicio hotarare')
@@ -380,7 +460,7 @@ def citeste():
             elif 'C' in sem and fel != 'NO' and len(dov.split()) < 4:
                 rau.append(f'{nume}: are o cifra, dar e trecut {fel} fara motiv („motiv: ...”, minim 3 cuvinte): „{text[:70]}”'); continue
             if cere_verdict(fel, hot):   # Z1
-                q = [(a, b) for a, b in vd.get((ro, no), []) if b != hot.split(':')[1]]
+                q = [(a, b) for k in [(ro, no)] + (dinainte(doc, n, text, sd) if (ro, no) not in vd else []) for a, b in vd.get(k, []) if b != hot.split(':')[1]]
                 nu = [b for a, b in q if a == 'NU']
                 if nu:
                     rau.append(f'{nume}: „{nu[0]}” a spus NU pe textul acesta (verdicte.tsv) — textul se indreapta, nu verdictul: „{text[:70]}”'); continue
@@ -505,8 +585,11 @@ def la_zi():
             # intai randul cu acelasi nume, apoi primul cu acelasi text (randurile de dupa o inserare se muta)
             v = next((c for c in l if c[0] == n), l[0] if l else None)
             if not v:   # pas275 (P36): acelasi text, cu o indreptare de scriere aprobata — starea ramane
-                l = vechi[dinainte(doc, n, text, sd)]
-                v = next((c for c in l if c[0] == n), None)
+                for k in dinainte(doc, n, text, sd):
+                    l = vechi.get(k, [])
+                    v = next((c for c in l if c[0] == n), None)
+                    if v:
+                        break
                 if v:
                     l.remove(v); nou.append([n, ro, no] + v[3:]); scr += 1
                     print(f'  scriere:  {doc}#{n}  doar cuvinte din scrieri.tsv; starea ramane ({v[5]})'); continue
@@ -637,6 +720,9 @@ CUM_SE_CITESTE = """# Pentru al doilea cititor (nu stie ce s-a hotarat; nu cites
 # NU si daca o precizare din dovada (o margine, o rezerva, cine spune) LIPSESTE din text: pe 30 dec. 2026 doi cititori
 # au vazut lipsa si au spus totusi DA.  Un detaliu secundar neaparut in citat, dar necontrazis: DA, cu observatie.
 # Casetele „Norsk perspektiv” sunt doar in NO, cu voie (paritate-ok.txt): se judeca ce spun, nu ca lipsesc din RO.
+# Un singur cititor judeca randul intreg: dovada SI limba; munca nu se imparte (pas276: impartita, unul din doi rata).
+# VECINE = randurile de langa el, ca un titlu sa fie judecat dupa ce scrie sub el (Q19).  Randurile .NO: se cere doar ca
+# NO sa spuna la fel ca RO; dovezile sunt la randurile RO.  Randurile prez-: blocuri dintr-o pagina intr-o singura limba.
 # Raspunsul, TAB, 5 coloane: rand (doc#nr), amprenta RO, amprenta NO, DA sau NU, motiv.
 """
 
@@ -650,7 +736,8 @@ def de_verdict(doc=None):
         if doc not in (None, d):
             continue
         r = {c[0]: c for c in registru(d)}; intreg = collections.defaultdict(list)
-        for cap, nn, ro, no, marc, titlu, sem, text in pagina(d):
+        pg = pagina(d)
+        for k, (cap, nn, ro, no, marc, titlu, sem, text) in enumerate(pg):
             if not nn.endswith('.NO'):
                 intreg[cap].append(text)
             c = r.get(nn)
@@ -660,8 +747,12 @@ def de_verdict(doc=None):
                 print(CUM_SE_CITESTE)
             n += 1; baza = c[4].split('; motiv: ')[0]
             print(f'### {d}#{nn}\t{ro}\t{no}')
-            print('RO: ' + (' '.join(intreg[cap]) if nn.endswith('.NO') else text))
-            print('NO: ' + (NOTEXT.get((d, nn)) or '-'))
+            prag = nn == 'prag.00'
+            print(('TEXT (o singura limba, RO sau NO): ' if d in PREZ else 'RO: ') + (inceput(d, 3) if prag else ' '.join(intreg[cap]) if nn.endswith('.NO') else text))
+            print('NO: ' + (inceput(d, 4) if prag else NOTEXT.get((d, nn)) or ('(nu se cere)' if d in PREZ else '(NO nu sta rand langa rand: e in randul .NO al capitolului)' if no == '-' else '-')))
+            if not prag and not nn.endswith('.NO') and d not in PREZ:
+                jur = pg[max(0, k - 2):k] + pg[k + 1:k + (6 if titlu or c[3] == 'TITLU' else 3)]
+                print('VECINE: ' + ' | '.join(x[7] for x in jur if x[0] == cap and not x[1].endswith('.NO')))
             for s_ in src.get(baza, []) + sr.get(f'{d}#{ro}', []):
                 print(f'DOVADA {s_[1]} {s_[2]} {s_[5]}')
             print()
@@ -676,7 +767,8 @@ def verdict(a):
             acum[f'{d}#{x[1]}'] = (x[2], x[3])
     noi = []
     for c in F.tsv(a[0], 5):
-        if acum.get(c[0]) != (c[1], c[2]):
+        # pas276 (P52): un NU ramane scris si cand textul s-a indreptat dupa el; un DA, doar pe textul de azi
+        if acum.get(c[0]) != (c[1], c[2]) and not (c[3] == 'NU' and c[0] in acum and all(re.fullmatch(r'-|[0-9a-f]{10}', x) for x in c[1:3]) and len(c[4].split()) >= 3):
             raise F.Oprit(f'{c[0]}: textul citit nu mai e cel din pagina — nimic scris')
         if c[3] not in ('DA', 'NU'):
             raise F.Oprit(f'{c[0]}: verdictul „{c[3]}” (DA sau NU) — nimic scris')

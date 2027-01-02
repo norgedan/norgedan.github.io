@@ -88,7 +88,7 @@ demografie.16	204e3ea5a9	-	-	-	-
 demografie.17	94ee9eb05b	-	-	-	-
 demografie.18	f651f7dd54	-	-	-	-
 demografie.19	e5c81c5841	-	TITLU	-	pas252:masina
-demografie.NO	-	765ffde63a	-	-	-
+demografie.NO	-	dc3ba2b034	-	-	-
 boli.00	02298018a1	06814fe9f9	TITLU	-	pas252:masina
 boli.01	1b88b18950	814aba4f38	TITLU	-	pas252:masina
 boli.02	4c9a08d295	5fcd228821	FAPT	boli-cauze-deces	pas252:masina
@@ -226,7 +226,7 @@ droguri.20	91027cfe07	-	FAPT	nps-china-india	pas252:masina
 droguri.21	6a47cabf0e	-	-	-	-
 droguri.22	7ce204b66f	-	-	-	-
 droguri.23	92daa552b9	-	TITLU	-	pas252:masina
-droguri.NO	-	95f8388d3d	-	-	-
+droguri.NO	-	3b1c94e610	-	-	-
 creier.00	1cdc7e734c	edbbc0ef59	TITLU	-	pas252:masina
 creier.01	6cea0066f9	d8d72b2e21	-	-	-
 creier.02	727168c913	3e5e57fcd4	-	-	-
@@ -348,4 +348,4 @@ speranta.40	56a43936eb	-	-	-	-
 speranta.41	e75d69dd41	-	-	-	-
 speranta.42	b6f292b0a6	-	-	-	-
 speranta.43	45ba32ab14	-	-	-	-
-speranta.NO	-	b8bbabcedc	NO	motiv: text aprobat de Bogdan pe 29 dec. 2026 (P1), doar fraza PNRR; restul neschimbat	pas265:claude
+speranta.NO	-	4534c55647	NO	motiv: text aprobat de Bogdan pe 29 dec. 2026 (P1), doar fraza PNRR; restul neschimbat	pas265:claude

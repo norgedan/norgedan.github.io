@@ -687,6 +687,8 @@ carta-onu-forta	P	https://www.un.org/en/about-us/un-charter/full-text	2026-12-25
 carta-onu-forta	P	https://www.un.org/en/about-us/un-charter/full-text	2026-12-25	claude	«Nothing in the present Charter shall impair the inherent right of individual or collective self-defence»
 onu-membri-veto	P	https://www.un.org/en/about-us/un-charter/full-text	2026-12-25	claude	«shall be permanent members of the Security Council»
 onu-membri-veto	P	https://www.un.org/en/about-us/un-charter/full-text	2026-12-25	claude	«including the concurring votes of the permanent members»
+onu-membri-veto	P	https://research.un.org/en/unmembers/scmembers	2027-01-02	claude	«5 permanent members with veto power»
+onu-membri-veto	P	https://news.un.org/en/story/2026/06/1167636	2027-01-02	claude	«five permanent members – China, France, Russia, the United Kingdom and the United States»
 veto-rusia-ucraina	P	https://news.un.org/en/story/2022/02/1112802	2026-12-25	claude	«Russia vetoed a UN Security Council resolution on Friday»
 veto-rusia-ucraina	P	https://news.un.org/en/story/2022/09/1129102	2026-12-25	claude	«30 September 2022 Peace and Security Russia on Friday vetoed a Security Council resolution which described its attempts to unlawfully annex four regions of Ukraine earlier in the day with a formal ceremony in Moscow»
 onu-veto-adunare	P	https://www.un.org/en/about-us/un-charter/full-text	2026-12-25	claude	«including the concurring votes of the permanent members»
@@ -942,3 +944,6 @@ onu-veto-adunare	P	https://www.un.org/en/about-us/un-charter/full-text	2027-01-0
 retragere-sovietica-1958	S	https://evz.ro/hrusciov-retraga-armata-rosie.html	2027-01-01	claude	«S-a supãrat, a plecat la avion»
 retragere-sovietica-1958	S	https://evz.ro/hrusciov-retraga-armata-rosie.html	2027-01-01	claude	«noi am hotãrît sã retragem trupele sovietice din România»
 retragere-sovietica-1958	S	https://www.ohioacademyofhistory.org/wp-content/uploads/2013/04/Boia.pdf	2027-01-01	claude	«This decision was taken not because you have raised the issue»
+retragere-sovietica-1958	S	https://evz.ro/hrusciov-retraga-armata-rosie.html	2027-01-02	claude	«Bodnãraş a ridicat problema»
+retragere-sovietica-1958	S	https://evz.ro/hrusciov-retraga-armata-rosie.html	2027-01-02	claude	«Trebuie ca trupele sovietice sã se retragã!»
+retragere-sovietica-1958	S	https://evz.ro/hrusciov-retraga-armata-rosie.html	2027-01-02	claude	«Pentru 7 noiembrie 1955, Hruşciov a invitat ca o delegaţie de partid şi de guvern»

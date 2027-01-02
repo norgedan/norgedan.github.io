@@ -101,6 +101,8 @@ LC_ALL=C awk -F'\t' '
     if (f ~ /scripts\/verdicte\.tsv$/ && n == 7 && c[6] == "bogdan") return c[1] "\t" c[4] "\t" c[7] "\tbogdan"   # pas266
     if (f ~ /scripts\/efecte\.tsv$/ && n == 7 && c[6] == "aprobat") return c[1] "\t" c[2] "\t" c[3] "\taprobat"
     if (f ~ /scripts\/scrieri\.tsv$/ && n == 6 && c[6] == "bogdan") return "SCRIERE\t" c[2] " -> " c[3] "\t" c[5] "\tbogdan"   # pas275
+    # pas276 (P48): listele care linistesc garda; un rand in plus sau in minus se arata
+    if (f ~ /scripts\/(certitudini|certitudini-ok|retrase)\.txt$/ || f ~ /scripts\/domenii-primare\.tsv$/) return "LISTA CARE LINISTESTE GARDA\t" s
     if (f ~ /scripts\/iesite\.tsv$/ && n == 4) return "IESIT DIN REGISTRU\t" c[1] "\t" c[2] "\t" c[4]   # pas269
     if (f ~ /scripts\/cititori\.tsv$/ && n == 4 && c[2] == "om") return "CITITOR OM\t" c[1] "\t" c[3] "\t" c[4]
     if (f ~ /scripts\/idei\.tsv$/ && c[n] == "aprobat") return c[1] "\t" c[2] "\t-\taprobat"   # pas260: ideea unui capitol
@@ -119,6 +121,9 @@ LC_ALL=C awk -F'\t' '
     if (ni == 9 && /^-/ && c[9] == "Grav" && c[4] ~ /^(DESCHIS|DE_FACUT|UNIT)$/) { gv["tinta.tsv: " c[1]] = 1; gn["tinta.tsv: " c[1]] = (("tinta.tsv: " c[1]) in gp) ? gp["tinta.tsv: " c[1]] : "rand scos"; if (gn["tinta.tsv: " c[1]] == "deschis") { delete gv["tinta.tsv: " c[1]]; delete gn["tinta.tsv: " c[1]] } }
     if (ni == 9 && /^[+]/) { kt = "tinta.tsv: " c[1]; st = (c[9] == "Grav" && c[4] ~ /^(DESCHIS|DE_FACUT|UNIT)$/) ? "deschis" : c[4] " | " substr(c[5], 1, 110)
       gp[kt] = st; if (kt in gv) { if (st == "deschis") { delete gv[kt]; delete gn[kt] } else gn[kt] = st } } }
+  # pas276 (P56): cod nou intr-o pagina sau in asculta.js
+  d && /^[+]/ && (f ~ /\.js$/ || (f ~ /\.html$/ && tolower($0) ~ /<(script|iframe|object|embed|frame|base|form)[ >]/)) { a[++n] = f SUBSEP "COD IN PAGINA\t" substr($0, 2, 120) }
+  d && /^-[^#]/ && f ~ /scripts\/(certitudini|certitudini-ok|retrase)\.txt$|scripts\/domenii-primare\.tsv$/ { a[++n] = f SUBSEP "SCOS DIN LISTA CARE LINISTESTE GARDA\t" substr($0, 2); next }
   d && /^[-+]/ { k = om(f, substr($0, 2)); if (k == "") next
     if (substr($0, 1, 1) == "-") v[f SUBSEP k]++; else { a[++n] = f SUBSEP k } }
   # pas267 (Z2): registrele raului doar cresc; un rand scos sau schimbat, un punct Grav inchis si un incident
